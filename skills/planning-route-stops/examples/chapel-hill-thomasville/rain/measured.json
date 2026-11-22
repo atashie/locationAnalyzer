@@ -288,120 +288,111 @@
     }
    ]
   },
-  "kk_rock_hill": {
-   "name": "Krispy Kreme Rock Hill",
-   "where": "1525 Celanese Blvd Suite 101, Rock Hill, SC 29732 (store page) - I-77 exit 82 area (Celanese Rd); exit number not verified, off-interstate distance not measured",
-   "lat": 34.9763027,
-   "lon": -80.9953501,
-   "dwell_min": 30,
+  "cb_rock_hill": {
+   "name": "Cracker Barrel Rock Hill",
+   "where": "2140 Manna Ct, Rock Hill, SC 29730 - I-77 exit 79 (exit per allstays.com)",
+   "lat": 34.9387735,
+   "lon": -80.970066,
+   "dwell_min": 55,
    "cost_usd": 0,
-   "cost_note": "doughnuts not costed",
-   "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-   "status": "standing",
+   "cost_note": "breakfast not costed",
+   "url": "https://www.crackerbarrel.com/locations/states/sc/rock-hill/160",
+   "status": "unknown",
    "kind": "indoors",
    "role": "pit",
-   "kid_note": "Breakfast while the Hot Light is on, 07:00-09:00, when Original Glazed come off the line warm. The store page does not say whether you can watch them being made.",
+   "kid_note": "Breakfast, the country store to wander, rocking chairs and checkers by the fire.",
    "facilities": [
     {
-     "name": "Shop (dining room)",
-     "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-     "status": "standing",
-     "note": "Weekly hours on store page; no date or holiday notice shown.",
+     "name": "Restaurant and country store",
      "days": "Wed",
-     "open": "06:00",
-     "close": "22:00"
-    },
-    {
-     "name": "Drive-thru",
-     "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-     "status": "standing",
-     "note": "Weekly hours on store page.",
-     "days": "Wed",
-     "open": "06:00",
-     "close": "21:45"
-    },
-    {
-     "name": "Hot Light (fresh Original Glazed coming off the line)",
-     "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-     "status": "standing",
-     "note": "Second Hot Light 17:00-19:00. A 07:00-08:00 arrival falls inside the morning Hot Light.",
-     "days": "daily",
      "open": "07:00",
-     "close": "09:00"
+     "close": "21:00",
+     "status": "standing",
+     "url": "https://www.crackerbarrel.com/locations/states/sc/rock-hill/160"
     }
-   ]
+   ],
+   "phone": "803-327-6141"
   },
-  "kk_augusta": {
-   "name": "Krispy Kreme Augusta (Washington Rd)",
-   "where": "2912 Washington Rd, Augusta, GA 30909 - I-20 exit 199 (Washington Rd); exit number not verified, off-interstate distance not measured",
-   "lat": 33.5112826,
-   "lon": -82.0400607,
+  "loves_lexington": {
+   "name": "Love's Travel Stop Lexington",
+   "where": "340 Longs Pond Rd, Lexington, SC 29073 - I-20 exit 51 (store page)",
+   "lat": 33.924497,
+   "lon": -81.290338,
    "dwell_min": 20,
    "cost_usd": 0,
-   "cost_note": "snacks not costed",
-   "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+   "cost_note": "free to walk round",
+   "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
    "status": "standing",
    "kind": "indoors",
    "role": "pit",
-   "kid_note": "A restroom and a mid-morning snack; the Hot Light is off by then.",
+   "kid_note": "A big truck stop: restrooms, a shop and a McDonald's inside. Just a leg-stretch.",
    "facilities": [
     {
-     "name": "Shop (dining room)",
-     "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+     "name": "Store",
+     "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
      "status": "standing",
-     "note": "Weekly hours on store page; no date or holiday notice shown.",
-     "days": "Wed",
-     "open": "06:00",
-     "close": "22:00"
+     "note": "Store page: 'Open 24 hours'.",
+     "always": true
     },
     {
-     "name": "Drive-thru",
-     "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+     "name": "McDonald's",
+     "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
      "status": "standing",
-     "note": "Weekly hours on store page.",
-     "days": "Wed",
-     "open": "06:00",
-     "close": "21:45"
+     "note": "Listed as 24 hours. A search summary said restaurant hours conflict across loves.com copies.",
+     "always": true
     }
    ]
   },
-  "lunch_macon_north": {
-   "name": "Lunch beside the park, north Macon",
-   "where": "Northside Dr / Riverside Dr, Macon - I-75 exit 171",
-   "lat": 32.8969273,
-   "lon": -83.6927606,
-   "dwell_min": 40,
+  "lunch_augusta": {
+   "name": "Lunch in downtown Augusta",
+   "where": "Broad St, Augusta, GA - I-20 exit 200",
+   "lat": 33.4769882,
+   "lon": -81.9713531,
+   "dwell_min": 45,
    "cost_usd": 0,
    "cost_note": "meals not costed",
-   "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+   "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
    "status": "standing",
    "kind": "food",
    "role": "lunch",
    "facilities": [
     {
-     "name": "Nu-Way Weiners Northside Dr",
-     "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+     "name": "Mellow Mushroom Augusta",
+     "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
      "status": "standing",
-     "days": "Mon-Sat",
-     "open": "07:00",
+     "days": "Mon-Wed",
+     "open": "11:00",
      "close": "21:00",
-     "kid_note": "About 400 m from Urban Air."
+     "kid_note": "Sit-down pizza, easy with kids; two blocks from the Riverwalk."
     },
     {
-     "name": "Cracker Barrel Old Country Store - Macon (Riverside Dr)",
-     "url": "https://www.crackerbarrel.com/Locations/States/ga/macon/46/",
+     "name": "Boll Weevil Cafe & Sweetery",
+     "url": "https://www.thebollweevil.com/",
+     "status": "standing",
+     "days": "Mon-Thu",
+     "open": "11:00",
+     "close": "20:00",
+     "kid_note": "DESTINATION: Southern cafe with huge dessert case, on the Riverwalk. CONFLICT: Explore Georgia says Mon-Thu 11-22; operator says 11-20.",
+     "destination": true
+    },
+    {
+     "name": "Farmhaus Burger",
+     "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
      "status": "unknown",
-     "note": "Not read from operator (URL taken from visitmacon.org; site unreadable). Roadtrippers and Birdeye give 07:00-21:00 Sun-Thu; CONTRADICTION: Sluurpy shows 23:00 closing on some nights. Open by 11:30 is likely but unverified.",
-     "kid_note": "Chain format (not checked for this store): covered front porch with rocking chairs, country store with toys and candy to browse, peg game on tables, breakfast all day. Porch is covered, so usable in rain."
+     "days": "Tue-Thu",
+     "open": "11:00",
+     "close": "21:30",
+     "kid_note": "Counter burgers and shakes; mild local favourite. Toast page 403; Birdeye conflicts.",
+     "destination": true
     },
     {
-     "name": "Nu-Way Weiners Zebulon Rd",
-     "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
-     "status": "standing",
-     "days": "Mon-Sat",
-     "open": "06:30",
+     "name": "Nacho Mama's",
+     "url": "https://spinach.guide/venues/nacho-mama-131101/",
+     "status": "unknown",
+     "days": "Mon-Thu",
+     "open": "11:30",
      "close": "21:00",
-     "kid_note": "Homepage widget instead shows '6020 Zebulon Road, Wed 9:00-17:00' (conflict)."
+     "kid_note": "Quick build-your-own burritos/quesadillas. Third-party hours only (another says Mon close 22:00). Phone 706-724-0501."
     }
    ]
   },
@@ -1023,101 +1014,85 @@
   "fall-late-play": {
    "label": "Fall line: an indoor adventure park in Macon after lunch",
    "stops": [
-    "kk_rock_hill",
-    "kk_augusta",
-    "lunch_macon_north",
+    "cb_rock_hill",
+    "loves_lexington",
+    "lunch_augusta",
     "urban_air_macon"
    ],
    "legs_s": [
-    9176.845,
-    7744.946,
-    8122.67,
-    126.033,
+    9309.252,
+    4839.835,
+    3239.622,
+    8263.49,
     9252.118
    ],
-   "total_s": 34422.614,
+   "total_s": 34904.319,
    "miles": 594.4,
-   "detour_s": 3108.595000000001,
-   "dwell_total_min": 210.0,
+   "detour_s": 3590.300000000003,
+   "dwell_total_min": 240.0,
    "cost_usd": 49.96,
    "depart_h": 5.0,
    "depart": "05:00",
    "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
-   "arrive_h": 18.0618,
-   "arrive": "18:04",
+   "arrive_h": 18.6956,
+   "arrive": "18:42",
    "days_spanned": 0,
-   "elapsed_s": 47022.614,
+   "elapsed_s": 49304.319,
    "schedule": [
     {
-     "stop": "kk_rock_hill",
-     "arrive": "07:33",
-     "arrive_h": 7.5491,
-     "arrive_origin_clock": "07:33",
+     "stop": "cb_rock_hill",
+     "arrive": "07:35",
+     "arrive_h": 7.5859,
+     "arrive_origin_clock": "07:35",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 30.0,
-     "leg_s": 9176.845,
+     "dwell_min": 55.0,
+     "leg_s": 9309.252,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Shop (dining room)",
+        "name": "Restaurant and country store",
         "verdict": "open",
-        "detail": "open until 22:00",
-        "usable_min": 30,
-        "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-        "status": "standing"
-       },
-       {
-        "name": "Drive-thru",
-        "verdict": "open",
-        "detail": "open until 21:45",
-        "usable_min": 30,
-        "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-        "status": "standing"
-       },
-       {
-        "name": "Hot Light (fresh Original Glazed coming off the line)",
-        "verdict": "open",
-        "detail": "open until 09:00",
-        "usable_min": 30,
-        "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+        "detail": "open until 21:00",
+        "usable_min": 55,
+        "url": "https://www.crackerbarrel.com/locations/states/sc/rock-hill/160",
         "status": "standing"
        }
       ],
-      "usable": 3,
+      "usable": 1,
       "missed": 0,
       "unknown": 0
      }
     },
     {
-     "stop": "kk_augusta",
-     "arrive": "10:12",
-     "arrive_h": 10.2005,
-     "arrive_origin_clock": "10:12",
+     "stop": "loves_lexington",
+     "arrive": "09:51",
+     "arrive_h": 9.847,
+     "arrive_origin_clock": "09:51",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
      "dwell_min": 20.0,
-     "leg_s": 7744.946,
+     "leg_s": 4839.835,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Shop (dining room)",
-        "verdict": "open",
-        "detail": "open until 22:00",
+        "name": "Store",
+        "verdict": "always",
+        "detail": "Store page: 'Open 24 hours'.",
         "usable_min": 20,
-        "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+        "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
         "status": "standing"
        },
        {
-        "name": "Drive-thru",
-        "verdict": "open",
-        "detail": "open until 21:45",
+        "name": "McDonald's",
+        "verdict": "always",
+        "detail": "Listed as 24 hours. A search summary said restaurant hours conflict across loves.com copies.",
         "usable_min": 20,
-        "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+        "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
         "status": "standing"
        }
       ],
@@ -1127,58 +1102,66 @@
      }
     },
     {
-     "stop": "lunch_macon_north",
-     "arrive": "12:47",
-     "arrive_h": 12.7901,
-     "arrive_origin_clock": "12:47",
+     "stop": "lunch_augusta",
+     "arrive": "11:05",
+     "arrive_h": 11.0802,
+     "arrive_origin_clock": "11:05",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 40.0,
-     "leg_s": 8122.67,
+     "dwell_min": 45.0,
+     "leg_s": 3239.622,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Nu-Way Weiners Northside Dr",
+        "name": "Mellow Mushroom Augusta",
         "verdict": "open",
         "detail": "open until 21:00",
-        "usable_min": 40,
-        "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+        "usable_min": 45,
+        "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
         "status": "standing"
        },
        {
-        "name": "Cracker Barrel Old Country Store - Macon (Riverside Dr)",
-        "verdict": "unknown",
-        "detail": "hours not published in a form this could check",
-        "usable_min": null,
-        "url": "https://www.crackerbarrel.com/Locations/States/ga/macon/46/",
+        "name": "Boll Weevil Cafe & Sweetery",
+        "verdict": "open",
+        "detail": "open until 20:00",
+        "usable_min": 45,
+        "url": "https://www.thebollweevil.com/",
+        "status": "standing"
+       },
+       {
+        "name": "Farmhaus Burger",
+        "verdict": "open",
+        "detail": "open until 21:30",
+        "usable_min": 45,
+        "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
         "status": "unknown"
        },
        {
-        "name": "Nu-Way Weiners Zebulon Rd",
-        "verdict": "open",
-        "detail": "open until 21:00",
-        "usable_min": 40,
-        "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
-        "status": "standing"
+        "name": "Nacho Mama's",
+        "verdict": "opens",
+        "detail": "opens 11:30, 25 min into the halt (20 min usable)",
+        "usable_min": 20,
+        "url": "https://spinach.guide/venues/nacho-mama-131101/",
+        "status": "unknown"
        }
       ],
-      "usable": 2,
+      "usable": 4,
       "missed": 0,
-      "unknown": 1
+      "unknown": 0
      }
     },
     {
      "stop": "urban_air_macon",
-     "arrive": "13:30",
-     "arrive_h": 13.4918,
-     "arrive_origin_clock": "13:30",
+     "arrive": "14:08",
+     "arrive_h": 14.1256,
+     "arrive_origin_clock": "14:08",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
      "dwell_min": 120.0,
-     "leg_s": 126.033,
+     "leg_s": 8263.49,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
@@ -1309,32 +1292,28 @@
      -80.84452
     ],
     [
-     35.25845,
-     -80.84138
+     35.24581,
+     -80.84703
     ],
     [
      35.20266,
      -80.88053
     ],
     [
-     35.15082,
-     -80.89434
+     35.15016,
+     -80.89471
     ],
     [
      35.06115,
      -80.95632
     ],
     [
-     35.00485,
-     -80.97213
+     34.98037,
+     -80.98805
     ],
     [
-     34.97665,
-     -80.99607
-    ],
-    [
-     34.93547,
-     -80.97136
+     34.939,
+     -80.96837
     ],
     [
      34.8313,
@@ -1393,64 +1372,72 @@
      -81.33776
     ],
     [
-     33.68293,
-     -81.62393
+     33.68321,
+     -81.62339
     ],
     [
      33.63778,
      -81.7452
     ],
     [
-     33.62531,
-     -81.81725
+     33.62574,
+     -81.81614
     ],
     [
-     33.55027,
-     -81.95432
+     33.56935,
+     -81.92462
     ],
     [
-     33.49443,
-     -82.08514
+     33.4857,
+     -81.93734
     ],
     [
-     33.47269,
-     -82.08604
+     33.47266,
+     -81.95749
     ],
     [
-     33.42285,
-     -82.06077
+     33.47729,
+     -81.97098
     ],
     [
-     33.40246,
-     -82.10842
+     33.46654,
+     -81.96083
+    ],
+    [
+     33.44394,
+     -81.97894
+    ],
+    [
+     33.43941,
+     -82.02376
+    ],
+    [
+     33.41786,
+     -82.083
+    ],
+    [
+     33.37376,
+     -82.13852
     ],
     [
      33.33849,
      -82.156
     ],
     [
-     33.30832,
-     -82.20003
+     33.30913,
+     -82.19847
     ],
     [
-     33.29039,
-     -82.28137
+     33.29062,
+     -82.28093
     ],
     [
-     33.24758,
-     -82.3256
+     33.17773,
+     -82.42109
     ],
     [
-     33.21542,
-     -82.38341
-    ],
-    [
-     33.19063,
-     -82.40045
-    ],
-    [
-     33.15685,
-     -82.45763
+     33.15547,
+     -82.46071
     ],
     [
      33.13787,
@@ -1557,14 +1544,6 @@
      -83.68675
     ],
     [
-     32.89697,
-     -83.69287
-    ],
-    [
-     32.90169,
-     -83.68585
-    ],
-    [
      32.85513,
      -83.64076
     ],
@@ -1665,7 +1644,7 @@
      -83.97885
     ]
    ],
-   "geometry_raw_points": 9513,
+   "geometry_raw_points": 9593,
    "rdp_epsilon_used": 0.0064,
    "sunset": "17:35",
    "after_sunset": true,

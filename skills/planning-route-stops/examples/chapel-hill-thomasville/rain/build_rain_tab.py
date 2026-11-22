@@ -235,6 +235,16 @@ assert not re.search(r"one (options|stops) sit", out), "singular count rendere
 assert "see below" not in panel, "the rain tab points at a section it does not have"
 # Every div opened in the panel is closed in it, or the comparison tab would nest inside it.
 assert panel.count("<div") == panel.count("</div>"), (panel.count("<div"), panel.count("</div>"))
+# Nothing twice on one route: not the same stop, and not two branches of the same chain (the
+# traveller rejected a morning with Krispy Kreme at Rock Hill and again at Augusta). A chain is
+# the stop's name up to its town, compared on the first two words.
+for k_ in ORDER:
+    st = M["options"][k_]["stops"]
+    assert len(st) == len(set(st)), f"{k_} visits a stop twice: {st}"
+    brands = [" ".join(SPEC["stops"][x]["name"].lower().split()[:2]) for x in st]
+    dup = {b_ for b_ in brands if brands.count(b_) > 1}
+    assert not dup, f"{k_} stops at the same chain twice: {dup}"
+
 # A rain option is built around its big indoor stop: if no facility there gives most of the halt,
 # the option is wrong, not merely annotated. Unknown hours are not a pass -- they are reported.
 for k_ in ORDER:

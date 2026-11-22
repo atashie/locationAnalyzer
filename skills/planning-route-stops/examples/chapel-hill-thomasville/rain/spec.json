@@ -283,120 +283,111 @@
         }
       ]
     },
-    "kk_rock_hill": {
-      "name": "Krispy Kreme Rock Hill",
-      "where": "1525 Celanese Blvd Suite 101, Rock Hill, SC 29732 (store page) - I-77 exit 82 area (Celanese Rd); exit number not verified, off-interstate distance not measured",
-      "lat": 34.9763027,
-      "lon": -80.9953501,
-      "dwell_min": 30,
+    "cb_rock_hill": {
+      "name": "Cracker Barrel Rock Hill",
+      "where": "2140 Manna Ct, Rock Hill, SC 29730 - I-77 exit 79 (exit per allstays.com)",
+      "lat": 34.9387735,
+      "lon": -80.970066,
+      "dwell_min": 55,
       "cost_usd": 0,
-      "cost_note": "doughnuts not costed",
-      "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-      "status": "standing",
+      "cost_note": "breakfast not costed",
+      "url": "https://www.crackerbarrel.com/locations/states/sc/rock-hill/160",
+      "status": "unknown",
       "kind": "indoors",
       "role": "pit",
-      "kid_note": "Breakfast while the Hot Light is on, 07:00-09:00, when Original Glazed come off the line warm. The store page does not say whether you can watch them being made.",
+      "kid_note": "Breakfast, the country store to wander, rocking chairs and checkers by the fire.",
       "facilities": [
         {
-          "name": "Shop (dining room)",
-          "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-          "status": "standing",
-          "note": "Weekly hours on store page; no date or holiday notice shown.",
+          "name": "Restaurant and country store",
           "days": "Wed",
-          "open": "06:00",
-          "close": "22:00"
-        },
-        {
-          "name": "Drive-thru",
-          "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-          "status": "standing",
-          "note": "Weekly hours on store page.",
-          "days": "Wed",
-          "open": "06:00",
-          "close": "21:45"
-        },
-        {
-          "name": "Hot Light (fresh Original Glazed coming off the line)",
-          "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
-          "status": "standing",
-          "note": "Second Hot Light 17:00-19:00. A 07:00-08:00 arrival falls inside the morning Hot Light.",
-          "days": "daily",
           "open": "07:00",
-          "close": "09:00"
+          "close": "21:00",
+          "status": "standing",
+          "url": "https://www.crackerbarrel.com/locations/states/sc/rock-hill/160"
         }
-      ]
+      ],
+      "phone": "803-327-6141"
     },
-    "kk_augusta": {
-      "name": "Krispy Kreme Augusta (Washington Rd)",
-      "where": "2912 Washington Rd, Augusta, GA 30909 - I-20 exit 199 (Washington Rd); exit number not verified, off-interstate distance not measured",
-      "lat": 33.5112826,
-      "lon": -82.0400607,
+    "loves_lexington": {
+      "name": "Love's Travel Stop Lexington",
+      "where": "340 Longs Pond Rd, Lexington, SC 29073 - I-20 exit 51 (store page)",
+      "lat": 33.924497,
+      "lon": -81.290338,
       "dwell_min": 20,
       "cost_usd": 0,
-      "cost_note": "snacks not costed",
-      "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+      "cost_note": "free to walk round",
+      "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
       "status": "standing",
       "kind": "indoors",
       "role": "pit",
-      "kid_note": "A restroom and a mid-morning snack; the Hot Light is off by then.",
+      "kid_note": "A big truck stop: restrooms, a shop and a McDonald's inside. Just a leg-stretch.",
       "facilities": [
         {
-          "name": "Shop (dining room)",
-          "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+          "name": "Store",
+          "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
           "status": "standing",
-          "note": "Weekly hours on store page; no date or holiday notice shown.",
-          "days": "Wed",
-          "open": "06:00",
-          "close": "22:00"
+          "note": "Store page: 'Open 24 hours'.",
+          "always": true
         },
         {
-          "name": "Drive-thru",
-          "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+          "name": "McDonald's",
+          "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
           "status": "standing",
-          "note": "Weekly hours on store page.",
-          "days": "Wed",
-          "open": "06:00",
-          "close": "21:45"
+          "note": "Listed as 24 hours. A search summary said restaurant hours conflict across loves.com copies.",
+          "always": true
         }
       ]
     },
-    "lunch_macon_north": {
-      "name": "Lunch beside the park, north Macon",
-      "where": "Northside Dr / Riverside Dr, Macon - I-75 exit 171",
-      "lat": 32.8969273,
-      "lon": -83.6927606,
-      "dwell_min": 40,
+    "lunch_augusta": {
+      "name": "Lunch in downtown Augusta",
+      "where": "Broad St, Augusta, GA - I-20 exit 200",
+      "lat": 33.4769882,
+      "lon": -81.9713531,
+      "dwell_min": 45,
       "cost_usd": 0,
       "cost_note": "meals not costed",
-      "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+      "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
       "status": "standing",
       "kind": "food",
       "role": "lunch",
       "facilities": [
         {
-          "name": "Nu-Way Weiners Northside Dr",
-          "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+          "name": "Mellow Mushroom Augusta",
+          "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
           "status": "standing",
-          "days": "Mon-Sat",
-          "open": "07:00",
+          "days": "Mon-Wed",
+          "open": "11:00",
           "close": "21:00",
-          "kid_note": "About 400 m from Urban Air."
+          "kid_note": "Sit-down pizza, easy with kids; two blocks from the Riverwalk."
         },
         {
-          "name": "Cracker Barrel Old Country Store - Macon (Riverside Dr)",
-          "url": "https://www.crackerbarrel.com/Locations/States/ga/macon/46/",
+          "name": "Boll Weevil Cafe & Sweetery",
+          "url": "https://www.thebollweevil.com/",
+          "status": "standing",
+          "days": "Mon-Thu",
+          "open": "11:00",
+          "close": "20:00",
+          "kid_note": "DESTINATION: Southern cafe with huge dessert case, on the Riverwalk. CONFLICT: Explore Georgia says Mon-Thu 11-22; operator says 11-20.",
+          "destination": true
+        },
+        {
+          "name": "Farmhaus Burger",
+          "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
           "status": "unknown",
-          "note": "Not read from operator (URL taken from visitmacon.org; site unreadable). Roadtrippers and Birdeye give 07:00-21:00 Sun-Thu; CONTRADICTION: Sluurpy shows 23:00 closing on some nights. Open by 11:30 is likely but unverified.",
-          "kid_note": "Chain format (not checked for this store): covered front porch with rocking chairs, country store with toys and candy to browse, peg game on tables, breakfast all day. Porch is covered, so usable in rain."
+          "days": "Tue-Thu",
+          "open": "11:00",
+          "close": "21:30",
+          "kid_note": "Counter burgers and shakes; mild local favourite. Toast page 403; Birdeye conflicts.",
+          "destination": true
         },
         {
-          "name": "Nu-Way Weiners Zebulon Rd",
-          "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
-          "status": "standing",
-          "days": "Mon-Sat",
-          "open": "06:30",
+          "name": "Nacho Mama's",
+          "url": "https://spinach.guide/venues/nacho-mama-131101/",
+          "status": "unknown",
+          "days": "Mon-Thu",
+          "open": "11:30",
           "close": "21:00",
-          "kid_note": "Homepage widget instead shows '6020 Zebulon Road, Wed 9:00-17:00' (conflict)."
+          "kid_note": "Quick build-your-own burritos/quesadillas. Third-party hours only (another says Mon close 22:00). Phone 706-724-0501."
         }
       ]
     },
@@ -472,9 +463,9 @@
       "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
       "depart_h": 5.0,
       "stops": [
-        "kk_rock_hill",
-        "kk_augusta",
-        "lunch_macon_north",
+        "cb_rock_hill",
+        "loves_lexington",
+        "lunch_augusta",
         "urban_air_macon"
       ]
     },
@@ -528,9 +519,14 @@
       "reason": "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave at 05:00"
     },
     {
+      "name": "Krispy Kreme Rock Hill and Augusta",
+      "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+      "reason": "open from 06:00 with the Hot Light 07:00-09:00; one would do as a short treat, but with lunch beside the park it put lunch after 13:00"
+    },
+    {
       "name": "Cracker Barrel Grovetown",
       "url": "https://www.crackerbarrel.com/locations",
-      "reason": "a country store for the mid-morning stop on the fall line, but its own page would not load, so its hours are unknown; Krispy Kreme Augusta has published hours and measured quicker"
+      "reason": "a second Cracker Barrel on the same morning as Rock Hill's, and its hours are unknown"
     },
     {
       "name": "Tanger Outlets Commerce",

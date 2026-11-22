@@ -125,21 +125,24 @@ S["lavonia_break"] = reuse("lunch_lavonia", role="pit", dwell_min=15,
 # The traveller: leave at 05:00 or earlier so the boys sleep the first two hours; drive past Bass
 # Pro Concord; a small stop can be as simple as a big gas station if nothing else is open.
 EF, EA = "early_fall.json", "early_atl.json"
-c = rc(EF, "early_kk_rock_hill")
-S["kk_rock_hill"] = stop(c, "pit", 30, name="Krispy Kreme Rock Hill", kind="indoors", cost_usd=0,
-    cost_note="doughnuts not costed",
-    kid_note="Breakfast while the Hot Light is on, 07:00-09:00, when Original Glazed come off the line warm. "
-             "The store page does not say whether you can watch them being made.")
-c = rc(EF, "early_kk_augusta")
-S["kk_augusta"] = stop(c, "pit", 20, name="Krispy Kreme Augusta (Washington Rd)", kind="indoors", cost_usd=0,
-    keep=[0, 1],   # shop and drive-thru; the morning Hot Light is over and only showed the next day's opening
-    cost_note="snacks not costed", kid_note="A restroom and a mid-morning snack; the Hot Light is off by then.")
-S["lunch_macon_north"] = lunch("nuway_northside", "Lunch beside the park, north Macon",
-    "Northside Dr / Riverside Dr, Macon - I-75 exit 171",
-    ["nuway_northside", "early_cb_macon_riverside", "nuway_zebulon"], dwell=40)
-for _f in S["lunch_macon_north"]["facilities"]:
-    if _f["name"].startswith("Nu-Way Weiners Northside"):
-        _f["kid_note"] = "About 400 m from Urban Air."
+# Krispy Kreme twice in one morning was the first 05:00 draft; the traveller rejected it: nothing
+# twice on one route, and Krispy Kreme is a B-grade stop, fine once as a short treat at most. A
+# variant with one Krispy Kreme (Augusta) and lunch beside the park measured 18:28 but put lunch at
+# 13:12; Love's plus lunch in Augusta measured 18:42 with lunch at 11:05, and is the one used. Cracker Barrel's store pages render only
+# in a browser: Rock Hill's was read there on 2026-11-22 and shows Wed 07:00-21:00.
+c = rc(EF, "early_cb_rock_hill")
+S["cb_rock_hill"] = stop(c, "pit", 55, name="Cracker Barrel Rock Hill", kind="indoors", cost_usd=0,
+    url="https://www.crackerbarrel.com/locations/states/sc/rock-hill/160",
+    facilities=[{"name": "Restaurant and country store", "days": "Wed", "open": "07:00", "close": "21:00",
+                 "status": "standing", "url": "https://www.crackerbarrel.com/locations/states/sc/rock-hill/160"}],
+    phone="803-327-6141", cost_note="breakfast not costed",
+    kid_note="Breakfast, the country store to wander, rocking chairs and checkers by the fire.")
+c = rc(EF, "early_loves_lexington")
+S["loves_lexington"] = stop(c, "pit", 20, name="Love's Travel Stop Lexington", kind="indoors", cost_usd=0,
+    keep=[0, 1], cost_note="free to walk round",
+    kid_note="A big truck stop: restrooms, a shop and a McDonald's inside. Just a leg-stretch.")
+S["lunch_augusta"] = lunch("mellow_mushroom_broad", "Lunch in downtown Augusta",
+    "Broad St, Augusta, GA - I-20 exit 200", ["mellow_mushroom_broad", "boll_weevil", "farmhaus_burger", "nacho_mamas"], dwell=45)
 c = rc(EA, "early_cracker_barrel_gastonia")
 S["cb_gastonia"] = stop(c, "pit", 40, name="Cracker Barrel Gastonia", kind="indoors", cost_usd=0,
     cost_note="breakfast not costed",
@@ -156,7 +159,7 @@ O = {
                           "stops": ["bucees_florence", "exhilarate", "lunch_richmond_hill", "jesup_trains"]},
     "fall-late-play": {"label": "Fall line: an indoor adventure park in Macon after lunch",
                        "corridor": FALL, "depart_h": 5.0,
-                       "stops": ["kk_rock_hill", "kk_augusta", "lunch_macon_north", "urban_air_macon"]},
+                       "stops": ["cb_rock_hill", "loves_lexington", "lunch_augusta", "urban_air_macon"]},
     "atlanta-climbing": {"label": "Atlanta: a climbing gym at Doraville",
                          "corridor": ATL, "depart_h": 5.0,
                          "stops": ["cb_gastonia", "lavonia_break", "lunch_dunwoody", "crg_atlanta", "bucees_warner_robins"]},
@@ -180,8 +183,10 @@ CONSIDERED = [
      "both selling sessions on the 25th, half an hour past Macon; Big Air is Urban Air's fallback"),
     ("Bass Pro Shops Concord and Macon", (AT, "basspro_concord"),
      "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave at 05:00"),
+    ("Krispy Kreme Rock Hill and Augusta", (EF, "early_kk_augusta"),
+     "open from 06:00 with the Hot Light 07:00-09:00; one would do as a short treat, but with lunch beside the park it put lunch after 13:00"),
     ("Cracker Barrel Grovetown", (EF, "early_cb_grovetown"),
-     "a country store for the mid-morning stop on the fall line, but its own page would not load, so its hours are unknown; Krispy Kreme Augusta has published hours and measured quicker"),
+     "a second Cracker Barrel on the same morning as Rock Hill's, and its hours are unknown"),
     ("Tanger Outlets Commerce", (EA, "early_tanger_commerce"),
      "open 10:00-20:00 on the 25th, but an open-air centre to cross in the rain; the Lavonia stop is quicker"),
     ("Augusta Mall play area", (FA, "augusta_mall_play"),
