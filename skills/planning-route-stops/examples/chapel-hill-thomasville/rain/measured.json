@@ -167,107 +167,6 @@
    "phone": "478-273-8783",
    "ask": "do watching adults pay, and is there food on site on the 25th"
   },
-  "lunch_augusta": {
-   "name": "Lunch in downtown Augusta",
-   "where": "Broad St, Augusta, GA - I-20 exit 200",
-   "lat": 33.4769882,
-   "lon": -81.9713531,
-   "dwell_min": 45,
-   "cost_usd": 0,
-   "cost_note": "meals not costed",
-   "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
-   "status": "standing",
-   "kind": "food",
-   "role": "lunch",
-   "facilities": [
-    {
-     "name": "Mellow Mushroom Augusta",
-     "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
-     "status": "standing",
-     "days": "Mon-Wed",
-     "open": "11:00",
-     "close": "21:00",
-     "kid_note": "Sit-down pizza, easy with kids; two blocks from the Riverwalk."
-    },
-    {
-     "name": "Boll Weevil Cafe & Sweetery",
-     "url": "https://www.thebollweevil.com/",
-     "status": "standing",
-     "days": "Mon-Thu",
-     "open": "11:00",
-     "close": "20:00",
-     "kid_note": "DESTINATION: Southern cafe with huge dessert case, on the Riverwalk. CONFLICT: Explore Georgia says Mon-Thu 11-22; operator says 11-20.",
-     "destination": true
-    },
-    {
-     "name": "Farmhaus Burger",
-     "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
-     "status": "unknown",
-     "days": "Tue-Thu",
-     "open": "11:00",
-     "close": "21:30",
-     "kid_note": "Counter burgers and shakes; mild local favourite. Toast page 403; Birdeye conflicts.",
-     "destination": true
-    },
-    {
-     "name": "Nacho Mama's",
-     "url": "https://spinach.guide/venues/nacho-mama-131101/",
-     "status": "unknown",
-     "days": "Mon-Thu",
-     "open": "11:30",
-     "close": "21:00",
-     "kid_note": "Quick build-your-own burritos/quesadillas. Third-party hours only (another says Mon close 22:00). Phone 706-724-0501."
-    }
-   ]
-  },
-  "basspro_macon": {
-   "name": "Bass Pro Shops Macon",
-   "where": "5000 Bass Pro Blvd, Macon, GA 31210. North Macon, off I-75 (approx.; exit not verified)",
-   "lat": 32.93367,
-   "lon": -83.73834,
-   "dwell_min": 20,
-   "cost_usd": 0,
-   "cost_note": "Free to enter.",
-   "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html",
-   "status": "confirmed",
-   "kind": "indoors",
-   "role": "pit",
-   "kid_note": "Indoor aquarium (gar, catfish, bass, per a review quoted on the store page) and an outdoor waterfall. A walk-around stop.",
-   "facilities": [
-    {
-     "name": "Store, aquarium (special hours this week)",
-     "days": "Wed",
-     "open": "08:00",
-     "close": "21:00",
-     "status": "confirmed",
-     "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html"
-    }
-   ]
-  },
-  "basspro_concord": {
-   "name": "Bass Pro Shops Concord",
-   "where": "8181 Concord Mills Blvd, Concord, NC 28027 - I-85 exit 49, about 1 mi (approx.)",
-   "lat": 35.37153,
-   "lon": -80.71885,
-   "dwell_min": 20,
-   "cost_usd": 0,
-   "cost_note": "Free to enter. Shooting arcade costs extra (price unpublished).",
-   "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
-   "status": "confirmed",
-   "kind": "indoors",
-   "role": "pit",
-   "kid_note": "23,000-gallon aquarium, wildlife dioramas, shooting arcade; free Santa's Wonderland photo (reserve online) during most of Nov-Dec. Concord Mills mall next door for more indoor walking and food.",
-   "facilities": [
-    {
-     "name": "Store, 23,000-gallon aquarium (special hours this week)",
-     "days": "Wed",
-     "open": "08:00",
-     "close": "21:00",
-     "status": "confirmed",
-     "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html"
-    }
-   ]
-  },
   "crg_atlanta": {
    "name": "Central Rock Gym Atlanta",
    "where": "3701 Presidential Pkwy, Atlanta (Doraville), GA 30340. I-285 exit 32 (Buford Hwy) near the I-85 junction, about 1 mi (approx.)",
@@ -341,7 +240,7 @@
   },
   "lavonia_break": {
    "name": "Restroom and snack stop, Lavonia (I-85 exit 173)",
-   "where": "Lavonia, GA - I-85 exit 173, on the way back from the park",
+   "where": "Lavonia, GA - I-85 exit 173",
    "lat": 34.43635,
    "lon": -83.10685,
    "dwell_min": 15,
@@ -386,6 +285,177 @@
      "note": "Directory (Jul 2026) shows 11:00-21:00; not verified with operator",
      "url": "https://exploregeorgia.org/lavonia",
      "kid_note": "Pizza/subs downtown; no operator site found."
+    }
+   ]
+  },
+  "kk_rock_hill": {
+   "name": "Krispy Kreme Rock Hill",
+   "where": "1525 Celanese Blvd Suite 101, Rock Hill, SC 29732 (store page) - I-77 exit 82 area (Celanese Rd); exit number not verified, off-interstate distance not measured",
+   "lat": 34.9763027,
+   "lon": -80.9953501,
+   "dwell_min": 30,
+   "cost_usd": 0,
+   "cost_note": "doughnuts not costed",
+   "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+   "status": "standing",
+   "kind": "indoors",
+   "role": "pit",
+   "kid_note": "Breakfast while the Hot Light is on, 07:00-09:00, when Original Glazed come off the line warm. The store page does not say whether you can watch them being made.",
+   "facilities": [
+    {
+     "name": "Shop (dining room)",
+     "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+     "status": "standing",
+     "note": "Weekly hours on store page; no date or holiday notice shown.",
+     "days": "Wed",
+     "open": "06:00",
+     "close": "22:00"
+    },
+    {
+     "name": "Drive-thru",
+     "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+     "status": "standing",
+     "note": "Weekly hours on store page.",
+     "days": "Wed",
+     "open": "06:00",
+     "close": "21:45"
+    },
+    {
+     "name": "Hot Light (fresh Original Glazed coming off the line)",
+     "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+     "status": "standing",
+     "note": "Second Hot Light 17:00-19:00. A 07:00-08:00 arrival falls inside the morning Hot Light.",
+     "days": "daily",
+     "open": "07:00",
+     "close": "09:00"
+    }
+   ]
+  },
+  "kk_augusta": {
+   "name": "Krispy Kreme Augusta (Washington Rd)",
+   "where": "2912 Washington Rd, Augusta, GA 30909 - I-20 exit 199 (Washington Rd); exit number not verified, off-interstate distance not measured",
+   "lat": 33.5112826,
+   "lon": -82.0400607,
+   "dwell_min": 20,
+   "cost_usd": 0,
+   "cost_note": "snacks not costed",
+   "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+   "status": "standing",
+   "kind": "indoors",
+   "role": "pit",
+   "kid_note": "A restroom and a mid-morning snack; the Hot Light is off by then.",
+   "facilities": [
+    {
+     "name": "Shop (dining room)",
+     "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+     "status": "standing",
+     "note": "Weekly hours on store page; no date or holiday notice shown.",
+     "days": "Wed",
+     "open": "06:00",
+     "close": "22:00"
+    },
+    {
+     "name": "Drive-thru",
+     "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+     "status": "standing",
+     "note": "Weekly hours on store page.",
+     "days": "Wed",
+     "open": "06:00",
+     "close": "21:45"
+    }
+   ]
+  },
+  "lunch_macon_north": {
+   "name": "Lunch beside the park, north Macon",
+   "where": "Northside Dr / Riverside Dr, Macon - I-75 exit 171",
+   "lat": 32.8969273,
+   "lon": -83.6927606,
+   "dwell_min": 40,
+   "cost_usd": 0,
+   "cost_note": "meals not costed",
+   "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+   "status": "standing",
+   "kind": "food",
+   "role": "lunch",
+   "facilities": [
+    {
+     "name": "Nu-Way Weiners Northside Dr",
+     "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+     "status": "standing",
+     "days": "Mon-Sat",
+     "open": "07:00",
+     "close": "21:00",
+     "kid_note": "About 400 m from Urban Air."
+    },
+    {
+     "name": "Cracker Barrel Old Country Store - Macon (Riverside Dr)",
+     "url": "https://www.crackerbarrel.com/Locations/States/ga/macon/46/",
+     "status": "unknown",
+     "note": "Not read from operator (URL taken from visitmacon.org; site unreadable). Roadtrippers and Birdeye give 07:00-21:00 Sun-Thu; CONTRADICTION: Sluurpy shows 23:00 closing on some nights. Open by 11:30 is likely but unverified.",
+     "kid_note": "Chain format (not checked for this store): covered front porch with rocking chairs, country store with toys and candy to browse, peg game on tables, breakfast all day. Porch is covered, so usable in rain."
+    },
+    {
+     "name": "Nu-Way Weiners Zebulon Rd",
+     "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+     "status": "standing",
+     "days": "Mon-Sat",
+     "open": "06:30",
+     "close": "21:00",
+     "kid_note": "Homepage widget instead shows '6020 Zebulon Road, Wed 9:00-17:00' (conflict)."
+    }
+   ]
+  },
+  "cb_gastonia": {
+   "name": "Cracker Barrel Gastonia",
+   "where": "1821 Remount Road, Gastonia, NC 28054 - I-85 exit 20; about 0.1 mi straight-line from I-85",
+   "lat": 35.26955,
+   "lon": -81.14701,
+   "dwell_min": 40,
+   "cost_usd": 0,
+   "cost_note": "breakfast not costed",
+   "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+   "status": "standing",
+   "kind": "indoors",
+   "role": "pit",
+   "kid_note": "Breakfast, the country store to wander, rocking chairs and checkers by the fire.",
+   "facilities": [
+    {
+     "name": "Restaurant and country store",
+     "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+     "status": "standing",
+     "note": "Store page weekly table: Sun-Thu 7:00 AM-10:00 PM, Fri-Sat 7:00 AM-11:00 PM.",
+     "days": "Wed",
+     "open": "07:00",
+     "close": "22:00"
+    }
+   ]
+  },
+  "bucees_warner_robins": {
+   "name": "Buc-ee's Warner Robins",
+   "where": "7001 Russell Parkway, Fort Valley, GA 31030 - I-75 exit 144 (Russell Pkwy); about 0.2 mi straight-line from I-75",
+   "lat": 32.585031,
+   "lon": -83.740351,
+   "dwell_min": 25,
+   "cost_usd": 0,
+   "cost_note": "free to walk round",
+   "url": "https://buc-ees.com/locations/",
+   "status": "unknown",
+   "kind": "indoors",
+   "role": "pit",
+   "kid_note": "A huge, bright store to walk round: jerky bar, fudge, hot BBQ. Buc-ee's says all its stores are open 24 hours; this store's own page lists no hours, so it is marked unknown.",
+   "facilities": [
+    {
+     "name": "Store / restrooms / fuel",
+     "url": "https://buc-ees.com/about/frequently-asked-questions/",
+     "status": "unknown",
+     "note": "Chain FAQ: 'All Buc-ee's are open 24 hours a day, 365 days a year.' This is chain-wide; the #51 entry on the locations page shows no hours.",
+     "always": true
+    },
+    {
+     "name": "Hot food counter (BBQ, breakfast)",
+     "url": "https://buc-ees.com/about/frequently-asked-questions/",
+     "status": "unknown",
+     "note": "Chain FAQ: breakfast 4:00 AM-10:30 AM; BBQ sandwiches and chicken tenders from 10:30 AM 'till after midnight'; fresh hot food, jerky bar and fudge 'Available 24/7'. Chain-wide, not store-specific."
     }
    ]
   }
@@ -953,117 +1023,162 @@
   "fall-late-play": {
    "label": "Fall line: an indoor adventure park in Macon after lunch",
    "stops": [
-    "basspro_concord",
-    "lunch_augusta",
+    "kk_rock_hill",
+    "kk_augusta",
+    "lunch_macon_north",
     "urban_air_macon"
    ],
    "legs_s": [
-    7182.968,
-    9774.337,
-    8263.49,
+    9176.845,
+    7744.946,
+    8122.67,
+    126.033,
     9252.118
    ],
-   "total_s": 34472.915,
-   "miles": 593.1,
-   "detour_s": 3158.8960000000006,
-   "dwell_total_min": 185.0,
+   "total_s": 34422.614,
+   "miles": 594.4,
+   "detour_s": 3108.595000000001,
+   "dwell_total_min": 210.0,
    "cost_usd": 49.96,
-   "depart_h": 6.0833,
-   "depart": "06:05",
+   "depart_h": 5.0,
+   "depart": "05:00",
    "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
-   "arrive_h": 18.7424,
-   "arrive": "18:45",
+   "arrive_h": 18.0618,
+   "arrive": "18:04",
    "days_spanned": 0,
-   "elapsed_s": 45572.915,
+   "elapsed_s": 47022.614,
    "schedule": [
     {
-     "stop": "basspro_concord",
-     "arrive": "08:05",
-     "arrive_h": 8.0786,
-     "arrive_origin_clock": "08:05",
+     "stop": "kk_rock_hill",
+     "arrive": "07:33",
+     "arrive_h": 7.5491,
+     "arrive_origin_clock": "07:33",
+     "utc_offset": -5.0,
+     "day_offset": 0,
+     "weekday_checked": true,
+     "dwell_min": 30.0,
+     "leg_s": 9176.845,
+     "hours": {
+      "rollup": "open-on-arrival",
+      "facilities": [
+       {
+        "name": "Shop (dining room)",
+        "verdict": "open",
+        "detail": "open until 22:00",
+        "usable_min": 30,
+        "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+        "status": "standing"
+       },
+       {
+        "name": "Drive-thru",
+        "verdict": "open",
+        "detail": "open until 21:45",
+        "usable_min": 30,
+        "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+        "status": "standing"
+       },
+       {
+        "name": "Hot Light (fresh Original Glazed coming off the line)",
+        "verdict": "open",
+        "detail": "open until 09:00",
+        "usable_min": 30,
+        "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+        "status": "standing"
+       }
+      ],
+      "usable": 3,
+      "missed": 0,
+      "unknown": 0
+     }
+    },
+    {
+     "stop": "kk_augusta",
+     "arrive": "10:12",
+     "arrive_h": 10.2005,
+     "arrive_origin_clock": "10:12",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
      "dwell_min": 20.0,
-     "leg_s": 7182.968,
+     "leg_s": 7744.946,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Store, 23,000-gallon aquarium (special hours this week)",
+        "name": "Shop (dining room)",
         "verdict": "open",
-        "detail": "open until 21:00",
+        "detail": "open until 22:00",
         "usable_min": 20,
-        "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
-        "status": "confirmed"
+        "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+        "status": "standing"
+       },
+       {
+        "name": "Drive-thru",
+        "verdict": "open",
+        "detail": "open until 21:45",
+        "usable_min": 20,
+        "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+        "status": "standing"
        }
       ],
-      "usable": 1,
+      "usable": 2,
       "missed": 0,
       "unknown": 0
      }
     },
     {
-     "stop": "lunch_augusta",
-     "arrive": "11:08",
-     "arrive_h": 11.127,
-     "arrive_origin_clock": "11:08",
+     "stop": "lunch_macon_north",
+     "arrive": "12:47",
+     "arrive_h": 12.7901,
+     "arrive_origin_clock": "12:47",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 45.0,
-     "leg_s": 9774.337,
+     "dwell_min": 40.0,
+     "leg_s": 8122.67,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Mellow Mushroom Augusta",
+        "name": "Nu-Way Weiners Northside Dr",
         "verdict": "open",
         "detail": "open until 21:00",
-        "usable_min": 45,
-        "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
+        "usable_min": 40,
+        "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
         "status": "standing"
        },
        {
-        "name": "Boll Weevil Cafe & Sweetery",
+        "name": "Cracker Barrel Old Country Store - Macon (Riverside Dr)",
+        "verdict": "unknown",
+        "detail": "hours not published in a form this could check",
+        "usable_min": null,
+        "url": "https://www.crackerbarrel.com/Locations/States/ga/macon/46/",
+        "status": "unknown"
+       },
+       {
+        "name": "Nu-Way Weiners Zebulon Rd",
         "verdict": "open",
-        "detail": "open until 20:00",
-        "usable_min": 45,
-        "url": "https://www.thebollweevil.com/",
+        "detail": "open until 21:00",
+        "usable_min": 40,
+        "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
         "status": "standing"
-       },
-       {
-        "name": "Farmhaus Burger",
-        "verdict": "open",
-        "detail": "open until 21:30",
-        "usable_min": 45,
-        "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
-        "status": "unknown"
-       },
-       {
-        "name": "Nacho Mama's",
-        "verdict": "opens",
-        "detail": "opens 11:30, 22 min into the halt (23 min usable)",
-        "usable_min": 23,
-        "url": "https://spinach.guide/venues/nacho-mama-131101/",
-        "status": "unknown"
        }
       ],
-      "usable": 4,
+      "usable": 2,
       "missed": 0,
-      "unknown": 0
+      "unknown": 1
      }
     },
     {
      "stop": "urban_air_macon",
-     "arrive": "14:10",
-     "arrive_h": 14.1724,
-     "arrive_origin_clock": "14:10",
+     "arrive": "13:30",
+     "arrive_h": 13.4918,
+     "arrive_origin_clock": "13:30",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
      "dwell_min": 120.0,
-     "leg_s": 8263.49,
+     "leg_s": 126.033,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
@@ -1194,28 +1309,32 @@
      -80.84452
     ],
     [
-     35.24581,
-     -80.84703
+     35.25845,
+     -80.84138
     ],
     [
      35.20266,
      -80.88053
     ],
     [
-     35.15016,
-     -80.89471
+     35.15082,
+     -80.89434
     ],
     [
      35.06115,
      -80.95632
     ],
     [
-     34.98037,
-     -80.98805
+     35.00485,
+     -80.97213
     ],
     [
-     34.93512,
-     -80.97144
+     34.97665,
+     -80.99607
+    ],
+    [
+     34.93547,
+     -80.97136
     ],
     [
      34.8313,
@@ -1274,72 +1393,64 @@
      -81.33776
     ],
     [
-     33.68321,
-     -81.62339
+     33.68293,
+     -81.62393
     ],
     [
      33.63778,
      -81.7452
     ],
     [
-     33.62574,
-     -81.81614
+     33.62531,
+     -81.81725
     ],
     [
-     33.56935,
-     -81.92462
+     33.55027,
+     -81.95432
     ],
     [
-     33.4857,
-     -81.93734
+     33.49443,
+     -82.08514
     ],
     [
-     33.47266,
-     -81.95749
+     33.47269,
+     -82.08604
     ],
     [
-     33.47729,
-     -81.97098
+     33.42285,
+     -82.06077
     ],
     [
-     33.46654,
-     -81.96083
-    ],
-    [
-     33.44394,
-     -81.97894
-    ],
-    [
-     33.43941,
-     -82.02376
-    ],
-    [
-     33.41786,
-     -82.083
-    ],
-    [
-     33.37376,
-     -82.13852
+     33.40246,
+     -82.10842
     ],
     [
      33.33849,
      -82.156
     ],
     [
-     33.30913,
-     -82.19847
+     33.30832,
+     -82.20003
     ],
     [
-     33.29062,
-     -82.28093
+     33.29039,
+     -82.28137
     ],
     [
-     33.17773,
-     -82.42109
+     33.24758,
+     -82.3256
     ],
     [
-     33.15547,
-     -82.46071
+     33.21542,
+     -82.38341
+    ],
+    [
+     33.19063,
+     -82.40045
+    ],
+    [
+     33.15685,
+     -82.45763
     ],
     [
      33.13787,
@@ -1444,6 +1555,14 @@
     [
      32.90371,
      -83.68675
+    ],
+    [
+     32.89697,
+     -83.69287
+    ],
+    [
+     32.90169,
+     -83.68585
     ],
     [
      32.85513,
@@ -1555,53 +1674,53 @@
   "atlanta-climbing": {
    "label": "Atlanta: a climbing gym at Doraville",
    "stops": [
-    "basspro_concord",
+    "cb_gastonia",
     "lavonia_break",
     "lunch_dunwoody",
     "crg_atlanta",
-    "basspro_macon"
+    "bucees_warner_robins"
    ],
    "legs_s": [
-    7182.968,
-    8936.889,
+    8786.107,
+    7273.485,
     4964.195,
     874.745,
-    5136.209,
-    9631.996
+    6136.0,
+    7908.407
    ],
-   "total_s": 36727.005,
-   "miles": 636.3,
-   "detour_s": 5412.985999999997,
-   "dwell_total_min": 220.0,
+   "total_s": 35942.942,
+   "miles": 628.6,
+   "detour_s": 4628.9230000000025,
+   "dwell_total_min": 245.0,
    "cost_usd": 0.0,
-   "depart_h": 6.0833,
-   "depart": "06:05",
+   "depart_h": 5.0,
+   "depart": "05:00",
    "corridor": "Atlanta - I-85 the whole way, then I-75",
-   "arrive_h": 19.9519,
-   "arrive": "19:57",
+   "arrive_h": 19.0675,
+   "arrive": "19:04",
    "days_spanned": 0,
-   "elapsed_s": 49927.005,
+   "elapsed_s": 50642.942,
    "schedule": [
     {
-     "stop": "basspro_concord",
-     "arrive": "08:05",
-     "arrive_h": 8.0786,
-     "arrive_origin_clock": "08:05",
+     "stop": "cb_gastonia",
+     "arrive": "07:26",
+     "arrive_h": 7.4406,
+     "arrive_origin_clock": "07:26",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 20.0,
-     "leg_s": 7182.968,
+     "dwell_min": 40.0,
+     "leg_s": 8786.107,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Store, 23,000-gallon aquarium (special hours this week)",
+        "name": "Restaurant and country store",
         "verdict": "open",
-        "detail": "open until 21:00",
-        "usable_min": 20,
-        "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
-        "status": "confirmed"
+        "detail": "open until 22:00",
+        "usable_min": 40,
+        "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+        "status": "standing"
        }
       ],
       "usable": 1,
@@ -1611,14 +1730,14 @@
     },
     {
      "stop": "lavonia_break",
-     "arrive": "10:54",
-     "arrive_h": 10.8944,
-     "arrive_origin_clock": "10:54",
+     "arrive": "10:08",
+     "arrive_h": 10.1277,
+     "arrive_origin_clock": "10:08",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
      "dwell_min": 15.0,
-     "leg_s": 8936.889,
+     "leg_s": 7273.485,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
@@ -1662,9 +1781,9 @@
     },
     {
      "stop": "lunch_dunwoody",
-     "arrive": "12:31",
-     "arrive_h": 12.5233,
-     "arrive_origin_clock": "12:31",
+     "arrive": "11:45",
+     "arrive_h": 11.7566,
+     "arrive_origin_clock": "11:45",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
@@ -1705,9 +1824,9 @@
     },
     {
      "stop": "crg_atlanta",
-     "arrive": "13:31",
-     "arrive_h": 13.5163,
-     "arrive_origin_clock": "13:31",
+     "arrive": "12:45",
+     "arrive_h": 12.7496,
+     "arrive_origin_clock": "12:45",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
@@ -1731,30 +1850,38 @@
      }
     },
     {
-     "stop": "basspro_macon",
-     "arrive": "16:57",
-     "arrive_h": 16.943,
-     "arrive_origin_clock": "16:57",
+     "stop": "bucees_warner_robins",
+     "arrive": "16:27",
+     "arrive_h": 16.454,
+     "arrive_origin_clock": "16:27",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 20.0,
-     "leg_s": 5136.209,
+     "dwell_min": 25.0,
+     "leg_s": 6136.0,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Store, aquarium (special hours this week)",
-        "verdict": "open",
-        "detail": "open until 21:00",
-        "usable_min": 20,
-        "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html",
-        "status": "confirmed"
+        "name": "Store / restrooms / fuel",
+        "verdict": "always",
+        "detail": "Chain FAQ: 'All Buc-ee's are open 24 hours a day, 365 days a year.' This is chain-wide; the #51 entry on the locations page shows no hours.",
+        "usable_min": 25,
+        "url": "https://buc-ees.com/about/frequently-asked-questions/",
+        "status": "unknown"
+       },
+       {
+        "name": "Hot food counter (BBQ, breakfast)",
+        "verdict": "unknown",
+        "detail": "hours not published in a form this could check",
+        "usable_min": null,
+        "url": "https://buc-ees.com/about/frequently-asked-questions/",
+        "status": "unknown"
        }
       ],
       "usable": 1,
       "missed": 0,
-      "unknown": 0
+      "unknown": 1
      }
     }
    ],
@@ -2014,44 +2141,44 @@
      -84.27337
     ],
     [
-     33.88978,
-     -84.26125
+     33.88998,
+     -84.25993
     ],
     [
-     33.8836,
-     -84.25062
+     33.88157,
+     -84.24998
     ],
     [
-     33.79875,
-     -84.24971
+     33.82243,
+     -84.25263
     ],
     [
-     33.7425,
-     -84.23053
+     33.76895,
+     -84.23271
     ],
     [
-     33.70072,
-     -84.25354
+     33.72883,
+     -84.23193
+    ],
+    [
+     33.70029,
+     -84.25423
     ],
     [
      33.69788,
      -84.28174
     ],
     [
-     33.67496,
-     -84.32782
+     33.67351,
+     -84.32842
     ],
     [
-     33.65474,
-     -84.32477
+     33.59053,
+     -84.28229
     ],
     [
-     33.62791,
-     -84.29954
-    ],
-    [
-     33.54155,
-     -84.2697
+     33.54187,
+     -84.26989
     ],
     [
      33.49587,
@@ -2062,8 +2189,8 @@
      -84.19511
     ],
     [
-     33.40311,
-     -84.15303
+     33.40356,
+     -84.15329
     ],
     [
      33.35309,
@@ -2082,96 +2209,72 @@
      -84.00527
     ],
     [
-     33.08673,
-     -83.99576
+     33.08591,
+     -83.9952
     ],
     [
-     32.98456,
-     -83.83483
+     32.98393,
+     -83.8341
     ],
     [
-     32.94785,
-     -83.7984
+     32.9085,
+     -83.79291
     ],
     [
-     32.92734,
-     -83.73244
+     32.85587,
+     -83.74395
     ],
     [
-     32.9356,
-     -83.72968
+     32.77291,
+     -83.71118
     ],
     [
-     32.92734,
-     -83.73244
+     32.6738,
+     -83.74468
     ],
     [
-     32.90389,
-     -83.68789
+     32.47816,
+     -83.74257
     ],
     [
-     32.85599,
-     -83.64077
+     32.38333,
+     -83.76817
     ],
     [
-     32.79932,
-     -83.66052
+     32.29597,
+     -83.76078
     ],
     [
-     32.74152,
-     -83.72084
-    ],
-    [
-     32.67462,
-     -83.74456
-    ],
-    [
-     32.47882,
-     -83.74251
-    ],
-    [
-     32.34524,
-     -83.76895
-    ],
-    [
-     32.23851,
-     -83.74018
+     32.23969,
+     -83.74015
     ],
     [
      32.11296,
      -83.76282
     ],
     [
-     32.03804,
-     -83.76391
+     32.03529,
+     -83.76358
     ],
     [
      31.92874,
      -83.74666
     ],
     [
-     31.80848,
-     -83.7069
+     31.80801,
+     -83.70668
     ],
     [
-     31.61591,
-     -83.56812
+     31.61667,
+     -83.5686
     ],
     [
-     31.5148,
-     -83.51568
+     31.51322,
+     -83.51527
     ],
     [
-     31.48469,
-     -83.51598
-    ],
-    [
-     31.46616,
-     -83.52967
-    ],
-    [
-     31.39412,
-     -83.53756
+     31.39481,
+     -83.53701
     ],
     [
      31.30737,
@@ -2210,7 +2313,7 @@
      -83.97885
     ]
    ],
-   "geometry_raw_points": 9896,
+   "geometry_raw_points": 9705,
    "rdp_epsilon_used": 0.0064,
    "sunset": "17:35",
    "after_sunset": true,

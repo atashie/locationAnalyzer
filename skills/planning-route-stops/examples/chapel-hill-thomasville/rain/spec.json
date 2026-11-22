@@ -162,107 +162,6 @@
       "phone": "478-273-8783",
       "ask": "do watching adults pay, and is there food on site on the 25th"
     },
-    "lunch_augusta": {
-      "name": "Lunch in downtown Augusta",
-      "where": "Broad St, Augusta, GA - I-20 exit 200",
-      "lat": 33.4769882,
-      "lon": -81.9713531,
-      "dwell_min": 45,
-      "cost_usd": 0,
-      "cost_note": "meals not costed",
-      "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
-      "status": "standing",
-      "kind": "food",
-      "role": "lunch",
-      "facilities": [
-        {
-          "name": "Mellow Mushroom Augusta",
-          "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
-          "status": "standing",
-          "days": "Mon-Wed",
-          "open": "11:00",
-          "close": "21:00",
-          "kid_note": "Sit-down pizza, easy with kids; two blocks from the Riverwalk."
-        },
-        {
-          "name": "Boll Weevil Cafe & Sweetery",
-          "url": "https://www.thebollweevil.com/",
-          "status": "standing",
-          "days": "Mon-Thu",
-          "open": "11:00",
-          "close": "20:00",
-          "kid_note": "DESTINATION: Southern cafe with huge dessert case, on the Riverwalk. CONFLICT: Explore Georgia says Mon-Thu 11-22; operator says 11-20.",
-          "destination": true
-        },
-        {
-          "name": "Farmhaus Burger",
-          "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
-          "status": "unknown",
-          "days": "Tue-Thu",
-          "open": "11:00",
-          "close": "21:30",
-          "kid_note": "Counter burgers and shakes; mild local favourite. Toast page 403; Birdeye conflicts.",
-          "destination": true
-        },
-        {
-          "name": "Nacho Mama's",
-          "url": "https://spinach.guide/venues/nacho-mama-131101/",
-          "status": "unknown",
-          "days": "Mon-Thu",
-          "open": "11:30",
-          "close": "21:00",
-          "kid_note": "Quick build-your-own burritos/quesadillas. Third-party hours only (another says Mon close 22:00). Phone 706-724-0501."
-        }
-      ]
-    },
-    "basspro_macon": {
-      "name": "Bass Pro Shops Macon",
-      "where": "5000 Bass Pro Blvd, Macon, GA 31210. North Macon, off I-75 (approx.; exit not verified)",
-      "lat": 32.93367,
-      "lon": -83.73834,
-      "dwell_min": 20,
-      "cost_usd": 0,
-      "cost_note": "Free to enter.",
-      "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html",
-      "status": "confirmed",
-      "kind": "indoors",
-      "role": "pit",
-      "kid_note": "Indoor aquarium (gar, catfish, bass, per a review quoted on the store page) and an outdoor waterfall. A walk-around stop.",
-      "facilities": [
-        {
-          "name": "Store, aquarium (special hours this week)",
-          "days": "Wed",
-          "open": "08:00",
-          "close": "21:00",
-          "status": "confirmed",
-          "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html"
-        }
-      ]
-    },
-    "basspro_concord": {
-      "name": "Bass Pro Shops Concord",
-      "where": "8181 Concord Mills Blvd, Concord, NC 28027 - I-85 exit 49, about 1 mi (approx.)",
-      "lat": 35.37153,
-      "lon": -80.71885,
-      "dwell_min": 20,
-      "cost_usd": 0,
-      "cost_note": "Free to enter. Shooting arcade costs extra (price unpublished).",
-      "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
-      "status": "confirmed",
-      "kind": "indoors",
-      "role": "pit",
-      "kid_note": "23,000-gallon aquarium, wildlife dioramas, shooting arcade; free Santa's Wonderland photo (reserve online) during most of Nov-Dec. Concord Mills mall next door for more indoor walking and food.",
-      "facilities": [
-        {
-          "name": "Store, 23,000-gallon aquarium (special hours this week)",
-          "days": "Wed",
-          "open": "08:00",
-          "close": "21:00",
-          "status": "confirmed",
-          "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html"
-        }
-      ]
-    },
     "crg_atlanta": {
       "name": "Central Rock Gym Atlanta",
       "where": "3701 Presidential Pkwy, Atlanta (Doraville), GA 30340. I-285 exit 32 (Buford Hwy) near the I-85 junction, about 1 mi (approx.)",
@@ -336,7 +235,7 @@
     },
     "lavonia_break": {
       "name": "Restroom and snack stop, Lavonia (I-85 exit 173)",
-      "where": "Lavonia, GA - I-85 exit 173, on the way back from the park",
+      "where": "Lavonia, GA - I-85 exit 173",
       "lat": 34.43635,
       "lon": -83.10685,
       "dwell_min": 15,
@@ -383,6 +282,177 @@
           "kid_note": "Pizza/subs downtown; no operator site found."
         }
       ]
+    },
+    "kk_rock_hill": {
+      "name": "Krispy Kreme Rock Hill",
+      "where": "1525 Celanese Blvd Suite 101, Rock Hill, SC 29732 (store page) - I-77 exit 82 area (Celanese Rd); exit number not verified, off-interstate distance not measured",
+      "lat": 34.9763027,
+      "lon": -80.9953501,
+      "dwell_min": 30,
+      "cost_usd": 0,
+      "cost_note": "doughnuts not costed",
+      "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "Breakfast while the Hot Light is on, 07:00-09:00, when Original Glazed come off the line warm. The store page does not say whether you can watch them being made.",
+      "facilities": [
+        {
+          "name": "Shop (dining room)",
+          "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+          "status": "standing",
+          "note": "Weekly hours on store page; no date or holiday notice shown.",
+          "days": "Wed",
+          "open": "06:00",
+          "close": "22:00"
+        },
+        {
+          "name": "Drive-thru",
+          "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+          "status": "standing",
+          "note": "Weekly hours on store page.",
+          "days": "Wed",
+          "open": "06:00",
+          "close": "21:45"
+        },
+        {
+          "name": "Hot Light (fresh Original Glazed coming off the line)",
+          "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+          "status": "standing",
+          "note": "Second Hot Light 17:00-19:00. A 07:00-08:00 arrival falls inside the morning Hot Light.",
+          "days": "daily",
+          "open": "07:00",
+          "close": "09:00"
+        }
+      ]
+    },
+    "kk_augusta": {
+      "name": "Krispy Kreme Augusta (Washington Rd)",
+      "where": "2912 Washington Rd, Augusta, GA 30909 - I-20 exit 199 (Washington Rd); exit number not verified, off-interstate distance not measured",
+      "lat": 33.5112826,
+      "lon": -82.0400607,
+      "dwell_min": 20,
+      "cost_usd": 0,
+      "cost_note": "snacks not costed",
+      "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "A restroom and a mid-morning snack; the Hot Light is off by then.",
+      "facilities": [
+        {
+          "name": "Shop (dining room)",
+          "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+          "status": "standing",
+          "note": "Weekly hours on store page; no date or holiday notice shown.",
+          "days": "Wed",
+          "open": "06:00",
+          "close": "22:00"
+        },
+        {
+          "name": "Drive-thru",
+          "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+          "status": "standing",
+          "note": "Weekly hours on store page.",
+          "days": "Wed",
+          "open": "06:00",
+          "close": "21:45"
+        }
+      ]
+    },
+    "lunch_macon_north": {
+      "name": "Lunch beside the park, north Macon",
+      "where": "Northside Dr / Riverside Dr, Macon - I-75 exit 171",
+      "lat": 32.8969273,
+      "lon": -83.6927606,
+      "dwell_min": 40,
+      "cost_usd": 0,
+      "cost_note": "meals not costed",
+      "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+      "status": "standing",
+      "kind": "food",
+      "role": "lunch",
+      "facilities": [
+        {
+          "name": "Nu-Way Weiners Northside Dr",
+          "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+          "status": "standing",
+          "days": "Mon-Sat",
+          "open": "07:00",
+          "close": "21:00",
+          "kid_note": "About 400 m from Urban Air."
+        },
+        {
+          "name": "Cracker Barrel Old Country Store - Macon (Riverside Dr)",
+          "url": "https://www.crackerbarrel.com/Locations/States/ga/macon/46/",
+          "status": "unknown",
+          "note": "Not read from operator (URL taken from visitmacon.org; site unreadable). Roadtrippers and Birdeye give 07:00-21:00 Sun-Thu; CONTRADICTION: Sluurpy shows 23:00 closing on some nights. Open by 11:30 is likely but unverified.",
+          "kid_note": "Chain format (not checked for this store): covered front porch with rocking chairs, country store with toys and candy to browse, peg game on tables, breakfast all day. Porch is covered, so usable in rain."
+        },
+        {
+          "name": "Nu-Way Weiners Zebulon Rd",
+          "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+          "status": "standing",
+          "days": "Mon-Sat",
+          "open": "06:30",
+          "close": "21:00",
+          "kid_note": "Homepage widget instead shows '6020 Zebulon Road, Wed 9:00-17:00' (conflict)."
+        }
+      ]
+    },
+    "cb_gastonia": {
+      "name": "Cracker Barrel Gastonia",
+      "where": "1821 Remount Road, Gastonia, NC 28054 - I-85 exit 20; about 0.1 mi straight-line from I-85",
+      "lat": 35.26955,
+      "lon": -81.14701,
+      "dwell_min": 40,
+      "cost_usd": 0,
+      "cost_note": "breakfast not costed",
+      "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "Breakfast, the country store to wander, rocking chairs and checkers by the fire.",
+      "facilities": [
+        {
+          "name": "Restaurant and country store",
+          "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+          "status": "standing",
+          "note": "Store page weekly table: Sun-Thu 7:00 AM-10:00 PM, Fri-Sat 7:00 AM-11:00 PM.",
+          "days": "Wed",
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "bucees_warner_robins": {
+      "name": "Buc-ee's Warner Robins",
+      "where": "7001 Russell Parkway, Fort Valley, GA 31030 - I-75 exit 144 (Russell Pkwy); about 0.2 mi straight-line from I-75",
+      "lat": 32.585031,
+      "lon": -83.740351,
+      "dwell_min": 25,
+      "cost_usd": 0,
+      "cost_note": "free to walk round",
+      "url": "https://buc-ees.com/locations/",
+      "status": "unknown",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "A huge, bright store to walk round: jerky bar, fudge, hot BBQ. Buc-ee's says all its stores are open 24 hours; this store's own page lists no hours, so it is marked unknown.",
+      "facilities": [
+        {
+          "name": "Store / restrooms / fuel",
+          "url": "https://buc-ees.com/about/frequently-asked-questions/",
+          "status": "unknown",
+          "note": "Chain FAQ: 'All Buc-ee's are open 24 hours a day, 365 days a year.' This is chain-wide; the #51 entry on the locations page shows no hours.",
+          "always": true
+        },
+        {
+          "name": "Hot food counter (BBQ, breakfast)",
+          "url": "https://buc-ees.com/about/frequently-asked-questions/",
+          "status": "unknown",
+          "note": "Chain FAQ: breakfast 4:00 AM-10:30 AM; BBQ sandwiches and chicken tenders from 10:30 AM 'till after midnight'; fresh hot food, jerky bar and fudge 'Available 24/7'. Chain-wide, not store-specific."
+        }
+      ]
     }
   },
   "options": {
@@ -400,23 +470,24 @@
     "fall-late-play": {
       "label": "Fall line: an indoor adventure park in Macon after lunch",
       "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
-      "depart_h": 6.0833,
+      "depart_h": 5.0,
       "stops": [
-        "basspro_concord",
-        "lunch_augusta",
+        "kk_rock_hill",
+        "kk_augusta",
+        "lunch_macon_north",
         "urban_air_macon"
       ]
     },
     "atlanta-climbing": {
       "label": "Atlanta: a climbing gym at Doraville",
       "corridor": "Atlanta - I-85 the whole way, then I-75",
-      "depart_h": 6.0833,
+      "depart_h": 5.0,
       "stops": [
-        "basspro_concord",
+        "cb_gastonia",
         "lavonia_break",
         "lunch_dunwoody",
         "crg_atlanta",
-        "basspro_macon"
+        "bucees_warner_robins"
       ]
     }
   },
@@ -452,9 +523,24 @@
       "reason": "both selling sessions on the 25th, half an hour past Macon; Big Air is Urban Air's fallback"
     },
     {
+      "name": "Bass Pro Shops Concord and Macon",
+      "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
+      "reason": "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave at 05:00"
+    },
+    {
+      "name": "Cracker Barrel Grovetown",
+      "url": "https://www.crackerbarrel.com/locations",
+      "reason": "a country store for the mid-morning stop on the fall line, but its own page would not load, so its hours are unknown; Krispy Kreme Augusta has published hours and measured quicker"
+    },
+    {
+      "name": "Tanger Outlets Commerce",
+      "url": "https://www.tanger.com/commerce",
+      "reason": "open 10:00-20:00 on the 25th, but an open-air centre to cross in the rain; the Lavonia stop is quicker"
+    },
+    {
       "name": "Augusta Mall play area",
       "url": "https://www.augustamall.com/en/visit",
-      "reason": "free and open from 11:00 on the 25th, but stopping there as well put lunch after 13:00 and the arrival later; lunch in downtown Augusta does the same job"
+      "reason": "free and open from 11:00 on the 25th, but too late in the morning for a day that leaves at 05:00"
     },
     {
       "name": "EdVenture, Columbia",

@@ -35,6 +35,10 @@ for fn in ("rain_coastal.json", "rain_fall.json", "rain_atl.json"):
     for c in json.load(open(os.path.join(R, fn), encoding="utf-8")):
         RAIN[(fn, c["key"])] = c
 
+for fn in ("early_fall.json", "early_atl.json"):          # 2026-11-22, second pass: stops open early
+    for c in json.load(open(os.path.join(R, fn), encoding="utf-8")):
+        RAIN[(fn, c["key"])] = c
+
 def rc(fn, key):
     return RAIN[(fn, key)]
 
@@ -91,22 +95,11 @@ S["urban_air_macon"] = stop(c, "excursion", 120, name="Urban Air Adventure Park 
     kid_note="Normally opens at 16:00 on weekdays; the 12:00-18:00 is its posted Thanksgiving Eve schedule. "
              "Fallback half an hour on down I-75: Big Air Warner Robins, sessions from 10:00 on the 25th, "
              "an all-day pass $26 a child, 14 rock walls and a ropes course.")
-# Lunch is in Augusta, not near the park: lunching by Urban Air (with the Augusta Mall play area
-# as the late-morning stop) or in Milledgeville was measured on 2026-11-22 and put lunch after
-# 13:00 and the arrival later, because the mall's 11:00 opening fixed the departure.
-S["lunch_augusta"] = lunch("mellow_mushroom_broad", "Lunch in downtown Augusta",
-    "Broad St, Augusta, GA - I-20 exit 200", ["mellow_mushroom_broad", "boll_weevil", "farmhaus_burger", "nacho_mamas"], dwell=45)
-c = rc("rain_atl.json", "basspro_macon")
-S["basspro_macon"] = stop(c, "pit", 20, name="Bass Pro Shops Macon", kind="indoors",
-    facilities=[{"name": "Store, aquarium (special hours this week)", "days": "Wed", "open": "08:00",
-                 "close": "21:00", "status": "confirmed", "url": c["facilities"][0].get("url") or c["url"]}])
+# Lunch is beside the park in Macon. On the 06:05 version (published 2026-11-22 as v18) lunch was
+# in downtown Augusta, because Bass Pro Concord's 08:00 opening fixed the start; leaving at 05:00
+# and stopping for breakfast instead puts Augusta mid-morning and Macon at lunchtime.
 
 # ---- Atlanta: a climbing gym -----------------------------------------------------------------
-c = rc("rain_atl.json", "basspro_concord")
-S["basspro_concord"] = stop(c, "pit", 20, name="Bass Pro Shops Concord", kind="indoors",
-    facilities=[{"name": "Store, 23,000-gallon aquarium (special hours this week)", "days": "Wed",
-                 "open": "08:00", "close": "21:00", "status": "confirmed",
-                 "url": c["facilities"][0].get("url") or c["url"]}])
 
 c = rc("rain_atl.json", "crg_atlanta")
 S["crg_atlanta"] = stop(c, "excursion", 120, name="Central Rock Gym Atlanta",
@@ -125,18 +118,48 @@ S["lunch_dunwoody"] = reuse("lunch_dunwoody")
 # The run from Concord to Doraville measured 3h39 unbroken. Lavonia's exit 173 places were
 # researched for the nine options; here they are a quarter-hour indoor restroom-and-snack stop.
 S["lavonia_break"] = reuse("lunch_lavonia", role="pit", dwell_min=15,
-    name="Restroom and snack stop, Lavonia (I-85 exit 173)", cost_note="snacks not costed")
+    name="Restroom and snack stop, Lavonia (I-85 exit 173)", cost_note="snacks not costed",
+    where="Lavonia, GA - I-85 exit 173")
+
+# ---- leaving at 05:00 (revision of 2026-11-22) ------------------------------------------------
+# The traveller: leave at 05:00 or earlier so the boys sleep the first two hours; drive past Bass
+# Pro Concord; a small stop can be as simple as a big gas station if nothing else is open.
+EF, EA = "early_fall.json", "early_atl.json"
+c = rc(EF, "early_kk_rock_hill")
+S["kk_rock_hill"] = stop(c, "pit", 30, name="Krispy Kreme Rock Hill", kind="indoors", cost_usd=0,
+    cost_note="doughnuts not costed",
+    kid_note="Breakfast while the Hot Light is on, 07:00-09:00, when Original Glazed come off the line warm. "
+             "The store page does not say whether you can watch them being made.")
+c = rc(EF, "early_kk_augusta")
+S["kk_augusta"] = stop(c, "pit", 20, name="Krispy Kreme Augusta (Washington Rd)", kind="indoors", cost_usd=0,
+    keep=[0, 1],   # shop and drive-thru; the morning Hot Light is over and only showed the next day's opening
+    cost_note="snacks not costed", kid_note="A restroom and a mid-morning snack; the Hot Light is off by then.")
+S["lunch_macon_north"] = lunch("nuway_northside", "Lunch beside the park, north Macon",
+    "Northside Dr / Riverside Dr, Macon - I-75 exit 171",
+    ["nuway_northside", "early_cb_macon_riverside", "nuway_zebulon"], dwell=40)
+for _f in S["lunch_macon_north"]["facilities"]:
+    if _f["name"].startswith("Nu-Way Weiners Northside"):
+        _f["kid_note"] = "About 400 m from Urban Air."
+c = rc(EA, "early_cracker_barrel_gastonia")
+S["cb_gastonia"] = stop(c, "pit", 40, name="Cracker Barrel Gastonia", kind="indoors", cost_usd=0,
+    cost_note="breakfast not costed",
+    kid_note="Breakfast, the country store to wander, rocking chairs and checkers by the fire.")
+c = rc(EA, "early_bucees_warner_robins")
+S["bucees_warner_robins"] = stop(c, "pit", 25, name="Buc-ee's Warner Robins", kind="indoors", cost_usd=0,
+    cost_note="free to walk round",
+    kid_note="A huge, bright store to walk round: jerky bar, fudge, hot BBQ. Buc-ee's says all its stores are "
+             "open 24 hours; this store's own page lists no hours, so it is marked unknown.")
 
 O = {
     "coast-play-centre": {"label": "Coastal: trampolines, ninja and climbing walls in Savannah",
                           "corridor": COAST, "depart_h": 5.25,
                           "stops": ["bucees_florence", "exhilarate", "lunch_richmond_hill", "jesup_trains"]},
     "fall-late-play": {"label": "Fall line: an indoor adventure park in Macon after lunch",
-                       "corridor": FALL, "depart_h": 6.0833,
-                       "stops": ["basspro_concord", "lunch_augusta", "urban_air_macon"]},
+                       "corridor": FALL, "depart_h": 5.0,
+                       "stops": ["kk_rock_hill", "kk_augusta", "lunch_macon_north", "urban_air_macon"]},
     "atlanta-climbing": {"label": "Atlanta: a climbing gym at Doraville",
-                         "corridor": ATL, "depart_h": 6.0833,
-                         "stops": ["basspro_concord", "lavonia_break", "lunch_dunwoody", "crg_atlanta", "basspro_macon"]},
+                         "corridor": ATL, "depart_h": 5.0,
+                         "stops": ["cb_gastonia", "lavonia_break", "lunch_dunwoody", "crg_atlanta", "bucees_warner_robins"]},
 }
 
 # Every link here is the operator URL the research recorded, never typed in: the first draft of
@@ -155,8 +178,14 @@ CONSIDERED = [
      "hands-on science, open 09:00-16:00 on the 25th, but it comes two hours in, which puts the day's one big activity first thing; it was the fall-line option until you swapped it out"),
     ("Big Air and Xtreme Air, Warner Robins", (FA, "big_air_warner_robins"),
      "both selling sessions on the 25th, half an hour past Macon; Big Air is Urban Air's fallback"),
+    ("Bass Pro Shops Concord and Macon", (AT, "basspro_concord"),
+     "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave at 05:00"),
+    ("Cracker Barrel Grovetown", (EF, "early_cb_grovetown"),
+     "a country store for the mid-morning stop on the fall line, but its own page would not load, so its hours are unknown; Krispy Kreme Augusta has published hours and measured quicker"),
+    ("Tanger Outlets Commerce", (EA, "early_tanger_commerce"),
+     "open 10:00-20:00 on the 25th, but an open-air centre to cross in the rain; the Lavonia stop is quicker"),
     ("Augusta Mall play area", (FA, "augusta_mall_play"),
-     "free and open from 11:00 on the 25th, but stopping there as well put lunch after 13:00 and the arrival later; lunch in downtown Augusta does the same job"),
+     "free and open from 11:00 on the 25th, but too late in the morning for a day that leaves at 05:00"),
     ("EdVenture, Columbia", (FA, "edventure_columbia"),
      "open on the 25th (Thanksgiving pop-ups), hours not confirmed; built for younger children, the 9-year-old at the top of its range"),
     ("Urban Air Columbia", (FA, "urban_air_columbia"), "Wednesday opening still 16:00, no holiday hours posted"),
