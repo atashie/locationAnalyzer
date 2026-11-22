@@ -92,6 +92,40 @@ The merged option's `detour_s` is then recomputed against the *committed* direct
 run's, so every "added" figure on the page is measured against one baseline. If either check
 fails, the merge is not available: re-measure the whole spec and say that you did.
 
+## The live page has four tabs, and only two have a generator here
+
+**Do not publish `route-options.html` to the live URL.** Since 2026-11-18 the live page also
+carries "The grandparents' day", a tab built outside this repo whose generator was never
+committed. Since 2026-11-22 it also carries "Rain day". Publishing a fresh `build_page.py` output
+would delete both. What gets published is `route-options-published.html`, built by merging:
+
+```bash
+python rain/assemble_rain_spec.py                       # rain/spec.json from research/rain_*.json
+python ../../itinerary_compare.py --spec rain/spec.json \
+    --date 2026-11-25 --utc-offset -5 --out rain/measured.json
+python rain/build_rain_tab.py                           # -> route-options-published.html
+```
+
+`build_rain_tab.py` runs `build_page.py --data rain` so the three rain options are rendered by
+the same code as the nine. It then lifts out that comparison panel, renames its ids, and inserts
+it as the third tab into `published-2026-11-18.html`, a snapshot of the live page before the
+rain tab. It asserts that the other three panels come out byte-identical, that ids are unique,
+that every tab controls a panel, and that each big indoor stop is open for most of its halt.
+The rain options' "added" figures are measured against their own run's direct baseline,
+31314.019 s, which is 39 ms from the committed one.
+
+| File | Regenerable? | What it holds |
+|---|---|---|
+| `research/rain_{coastal,fall,atl}.json` | **No** | The 2026-11-22 indoor search, one pass per road, 75 candidates with hours for the 25th where the operator publishes them |
+| `rain/assemble_rain_spec.py` | **No** | The three picks and the considered-and-left-out list. It reads the rain files by name, because `spec_helpers.CAND` keeps the *first* copy of a key and the older copies would win |
+| `rain/forecast-2026-11-22.json` | **No** | The NWS forecast the options were built against, with its fetch time |
+| `rain/build_rain_tab.py` | **No** | The merge, its checks, and the rain tab's intro and weather sections |
+| `published-2026-11-18.html` | **No** | The live page as it stood before the rain tab: the only copy of the grandparents' tab |
+| `rain/spec.json`, `rain/measured.json` | Yes | As for the nine |
+
+`spec_helpers.py` holds the hours normaliser and stop builders that both assemblers use. It was
+moved out of `assemble_spec.py` verbatim, and `spec.json` was checked byte-identical afterwards.
+
 ## Changing the trip
 
 Edit `assemble_spec.py`, not `spec.json` (which it overwrites). Everything that describes the

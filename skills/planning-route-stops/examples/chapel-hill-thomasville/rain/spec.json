@@ -1,0 +1,526 @@
+{
+  "origin": {
+    "name": "Chapel Hill, NC",
+    "lat": 35.9132,
+    "lon": -79.0558
+  },
+  "dest": {
+    "name": "Thomasville, GA",
+    "lat": 30.8366,
+    "lon": -83.9788
+  },
+  "stops": {
+    "bucees_florence": {
+      "name": "Buc-ee's Florence",
+      "where": "3390 N Williston Rd, Florence, SC - I-95 exit 170, adjacent",
+      "lat": 34.2716936,
+      "lon": -79.7023722,
+      "dwell_min": 20,
+      "cost_usd": 0,
+      "cost_note": "Free to walk round; no play area",
+      "url": "https://buc-ees.com/",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "A huge, bright store to walk the length of, clean restrooms, snacks. Indoors throughout.",
+      "facilities": [
+        {
+          "name": "Store, restrooms and fuel (open 24 h)",
+          "always": true,
+          "url": "https://buc-ees.com/",
+          "status": "standing"
+        }
+      ]
+    },
+    "exhilarate": {
+      "name": "Exhilarate - The Adventure Zone",
+      "where": "105 Tibet Ave, Savannah, GA 31406 - Southside, off Abercorn St, ~5 mi E of I-95 exit 94 via GA-204 (exit not verified)",
+      "lat": 31.989334,
+      "lon": -81.132123,
+      "dwell_min": 120,
+      "cost_usd": 81.98,
+      "cost_note": "2-hour passes (ages 3+) $24.99 each, supervisor passes $10 each, socks $3 each for four, from the operator's page for the 25th. $55.98 if adults do not need supervisor passes, which the page does not say",
+      "url": "https://exhilaratesav.com/",
+      "status": "confirmed",
+      "kind": "indoors",
+      "role": "excursion",
+      "kid_note": "35,000 sq ft: trampolines, a ninja course, 10 ft bouldering over an airbag, 16 ft auto-belay walls, a kids' corner. Both boys qualify (ages 3+). Waiver online. Backup ten minutes away: Sky Zone Savannah, sessions 10:00-18:00 on the 25th, $57.98 plus socks.",
+      "facilities": [
+        {
+          "name": "Trampolines, ninja course, X-Climb bouldering and auto-belay walls",
+          "days": "Wed",
+          "open": "10:00",
+          "close": "20:00",
+          "status": "confirmed",
+          "url": "https://exhilaratesav.com/savannah-southside-savannah-exhilarate-savannah-happy-hours-specials"
+        },
+        {
+          "name": "Cafe",
+          "days": "Mon-Thu",
+          "open": "15:00",
+          "close": "19:30",
+          "status": "standing",
+          "url": "https://exhilaratesav.com/"
+        }
+      ],
+      "phone": "912-299-3900",
+      "ask": "confirm 10:00-20:00 on the 25th (the dated list also shows Thanksgiving open), and whether watching adults need the $10 pass"
+    },
+    "lunch_richmond_hill": {
+      "name": "Lunch in Richmond Hill",
+      "where": "Richmond Hill, GA - I-95 exit 87",
+      "lat": 31.9265,
+      "lon": -81.2945,
+      "dwell_min": 45,
+      "cost_usd": 0,
+      "cost_note": "meals not costed",
+      "url": "http://www.rhbubbasbistro.com",
+      "status": "standing",
+      "kind": "food",
+      "role": "lunch",
+      "facilities": [
+        {
+          "name": "Bubba's Bistro",
+          "url": "http://www.rhbubbasbistro.com",
+          "status": "standing",
+          "days": "Tue-Thu",
+          "open": "11:00",
+          "close": "20:00",
+          "kid_note": "Sit-down coastal Southern with a backyard seating area; Explore Georgia tags it family-friendly. Kids menu not stated. (912) 756-3535."
+        },
+        {
+          "name": "Parker's Kitchen (US-17 at Ford Ave)",
+          "url": "https://bryancountynews.com/news/new-parkers-kitchen-location-open-on-hwy-17",
+          "status": "standing",
+          "days": "Mon-Fri",
+          "open": "04:00",
+          "close": "19:00",
+          "kid_note": "Grab-and-go Southern hot food (the regional chain is known for fried chicken) for a picnic at J.F. Gregory's pavilion."
+        },
+        {
+          "name": "Kroger Richmond Hill (picnic supplies)",
+          "url": "https://www.kroger.com/stores/search",
+          "status": "unknown",
+          "note": "hours not checked",
+          "kid_note": ""
+        },
+        {
+          "name": "Smokin Pig (BBQ, one option among several)",
+          "days": "Tue-Sat",
+          "open": "11:00",
+          "close": "20:00",
+          "url": "https://www.smokinpigbbqjoint.com/",
+          "status": "standing"
+        }
+      ]
+    },
+    "jesup_trains": {
+      "name": "Wayne County Railfan Platform / Train Triangle",
+      "where": "101 E Cherry St, Jesup, GA - on US-84/US-301 downtown, ~0.2 mi",
+      "lat": 31.605059,
+      "lon": -81.882572,
+      "dwell_min": 20,
+      "cost_usd": 0,
+      "cost_note": "Free, free parking",
+      "url": "https://exploregeorgia.org/jesup/general/historic-sites-trails-tours/wayne-county-railfan-platformtrain-triangle",
+      "status": "standing",
+      "kind": "icon",
+      "role": "pit",
+      "kid_note": "Outdoors, 20 minutes, and the far south has the lowest chance of rain on the day. Skip it if it is pouring.",
+      "facilities": [
+        {
+          "name": "Railfan platforms & caboose park",
+          "status": "standing",
+          "note": "Outdoor; the listed Fri-Sat '12am-12pm' looks like a data error",
+          "always": true
+        }
+      ]
+    },
+    "discovery_place": {
+      "name": "Discovery Place Science",
+      "where": "168 W 6th St (entrance), Charlotte, NC 28202, Uptown; off I-77 via I-277/Brookshire Fwy, ~1.5 mi (verify exit)",
+      "lat": 35.229618,
+      "lon": -80.841197,
+      "dwell_min": 120,
+      "cost_usd": 88.8,
+      "cost_note": "everyone pays: adults $24.70, children $19.70 for the 25th on the booking site (dynamic pricing, may rise; non-refundable). Parking deck $10 the first hour, 25% off for visitors",
+      "url": "https://discoveryplace.org/visit",
+      "status": "confirmed",
+      "kind": "indoors",
+      "role": "excursion",
+      "kid_note": "Physics demos, a maker studio with real tools, live animals, an indoor rainforest, stage shows. Snow Days (to 3 Jan) adds sock skating on a frictionless rink and an igloo to build: the most physical part. No climbing structure. KidScience is for 7 and under.",
+      "facilities": [
+        {
+          "name": "Museum, three floors of hands-on science",
+          "days": "Wed",
+          "open": "09:00",
+          "close": "16:00",
+          "status": "confirmed",
+          "url": "https://visit.discoveryplace.org/science/events/3e07b1bf-84d1-444f-3e18-84f3c5ec17cb"
+        },
+        {
+          "name": "Bean Sprouts Cafe (level 1)",
+          "status": "unknown",
+          "url": "https://discoveryplace.org/visit/dine",
+          "note": "on the museum map; hours unpublished, and a second pass found no cafe listed"
+        }
+      ],
+      "phone": "704-286-8302",
+      "ask": "is the cafe open on the 25th"
+    },
+    "lunch_columbia": {
+      "name": "Lunch at the zoo or nearby in Columbia",
+      "where": "Riverbanks Zoo and Broad River Rd, Columbia, SC - I-26 exits 106-110",
+      "lat": 34.036175,
+      "lon": -81.089227,
+      "dwell_min": 40,
+      "cost_usd": 0,
+      "cost_note": "meals not costed",
+      "url": "https://www.lizardsthicket.com/locations/",
+      "status": "standing",
+      "kind": "food",
+      "role": "lunch",
+      "facilities": [
+        {
+          "name": "Lizard's Thicket (Broad River Rd / Dutch Square)",
+          "url": "https://www.lizardsthicket.com/locations/",
+          "status": "standing",
+          "days": "daily",
+          "open": "06:00",
+          "close": "21:00",
+          "kid_note": "Columbia meat-and-three institution (fried chicken, mac and cheese, sweet tea), fast and family-friendly. Mild local-institution destination. Branch hours not checked; chain says 6am-9pm.",
+          "destination": true
+        },
+        {
+          "name": "Rush's (Broad River Rd)",
+          "url": "https://www.rushs.com/locations",
+          "status": "standing",
+          "days": "daily",
+          "open": "10:00",
+          "close": "22:00",
+          "kid_note": "Local burger/fries/shakes counter; quick and cheap."
+        },
+        {
+          "name": "Riverbanks Zoo on-site dining (Tuskers, Wild Burger)",
+          "status": "unknown",
+          "note": "hours not published",
+          "url": "https://riverbanks.org/plan-your-visit/visitor-information",
+          "kid_note": "Only food once inside: outside food, drinks and coolers banned (refillable water bottles OK). Tuskers reportedly has kids' meals, tenders, pizza (Riverbanks venue PDF, search snippet only). Which venues open in winter not determined."
+        }
+      ]
+    },
+    "augusta_mall": {
+      "name": "Augusta Mall play area",
+      "where": "3450 Wrightsboro Rd, Augusta, GA 30909 - I-20 exit 196 (I-520 / Bobby Jones Expwy), ~1.5 mi (measure)",
+      "lat": 33.463976,
+      "lon": -82.078895,
+      "dwell_min": 30,
+      "cost_usd": 0,
+      "cost_note": "Free.",
+      "url": "https://www.augustamall.com/en/visit",
+      "status": "confirmed",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "Operator FAQ: 'children's play area located by Dillard's on the lower level'. Size and age range not described. Food court. Next to Big Air Augusta (Wylds Rd) and close to Sky Zone, so it pairs with either.",
+      "facilities": [
+        {
+          "name": "Mall and its play area",
+          "url": "https://www.augustamall.com/en/visit",
+          "status": "confirmed",
+          "days": "Wed",
+          "open": "11:00",
+          "close": "19:00"
+        }
+      ]
+    },
+    "basspro_macon": {
+      "name": "Bass Pro Shops Macon",
+      "where": "5000 Bass Pro Blvd, Macon, GA 31210. North Macon, off I-75 (approx.; exit not verified)",
+      "lat": 32.93367,
+      "lon": -83.73834,
+      "dwell_min": 20,
+      "cost_usd": 0,
+      "cost_note": "Free to enter.",
+      "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html",
+      "status": "confirmed",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "Indoor aquarium (gar, catfish, bass, per a review quoted on the store page) and an outdoor waterfall. A walk-around stop.",
+      "facilities": [
+        {
+          "name": "Store, aquarium (special hours this week)",
+          "days": "Wed",
+          "open": "08:00",
+          "close": "21:00",
+          "status": "confirmed",
+          "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html"
+        }
+      ]
+    },
+    "basspro_concord": {
+      "name": "Bass Pro Shops Concord",
+      "where": "8181 Concord Mills Blvd, Concord, NC 28027 - I-85 exit 49, about 1 mi (approx.)",
+      "lat": 35.37153,
+      "lon": -80.71885,
+      "dwell_min": 20,
+      "cost_usd": 0,
+      "cost_note": "Free to enter. Shooting arcade costs extra (price unpublished).",
+      "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
+      "status": "confirmed",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "23,000-gallon aquarium, wildlife dioramas, shooting arcade; free Santa's Wonderland photo (reserve online) during most of Nov-Dec. Concord Mills mall next door for more indoor walking and food.",
+      "facilities": [
+        {
+          "name": "Store, 23,000-gallon aquarium (special hours this week)",
+          "days": "Wed",
+          "open": "08:00",
+          "close": "21:00",
+          "status": "confirmed",
+          "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html"
+        }
+      ]
+    },
+    "crg_atlanta": {
+      "name": "Central Rock Gym Atlanta",
+      "where": "3701 Presidential Pkwy, Atlanta (Doraville), GA 30340. I-285 exit 32 (Buford Hwy) near the I-85 junction, about 1 mi (approx.)",
+      "lat": 33.88415,
+      "lon": -84.26804,
+      "dwell_min": 120,
+      "cost_usd": 0,
+      "cost_note": "day-pass and rental prices are not published",
+      "url": "https://centralrockgym.com/atlanta/",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "excursion",
+      "kid_note": "Under-13s climb with an adult who has done the auto-belay orientation and clips them in and out; auto-belay minimum 25 lb. A Thanksgiving camp (ages 6-14) runs 09:00-17:00 on 23-25 Nov, and the two operator pages disagree on whether it is in this building or the bouldering gym at 3176. Fallback on the same road: Altitude Lawrenceville trampolines, sessions from 10:00 on the 25th, $57.98 for both boys, with a Bass Pro climbing wall in the same mall.",
+      "facilities": [
+        {
+          "name": "Climbing gym: auto-belays and bouldering",
+          "days": "Wed",
+          "open": "11:00",
+          "close": "22:00",
+          "status": "standing",
+          "url": "https://centralrockgym.com/atlanta/"
+        }
+      ],
+      "phone": "678-720-9882",
+      "ask": "public hours on the 25th while the Thanksgiving camp runs, the day-pass price, the minimum age, and which building",
+      "cost_unpublished": true
+    },
+    "lunch_dunwoody": {
+      "name": "Lunch in Dunwoody",
+      "where": "around Brook Run Park, Dunwoody, GA",
+      "lat": 33.949,
+      "lon": -84.3335,
+      "dwell_min": 45,
+      "cost_usd": 0,
+      "cost_note": "meals not costed",
+      "url": "https://www.villageburger.com/",
+      "status": "standing",
+      "kind": "food",
+      "role": "lunch",
+      "facilities": [
+        {
+          "name": "Village Burger Dunwoody",
+          "url": "https://www.villageburger.com/",
+          "status": "standing",
+          "days": "Sun-Thu",
+          "open": "11:00",
+          "close": "20:00",
+          "kid_note": "Kids' menu (10 and under): burger, grilled cheese, tenders, hot dog, with fries and drink."
+        },
+        {
+          "name": "Kroger Chamblee Dunwoody Rd",
+          "status": "standing",
+          "note": "OSM tag only",
+          "days": "daily",
+          "open": "06:00",
+          "close": "23:00",
+          "url": "https://www.kroger.com/stores/search",
+          "kid_note": "Picnic supplies; Brook Run Park has picnic space next to Treetop Quest."
+        },
+        {
+          "name": "Walmart Neighborhood Market Winters Chapel",
+          "status": "standing",
+          "note": "OSM tag only",
+          "days": "daily",
+          "open": "06:00",
+          "close": "23:59",
+          "url": "https://www.walmart.com/store-finder",
+          "kid_note": "Grab-and-go picnic supplies."
+        }
+      ]
+    },
+    "lavonia_break": {
+      "name": "Restroom and snack stop, Lavonia (I-85 exit 173)",
+      "where": "Lavonia, GA - I-85 exit 173, on the way back from the park",
+      "lat": 34.43635,
+      "lon": -83.10685,
+      "dwell_min": 15,
+      "cost_usd": 0,
+      "cost_note": "snacks not costed",
+      "url": "https://exploregeorgia.org/lavonia/food-drink/casual-full-service/211-main-street-restaurant",
+      "status": "standing",
+      "kind": "food",
+      "role": "pit",
+      "facilities": [
+        {
+          "name": "211 Main Street Restaurant & Bakery",
+          "url": "https://exploregeorgia.org/lavonia/food-drink/casual-full-service/211-main-street-restaurant",
+          "status": "standing",
+          "days": "Mon-Thu",
+          "open": "10:00",
+          "close": "15:00",
+          "kid_note": "Sit-down home cooking; pies/cakes daily; listed family-friendly; Explore Georgia '100 Plates' 2016 (mild destination). Hours from Explore Georgia, not operator.",
+          "destination": true
+        },
+        {
+          "name": "Chick-fil-A Lavonia",
+          "url": "https://www.chick-fil-a.com/locations/ga/lavonia",
+          "status": "standing",
+          "days": "Mon-Sat",
+          "open": "06:00",
+          "close": "22:00",
+          "kid_note": "Quick counter service; operator lists a Kid's Playground (indoor/outdoor not stated)."
+        },
+        {
+          "name": "Food Lion Lavonia (ex-Dill's Food City)",
+          "url": "https://theshelbyreport.com/2026/10/13/food-lion-grows-greenville-market-with-dills-food-city-bi-lo-acquisitions/",
+          "status": "standing",
+          "days": "daily",
+          "open": "07:00",
+          "close": "23:00",
+          "kid_note": "Picnic supplies for Tugaloo/Victoria Bryant SP. Opened 14 Oct 2026; hours from trade-press article (may be generic to both new stores)."
+        },
+        {
+          "name": "Bella Bella Mozzarella",
+          "status": "unknown",
+          "note": "Directory (Jul 2026) shows 11:00-21:00; not verified with operator",
+          "url": "https://exploregeorgia.org/lavonia",
+          "kid_note": "Pizza/subs downtown; no operator site found."
+        }
+      ]
+    }
+  },
+  "options": {
+    "coast-play-centre": {
+      "label": "Coastal: trampolines, ninja and climbing walls in Savannah",
+      "corridor": "coastal - I-95 then US-84",
+      "depart_h": 5.25,
+      "stops": [
+        "bucees_florence",
+        "exhilarate",
+        "lunch_richmond_hill",
+        "jesup_trains"
+      ]
+    },
+    "fall-science": {
+      "label": "Fall line: hands-on science in Charlotte first thing",
+      "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
+      "depart_h": 6.8333,
+      "stops": [
+        "discovery_place",
+        "lunch_columbia",
+        "augusta_mall",
+        "basspro_macon"
+      ]
+    },
+    "atlanta-climbing": {
+      "label": "Atlanta: a climbing gym at Doraville",
+      "corridor": "Atlanta - I-85 the whole way, then I-75",
+      "depart_h": 6.0833,
+      "stops": [
+        "basspro_concord",
+        "lavonia_break",
+        "lunch_dunwoody",
+        "crg_atlanta",
+        "basspro_macon"
+      ]
+    }
+  },
+  "considered": [
+    {
+      "name": "Adrenaline Monkey, Urban Air and Flight, North Charleston",
+      "url": "https://www.urbanair.com/south-carolina-north-charleston/",
+      "reason": "all open from 09:00-10:00 on the 25th, but Charleston is a spur off I-95; Adrenaline Monkey is already an option on the comparison tab"
+    },
+    {
+      "name": "Sky Zone Savannah",
+      "url": "https://www.skyzone.com/savannah-ga/",
+      "reason": "sessions 10:00-18:00 on the 25th; kept as Exhilarate's backup, ten minutes away"
+    },
+    {
+      "name": "Sky Zone Fayetteville and Florence",
+      "url": "https://www.skyzone.com/florence-sc/",
+      "reason": "open from 10:00 on the 25th, but both come early in the day, leaving nearly all the driving for after the play"
+    },
+    {
+      "name": "Sky Zone and Big Air, Augusta",
+      "url": "https://www.skyzone.com/augusta-ga/",
+      "reason": "trampolines from 10:00 on the 25th, at lunchtime on the fall line; a fourth option, of the same kind as the coast's"
+    },
+    {
+      "name": "EdVenture, Columbia",
+      "url": "https://edventure.org/",
+      "reason": "open on the 25th (Thanksgiving pop-ups), hours not confirmed; built for younger children, the 9-year-old at the top of its range"
+    },
+    {
+      "name": "Urban Air Columbia",
+      "url": "https://www.urbanair.com/south-carolina-columbia",
+      "reason": "Wednesday opening still 16:00, no holiday hours posted"
+    },
+    {
+      "name": "South Carolina State Museum",
+      "url": "https://scmuseum.org/visit/hours-admission",
+      "reason": "closed on Wednesday 25 November, by its own notice"
+    },
+    {
+      "name": "Fernbank Museum, Atlanta",
+      "url": "https://fernbankmuseum.org/visit/get-tickets",
+      "reason": "entry 10:00-16:00 on the 25th with an indoor climbing tree, but inside I-285 on surface streets, and the tree is built for ages 2-10"
+    },
+    {
+      "name": "Children's Museum of Atlanta",
+      "url": "https://childrensmuseumatlanta.org/plan-your-visit/prices-and-hours/",
+      "reason": "closed on Wednesdays, and built for ages 2-8"
+    },
+    {
+      "name": "Big Air Greenville",
+      "url": "https://bigairusa.com/greenville",
+      "reason": "general jumping only from 13:00 on the 25th; mornings are toddler time"
+    },
+    {
+      "name": "Macon Rocks Climbing Gym",
+      "url": "https://www.maconrocks.com/",
+      "reason": "opens at noon, and its own pages disagree on the age for the auto-belays"
+    },
+    {
+      "name": "Inner Peaks South End, Charlotte",
+      "url": "https://innerpeaks.com/south-end/",
+      "reason": "a 6-year-old climbs only with a parent who has done the orientation; Thanksgiving-eve hours unpublished"
+    },
+    {
+      "name": "Museum of Aviation, Warner Robins",
+      "url": "https://museumofaviation.org/visit/hours-guidelines/",
+      "reason": "free indoor hangars, but the fall-line and Atlanta days pass Warner Robins after its 17:00 close"
+    },
+    {
+      "name": "Recoil Trampoline Park, Valdosta",
+      "url": "https://recoiltrampolinepark.com/",
+      "reason": "open 11:00-20:00 on the 25th, on US-84 near the end of the coast day: a last bounce if that day is running early"
+    }
+  ],
+  "rain": {
+    "built": "2026-11-22",
+    "branch": "skills",
+    "headline": "Three indoor days, on three roads",
+    "lede": "Rain is forecast on every part of the route on Wednesday. Each of these is built around one indoor stop long enough to tire the boys out, with short indoor stops either side, and each leaves at an hour chosen so that nothing on it is reached before it opens.",
+    "kinds": {
+      "coast-play-centre": "the road you already chose, and an all-in-one indoor play centre on it",
+      "fall-science": "a hands-on science museum first thing, then the long run south with short indoor stops",
+      "atlanta-climbing": "a real climbing gym; the least certain of the three, so ring first"
+    },
+    "weather_note": "A forecast three days out is a guide, not a fact. Thunderstorms matter more on the road than at the stops: they slow driving, and every drive time here is free-flow."
+  }
+}

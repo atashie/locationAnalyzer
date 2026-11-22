@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
 """Generate the comparison page from measured.json. Every number comes from the
 measurement, never retyped -- rule 3 enforced by construction."""
-import json, math, io, os, itertools, datetime
+import argparse, json, math, io, os, itertools, datetime
 
 NL = chr(10)
 D = os.path.dirname(os.path.abspath(__file__))
-M = json.load(open(f"{D}/measured.json", encoding="utf-8"))
-OUT = os.path.join(D, "route-options.html")      # next to the inputs it was built from
+# --data points at another spec.json + measured.json pair (the rain-day options in rain/ use
+# this); the basemap and the bare-corridor experiments are shared, so they stay read from D.
+_ap = argparse.ArgumentParser(description=__doc__)
+_ap.add_argument("--data", default=D, help="directory holding spec.json and measured.json")
+_ap.add_argument("--out", default=None, help="output page (default: route-options.html beside the data)")
+_ARGS = _ap.parse_args()
+DATA = os.path.abspath(_ARGS.data)
+M = json.load(open(f"{DATA}/measured.json", encoding="utf-8"))
+OUT = _ARGS.out or os.path.join(DATA, "route-options.html")   # next to the inputs it was built from
 
 opts, stops, bbox, direct = M["options"], M["stops"], M["bbox"], M["direct"]
 # Spec order is page order: options are grouped by corridor in spec.json. A literal list
 # here had to be edited in step with the spec and silently dropped anything it missed.
 ORDER = list(opts)
-SPEC = json.load(open(f"{D}/spec.json", encoding="utf-8"))
+SPEC = json.load(open(f"{DATA}/spec.json", encoding="utf-8"))
 
 # The day the traveller settled on is measured as its own option, so that dropping a stop
 # recomputes the legs either side of it, the detour, the arrival and the cost together. It is
@@ -258,7 +265,7 @@ def switch_btn(k):
         '        </button>'])
 
 switcher = NL.join(
-    NL.join([f'      <div class="grp">',
+    NL.join([f'      <div class="grp g-{CORR_KEY[c]}">',
              f'        <p class="grp-h">{CORR_SHORT[c]} <span>{c.split(" - ",1)[1]}</span></p>']
             + [switch_btn(k) for k in ks] + ['      </div>'])
     for c, ks in GROUPS)
@@ -717,9 +724,10 @@ HTML = f"""<title>Three Roads South</title>
     display:flex;flex-direction:column;gap:.1rem}}
   .grp-h span{{font-family:"Spline Sans Mono",monospace;font-size:.66rem;letter-spacing:0;
     text-transform:none;color:var(--dim);font-weight:400}}
-  .grp:nth-child(1) .grp-h{{color:var(--c-coastal)}}
-  .grp:nth-child(2) .grp-h{{color:var(--c-fall)}}
-  .grp:nth-child(3) .grp-h{{color:var(--c-atl)}}
+  /* by corridor, not by position: a set of options that skips a corridor coloured the next one wrong */
+  .grp.g-coastal .grp-h{{color:var(--c-coastal)}}
+  .grp.g-fall .grp-h{{color:var(--c-fall)}}
+  .grp.g-atl .grp-h{{color:var(--c-atl)}}
   .opt{{display:flex;flex-direction:column;gap:.18rem;align-items:flex-start;text-align:left;
     background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:.55rem .65rem;
     cursor:pointer;color:var(--text);transition:border-color .12s,background .12s}}
@@ -956,7 +964,7 @@ HTML = f"""<title>Three Roads South</title>
     <p>&ldquo;Added&rdquo; is against the <span class="n">{hm(direct['total_s'])}</span> direct drive,
       each option routed as one multi-point request. Admissions exclude meals. &ldquo;n/p&rdquo; means
       the operator publishes no price, and &ldquo;+&rdquo; means at least one stop&rsquo;s price is
-      unpublished. You mentioned roughly an hour of extra driving: {NUMWORD[under]} options sit under it and {NUMWORD[over]} run
+      unpublished. You mentioned roughly an hour of extra driving: {NUMWORD[under]} option{'' if under == 1 else 's'} {'sits' if under == 1 else 'sit'} under it and {NUMWORD[over]} {'runs' if over == 1 else 'run'}
       over, which is a price rather than a disqualification.</p>
   </section>
 
