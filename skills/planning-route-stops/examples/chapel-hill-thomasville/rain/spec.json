@@ -136,100 +136,82 @@
         }
       ]
     },
-    "discovery_place": {
-      "name": "Discovery Place Science",
-      "where": "168 W 6th St (entrance), Charlotte, NC 28202, Uptown; off I-77 via I-277/Brookshire Fwy, ~1.5 mi (verify exit)",
-      "lat": 35.229618,
-      "lon": -80.841197,
+    "urban_air_macon": {
+      "name": "Urban Air Adventure Park Macon",
+      "where": "156 Tom Hill Sr Blvd, Macon, GA 31210 - I-75 exit 171 (Riverside Dr/Arkwright Rd) ~1 mi (measure)",
+      "lat": 32.900303,
+      "lon": -83.690267,
       "dwell_min": 120,
-      "cost_usd": 88.8,
-      "cost_note": "everyone pays: adults $24.70, children $19.70 for the 25th on the booking site (dynamic pricing, may rise; non-refundable). Parking deck $10 the first hour, 25% off for visitors",
-      "url": "https://discoveryplace.org/visit",
+      "cost_usd": 49.96,
+      "cost_note": "Unlimited Play $19.99 for each boy plus required socks $4.99 each, before tax; a parent ticket is $9.99 if an adult plays, and whether watching adults pay is not stated",
+      "url": "https://www.urbanair.com/georgia-macon/",
       "status": "confirmed",
       "kind": "indoors",
       "role": "excursion",
-      "kid_note": "Physics demos, a maker studio with real tools, live animals, an indoor rainforest, stage shows. Snow Days (to 3 Jan) adds sock skating on a frictionless rink and an igloo to build: the most physical part. No climbing structure. KidScience is for 7 and under.",
+      "kid_note": "Normally opens at 16:00 on weekdays; the 12:00-18:00 is its posted Thanksgiving Eve schedule. Fallback half an hour on down I-75: Big Air Warner Robins, sessions from 10:00 on the 25th, an all-day pass $26 a child, 14 rock walls and a ropes course.",
       "facilities": [
         {
-          "name": "Museum, three floors of hands-on science",
+          "name": "Open play: trampolines, warrior course, climbing walls, Leap of Faith (Thanksgiving Eve hours)",
           "days": "Wed",
-          "open": "09:00",
-          "close": "16:00",
+          "open": "12:00",
+          "close": "18:00",
           "status": "confirmed",
-          "url": "https://visit.discoveryplace.org/science/events/3e07b1bf-84d1-444f-3e18-84f3c5ec17cb"
-        },
-        {
-          "name": "Bean Sprouts Cafe (level 1)",
-          "status": "unknown",
-          "url": "https://discoveryplace.org/visit/dine",
-          "note": "on the museum map; hours unpublished, and a second pass found no cafe listed"
+          "url": "https://www.urbanair.com/georgia-macon/"
         }
       ],
-      "phone": "704-286-8302",
-      "ask": "is the cafe open on the 25th"
+      "phone": "478-273-8783",
+      "ask": "do watching adults pay, and is there food on site on the 25th"
     },
-    "lunch_columbia": {
-      "name": "Lunch at the zoo or nearby in Columbia",
-      "where": "Riverbanks Zoo and Broad River Rd, Columbia, SC - I-26 exits 106-110",
-      "lat": 34.036175,
-      "lon": -81.089227,
-      "dwell_min": 40,
+    "lunch_augusta": {
+      "name": "Lunch in downtown Augusta",
+      "where": "Broad St, Augusta, GA - I-20 exit 200",
+      "lat": 33.4769882,
+      "lon": -81.9713531,
+      "dwell_min": 45,
       "cost_usd": 0,
       "cost_note": "meals not costed",
-      "url": "https://www.lizardsthicket.com/locations/",
+      "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
       "status": "standing",
       "kind": "food",
       "role": "lunch",
       "facilities": [
         {
-          "name": "Lizard's Thicket (Broad River Rd / Dutch Square)",
-          "url": "https://www.lizardsthicket.com/locations/",
+          "name": "Mellow Mushroom Augusta",
+          "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
           "status": "standing",
-          "days": "daily",
-          "open": "06:00",
+          "days": "Mon-Wed",
+          "open": "11:00",
           "close": "21:00",
-          "kid_note": "Columbia meat-and-three institution (fried chicken, mac and cheese, sweet tea), fast and family-friendly. Mild local-institution destination. Branch hours not checked; chain says 6am-9pm.",
+          "kid_note": "Sit-down pizza, easy with kids; two blocks from the Riverwalk."
+        },
+        {
+          "name": "Boll Weevil Cafe & Sweetery",
+          "url": "https://www.thebollweevil.com/",
+          "status": "standing",
+          "days": "Mon-Thu",
+          "open": "11:00",
+          "close": "20:00",
+          "kid_note": "DESTINATION: Southern cafe with huge dessert case, on the Riverwalk. CONFLICT: Explore Georgia says Mon-Thu 11-22; operator says 11-20.",
           "destination": true
         },
         {
-          "name": "Rush's (Broad River Rd)",
-          "url": "https://www.rushs.com/locations",
-          "status": "standing",
-          "days": "daily",
-          "open": "10:00",
-          "close": "22:00",
-          "kid_note": "Local burger/fries/shakes counter; quick and cheap."
+          "name": "Farmhaus Burger",
+          "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
+          "status": "unknown",
+          "days": "Tue-Thu",
+          "open": "11:00",
+          "close": "21:30",
+          "kid_note": "Counter burgers and shakes; mild local favourite. Toast page 403; Birdeye conflicts.",
+          "destination": true
         },
         {
-          "name": "Riverbanks Zoo on-site dining (Tuskers, Wild Burger)",
+          "name": "Nacho Mama's",
+          "url": "https://spinach.guide/venues/nacho-mama-131101/",
           "status": "unknown",
-          "note": "hours not published",
-          "url": "https://riverbanks.org/plan-your-visit/visitor-information",
-          "kid_note": "Only food once inside: outside food, drinks and coolers banned (refillable water bottles OK). Tuskers reportedly has kids' meals, tenders, pizza (Riverbanks venue PDF, search snippet only). Which venues open in winter not determined."
-        }
-      ]
-    },
-    "augusta_mall": {
-      "name": "Augusta Mall play area",
-      "where": "3450 Wrightsboro Rd, Augusta, GA 30909 - I-20 exit 196 (I-520 / Bobby Jones Expwy), ~1.5 mi (measure)",
-      "lat": 33.463976,
-      "lon": -82.078895,
-      "dwell_min": 30,
-      "cost_usd": 0,
-      "cost_note": "Free.",
-      "url": "https://www.augustamall.com/en/visit",
-      "status": "confirmed",
-      "kind": "indoors",
-      "role": "pit",
-      "kid_note": "Operator FAQ: 'children's play area located by Dillard's on the lower level'. Size and age range not described. Food court. Next to Big Air Augusta (Wylds Rd) and close to Sky Zone, so it pairs with either.",
-      "facilities": [
-        {
-          "name": "Mall and its play area",
-          "url": "https://www.augustamall.com/en/visit",
-          "status": "confirmed",
-          "days": "Wed",
-          "open": "11:00",
-          "close": "19:00"
+          "days": "Mon-Thu",
+          "open": "11:30",
+          "close": "21:00",
+          "kid_note": "Quick build-your-own burritos/quesadillas. Third-party hours only (another says Mon close 22:00). Phone 706-724-0501."
         }
       ]
     },
@@ -415,15 +397,14 @@
         "jesup_trains"
       ]
     },
-    "fall-science": {
-      "label": "Fall line: hands-on science in Charlotte first thing",
+    "fall-late-play": {
+      "label": "Fall line: an indoor adventure park in Macon after lunch",
       "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
-      "depart_h": 6.8333,
+      "depart_h": 6.0833,
       "stops": [
-        "discovery_place",
-        "lunch_columbia",
-        "augusta_mall",
-        "basspro_macon"
+        "basspro_concord",
+        "lunch_augusta",
+        "urban_air_macon"
       ]
     },
     "atlanta-climbing": {
@@ -459,6 +440,21 @@
       "name": "Sky Zone and Big Air, Augusta",
       "url": "https://www.skyzone.com/augusta-ga/",
       "reason": "trampolines from 10:00 on the 25th, at lunchtime on the fall line; a fourth option, of the same kind as the coast's"
+    },
+    {
+      "name": "Discovery Place Science, Charlotte",
+      "url": "https://discoveryplace.org/visit",
+      "reason": "hands-on science, open 09:00-16:00 on the 25th, but it comes two hours in, which puts the day's one big activity first thing; it was the fall-line option until you swapped it out"
+    },
+    {
+      "name": "Big Air and Xtreme Air, Warner Robins",
+      "url": "https://www.bigairusa.com/hours-and-information/warner-robins",
+      "reason": "both selling sessions on the 25th, half an hour past Macon; Big Air is Urban Air's fallback"
+    },
+    {
+      "name": "Augusta Mall play area",
+      "url": "https://www.augustamall.com/en/visit",
+      "reason": "free and open from 11:00 on the 25th, but stopping there as well put lunch after 13:00 and the arrival later; lunch in downtown Augusta does the same job"
     },
     {
       "name": "EdVenture, Columbia",
@@ -503,7 +499,7 @@
     {
       "name": "Museum of Aviation, Warner Robins",
       "url": "https://museumofaviation.org/visit/hours-guidelines/",
-      "reason": "free indoor hangars, but the fall-line and Atlanta days pass Warner Robins after its 17:00 close"
+      "reason": "free indoor hangars, but both inland days come down I-75 near or after its 17:00 close"
     },
     {
       "name": "Recoil Trampoline Park, Valdosta",
@@ -518,7 +514,7 @@
     "lede": "Rain is forecast on every part of the route on Wednesday. Each of these is built around one indoor stop long enough to tire the boys out, with short indoor stops either side, and each leaves at an hour chosen so that nothing on it is reached before it opens.",
     "kinds": {
       "coast-play-centre": "the road you already chose, and an all-in-one indoor play centre on it",
-      "fall-science": "a hands-on science museum first thing, then the long run south with short indoor stops",
+      "fall-late-play": "short indoor stops through the morning, and the big play stop in the afternoon, after lunch",
       "atlanta-climbing": "a real climbing gym; the least certain of the three, so ring first"
     },
     "weather_note": "A forecast three days out is a guide, not a fact. Thunderstorms matter more on the road than at the stops: they slow driving, and every drive time here is free-flow."

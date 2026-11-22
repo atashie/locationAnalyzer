@@ -16,7 +16,9 @@ the Border, the Jesup platform) are copied from ../spec.json unchanged.
 
 The three differ in kind, and each is labelled by what it is, not by rank:
   coast-play-centre  -- the road already chosen; one all-in-one indoor centre at Savannah
-  fall-science       -- a hands-on science museum in Charlotte first thing, then a long run south
+  fall-late-play     -- an early start with short indoor stops, and the big play stop in Macon in
+                        the afternoon (replaced fall-science on 2026-11-22: the traveller did not want
+                        the day's one big activity first thing, nor a 06:50 start)
   atlanta-climbing   -- a real climbing gym, the least certain of the three, with a confirmed
                         trampoline park on the same road as the fallback
 """
@@ -25,7 +27,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 EX = os.path.dirname(HERE)
 sys.path.insert(0, EX)
-from spec_helpers import norm_fac, stop  # noqa: E402
+from spec_helpers import norm_fac, stop, lunch  # noqa: E402
 
 R = os.path.join(EX, "research")
 RAIN = {}
@@ -78,27 +80,22 @@ S["jesup_trains"] = reuse("jesup_trains",
     kid_note="Outdoors, 20 minutes, and the far south has the lowest chance of rain on the day. Skip it if it is pouring.")
 
 # ---- fall line: science in Charlotte first ---------------------------------------------------
-c = rc("rain_fall.json", "discovery_place_science")
-S["discovery_place"] = stop(c, "excursion", 120, name="Discovery Place Science",
-    facilities=[
-        {"name": "Museum, three floors of hands-on science", "days": "Wed", "open": "09:00", "close": "16:00",
-         "status": "confirmed",
-         "url": rc("rain_atl.json", "discovery_place_science")["facilities"][0]["url"]},
-        {"name": "Bean Sprouts Cafe (level 1)", "status": "unknown",
-         "url": rc("rain_atl.json", "discovery_place_science")["facilities"][2]["url"],
-         "note": "on the museum map; hours unpublished, and a second pass found no cafe listed"}],
-    kind="indoors", cost_usd=88.8,
-    cost_note="everyone pays: adults $24.70, children $19.70 for the 25th on the booking site "
-              "(dynamic pricing, may rise; non-refundable). Parking deck $10 the first hour, 25% off for visitors",
-    phone="704-286-8302", ask="is the cafe open on the 25th",
-    kid_note="Physics demos, a maker studio with real tools, live animals, an indoor rainforest, stage shows. "
-             "Snow Days (to 3 Jan) adds sock skating on a frictionless rink and an igloo to build: the most "
-             "physical part. No climbing structure. KidScience is for 7 and under.")
-
-S["lunch_columbia"] = reuse("lunch_columbia")
-c = rc("rain_fall.json", "augusta_mall_play")
-S["augusta_mall"] = stop(c, "pit", 30, name="Augusta Mall play area", kind="indoors",
-    facilities=[dict(norm_fac(c["facilities"][0]), name="Mall and its play area")])
+c = rc("rain_fall.json", "urban_air_macon")
+S["urban_air_macon"] = stop(c, "excursion", 120, name="Urban Air Adventure Park Macon",
+    facilities=[{"name": "Open play: trampolines, warrior course, climbing walls, Leap of Faith (Thanksgiving Eve hours)",
+                 "days": "Wed", "open": "12:00", "close": "18:00", "status": "confirmed", "url": c["url"]}],
+    kind="indoors", cost_usd=49.96,
+    cost_note="Unlimited Play $19.99 for each boy plus required socks $4.99 each, before tax; a parent ticket is "
+              "$9.99 if an adult plays, and whether watching adults pay is not stated",
+    phone="478-273-8783", ask="do watching adults pay, and is there food on site on the 25th",
+    kid_note="Normally opens at 16:00 on weekdays; the 12:00-18:00 is its posted Thanksgiving Eve schedule. "
+             "Fallback half an hour on down I-75: Big Air Warner Robins, sessions from 10:00 on the 25th, "
+             "an all-day pass $26 a child, 14 rock walls and a ropes course.")
+# Lunch is in Augusta, not near the park: lunching by Urban Air (with the Augusta Mall play area
+# as the late-morning stop) or in Milledgeville was measured on 2026-11-22 and put lunch after
+# 13:00 and the arrival later, because the mall's 11:00 opening fixed the departure.
+S["lunch_augusta"] = lunch("mellow_mushroom_broad", "Lunch in downtown Augusta",
+    "Broad St, Augusta, GA - I-20 exit 200", ["mellow_mushroom_broad", "boll_weevil", "farmhaus_burger", "nacho_mamas"], dwell=45)
 c = rc("rain_atl.json", "basspro_macon")
 S["basspro_macon"] = stop(c, "pit", 20, name="Bass Pro Shops Macon", kind="indoors",
     facilities=[{"name": "Store, aquarium (special hours this week)", "days": "Wed", "open": "08:00",
@@ -134,9 +131,9 @@ O = {
     "coast-play-centre": {"label": "Coastal: trampolines, ninja and climbing walls in Savannah",
                           "corridor": COAST, "depart_h": 5.25,
                           "stops": ["bucees_florence", "exhilarate", "lunch_richmond_hill", "jesup_trains"]},
-    "fall-science": {"label": "Fall line: hands-on science in Charlotte first thing",
-                     "corridor": FALL, "depart_h": 6.8333,
-                     "stops": ["discovery_place", "lunch_columbia", "augusta_mall", "basspro_macon"]},
+    "fall-late-play": {"label": "Fall line: an indoor adventure park in Macon after lunch",
+                       "corridor": FALL, "depart_h": 6.0833,
+                       "stops": ["basspro_concord", "lunch_augusta", "urban_air_macon"]},
     "atlanta-climbing": {"label": "Atlanta: a climbing gym at Doraville",
                          "corridor": ATL, "depart_h": 6.0833,
                          "stops": ["basspro_concord", "lavonia_break", "lunch_dunwoody", "crg_atlanta", "basspro_macon"]},
@@ -154,6 +151,12 @@ CONSIDERED = [
      "open from 10:00 on the 25th, but both come early in the day, leaving nearly all the driving for after the play"),
     ("Sky Zone and Big Air, Augusta", (FA, "sky_zone_augusta"),
      "trampolines from 10:00 on the 25th, at lunchtime on the fall line; a fourth option, of the same kind as the coast's"),
+    ("Discovery Place Science, Charlotte", (FA, "discovery_place_science"),
+     "hands-on science, open 09:00-16:00 on the 25th, but it comes two hours in, which puts the day's one big activity first thing; it was the fall-line option until you swapped it out"),
+    ("Big Air and Xtreme Air, Warner Robins", (FA, "big_air_warner_robins"),
+     "both selling sessions on the 25th, half an hour past Macon; Big Air is Urban Air's fallback"),
+    ("Augusta Mall play area", (FA, "augusta_mall_play"),
+     "free and open from 11:00 on the 25th, but stopping there as well put lunch after 13:00 and the arrival later; lunch in downtown Augusta does the same job"),
     ("EdVenture, Columbia", (FA, "edventure_columbia"),
      "open on the 25th (Thanksgiving pop-ups), hours not confirmed; built for younger children, the 9-year-old at the top of its range"),
     ("Urban Air Columbia", (FA, "urban_air_columbia"), "Wednesday opening still 16:00, no holiday hours posted"),
@@ -166,7 +169,7 @@ CONSIDERED = [
     ("Inner Peaks South End, Charlotte", (FA, "inner_peaks_south_end"),
      "a 6-year-old climbs only with a parent who has done the orientation; Thanksgiving-eve hours unpublished"),
     ("Museum of Aviation, Warner Robins", (FA, "museum_of_aviation"),
-     "free indoor hangars, but the fall-line and Atlanta days pass Warner Robins after its 17:00 close"),
+     "free indoor hangars, but both inland days come down I-75 near or after its 17:00 close"),
     ("Recoil Trampoline Park, Valdosta", (CO, "recoil_valdosta"),
      "open 11:00-20:00 on the 25th, on US-84 near the end of the coast day: a last bounce if that day is running early"),
 ]
@@ -184,7 +187,7 @@ spec = {
                  "side, and each leaves at an hour chosen so that nothing on it is reached before it opens."),
         "kinds": {
             "coast-play-centre": "the road you already chose, and an all-in-one indoor play centre on it",
-            "fall-science": "a hands-on science museum first thing, then the long run south with short indoor stops",
+            "fall-late-play": "short indoor stops through the morning, and the big play stop in the afternoon, after lunch",
             "atlanta-climbing": "a real climbing gym; the least certain of the three, so ring first",
         },
         "weather_note": ("A forecast three days out is a guide, not a fact. Thunderstorms matter more on the "

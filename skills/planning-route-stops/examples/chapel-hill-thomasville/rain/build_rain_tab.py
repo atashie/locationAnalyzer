@@ -73,6 +73,19 @@ REN.append(("<strong>No traffic layer</strong> &mdash; see below.",
 for a, b in REN:
     assert a in panel, a
     panel = panel.replace(a, b)
+
+# The nine's "how every option is built" paragraph promises a short stop in the afternoon and a
+# big stop timed for its opening or for lunch. Neither holds for every rain day (the fall-line
+# day plays after lunch and goes straight on), so the rain tab states its own shape.
+_built = re.compile(r'(<h2>How every option is built</h2>\s*)<p>.*?</p>', re.S)
+_deps = sorted(o["depart"] for o in M["options"].values())
+panel, n = _built.subn(lambda m_: m_.group(1) + (
+    "<p>Each option has <strong>one substantial indoor stop</strong> of about two hours, lunch "
+    "from a short list of nearby places, and short indoor stops around them. Each leaves early "
+    "enough to arrive in daylight as far as the big stop allows, and late enough that nothing on "
+    f'it is reached before it opens: anywhere from <span class="n">{_deps[0]}</span> to '
+    f'<span class="n">{_deps[-1]}</span>.</p>'), panel)
+assert n == 1, "the 'How every option is built' paragraph was not found in the generated panel"
 for a, b in [('"panel-compare"', '"panel-rain"'), ('"tl-head"', '"rtl-head"'), ('"btn-"', '"rbtn-"')]:
     assert a in script, a
     script = script.replace(a, b)

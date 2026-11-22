@@ -141,100 +141,82 @@
     }
    ]
   },
-  "discovery_place": {
-   "name": "Discovery Place Science",
-   "where": "168 W 6th St (entrance), Charlotte, NC 28202, Uptown; off I-77 via I-277/Brookshire Fwy, ~1.5 mi (verify exit)",
-   "lat": 35.229618,
-   "lon": -80.841197,
+  "urban_air_macon": {
+   "name": "Urban Air Adventure Park Macon",
+   "where": "156 Tom Hill Sr Blvd, Macon, GA 31210 - I-75 exit 171 (Riverside Dr/Arkwright Rd) ~1 mi (measure)",
+   "lat": 32.900303,
+   "lon": -83.690267,
    "dwell_min": 120,
-   "cost_usd": 88.8,
-   "cost_note": "everyone pays: adults $24.70, children $19.70 for the 25th on the booking site (dynamic pricing, may rise; non-refundable). Parking deck $10 the first hour, 25% off for visitors",
-   "url": "https://discoveryplace.org/visit",
+   "cost_usd": 49.96,
+   "cost_note": "Unlimited Play $19.99 for each boy plus required socks $4.99 each, before tax; a parent ticket is $9.99 if an adult plays, and whether watching adults pay is not stated",
+   "url": "https://www.urbanair.com/georgia-macon/",
    "status": "confirmed",
    "kind": "indoors",
    "role": "excursion",
-   "kid_note": "Physics demos, a maker studio with real tools, live animals, an indoor rainforest, stage shows. Snow Days (to 3 Jan) adds sock skating on a frictionless rink and an igloo to build: the most physical part. No climbing structure. KidScience is for 7 and under.",
+   "kid_note": "Normally opens at 16:00 on weekdays; the 12:00-18:00 is its posted Thanksgiving Eve schedule. Fallback half an hour on down I-75: Big Air Warner Robins, sessions from 10:00 on the 25th, an all-day pass $26 a child, 14 rock walls and a ropes course.",
    "facilities": [
     {
-     "name": "Museum, three floors of hands-on science",
+     "name": "Open play: trampolines, warrior course, climbing walls, Leap of Faith (Thanksgiving Eve hours)",
      "days": "Wed",
-     "open": "09:00",
-     "close": "16:00",
+     "open": "12:00",
+     "close": "18:00",
      "status": "confirmed",
-     "url": "https://visit.discoveryplace.org/science/events/3e07b1bf-84d1-444f-3e18-84f3c5ec17cb"
-    },
-    {
-     "name": "Bean Sprouts Cafe (level 1)",
-     "status": "unknown",
-     "url": "https://discoveryplace.org/visit/dine",
-     "note": "on the museum map; hours unpublished, and a second pass found no cafe listed"
+     "url": "https://www.urbanair.com/georgia-macon/"
     }
    ],
-   "phone": "704-286-8302",
-   "ask": "is the cafe open on the 25th"
+   "phone": "478-273-8783",
+   "ask": "do watching adults pay, and is there food on site on the 25th"
   },
-  "lunch_columbia": {
-   "name": "Lunch at the zoo or nearby in Columbia",
-   "where": "Riverbanks Zoo and Broad River Rd, Columbia, SC - I-26 exits 106-110",
-   "lat": 34.036175,
-   "lon": -81.089227,
-   "dwell_min": 40,
+  "lunch_augusta": {
+   "name": "Lunch in downtown Augusta",
+   "where": "Broad St, Augusta, GA - I-20 exit 200",
+   "lat": 33.4769882,
+   "lon": -81.9713531,
+   "dwell_min": 45,
    "cost_usd": 0,
    "cost_note": "meals not costed",
-   "url": "https://www.lizardsthicket.com/locations/",
+   "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
    "status": "standing",
    "kind": "food",
    "role": "lunch",
    "facilities": [
     {
-     "name": "Lizard's Thicket (Broad River Rd / Dutch Square)",
-     "url": "https://www.lizardsthicket.com/locations/",
+     "name": "Mellow Mushroom Augusta",
+     "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
      "status": "standing",
-     "days": "daily",
-     "open": "06:00",
+     "days": "Mon-Wed",
+     "open": "11:00",
      "close": "21:00",
-     "kid_note": "Columbia meat-and-three institution (fried chicken, mac and cheese, sweet tea), fast and family-friendly. Mild local-institution destination. Branch hours not checked; chain says 6am-9pm.",
+     "kid_note": "Sit-down pizza, easy with kids; two blocks from the Riverwalk."
+    },
+    {
+     "name": "Boll Weevil Cafe & Sweetery",
+     "url": "https://www.thebollweevil.com/",
+     "status": "standing",
+     "days": "Mon-Thu",
+     "open": "11:00",
+     "close": "20:00",
+     "kid_note": "DESTINATION: Southern cafe with huge dessert case, on the Riverwalk. CONFLICT: Explore Georgia says Mon-Thu 11-22; operator says 11-20.",
      "destination": true
     },
     {
-     "name": "Rush's (Broad River Rd)",
-     "url": "https://www.rushs.com/locations",
-     "status": "standing",
-     "days": "daily",
-     "open": "10:00",
-     "close": "22:00",
-     "kid_note": "Local burger/fries/shakes counter; quick and cheap."
+     "name": "Farmhaus Burger",
+     "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
+     "status": "unknown",
+     "days": "Tue-Thu",
+     "open": "11:00",
+     "close": "21:30",
+     "kid_note": "Counter burgers and shakes; mild local favourite. Toast page 403; Birdeye conflicts.",
+     "destination": true
     },
     {
-     "name": "Riverbanks Zoo on-site dining (Tuskers, Wild Burger)",
+     "name": "Nacho Mama's",
+     "url": "https://spinach.guide/venues/nacho-mama-131101/",
      "status": "unknown",
-     "note": "hours not published",
-     "url": "https://riverbanks.org/plan-your-visit/visitor-information",
-     "kid_note": "Only food once inside: outside food, drinks and coolers banned (refillable water bottles OK). Tuskers reportedly has kids' meals, tenders, pizza (Riverbanks venue PDF, search snippet only). Which venues open in winter not determined."
-    }
-   ]
-  },
-  "augusta_mall": {
-   "name": "Augusta Mall play area",
-   "where": "3450 Wrightsboro Rd, Augusta, GA 30909 - I-20 exit 196 (I-520 / Bobby Jones Expwy), ~1.5 mi (measure)",
-   "lat": 33.463976,
-   "lon": -82.078895,
-   "dwell_min": 30,
-   "cost_usd": 0,
-   "cost_note": "Free.",
-   "url": "https://www.augustamall.com/en/visit",
-   "status": "confirmed",
-   "kind": "indoors",
-   "role": "pit",
-   "kid_note": "Operator FAQ: 'children's play area located by Dillard's on the lower level'. Size and age range not described. Food court. Next to Big Air Augusta (Wylds Rd) and close to Sky Zone, so it pairs with either.",
-   "facilities": [
-    {
-     "name": "Mall and its play area",
-     "url": "https://www.augustamall.com/en/visit",
-     "status": "confirmed",
-     "days": "Wed",
-     "open": "11:00",
-     "close": "19:00"
+     "days": "Mon-Thu",
+     "open": "11:30",
+     "close": "21:00",
+     "kid_note": "Quick build-your-own burritos/quesadillas. Third-party hours only (another says Mon close 22:00). Phone 706-724-0501."
     }
    ]
   },
@@ -968,131 +950,51 @@
    "after_sunset": true,
    "arrives_next_day": false
   },
-  "fall-science": {
-   "label": "Fall line: hands-on science in Charlotte first thing",
+  "fall-late-play": {
+   "label": "Fall line: an indoor adventure park in Macon after lunch",
    "stops": [
-    "discovery_place",
-    "lunch_columbia",
-    "augusta_mall",
-    "basspro_macon"
+    "basspro_concord",
+    "lunch_augusta",
+    "urban_air_macon"
    ],
    "legs_s": [
-    8022.047,
-    5391.717,
-    4228.135,
-    8256.583,
-    9631.996
+    7182.968,
+    9774.337,
+    8263.49,
+    9252.118
    ],
-   "total_s": 35530.48,
-   "miles": 603.7,
-   "detour_s": 4216.461000000003,
-   "dwell_total_min": 210.0,
-   "cost_usd": 88.8,
-   "depart_h": 6.8333,
-   "depart": "06:50",
+   "total_s": 34472.915,
+   "miles": 593.1,
+   "detour_s": 3158.8960000000006,
+   "dwell_total_min": 185.0,
+   "cost_usd": 49.96,
+   "depart_h": 6.0833,
+   "depart": "06:05",
    "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
-   "arrive_h": 20.2029,
-   "arrive": "20:12",
+   "arrive_h": 18.7424,
+   "arrive": "18:45",
    "days_spanned": 0,
-   "elapsed_s": 48130.48,
+   "elapsed_s": 45572.915,
    "schedule": [
     {
-     "stop": "discovery_place",
-     "arrive": "09:04",
-     "arrive_h": 9.0616,
-     "arrive_origin_clock": "09:04",
+     "stop": "basspro_concord",
+     "arrive": "08:05",
+     "arrive_h": 8.0786,
+     "arrive_origin_clock": "08:05",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 120.0,
-     "leg_s": 8022.047,
+     "dwell_min": 20.0,
+     "leg_s": 7182.968,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Museum, three floors of hands-on science",
-        "verdict": "open",
-        "detail": "open until 16:00",
-        "usable_min": 120,
-        "url": "https://visit.discoveryplace.org/science/events/3e07b1bf-84d1-444f-3e18-84f3c5ec17cb",
-        "status": "confirmed"
-       },
-       {
-        "name": "Bean Sprouts Cafe (level 1)",
-        "verdict": "unknown",
-        "detail": "hours not published in a form this could check",
-        "usable_min": null,
-        "url": "https://discoveryplace.org/visit/dine",
-        "status": "unknown"
-       }
-      ],
-      "usable": 1,
-      "missed": 0,
-      "unknown": 1
-     }
-    },
-    {
-     "stop": "lunch_columbia",
-     "arrive": "12:34",
-     "arrive_h": 12.5593,
-     "arrive_origin_clock": "12:34",
-     "utc_offset": -5.0,
-     "day_offset": 0,
-     "weekday_checked": true,
-     "dwell_min": 40.0,
-     "leg_s": 5391.717,
-     "hours": {
-      "rollup": "open-on-arrival",
-      "facilities": [
-       {
-        "name": "Lizard's Thicket (Broad River Rd / Dutch Square)",
+        "name": "Store, 23,000-gallon aquarium (special hours this week)",
         "verdict": "open",
         "detail": "open until 21:00",
-        "usable_min": 40,
-        "url": "https://www.lizardsthicket.com/locations/",
-        "status": "standing"
-       },
-       {
-        "name": "Rush's (Broad River Rd)",
-        "verdict": "open",
-        "detail": "open until 22:00",
-        "usable_min": 40,
-        "url": "https://www.rushs.com/locations",
-        "status": "standing"
-       },
-       {
-        "name": "Riverbanks Zoo on-site dining (Tuskers, Wild Burger)",
-        "verdict": "unknown",
-        "detail": "hours not published in a form this could check",
-        "usable_min": null,
-        "url": "https://riverbanks.org/plan-your-visit/visitor-information",
-        "status": "unknown"
-       }
-      ],
-      "usable": 2,
-      "missed": 0,
-      "unknown": 1
-     }
-    },
-    {
-     "stop": "augusta_mall",
-     "arrive": "14:24",
-     "arrive_h": 14.4005,
-     "arrive_origin_clock": "14:24",
-     "utc_offset": -5.0,
-     "day_offset": 0,
-     "weekday_checked": true,
-     "dwell_min": 30.0,
-     "leg_s": 4228.135,
-     "hours": {
-      "rollup": "open-on-arrival",
-      "facilities": [
-       {
-        "name": "Mall and its play area",
-        "verdict": "open",
-        "detail": "open until 19:00",
-        "usable_min": 30,
-        "url": "https://www.augustamall.com/en/visit",
+        "usable_min": 20,
+        "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
         "status": "confirmed"
        }
       ],
@@ -1102,24 +1004,75 @@
      }
     },
     {
-     "stop": "basspro_macon",
-     "arrive": "17:12",
-     "arrive_h": 17.194,
-     "arrive_origin_clock": "17:12",
+     "stop": "lunch_augusta",
+     "arrive": "11:08",
+     "arrive_h": 11.127,
+     "arrive_origin_clock": "11:08",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 20.0,
-     "leg_s": 8256.583,
+     "dwell_min": 45.0,
+     "leg_s": 9774.337,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Store, aquarium (special hours this week)",
+        "name": "Mellow Mushroom Augusta",
         "verdict": "open",
         "detail": "open until 21:00",
-        "usable_min": 20,
-        "url": "https://stores.basspro.com/us/ga/macon/5000-bass-pro-blvd.html",
+        "usable_min": 45,
+        "url": "https://www.mellowmushroom.com/locations/ga/augusta/1102-broad-st/",
+        "status": "standing"
+       },
+       {
+        "name": "Boll Weevil Cafe & Sweetery",
+        "verdict": "open",
+        "detail": "open until 20:00",
+        "usable_min": 45,
+        "url": "https://www.thebollweevil.com/",
+        "status": "standing"
+       },
+       {
+        "name": "Farmhaus Burger",
+        "verdict": "open",
+        "detail": "open until 21:30",
+        "usable_min": 45,
+        "url": "https://www.gotodestinations.com/farmhaus-burger-in-augusta-ga",
+        "status": "unknown"
+       },
+       {
+        "name": "Nacho Mama's",
+        "verdict": "opens",
+        "detail": "opens 11:30, 22 min into the halt (23 min usable)",
+        "usable_min": 23,
+        "url": "https://spinach.guide/venues/nacho-mama-131101/",
+        "status": "unknown"
+       }
+      ],
+      "usable": 4,
+      "missed": 0,
+      "unknown": 0
+     }
+    },
+    {
+     "stop": "urban_air_macon",
+     "arrive": "14:10",
+     "arrive_h": 14.1724,
+     "arrive_origin_clock": "14:10",
+     "utc_offset": -5.0,
+     "day_offset": 0,
+     "weekday_checked": true,
+     "dwell_min": 120.0,
+     "leg_s": 8263.49,
+     "hours": {
+      "rollup": "open-on-arrival",
+      "facilities": [
+       {
+        "name": "Open play: trampolines, warrior course, climbing walls, Leap of Faith (Thanksgiving Eve hours)",
+        "verdict": "open",
+        "detail": "open until 18:00",
+        "usable_min": 120,
+        "url": "https://www.urbanair.com/georgia-macon/",
         "status": "confirmed"
        }
       ],
@@ -1241,24 +1194,16 @@
      -80.84452
     ],
     [
-     35.2448,
-     -80.84843
+     35.24581,
+     -80.84703
     ],
     [
-     35.23253,
-     -80.83554
+     35.20266,
+     -80.88053
     ],
     [
-     35.2372,
-     -80.85656
-    ],
-    [
-     35.21873,
-     -80.87157
-    ],
-    [
-     35.15082,
-     -80.89434
+     35.15016,
+     -80.89471
     ],
     [
      35.06115,
@@ -1313,10 +1258,6 @@
      -81.04027
     ],
     [
-     34.03581,
-     -81.08957
-    ],
-    [
      34.03491,
      -81.11693
     ],
@@ -1333,64 +1274,72 @@
      -81.33776
     ],
     [
-     33.68293,
-     -81.62393
+     33.68321,
+     -81.62339
     ],
     [
      33.63778,
      -81.7452
     ],
     [
-     33.62531,
-     -81.81725
+     33.62574,
+     -81.81614
     ],
     [
-     33.55027,
-     -81.95432
+     33.56935,
+     -81.92462
     ],
     [
-     33.49443,
-     -82.08514
+     33.4857,
+     -81.93734
     ],
     [
-     33.47269,
-     -82.08604
+     33.47266,
+     -81.95749
     ],
     [
-     33.42285,
-     -82.06077
+     33.47729,
+     -81.97098
     ],
     [
-     33.40246,
-     -82.10842
+     33.46654,
+     -81.96083
+    ],
+    [
+     33.44394,
+     -81.97894
+    ],
+    [
+     33.43941,
+     -82.02376
+    ],
+    [
+     33.41786,
+     -82.083
+    ],
+    [
+     33.37376,
+     -82.13852
     ],
     [
      33.33849,
      -82.156
     ],
     [
-     33.30832,
-     -82.20003
+     33.30913,
+     -82.19847
     ],
     [
-     33.29039,
-     -82.28137
+     33.29062,
+     -82.28093
     ],
     [
-     33.24758,
-     -82.3256
+     33.17773,
+     -82.42109
     ],
     [
-     33.21542,
-     -82.38341
-    ],
-    [
-     33.19063,
-     -82.40045
-    ],
-    [
-     33.15685,
-     -82.45763
+     33.15547,
+     -82.46071
     ],
     [
      33.13787,
@@ -1493,20 +1442,12 @@
      -83.61966
     ],
     [
-     32.90391,
-     -83.68749
+     32.90371,
+     -83.68675
     ],
     [
-     32.93485,
-     -83.73746
-    ],
-    [
-     32.90311,
-     -83.68691
-    ],
-    [
-     32.85534,
-     -83.64075
+     32.85513,
+     -83.64076
     ],
     [
      32.79932,
@@ -1537,8 +1478,8 @@
      -83.76282
     ],
     [
-     32.03529,
-     -83.76358
+     32.03743,
+     -83.76384
     ],
     [
      31.92874,
@@ -1605,7 +1546,7 @@
      -83.97885
     ]
    ],
-   "geometry_raw_points": 9905,
+   "geometry_raw_points": 9513,
    "rdp_epsilon_used": 0.0064,
    "sunset": "17:35",
    "after_sunset": true,
