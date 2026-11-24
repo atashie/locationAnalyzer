@@ -29,6 +29,11 @@ breakfast at Lizard's Thicket in Columbia (06:00) after a 24 h Love's, and has l
 park in Macon; the Atlanta day has breakfast further down I-85, at Gaffney. The coast day keeps
 its stops and lengthens the Buc-ee's halt into breakfast so Exhilarate is not reached before
 10:00. A departure moves off 04:00 only where the first stop that keeps hours needs it.
+
+2026-11-23, later: the traveller chose the coast and dropped the Jesup railfan platform -- seeing
+a train there is luck. Three short stops on the last leg were measured against no stop at all
+(Laura S. Walker State Park, the Homerville playground, the Okefenokee Heritage Center); the
+traveller picked the Heritage Center, indoors in Waycross.
 """
 import json, os, sys
 
@@ -39,7 +44,7 @@ from spec_helpers import norm_fac, stop, lunch  # noqa: E402
 
 R = os.path.join(EX, "research")
 RAIN = {}
-for fn in ("rain_coastal.json", "rain_fall.json", "rain_atl.json"):
+for fn in ("rain_coastal.json", "rain_fall.json", "rain_atl.json", "pit_coastal.json"):
     for c in json.load(open(os.path.join(R, fn), encoding="utf-8")):
         RAIN[(fn, c["key"])] = c
 
@@ -90,8 +95,16 @@ S["exhilarate"] = stop(c, "excursion", 120, name="Exhilarate - The Adventure Zon
              "Sky Zone Savannah, sessions 10:00-18:00 on the 25th, $57.98 plus socks.")
 
 S["lunch_richmond_hill"] = reuse("lunch_richmond_hill")
-S["jesup_trains"] = reuse("jesup_trains",
-    kid_note="Outdoors, 20 minutes, and the far south has the lowest chance of rain on the day. Skip it if it is pouring.")
+c = rc("rain_coastal.json", "okefenokee_heritage_center")
+S["okefenokee_heritage"] = stop(c, "pit", 30, name="Okefenokee Heritage Center", kind="indoors",
+    facilities=[{"name": "Museum, including the Okefenokee Chief Train Museum", "days": "Tue-Fri",
+                 "open": "09:00", "close": "16:00", "status": "standing", "url": c["url"],
+                 "note": "operator page; a third-party guide says 09:00-14:00, and holiday closures are not published"}],
+    phone="912-285-4260",
+    ask="open until 16:00 on Wednesday the 25th (a travel guide says 14:00), and what the train museum has for children",
+    kid_note="A small regional museum in Waycross, indoors. Its exhibits include the Okefenokee Chief "
+             "Train Museum; the operator does not say what children can touch or board. Southern Forest "
+             "World next door, with a model pine to climb inside, closes before this stop is reached.")
 
 # ---- fall line: science in Charlotte first ---------------------------------------------------
 c = rc("rain_fall.json", "urban_air_macon")
@@ -187,7 +200,7 @@ S["bucees_warner_robins"] = stop(c, "pit", 25, name="Buc-ee's Warner Robins", ki
 O = {
     "coast-play-centre": {"label": "Coastal: trampolines, ninja and climbing walls in Savannah",
                           "corridor": COAST, "depart_h": 4.0,
-                          "stops": ["bucees_florence", "exhilarate", "lunch_richmond_hill", "jesup_trains"]},
+                          "stops": ["bucees_florence", "exhilarate", "lunch_richmond_hill", "okefenokee_heritage"]},
     "fall-late-play": {"label": "Fall line: an indoor adventure park in Macon after lunch",
                        "corridor": FALL, "depart_h": 4.0,
                        "stops": ["loves_fort_mill", "lizards_breakfast", "kk_augusta", "lunch_by_park",
@@ -241,6 +254,14 @@ CONSIDERED = [
      "a 6-year-old climbs only with a parent who has done the orientation; Thanksgiving-eve hours unpublished"),
     ("Museum of Aviation, Warner Robins", (FA, "museum_of_aviation"),
      "free indoor hangars, but both inland days come down I-75 near or after its 17:00 close"),
+    ("Wayne County railfan platform, Jesup", ("pit_coastal.json", "jesup_railfan_platform"),
+     "the coast day's last stop until you dropped it: seeing a train there is luck"),
+    ("Southern Forest World, Waycross", (CO, "southern_forest_world"),
+     "a model pine to climb inside and a fire tower, next door to the Heritage Center, but it closes at 14:00, before the coast day reaches Waycross"),
+    ("Laura S. Walker State Park", ("pit_coastal.json", "laura_s_walker_sp"),
+     "playground and lake near Waycross, outdoors; nine miles off US-84, which puts the arrival at sunset"),
+    ("Homerville-Clinch County Recreation Park", ("pit_coastal.json", "homerville_clinch_rec_park"),
+     "a free playground a mile off US-84 that splits the last leg evenly, but no hours or restrooms are published"),
     ("Recoil Trampoline Park, Valdosta", (CO, "recoil_valdosta"),
      "open 11:00-20:00 on the 25th, on US-84 near the end of the coast day: a last bounce if that day is running early"),
 ]

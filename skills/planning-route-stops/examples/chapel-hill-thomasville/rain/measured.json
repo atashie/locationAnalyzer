@@ -119,27 +119,32 @@
     }
    ]
   },
-  "jesup_trains": {
-   "name": "Wayne County Railfan Platform / Train Triangle",
-   "where": "101 E Cherry St, Jesup, GA - on US-84/US-301 downtown, ~0.2 mi",
-   "lat": 31.605059,
-   "lon": -81.882572,
-   "dwell_min": 20,
-   "cost_usd": 0,
-   "cost_note": "Free, free parking",
-   "url": "https://exploregeorgia.org/jesup/general/historic-sites-trails-tours/wayne-county-railfan-platformtrain-triangle",
+  "okefenokee_heritage": {
+   "name": "Okefenokee Heritage Center",
+   "where": "1460 N Augusta Ave, Waycross, GA 31503 - ~2 mi N of US-84/US-1 in Waycross, next to Southern Forest World",
+   "lat": 31.2351503,
+   "lon": -82.3827726,
+   "dwell_min": 30,
+   "cost_usd": 16,
+   "cost_note": "standing: adults $5 x 2, children under 12 $3 x 2 = $16",
+   "url": "https://okefenokeeheritagecenter.org/contact-details/",
    "status": "standing",
-   "kind": "icon",
+   "kind": "indoors",
    "role": "pit",
-   "kid_note": "Outdoors, 20 minutes, and the far south has the lowest chance of rain on the day. Skip it if it is pouring.",
+   "kid_note": "A small regional museum in Waycross, indoors. Its exhibits include the Okefenokee Chief Train Museum; the operator does not say what children can touch or board. Southern Forest World next door, with a model pine to climb inside, closes before this stop is reached.",
    "facilities": [
     {
-     "name": "Railfan platforms & caboose park",
+     "name": "Museum, including the Okefenokee Chief Train Museum",
+     "days": "Tue-Fri",
+     "open": "09:00",
+     "close": "16:00",
      "status": "standing",
-     "note": "Outdoor; the listed Fri-Sat '12am-12pm' looks like a data error",
-     "always": true
+     "url": "https://okefenokeeheritagecenter.org/contact-details/",
+     "note": "operator page; a third-party guide says 09:00-14:00, and holiday closures are not published"
     }
-   ]
+   ],
+   "phone": "912-285-4260",
+   "ask": "open until 16:00 on Wednesday the 25th (a travel guide says 14:00), and what the train museum has for children"
   },
   "urban_air_macon": {
    "name": "Urban Air Adventure Park Macon",
@@ -586,27 +591,27 @@
     "bucees_florence",
     "exhilarate",
     "lunch_richmond_hill",
-    "jesup_trains"
+    "okefenokee_heritage"
    ],
    "legs_s": [
     9314.191,
     10817.038,
     1426.697,
-    3298.584,
-    9105.333
+    5978.392,
+    6634.577
    ],
-   "total_s": 33961.844,
-   "miles": 555.5,
-   "detour_s": 2647.824999999997,
-   "dwell_total_min": 215.0,
-   "cost_usd": 81.98,
+   "total_s": 34170.897,
+   "miles": 557.6,
+   "detour_s": 2856.877999999997,
+   "dwell_total_min": 225.0,
+   "cost_usd": 97.98,
    "depart_h": 4.0,
    "depart": "04:00",
    "corridor": "coastal - I-95 then US-84",
-   "arrive_h": 17.0172,
-   "arrive": "17:01",
+   "arrive_h": 17.2419,
+   "arrive": "17:15",
    "days_spanned": 0,
-   "elapsed_s": 46861.844,
+   "elapsed_s": 47670.897,
    "schedule": [
     {
      "stop": "bucees_florence",
@@ -722,24 +727,24 @@
      }
     },
     {
-     "stop": "jesup_trains",
-     "arrive": "14:09",
-     "arrive_h": 14.1546,
-     "arrive_origin_clock": "14:09",
+     "stop": "okefenokee_heritage",
+     "arrive": "14:54",
+     "arrive_h": 14.899,
+     "arrive_origin_clock": "14:54",
      "utc_offset": -5.0,
      "day_offset": 0,
      "weekday_checked": true,
-     "dwell_min": 20.0,
-     "leg_s": 3298.584,
+     "dwell_min": 30.0,
+     "leg_s": 5978.392,
      "hours": {
       "rollup": "open-on-arrival",
       "facilities": [
        {
-        "name": "Railfan platforms & caboose park",
-        "verdict": "always",
-        "detail": "Outdoor; the listed Fri-Sat '12am-12pm' looks like a data error",
-        "usable_min": 20,
-        "url": null,
+        "name": "Museum, including the Okefenokee Chief Train Museum",
+        "verdict": "open",
+        "detail": "open until 16:00",
+        "usable_min": 30,
+        "url": "https://okefenokeeheritagecenter.org/contact-details/",
         "status": "standing"
        }
       ],
@@ -1081,12 +1086,12 @@
      -81.84599
     ],
     [
-     31.60498,
-     -81.88266
+     31.60265,
+     -81.8907
     ],
     [
-     31.60496,
-     -81.91923
+     31.60502,
+     -81.91895
     ],
     [
      31.59119,
@@ -1095,6 +1100,18 @@
     [
      31.49602,
      -82.00642
+    ],
+    [
+     31.23019,
+     -82.33304
+    ],
+    [
+     31.23518,
+     -82.38284
+    ],
+    [
+     31.19234,
+     -82.3841
     ],
     [
      31.15829,
@@ -1133,7 +1150,7 @@
      -83.97885
     ]
    ],
-   "geometry_raw_points": 9619,
+   "geometry_raw_points": 9682,
    "rdp_epsilon_used": 0.0064,
    "sunset": "17:35",
    "after_sunset": false,
