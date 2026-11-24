@@ -34,6 +34,12 @@ its stops and lengthens the Buc-ee's halt into breakfast so Exhilarate is not re
 a train there is luck. Three short stops on the last leg were measured against no stop at all
 (Laura S. Walker State Park, the Homerville playground, the Okefenokee Heritage Center); the
 traveller picked the Heritage Center, indoors in Waycross.
+
+2026-11-23, later still: that coastal rain day became the family's plan for the day -- the first
+tab of the page, replacing the sunny-day plan chosen on 2026-11-15. It is measured as its own
+option, "coast-rain-day", with the same stops as coast-play-centre, because build_page.py keeps
+the plan out of the comparison: the rain tab still shows all three, and the plan tab is rendered
+by the same code that rendered the old plan.
 """
 import json, os, sys
 
@@ -266,8 +272,37 @@ CONSIDERED = [
      "open 11:00-20:00 on the 25th, on US-84 near the end of the coast day: a last bounce if that day is running early"),
 ]
 
+# The family's plan for the day (2026-11-23). The same stops as coast-play-centre, measured as its
+# own option so the comparison keeps all three; see the docstring.
+O["coast-rain-day"] = dict(O["coast-play-centre"],
+    label="Coastal: trampolines in Savannah, lunch at Richmond Hill, a museum at Waycross")
+PLAN = {
+    "option": "coast-rain-day",
+    "from": "coast-play-centre",
+    "decided": "2026-11-23",
+    "why": "rain is forecast along the whole route; the coast is the road already chosen, and "
+           "Exhilarate is one indoor stop that has trampolines, a ninja course and climbing walls",
+    # As in assemble_spec.PLAN: no clock time and no duration in this prose. They are measured
+    # and rendered, and a re-measure must be able to move them without anyone editing a sentence.
+    "lede": "Down I-95 to Savannah, then west on US-84, with four stops: breakfast at Buc-ee's in "
+            "Florence, trampolines, a ninja course and climbing walls at Exhilarate, lunch at "
+            "Richmond Hill, and a small museum at Waycross. Every stop is indoors.",
+    "spend_it": "Exhilarate is where to spend it.",
+    "notes": {
+        "bucees_florence": "Breakfast, restrooms and fuel, all under one roof and open around the "
+                           "clock. With the early start the boys should sleep most of the way here.",
+        "exhilarate": "The day's big stop. Its hours on the 25th are confirmed on its own page. "
+                      "Sign the waivers online the night before.",
+        "lunch_richmond_hill": "Four places within a few minutes of exit 87. Three of them publish "
+                               "hours I could check against your arrival; the supermarket does not. "
+                               "Pick on the day.",
+        "okefenokee_heritage": "A short indoor stop to break the last leg. Ring ahead: one guide "
+                               "gives it an earlier closing time than its own page does.",
+    },
+}
+
 spec = {
-    "origin": MAIN["origin"], "dest": MAIN["dest"],
+    "origin": MAIN["origin"], "dest": MAIN["dest"], "plan": PLAN,
     "stops": S, "options": O,
     "considered": [{"name": n, "url": rc(*src)["url"], "reason": r} for n, src, r in CONSIDERED],
     "rain": {

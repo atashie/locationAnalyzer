@@ -92,12 +92,31 @@ The merged option's `detour_s` is then recomputed against the *committed* direct
 run's, so every "added" figure on the page is measured against one baseline. If either check
 fails, the merge is not available: re-measure the whole spec and say that you did.
 
-## The live page has four tabs, and only two have a generator here
+## The live page has four tabs, and every one now has a generator
 
-**Do not publish `route-options.html` to the live URL.** Since 2026-11-18 the live page also
-carries "The grandparents' day", a tab built outside this repo whose generator was never
-committed. Since 2026-11-22 it also carries "Rain day". Publishing a fresh `build_page.py` output
-would delete both. What gets published is `route-options-published.html`, built by merging:
+**Do not publish `route-options.html` to the live URL.** It holds two tabs; the live page holds
+four. What gets published is `route-options-published.html`, built by merging into the snapshot
+`published-2026-11-18.html`:
+
+| Tab | Built by | Since |
+|---|---|---|
+| Our day | `build_page.py --data rain`, from the `plan` in `rain/spec.json` (the coastal rain day) | 2026-11-23; before that, the dry-weather plan in `spec.json` |
+| The grandparents' day | `gp/build_gp.py` | 2026-11-23; the 2026-11-18 version had no generator in git |
+| Rain day | `build_page.py --data rain`, lifted by `rain/build_rain_tab.py` | 2026-11-22 |
+| All nine, compared | the snapshot, byte for byte (`build_page.py` on `spec.json` produces the same panel) | 2026-11-18 |
+
+`rain/build_rain_tab.py` runs both generators and does the merge, and fails if the comparison tab
+moves by a byte, if the plan or grandparents' panel is not exactly what its generator wrote, or
+if any rain-day stop is reached before it opens.
+
+**The grandparents' tab** (`gp/`) keeps the 2026-11-18 tab's car and battery rules (Model Y Long
+Range assumed, 78 kWh at 290 Wh a mile, 100% at home, never below 15%, 20% at the door, charge to
+the next stretch's need in 5% steps, at most 95%, 3 min to plug in). Its charging curve was not
+recoverable, so `CURVE` is fitted to the nine charges that tab printed; the build fails if any is
+off by more than half a minute (the fit is within 0.2). `sites-2026-11-23.json` is the
+supercharge.info list for the region as read that day; re-fetch it and re-run to update. Each
+option is routed as one multi-point request; `measured-gp.json` holds the legs and the derived
+schedule.
 
 ```bash
 python rain/assemble_rain_spec.py                       # rain/spec.json from research/rain_*.json

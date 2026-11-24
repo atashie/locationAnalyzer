@@ -1,0 +1,10801 @@
+{
+"source": "https://supercharge.info/service/supercharge/allSites",
+"fetched": "2026-11-23",
+"filter": "USA, NC/SC/GA/FL, lat 30.3-36.3, lon -84.6 to -78.5",
+"sites": [
+{
+"id": 10632,
+"locationId": "460705",
+"name": "Gastonia, NC - Cox Rd",
+"status": "PLAN",
+"address": {
+"street": "425 Cox Rd",
+"city": "Gastonia",
+"state": "NC",
+"zip": "28054",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.264982,
+"longitude": -81.137535
+},
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 215,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 369,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "8 AM–10 PM"
+},
+{
+"id": 10344,
+"locationId": "428652",
+"name": "Dunn, NC",
+"status": "OPEN",
+"address": {
+"street": "1102 E Cumberland St",
+"city": "Dunn",
+"state": "NC",
+"zip": "28334",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.296335,
+"longitude": -78.598812
+},
+"dateOpened": "2026-09-02",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 60,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1839680
+},
+{
+"id": 7586,
+"locationId": "27359",
+"name": "Sylva, NC",
+"status": "OPEN",
+"address": {
+"street": "200 E Main St",
+"city": "Sylva",
+"state": "NC",
+"zip": "28779",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.373124,
+"longitude": -83.210715
+},
+"dateOpened": "2024-03-12",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 633,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Shell",
+"plugshareId": 598235,
+"osmId": 12944744310
+},
+{
+"id": 7784,
+"locationId": "20657",
+"name": "Burlington, NC - Garden Rd",
+"status": "OPEN",
+"address": {
+"street": "3141 Garden Rd",
+"city": "Burlington",
+"state": "NC",
+"zip": "27215",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.070093,
+"longitude": -79.499444
+},
+"dateOpened": "2024-04-09",
+"stallCount": 20,
+"counted": true,
+"elevationMeters": 192,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 20,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 20
+},
+"facilityName": "Walmart",
+"plugshareId": 605579,
+"osmId": 12944744307
+},
+{
+"id": 7797,
+"locationId": "19359",
+"name": "Tucker, GA",
+"status": "OPEN",
+"address": {
+"street": "4420 Hugh Howell Rd",
+"city": "Tucker",
+"state": "GA",
+"zip": "30084",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.852378,
+"longitude": -84.207439
+},
+"dateOpened": "2024-04-15",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 333,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"accessible": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "The Centre On Hugh Howell",
+"plugshareId": 604510,
+"osmId": 12887833883
+},
+{
+"id": 2166,
+"locationId": "mettersupercharger",
+"name": "Metter, GA",
+"status": "OPEN",
+"address": {
+"street": "1118 S Lewis St",
+"city": "Metter",
+"state": "GA",
+"zip": "30349",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.378566,
+"longitude": -82.062539
+},
+"dateOpened": "2019-11-27",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 58,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+}
+},
+{
+"id": 1786,
+"locationId": "augustagabelairsupercharger",
+"name": "Augusta, GA - Belair Frontage Rd",
+"status": "OPEN",
+"address": {
+"street": "4329 Belair Frontage Rd",
+"city": "Augusta",
+"state": "GA",
+"zip": "30909",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.481657,
+"longitude": -82.130253
+},
+"dateOpened": "2018-12-15",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 152,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 10,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 10
+},
+"parkingId": 1,
+"facilityName": "Chick-fil-A",
+"plugshareId": 175322,
+"osmId": 6588075815
+},
+{
+"id": 12010,
+"locationId": "476805",
+"name": "Duncan, SC",
+"status": "PLAN",
+"address": {
+"street": "1525 E Main St",
+"city": "Duncan",
+"state": "SC",
+"zip": "29334",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.910834,
+"longitude": -82.102798
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 254,
+"powerKilowatt": 0,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 62,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 2429,
+"locationId": "brunswickgasupercharger",
+"name": "Brunswick, GA",
+"status": "OPEN",
+"address": {
+"street": "500 Millennium Blvd",
+"city": "Brunswick",
+"state": "GA",
+"zip": "31525",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.245874,
+"longitude": -81.501667
+},
+"dateOpened": "2020-08-18",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 9,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 24
+},
+"plugs": {
+"tpc": 0,
+"nacs": 24
+}
+},
+{
+"id": 2477,
+"locationId": "valdostagasupercharger",
+"name": "Valdosta, GA",
+"status": "OPEN",
+"address": {
+"street": "2112 W Hill Ave",
+"city": "Valdosta",
+"state": "GA",
+"zip": "31601",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.81732,
+"longitude": -83.32089
+},
+"dateOpened": "2020-10-11",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 61,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Inland",
+"facilityHours": "24/7",
+"plugshareId": 271098,
+"osmId": 12873983347
+},
+{
+"id": 2538,
+"locationId": "charlestonscsupercharger",
+"name": "North Charleston, SC",
+"status": "OPEN",
+"address": {
+"street": "4855 Tanger Outlet Blvd",
+"city": "North Charleston",
+"state": "SC",
+"zip": "29418",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.872626,
+"longitude": -80.015535
+},
+"dateOpened": "2020-10-29",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Mellow Mushroom",
+"plugshareId": 273211,
+"osmId": 12944744251
+},
+{
+"id": 9445,
+"locationId": "424260",
+"name": "Oakwood, GA",
+"status": "OPEN",
+"address": {
+"street": "3885 Mundy Mill Rd",
+"city": "Oakwood",
+"state": "GA",
+"zip": "30566",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.232823,
+"longitude": -83.874836
+},
+"dateOpened": "2025-02-28",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 366,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1
+},
+{
+"id": 10902,
+"locationId": "409408",
+"name": "Blue Ridge, GA",
+"status": "VOTING",
+"address": {
+"street": "4295 Old Hwy 76",
+"city": "Blue Ridge",
+"state": "GA",
+"zip": "30513",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.873493,
+"longitude": -84.308983
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 517,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 335,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Food Lion"
+},
+{
+"id": 8161,
+"locationId": "418157",
+"name": "Summerville, SC",
+"status": "PERMIT",
+"address": {
+"street": "1370 N Main St",
+"city": "Summerville",
+"state": "SC",
+"zip": "29483",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.038301,
+"longitude": -80.153195
+},
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 25,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 858,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 8164,
+"locationId": "27239",
+"name": "Chamblee, GA",
+"status": "PLAN",
+"address": {
+"street": "4950 Peachtree Blvd",
+"city": "Chamblee",
+"state": "GA",
+"zip": "30341",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.884851,
+"longitude": -84.316491
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 307,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 858,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Lowe's Home Improvement",
+"plugshareId": 645190
+},
+{
+"id": 12107,
+"locationId": "481662",
+"name": "Boone, NC - Blowing Rock Rd",
+"status": "PLAN",
+"address": {
+"street": "1601 Blowing Rock Rd",
+"city": "Boone",
+"state": "NC",
+"zip": "28607",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.201195,
+"longitude": -81.660259
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 955,
+"powerKilowatt": 0,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 56,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 8293,
+"locationId": "27332",
+"name": "Whiteville, NC",
+"status": "OPEN",
+"address": {
+"street": "1203 N JK Powell Blvd",
+"city": "Whiteville",
+"state": "NC",
+"zip": "28472",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.343899,
+"longitude": -78.709851
+},
+"dateOpened": "2024-11-07",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 24,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Smithfield's Chicken 'N Bar-B-Q"
+},
+{
+"id": 8241,
+"locationId": "4008954",
+"name": "Southern Pines, NC",
+"status": "OPEN",
+"address": {
+"street": "1740 Old Morganton Rd",
+"city": "Southern Pines",
+"state": "NC",
+"zip": "28387",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.174416,
+"longitude": -79.419796
+},
+"dateOpened": "2025-07-16",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 149,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Lowes Foods of Southern Pines",
+"facilityHours": "7 AM–11 PM",
+"plugshareId": 653868
+},
+{
+"id": 8240,
+"locationId": "409359",
+"name": "Winston-Salem, NC - Raven Rd",
+"status": "PERMIT",
+"address": {
+"street": "5034 Raven Rd",
+"city": "Winston-Salem",
+"state": "NC",
+"zip": "27105",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.188541,
+"longitude": -80.27823
+},
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 276,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 836,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12,
+"ccs1": 12,
+"multi": 12
+},
+"parkingId": 1,
+"facilityName": "Sheetz",
+"facilityHours": "24/7"
+},
+{
+"id": 11068,
+"locationId": "27322",
+"name": "Savannah, GA - E Victory Dr",
+"status": "CONSTRUCTION",
+"address": {
+"street": "1907 E Victory Dr",
+"city": "Savannah",
+"state": "GA",
+"zip": "31404",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.039977,
+"longitude": -81.06816
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 4,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 59,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Target"
+},
+{
+"id": 11127,
+"locationId": "461104",
+"name": "Valdosta, GA - N St Augustine Rd",
+"status": "OPEN",
+"address": {
+"street": "1195 N St Augustine Rd",
+"city": "Valdosta",
+"state": "GA",
+"zip": "31601",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.84242,
+"longitude": -83.323034
+},
+"dateOpened": "2026-08-18",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 60,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 2063721,
+"osmId": 14104350645
+},
+{
+"id": 8633,
+"locationId": "27203",
+"name": "Anderson, SC",
+"status": "OPEN",
+"address": {
+"street": "115 Destination Blvd",
+"city": "Anderson",
+"state": "SC",
+"zip": "29621",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.572104,
+"longitude": -82.706636
+},
+"dateOpened": "2025-06-04",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 221,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Hilton Garden Inn Anderson"
+},
+{
+"id": 8696,
+"locationId": "424463",
+"name": "Conway, SC",
+"status": "OPEN",
+"address": {
+"street": "201 Graduate Rd",
+"city": "Conway",
+"state": "SC",
+"zip": "29526",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.797105,
+"longitude": -79.001614
+},
+"dateOpened": "2026-03-04",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 13,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "University Commons",
+"plugshareId": 726519
+},
+{
+"id": 8692,
+"locationId": "19375",
+"name": "Greenwood, SC",
+"status": "OPEN",
+"address": {
+"street": "1943 Montague Ave Ext",
+"city": "Greenwood",
+"state": "SC",
+"zip": "29649",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.22558,
+"longitude": -82.196673
+},
+"dateOpened": "2026-01-07",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 202,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Spinx",
+"plugshareId": 653862
+},
+{
+"id": 12144,
+"locationId": "508502",
+"name": "[TBD] Alpharetta, GA - Old Milton Pkwy",
+"status": "PLAN",
+"address": {
+"street": "3710 Old Milton Pkwy",
+"city": "Alpharetta",
+"state": "GA",
+"zip": "30005",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.064795,
+"longitude": -84.251791
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 322,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 53,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Old Milton Festival"
+},
+{
+"id": 9543,
+"locationId": "412378",
+"name": "Wilkesboro, NC",
+"status": "PLAN",
+"address": {
+"street": "1301 Westwood Ln",
+"city": "Wilkesboro",
+"state": "NC",
+"zip": "28697",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.130978,
+"longitude": -81.166222
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 342,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 667,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Westwood Village Food MArt/bp"
+},
+{
+"id": 8695,
+"locationId": "59419",
+"name": "McBee, SC",
+"status": "OPEN",
+"address": {
+"street": "19 E Pine St",
+"city": "McBee",
+"state": "SC",
+"zip": "29101",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.468602,
+"longitude": -80.254966
+},
+"dateOpened": "2025-01-07",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 143,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Exxon"
+},
+{
+"id": 11227,
+"locationId": "481260",
+"name": "[Alpharetta City] Alpharetta, GA - Old Milton Pkwy",
+"status": "OPEN",
+"address": {
+"street": "2565 Old Milton Pkwy",
+"city": "Alpharetta",
+"state": "GA",
+"zip": "30009",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.067902,
+"longitude": -84.284575
+},
+"dateOpened": "2026-03-07",
+"stallCount": 4,
+"counted": true,
+"elevationMeters": 339,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 4,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 4,
+"ccs1": 4,
+"multi": 4
+},
+"parkingId": 1,
+"facilityName": "Alpharetta Department of Public Safety"
+},
+{
+"id": 11157,
+"locationId": "450455",
+"name": "Mount Pleasant, SC",
+"status": "OPEN",
+"address": {
+"street": "3045 Ironclad Alley",
+"city": "Mt Pleasant",
+"state": "SC",
+"zip": "29466",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.863201,
+"longitude": -79.786767
+},
+"dateOpened": "2026-07-02",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Market at Oakland",
+"plugshareId": 1809882
+},
+{
+"id": 8944,
+"locationId": "424908",
+"name": "Cumming, GA",
+"status": "OPEN",
+"address": {
+"street": "525 Lakeland Plaza",
+"city": "Cumming",
+"state": "GA",
+"zip": "30040",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.18507,
+"longitude": -84.142217
+},
+"dateOpened": "2025-09-03",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 388,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Lakeland Plaza",
+"plugshareId": 998434,
+"osmId": 12887882769
+},
+{
+"id": 12148,
+"locationId": "505009",
+"name": "[TBD] Atlanta, GA - Chamblee Tucker Rd",
+"status": "PLAN",
+"address": {
+"street": "3358A Chamblee Tucker Rd",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30341",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.88625,
+"longitude": -84.255431
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 296,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 52,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "North Hills Shopping Center"
+},
+{
+"id": 11234,
+"locationId": "440203",
+"name": "Chapel Hill, NC - Fordham Blvd",
+"status": "PLAN",
+"address": {
+"street": "1810 Fordham Blvd",
+"city": "Chapel Hill",
+"state": "NC",
+"zip": "27514",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.944447,
+"longitude": -79.010888
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 104,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 256,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Wegman's",
+"facilityHours": "6 AM–12 AM"
+},
+{
+"id": 11230,
+"locationId": "27307",
+"name": "Tifton, GA - US-319",
+"status": "OPEN",
+"address": {
+"street": "708 US-319",
+"city": "Tifton",
+"state": "GA",
+"zip": "31794",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.44896,
+"longitude": -83.528292
+},
+"dateOpened": "2026-03-28",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 98,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 693,
+"locationId": "ashevillesupercharger",
+"name": "Asheville, NC",
+"status": "OPEN",
+"address": {
+"street": "800 Brevard Rd",
+"city": "Asheville",
+"state": "NC",
+"zip": "28806",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.531391,
+"longitude": -82.604487
+},
+"dateOpened": "2015-12-16",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 662,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8,
+"v3": 4
+},
+"plugs": {
+"tpc": 12,
+"nacs": 0
+},
+"parkingId": 1,
+"facilityName": "Tanger Outlets Asheville",
+"plugshareId": 78521,
+"osmId": 6708450338
+},
+{
+"id": 11129,
+"locationId": "496829",
+"name": "[ChargedEV] Morrisville, NC - Morrisville Square",
+"status": "OPEN",
+"address": {
+"street": "993 Morrisville Carpenter Rd",
+"city": "Morrisville",
+"state": "NC",
+"zip": "27560",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.81987,
+"longitude": -78.82917
+},
+"dateOpened": "2026-10-01",
+"stallCount": 4,
+"counted": true,
+"elevationMeters": 91,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 4
+},
+"plugs": {
+"nacs": 4,
+"ccs1": 4,
+"multi": 4
+},
+"parkingId": 1,
+"facilityName": "Morrisville Square",
+"plugshareId": 2010085,
+"osmId": 14240837679
+},
+{
+"id": 11308,
+"locationId": "465752",
+"name": "Pooler, GA - 1000 US-80",
+"status": "CONSTRUCTION",
+"address": {
+"street": "1000 US-80",
+"city": "Pooler",
+"state": "GA",
+"zip": "31322",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.113233,
+"longitude": -81.236429
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 7,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 60,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 7532,
+"locationId": "19280",
+"name": "Covington, GA",
+"status": "OPEN",
+"address": {
+"street": "11184 GA-142",
+"city": "Covington",
+"state": "GA",
+"zip": "30014",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.608864,
+"longitude": -83.825879
+},
+"dateOpened": "2024-05-09",
+"stallCount": 28,
+"counted": true,
+"elevationMeters": 235,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 28,
+"accessible": 1
+},
+"plugs": {
+"nacs": 28,
+"ccs1": 28,
+"multi": 28
+},
+"parkingId": 1,
+"facilityName": "QuikTrip",
+"facilityHours": "24/7",
+"plugshareId": 618240,
+"osmId": 11891979807
+},
+{
+"id": 7717,
+"locationId": "19376",
+"name": "Wake Forest, NC",
+"status": "OPEN",
+"address": {
+"street": "12536 Capital Blvd",
+"city": "Wake Forest",
+"state": "NC",
+"zip": "27587",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.986507,
+"longitude": -78.532517
+},
+"dateOpened": "2024-07-29",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 122,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"nacs": 12
+},
+"facilityName": "Wake Forest Crossing",
+"plugshareId": 603631,
+"osmId": 12081794928
+},
+{
+"id": 7675,
+"locationId": "33586",
+"name": "Statesville, NC",
+"status": "OPEN",
+"address": {
+"street": "140 N Pointe Blvd",
+"city": "Statesville",
+"state": "NC",
+"zip": "28625",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.81752,
+"longitude": -80.87859
+},
+"dateOpened": "2025-10-16",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 266,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Publix Super Market",
+"facilityHours": "7 AM–9 PM",
+"plugshareId": 734838
+},
+{
+"id": 12152,
+"locationId": "505607",
+"name": "[TBD] Atlanta, GA - S Atlanta Rd SE",
+"status": "PLAN",
+"address": {
+"street": "4641 S Atlanta Rd SE",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30339",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.841346,
+"longitude": -84.485112
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 276,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 51,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Shell"
+},
+{
+"id": 2539,
+"locationId": "hiltonheadscsupercharger",
+"name": "Hilton Head Island, SC",
+"status": "OPEN",
+"address": {
+"street": "33 Office Park Rd",
+"city": "Hilton Head Island",
+"state": "SC",
+"zip": "29928",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.15369,
+"longitude": -80.767933
+},
+"dateOpened": "2020-11-05",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 4,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Harris Teeter",
+"plugshareId": 282015,
+"osmId": 12944744143
+},
+{
+"id": 2593,
+"locationId": "ArchdaleNCsupercharger",
+"name": "Archdale, NC",
+"status": "OPEN",
+"address": {
+"street": "10206 S Main St",
+"city": "Archdale",
+"state": "NC",
+"zip": "27263",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.899472,
+"longitude": -79.946472
+},
+"dateOpened": "2021-03-31",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 245,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 2563,
+"locationId": "lexingtonncsupercharger",
+"name": "Lexington, NC",
+"status": "OPEN",
+"address": {
+"street": "2350 S Main St",
+"city": "Lexington",
+"state": "NC",
+"zip": "27292",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.800189,
+"longitude": -80.288565
+},
+"dateOpened": "2020-12-10",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 223,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 6061,
+"locationId": "32815",
+"name": "Troutman, NC",
+"status": "OPEN",
+"address": {
+"street": "123 Julian Pl",
+"city": "Troutman",
+"state": "NC",
+"zip": "28166",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.676176,
+"longitude": -80.85699
+},
+"dateOpened": "2023-10-20",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 286,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Exxon"
+},
+{
+"id": 12153,
+"locationId": "505606",
+"name": "[TBD] Atlanta, GA - Lake Mirror Rd",
+"status": "PLAN",
+"address": {
+"street": "600 Lake Mirror Rd",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30349",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.628116,
+"longitude": -84.410232
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 289,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 51,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "BP"
+},
+{
+"id": 12154,
+"locationId": "495152",
+"name": "[TBD] Bonaire, GA",
+"status": "PLAN",
+"address": {
+"street": "774 SR 96",
+"city": "Bonaire",
+"state": "GA",
+"zip": "31005",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.554309,
+"longitude": -83.659495
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 118,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 51,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Kroger"
+},
+{
+"id": 2796,
+"locationId": "EastPointGAsupercharger",
+"name": "East Point, GA",
+"status": "OPEN",
+"address": {
+"street": "3660 Marketplace Blvd",
+"city": "East Point",
+"state": "GA",
+"zip": "30344",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.65871,
+"longitude": -84.50122
+},
+"dateOpened": "2021-03-30",
+"stallCount": 28,
+"counted": true,
+"elevationMeters": 277,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"v4": 16
+},
+"plugs": {
+"nacs": 28
+},
+"parkingId": 1,
+"facilityName": "Target",
+"addressNotes": "12 x V3 250kW\r\n16 x V4 500kW",
+"plugshareId": 312564,
+"osmId": 12887833875
+},
+{
+"id": 2642,
+"locationId": "ColfaxNCsupercharger",
+"name": "Colfax, NC",
+"status": "OPEN",
+"address": {
+"street": "3202 Sandy Ridge Rd",
+"city": "Colfax",
+"state": "NC",
+"zip": "27235",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.095012,
+"longitude": -79.994674
+},
+"dateOpened": "2021-04-08",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 292,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 12164,
+"locationId": "508506",
+"name": "[TBD] Marietta, GA - Shallowford Rd",
+"status": "PLAN",
+"address": {
+"street": "2960 Shallowford Rd",
+"city": "Marietta",
+"state": "GA",
+"zip": "30066",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.035619,
+"longitude": -84.466121
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 353,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 49,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Sandy Plains Centre"
+},
+{
+"id": 2572,
+"locationId": "peachtreecornersgasupercharger",
+"name": "Peachtree Corners, GA",
+"status": "OPEN",
+"address": {
+"street": "5220 Town Center Blvd",
+"city": "Peachtree Corners",
+"state": "GA",
+"zip": "30092",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.9788,
+"longitude": -84.21492
+},
+"dateOpened": "2020-12-04",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 305,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Town Center Car Park",
+"plugshareId": 288418,
+"osmId": 12887833877
+},
+{
+"id": 3257,
+"locationId": "MadisonGAsupercharger",
+"name": "Madison, GA",
+"status": "OPEN",
+"address": {
+"street": "2012 Eatonton Rd",
+"city": "Madison",
+"state": "GA",
+"zip": "30650",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.558083,
+"longitude": -83.473861
+},
+"dateOpened": "2021-04-23",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 202,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+}
+},
+{
+"id": 12156,
+"locationId": "505503",
+"name": "[TBD] Canton, GA - Marietta Hwy",
+"status": "PLAN",
+"address": {
+"street": "1750 Marietta Hwy",
+"city": "Canton",
+"state": "GA",
+"zip": "30114",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.224029,
+"longitude": -84.504309
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 294,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 51,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Canton Corners Shopping Center"
+},
+{
+"id": 7356,
+"locationId": "poolergapoolerpkwy",
+"name": "Pooler, GA - Pooler Pkwy",
+"status": "OPEN",
+"address": {
+"street": "439 Pooler Pkwy",
+"city": "Pooler",
+"state": "GA",
+"zip": "31322",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.135881,
+"longitude": -81.252544
+},
+"dateOpened": "2024-02-05",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Dairy Queen",
+"plugshareId": 584857,
+"osmId": 12887833863
+},
+{
+"id": 3366,
+"locationId": "DurhamNCsupercharger",
+"name": "Durham, NC",
+"status": "OPEN",
+"address": {
+"street": "Sayward Drive",
+"city": "Durham",
+"state": "NC",
+"zip": "27707",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.953056,
+"longitude": -78.991056
+},
+"dateOpened": "2021-06-15",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 101,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Panera Bread",
+"plugshareId": 324395,
+"osmId": 12944744100
+},
+{
+"id": 3413,
+"locationId": "SilerCityNCsupercharger",
+"name": "Siler City, NC",
+"status": "OPEN",
+"address": {
+"street": "1605 E 11th St",
+"city": "Siler City",
+"state": "NC",
+"zip": "27344",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.73499,
+"longitude": -79.442016
+},
+"dateOpened": "2021-06-24",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 174,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Food Lion",
+"plugshareId": 325510,
+"osmId": 12944744094
+},
+{
+"id": 3378,
+"locationId": "FairPlaySCSupercharger",
+"name": "Fair Play, SC",
+"status": "OPEN",
+"address": {
+"street": "272 Herring Rd",
+"city": "Fair Play",
+"state": "SC",
+"zip": "29643",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.504955,
+"longitude": -82.965706
+},
+"dateOpened": "2021-07-02",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 237,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Carolina Travel Center",
+"plugshareId": 327745,
+"osmId": 9921676112
+},
+{
+"id": 6045,
+"locationId": "36084",
+"name": "Morrow, GA",
+"status": "OPEN",
+"address": {
+"street": "1000 Southlake Cir",
+"city": "Morrow",
+"state": "GA",
+"zip": "30260",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.5769,
+"longitude": -84.354123
+},
+"dateOpened": "2023-04-08",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 258,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 24
+},
+"plugs": {
+"tpc": 0,
+"nacs": 24
+}
+},
+{
+"id": 6143,
+"locationId": "27267",
+"name": "Kennesaw, GA",
+"status": "OPEN",
+"address": {
+"street": "440 Ernest West Barrett Parkway",
+"city": "Kennesaw",
+"state": "GA",
+"zip": "30144",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.012824,
+"longitude": -84.564919
+},
+"dateOpened": "2023-09-29",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 313,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+}
+},
+{
+"id": 3613,
+"locationId": "lexingtonscsupercharger",
+"name": "Lexington, SC",
+"status": "OPEN",
+"address": {
+"street": "1123 S Lake Dr",
+"city": "Lexington",
+"state": "SC",
+"zip": "29073",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.9521519,
+"longitude": -81.2326944
+},
+"dateOpened": "2021-09-22",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 130,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Roses Express",
+"plugshareId": 340591,
+"osmId": 9310113150
+},
+{
+"id": 3446,
+"locationId": "McDonoughGASupercharger",
+"name": "McDonough, GA",
+"status": "OPEN",
+"address": {
+"street": "1380 GA-20 West",
+"city": "McDonough",
+"state": "GA",
+"zip": "30253",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.425818,
+"longitude": -84.18787
+},
+"dateOpened": "2021-07-09",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 267,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"nacs": 12
+},
+"facilityName": "South Point Shopping Center"
+},
+{
+"id": 3580,
+"locationId": "YemasseeSCSupercharger",
+"name": "Yemassee, SC",
+"status": "OPEN",
+"address": {
+"street": "810 US-17",
+"city": "Yemassee",
+"state": "SC",
+"zip": "29945",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.634231,
+"longitude": -80.875183
+},
+"dateOpened": "2021-08-25",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 7,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Wendy's"
+},
+{
+"id": 8943,
+"locationId": "4003106",
+"name": "East Ellijay, GA",
+"status": "OPEN",
+"address": {
+"street": "380 Highland Crossing",
+"city": "East Ellijay",
+"state": "GA",
+"zip": "30540",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.659568,
+"longitude": -84.488691
+},
+"dateOpened": "2026-07-01",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 428,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Lowe's Home Improvement",
+"plugshareId": 1746626
+},
+{
+"id": 3553,
+"locationId": "CordeleGASupercharger",
+"name": "Cordele, GA",
+"status": "OPEN",
+"address": {
+"street": "1011 16th Ave E",
+"city": "Cordele",
+"state": "GA",
+"zip": "31015",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.963626,
+"longitude": -83.766165
+},
+"dateOpened": "2021-08-27",
+"stallCount": 11,
+"counted": true,
+"elevationMeters": 103,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 11
+},
+"plugs": {
+"tpc": 0,
+"nacs": 11
+}
+},
+{
+"id": 6872,
+"locationId": "32857",
+"name": "Commerce, GA",
+"status": "OPEN",
+"address": {
+"street": "110 Banks Crossing Dr",
+"city": "Commerce",
+"state": "GA",
+"zip": "30529",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.24984,
+"longitude": -83.459397
+},
+"dateOpened": "2023-11-17",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 214,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+}
+},
+{
+"id": 6921,
+"locationId": "58918",
+"name": "Lawrenceville, GA",
+"status": "OPEN",
+"address": {
+"street": "1150 Scenic Hwy N",
+"city": "Lawrenceville",
+"state": "GA",
+"zip": "30045",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.903284,
+"longitude": -84.002931
+},
+"dateOpened": "2023-11-09",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 311,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 0,
+"nacs": 16
+}
+},
+{
+"id": 6887,
+"locationId": "27314",
+"name": "Duluth, GA - Peachtree Industrial Blvd",
+"status": "OPEN",
+"address": {
+"street": "2220 Peachtree Industrial Blvd",
+"city": "Duluth",
+"state": "GA",
+"zip": "30097",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.02083,
+"longitude": -84.11973
+},
+"dateOpened": "2023-10-27",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 314,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Sugarloaf Marketplace",
+"plugshareId": 564430,
+"osmId": 12887833870
+},
+{
+"id": 11380,
+"locationId": "490708",
+"name": "[US Charging] Fairburn, GA",
+"status": "OPEN",
+"address": {
+"street": "7920 Senoia Rd",
+"city": "Fairburn",
+"state": "GA",
+"zip": "30213",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.538806,
+"longitude": -84.575823
+},
+"dateOpened": "2026-06-17",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 295,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8,
+"ccs1": 8,
+"multi": 8
+},
+"parkingId": 1,
+"facilityName": "Starbucks",
+"plugshareId": 1801478
+},
+{
+"id": 3769,
+"locationId": "mooresvillencsupercharger",
+"name": "Mooresville, NC",
+"status": "OPEN",
+"address": {
+"street": "125 Center Square Dr",
+"city": "Mooresville",
+"state": "NC",
+"zip": "28117",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.587472,
+"longitude": -80.873
+},
+"dateOpened": "2021-11-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 260,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Lowes Foods of Mooresville"
+},
+{
+"id": 3791,
+"locationId": "PoolerGAsupercharger",
+"name": "Pooler, GA",
+"status": "OPEN",
+"address": {
+"street": "2111 Pooler Pkwy",
+"city": "Parker",
+"state": "GA",
+"zip": "31322",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.07962,
+"longitude": -81.28122
+},
+"dateOpened": "2021-11-05",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 7,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Parker's Kitchen",
+"plugshareId": 350598,
+"osmId": 10027518264
+},
+{
+"id": 3768,
+"locationId": "oldfortncsupercharger",
+"name": "Old Fort, NC",
+"status": "OPEN",
+"address": {
+"street": "121 Parker Padgett Rd",
+"city": "Old Fort",
+"state": "NC",
+"zip": "28762",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.638228,
+"longitude": -82.143169
+},
+"dateOpened": "2021-11-21",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 416,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Stuckey's",
+"plugshareId": 350139,
+"osmId": 12944744024
+},
+{
+"id": 3720,
+"locationId": "rockinghamncsupercharger",
+"name": "Rockingham, NC",
+"status": "OPEN",
+"address": {
+"street": "1305 E Broad Ave",
+"city": "Rockingham",
+"state": "NC",
+"zip": "27839",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.921509,
+"longitude": -79.74772
+},
+"dateOpened": "2021-12-10",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 81,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Richmond Plaza",
+"plugshareId": 354056,
+"osmId": 12944744025
+},
+{
+"id": 11364,
+"locationId": "450412",
+"name": "Myrtle Beach, SC - Sayebrook Pkwy",
+"status": "CONSTRUCTION",
+"address": {
+"street": "140 Sayebrook Pkwy",
+"city": "Myrtle Beach",
+"state": "SC",
+"zip": "29588",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.652984,
+"longitude": -78.980368
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 41,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Target",
+"plugshareId": 2276847
+},
+{
+"id": 7164,
+"locationId": "mariettagaexpansion",
+"name": "Marietta, GA - Windy Hill Rd SE",
+"status": "OPEN",
+"address": {
+"street": "3000 Windy Hill Rd SE",
+"city": "Marietta",
+"state": "GA",
+"zip": "30067",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.904622,
+"longitude": -84.4669
+},
+"dateOpened": "2023-11-10",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 285,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Terrace at Windy Hill",
+"plugshareId": 573365
+},
+{
+"id": 3897,
+"locationId": "WoodstockGASupercharger",
+"name": "Woodstock, GA",
+"status": "OPEN",
+"address": {
+"street": "915 Ridgewalk Pkwy",
+"city": "Woodstock",
+"state": "GA",
+"zip": "30188",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.118729,
+"longitude": -84.528502
+},
+"dateOpened": "2022-01-31",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 302,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+}
+},
+{
+"id": 12166,
+"locationId": "505752",
+"name": "[TBD] Peachtree Corners, GA - Spalding Dr",
+"status": "PLAN",
+"address": {
+"street": "6470 Spalding Dr",
+"city": "Peachtree Corners",
+"state": "GA",
+"zip": "30092",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.966896,
+"longitude": -84.260142
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 282,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 49,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Spalding Plaza"
+},
+{
+"id": 3875,
+"locationId": "ChapelHillNCSupercharger",
+"name": "Chapel Hill, NC",
+"status": "OPEN",
+"address": {
+"street": "100 Village Center Dr",
+"city": "Chapel Hill",
+"state": "NC",
+"zip": "27516",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.970184,
+"longitude": -79.063942
+},
+"dateOpened": "2022-07-27",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 161,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 10,
+"accessible": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 10
+},
+"facilityName": "Carraway Village",
+"plugshareId": 387819,
+"osmId": 12944744003
+},
+{
+"id": 3879,
+"locationId": "SummertonSCSupercharger",
+"name": "Summerton, SC",
+"status": "OPEN",
+"address": {
+"street": "500 Buff Blvd",
+"city": "Summerton",
+"state": "SC",
+"zip": "29148",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.587091,
+"longitude": -80.357191
+},
+"dateOpened": "2021-12-23",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 35,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Stuckey's",
+"plugshareId": 355436,
+"osmId": 1300783096
+},
+{
+"id": 4021,
+"locationId": "PiedmontSCSupercharger",
+"name": "Piedmont, SC",
+"status": "OPEN",
+"address": {
+"street": "2401 River Rd",
+"city": "Piedmont",
+"state": "SC",
+"zip": "29673",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.757187,
+"longitude": -82.474101
+},
+"dateOpened": "2022-03-10",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 280,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "VGO",
+"plugshareId": 366606,
+"osmId": 12944743989
+},
+{
+"id": 12172,
+"locationId": "505552",
+"name": "[TBD] Duluth, GA - Satellite Blvd NW",
+"status": "PLAN",
+"address": {
+"street": "2320 Satellite Blvd NW",
+"city": "Duluth",
+"state": "GA",
+"zip": "30096",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.977055,
+"longitude": -84.092832
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 289,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 49,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Satellite Promenade"
+},
+{
+"id": 12171,
+"locationId": "488474",
+"name": "[TBD] Woodstock, GA - GA-92",
+"status": "PLAN",
+"address": {
+"street": "12176 GA-92",
+"city": "Woodstock",
+"state": "GA",
+"zip": "30188",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.086503,
+"longitude": -84.480545
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 294,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 49,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Woodstock Car Wash"
+},
+{
+"id": 4016,
+"locationId": "KernersvilleNCSupercharger",
+"name": "Kernersville, NC",
+"status": "OPEN",
+"address": {
+"street": "1551 Glenn Center Dr",
+"city": "Kernersville",
+"state": "NC",
+"zip": "27284",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.069842,
+"longitude": -80.112057
+},
+"dateOpened": "2022-04-01",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 294,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 4035,
+"locationId": "BensonNCSupercharger",
+"name": "Benson, NC",
+"status": "OPEN",
+"address": {
+"street": "100 Water Pl Landing",
+"city": "Benson",
+"state": "NC",
+"zip": "27504",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.374508,
+"longitude": -78.541871
+},
+"dateOpened": "2022-05-07",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 73,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Hampton Inn",
+"plugshareId": 371729,
+"osmId": 12944743978
+},
+{
+"id": 11404,
+"locationId": "32842",
+"name": "Greensboro, GA",
+"status": "OPEN",
+"address": {
+"street": "2480 Towne Center Pkwy",
+"city": "Greensboro",
+"state": "GA",
+"zip": "30642",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.541487,
+"longitude": -83.206235
+},
+"dateOpened": "2026-04-29",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 182,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "T Fuel",
+"plugshareId": 1831999
+},
+{
+"id": 11128,
+"locationId": "487103",
+"name": "[ChargedEV] Norcross, GA - Jimmy Carter Blvd",
+"status": "OPEN",
+"address": {
+"street": "5675 Jimmy Carter Blvd",
+"city": "Norcross",
+"state": "GA",
+"zip": "30071",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.915231,
+"longitude": -84.208218
+},
+"dateOpened": "2026-04-28",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 326,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8,
+"ccs1": 8,
+"multi": 8
+},
+"parkingId": 1,
+"facilityName": "Global Mall",
+"plugshareId": 1394278
+},
+{
+"id": 4055,
+"locationId": "OxfordNCSupercharger",
+"name": "Oxford, NC",
+"status": "OPEN",
+"address": {
+"street": "1011 Lewis St",
+"city": "Oxford",
+"state": "NC",
+"zip": "27565",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.281072,
+"longitude": -78.603357
+},
+"dateOpened": "2022-04-12",
+"stallCount": 20,
+"counted": true,
+"elevationMeters": 138,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"v4": 8,
+"accessible": 2,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 20
+},
+"parkingId": 1,
+"facilityName": "Shoppes at Oxford",
+"plugshareId": 372370,
+"osmId": 12944743983
+},
+{
+"id": 4099,
+"locationId": "JasperFLSupercharger",
+"name": "Jasper, FL",
+"status": "OPEN",
+"address": {
+"street": "6723 US-129",
+"city": "Jasper",
+"state": "FL",
+"zip": "32052",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.446647,
+"longitude": -82.933586
+},
+"dateOpened": "2022-03-29",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 49,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "SunStop",
+"plugshareId": 368145
+},
+{
+"id": 4130,
+"locationId": "MocksvilleNCSupercharger",
+"name": "Mocksville, NC",
+"status": "OPEN",
+"address": {
+"street": "1449 Yadkinville Rd",
+"city": "Mocksville",
+"state": "NC",
+"zip": "27028",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.9189,
+"longitude": -80.5856
+},
+"dateOpened": "2023-01-25",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 255,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 4131,
+"locationId": "ThomasvilleNCSupercharger",
+"name": "Thomasville, NC",
+"status": "OPEN",
+"address": {
+"street": "1810 Liberty Dr",
+"city": "Thomasville",
+"state": "NC",
+"zip": "27360",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.855555,
+"longitude": -80.072156
+},
+"dateOpened": "2022-07-16",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 266,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 4122,
+"locationId": "BooneNCQ322",
+"name": "Boone, NC",
+"status": "OPEN",
+"address": {
+"street": "2147 Blowing Rock Rd",
+"city": "Boone",
+"state": "NC",
+"zip": "28607",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.196087,
+"longitude": -81.653014
+},
+"dateOpened": "2022-09-12",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 959,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "CVS",
+"plugshareId": 385368,
+"osmId": 1255732640
+},
+{
+"id": 4118,
+"locationId": "WinstonSalemNCSupercharger",
+"name": "Winston-Salem, NC",
+"status": "OPEN",
+"address": {
+"street": "276 Harvey St",
+"city": "Winston-Salem",
+"state": "NC",
+"zip": "27103",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.084444,
+"longitude": -80.295348
+},
+"dateOpened": "2022-10-31",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 271,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Hanes Towne Village Shopping Center",
+"plugshareId": 471926,
+"osmId": 12944743964
+},
+{
+"id": 4160,
+"locationId": "WalterboroSCSupercharger",
+"name": "Walterboro, SC",
+"status": "OPEN",
+"address": {
+"street": "2076 Bells Hwy",
+"city": "Walterboro",
+"state": "SC",
+"zip": "29488",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.9333,
+"longitude": -80.6925
+},
+"dateOpened": "2022-04-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 25,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Shoppes of Walterboro",
+"plugshareId": 377517,
+"osmId": 12757398581
+},
+{
+"id": 4170,
+"locationId": "DuluthGASupercharger",
+"name": "Duluth, GA",
+"status": "OPEN",
+"address": {
+"street": "3585 Peachtree Industrial Blvd",
+"city": "Duluth",
+"state": "GA",
+"zip": "30096",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.0004,
+"longitude": -84.169
+},
+"dateOpened": "2022-05-13",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 288,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 24,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 24
+},
+"parkingId": 1,
+"facilityName": "Howell Shopping Center",
+"plugshareId": 387150,
+"osmId": 12887833866
+},
+{
+"id": 4470,
+"locationId": "FortValleyGAQ322",
+"name": "Fort Valley, GA",
+"status": "OPEN",
+"address": {
+"street": "7001 Russell Pkwy",
+"city": "Fort Valley",
+"state": "GA",
+"zip": "31030",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.58306,
+"longitude": -83.740534
+},
+"dateOpened": "2022-08-31",
+"stallCount": 44,
+"counted": true,
+"elevationMeters": 141,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16,
+"v4": 28
+},
+"plugs": {
+"nacs": 44,
+"ccs1": 44,
+"multi": 44
+},
+"parkingId": 1,
+"facilityName": "Buc-ee's"
+},
+{
+"id": 12182,
+"locationId": "451067",
+"name": "Dublin, GA - US-441",
+"status": "PLAN",
+"address": {
+"street": "2141 US-441",
+"city": "Dublin",
+"state": "GA",
+"zip": "31021",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.493437,
+"longitude": -82.931867
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 99,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 49,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "QuikTrip"
+},
+{
+"id": 5794,
+"locationId": "33783",
+"name": "Tallahassee, FL - W Pensacola St",
+"status": "OPEN",
+"address": {
+"street": "2020 W Pensacola St",
+"city": "Tallahassee",
+"state": "FL",
+"zip": "32304",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.441476,
+"longitude": -84.319677
+},
+"dateOpened": "2024-04-24",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 30,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Westend Square",
+"plugshareId": 574766,
+"osmId": 12239825659
+},
+{
+"id": 4471,
+"locationId": "AlbanyGAQ322",
+"name": "Albany, GA",
+"status": "OPEN",
+"address": {
+"street": "2825 Ledo Rd",
+"city": "Albany",
+"state": "GA",
+"zip": "31707",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.62396,
+"longitude": -84.215788
+},
+"dateOpened": "2022-08-12",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 75,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Albany Crossroads",
+"plugshareId": 455254,
+"osmId": 12887833864
+},
+{
+"id": 4446,
+"locationId": "columbiascharbisonblvdsupercharger",
+"name": "Columbia, SC - Harbison Blvd",
+"status": "OPEN",
+"address": {
+"street": "320 Harbison Blvd",
+"city": "Columbia",
+"state": "SC",
+"zip": "29212",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.0729,
+"longitude": -81.155649
+},
+"dateOpened": "2022-08-01",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 84,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 0,
+"nacs": 16
+},
+"facilityName": "Staples"
+},
+{
+"id": 4521,
+"locationId": "19295",
+"name": "Gastonia, NC",
+"status": "OPEN",
+"address": {
+"street": "3050 East Franklin Blvd",
+"city": "Gastonia",
+"state": "NC",
+"zip": "28056",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.259977,
+"longitude": -81.123967
+},
+"dateOpened": "2023-09-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 216,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Franklin Square",
+"plugshareId": 531858,
+"osmId": 12944743867
+},
+{
+"id": 4565,
+"locationId": "20656",
+"name": "McLeansville, NC",
+"status": "OPEN",
+"address": {
+"street": "1810 Mt Hope Church Rd",
+"city": "McLeansville",
+"state": "NC",
+"zip": "27301",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.056164,
+"longitude": -79.660102
+},
+"dateOpened": "2023-03-07",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 215,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Stop N' Save",
+"plugshareId": 500677,
+"osmId": 12944743879
+},
+{
+"id": 5266,
+"locationId": "27368",
+"name": "Salisbury, NC",
+"status": "OPEN",
+"address": {
+"street": "730 Jake Alexander Blvd S",
+"city": "Salisbury, NC",
+"state": "NC",
+"zip": "28147",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.645142,
+"longitude": -80.486013
+},
+"dateOpened": "2023-07-20",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 72,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Culver's"
+},
+{
+"id": 7386,
+"locationId": "32491",
+"name": "Gray, GA",
+"status": "OPEN",
+"address": {
+"street": "615 Landmark Pointe Blvd",
+"city": "Gray",
+"state": "GA",
+"zip": "31032",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.988704,
+"longitude": -83.56883
+},
+"dateOpened": "2024-01-31",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 148,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+}
+},
+{
+"id": 6401,
+"locationId": "32786",
+"name": "Knightdale, NC",
+"status": "OPEN",
+"address": {
+"street": "3001 Widewaters Parkway",
+"city": "Knightdale",
+"state": "NC",
+"zip": "27545",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.795716,
+"longitude": -78.505527
+},
+"dateOpened": "2023-10-27",
+"stallCount": 11,
+"counted": true,
+"elevationMeters": 96,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 11
+},
+"plugs": {
+"tpc": 0,
+"nacs": 11
+},
+"facilityName": "Lowes Foods",
+"plugshareId": 564440,
+"osmId": 12944743850
+},
+{
+"id": 5326,
+"locationId": "19350",
+"name": "Roswell, GA",
+"status": "OPEN",
+"address": {
+"street": "1570 Holcomb Bridge Rd",
+"city": "Roswell",
+"state": "GA",
+"zip": "30076",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.019005,
+"longitude": -84.312888
+},
+"dateOpened": "2022-11-20",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 309,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+}
+},
+{
+"id": 5218,
+"locationId": "18922",
+"name": "North Myrtle Beach, SC",
+"status": "OPEN",
+"address": {
+"street": "4898 Hwy 17 S",
+"city": "North Myrtle Beach",
+"state": "SC",
+"zip": "29582",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.799077,
+"longitude": -78.747398
+},
+"dateOpened": "2023-05-19",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 4,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Crooked Hammock Brewery",
+"plugshareId": 522886,
+"osmId": 1409300213
+},
+{
+"id": 7443,
+"locationId": "19294",
+"name": "Flowery Branch, GA",
+"status": "OPEN",
+"address": {
+"street": "3446 Winder Hwy",
+"city": "Flowery Branch",
+"state": "GA",
+"zip": "30542",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.216749,
+"longitude": -83.862837
+},
+"dateOpened": "2024-02-06",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 381,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+}
+},
+{
+"id": 5424,
+"locationId": "ClemmonsNCQ322",
+"name": "Clemmons, NC",
+"status": "OPEN",
+"address": {
+"street": "2531 Lewisville Clemmons Rd",
+"city": "Clemmons",
+"state": "NC",
+"zip": "27012",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.030526,
+"longitude": -80.381435
+},
+"dateOpened": "2023-01-04",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 247,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Lowes Foods",
+"plugshareId": 481982,
+"osmId": 11002532905
+},
+{
+"id": 8955,
+"locationId": "58916",
+"name": "Johns Creek, GA",
+"status": "OPEN",
+"address": {
+"street": "11720 Medlock Bridge Rd",
+"city": "Johns Creek",
+"state": "GA",
+"zip": "30097",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.067816,
+"longitude": -84.168792
+},
+"dateOpened": "2024-12-16",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 347,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Chili's Grill & Bar"
+},
+{
+"id": 5483,
+"locationId": "19321",
+"name": "Charleston, SC",
+"status": "OPEN",
+"address": {
+"street": "2070 Sam Rittenberg Blvd",
+"city": "Charleston",
+"state": "SC",
+"zip": "29407",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.798239,
+"longitude": -80.029175
+},
+"dateOpened": "2023-05-01",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 4,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Citadel Mall",
+"plugshareId": 509528,
+"osmId": 12944743839
+},
+{
+"id": 5515,
+"locationId": "30799",
+"name": "Ridgeland, SC",
+"status": "OPEN",
+"address": {
+"street": "11142 N Jacob Smart Blvd",
+"city": "Ridgeland",
+"state": "SC",
+"zip": "29936",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.485474,
+"longitude": -80.977876
+},
+"dateOpened": "2023-07-11",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 15,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Hopper's Convenience Store",
+"plugshareId": 540556,
+"osmId": 12944743826
+},
+{
+"id": 5554,
+"locationId": "LamontFLSupercharger",
+"name": "Lamont, FL",
+"status": "OPEN",
+"address": {
+"street": "5200 S Jefferson",
+"city": "Lamont",
+"state": "FL",
+"zip": "32336",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.472366,
+"longitude": -83.892265
+},
+"dateOpened": "2022-11-24",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 69,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Mobil",
+"plugshareId": 475169,
+"osmId": 12923488228
+},
+{
+"id": 6473,
+"locationId": "gainesvillega",
+"name": "Gainesville, GA",
+"status": "OPEN",
+"address": {
+"street": "1943 Jesse Jewell NE Pkwy",
+"city": "Gainesville",
+"state": "GA",
+"zip": "30501",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.316069,
+"longitude": -83.797249
+},
+"dateOpened": "2023-12-21",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 359,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16,
+"accessible": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 16
+}
+},
+{
+"id": 11542,
+"locationId": "482768",
+"name": "Norcross, GA - McDonough Dr NW",
+"status": "CONSTRUCTION",
+"address": {
+"street": "6175 McDonough Dr NW",
+"city": "Norcross",
+"state": "GA",
+"zip": "30093",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.910363,
+"longitude": -84.209179
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 323,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 53,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 2275246
+},
+{
+"id": 6520,
+"locationId": "33844",
+"name": "Laurinburg, NC",
+"status": "OPEN",
+"address": {
+"street": "894-900 US Hwy 401",
+"city": "Laurinburg",
+"state": "NC",
+"zip": "38352",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.764333,
+"longitude": -79.479555
+},
+"dateOpened": "2023-06-29",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 68,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Roses Express",
+"plugshareId": 533883,
+"osmId": 12944743809
+},
+{
+"id": 12155,
+"locationId": "cantonga",
+"name": "Canton, GA",
+"status": "PERMIT",
+"address": {
+"street": "715 Transit Ave",
+"city": "Canton",
+"state": "GA",
+"zip": "30114",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.254504,
+"longitude": -84.469968
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 276,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 53,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 2
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 5904,
+"locationId": "27273",
+"name": "Suwanee, GA",
+"status": "OPEN",
+"address": {
+"street": "3186 Lawrenceville-Suwanee Rd",
+"city": "Suwanee",
+"state": "GA",
+"zip": "30024",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.03393,
+"longitude": -84.052624
+},
+"dateOpened": "2023-06-11",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 325,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+}
+},
+{
+"id": 5880,
+"locationId": "20800",
+"name": "Spartanburg, SC",
+"status": "OPEN",
+"address": {
+"street": "2100 Winchester Place",
+"city": "Spartanburg",
+"state": "SC",
+"zip": "29301",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.936515,
+"longitude": -81.982822
+},
+"dateOpened": "2023-06-25",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 253,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Burger King"
+},
+{
+"id": 11581,
+"locationId": "453028",
+"name": "North Myrtle Beach, SC - Hwy 17 S",
+"status": "PLAN",
+"address": {
+"street": "4835 Hwy 17 S",
+"city": "North Myrtle Beach",
+"state": "SC",
+"zip": "29582",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.796642,
+"longitude": -78.742965
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 5,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 163,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 11541,
+"locationId": "453203",
+"name": "Marietta, GA - Delk Rd",
+"status": "PERMIT",
+"address": {
+"street": "2150 Delk Rd",
+"city": "Marietta",
+"state": "GA",
+"zip": "30067",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.922281,
+"longitude": -84.491287
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 301,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 170,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 6695,
+"locationId": "19346",
+"name": "Dillon, SC",
+"status": "OPEN",
+"address": {
+"street": "710 Radford Blvd",
+"city": "Dillon",
+"state": "SC",
+"zip": "29536",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.437534,
+"longitude": -79.370015
+},
+"dateOpened": "2023-08-31",
+"stallCount": 40,
+"counted": true,
+"elevationMeters": 38,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 40
+},
+"plugs": {
+"tpc": 0,
+"nacs": 40
+},
+"facilityName": "Popeyes",
+"plugshareId": 555280,
+"osmId": 12944743779
+},
+{
+"id": 8973,
+"locationId": "27253",
+"name": "Richmond Hill, GA",
+"status": "OPEN",
+"address": {
+"street": "3651 US-17",
+"city": "Richmond Hill",
+"state": "GA",
+"zip": "31324",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.932168,
+"longitude": -81.323309
+},
+"dateOpened": "2025-12-10",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 4,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Enmarket",
+"facilityHours": "24/7",
+"osmId": 12887882765
+},
+{
+"id": 3952,
+"locationId": "madisonflsupercharger",
+"name": "Madison, FL",
+"status": "OPEN",
+"address": {
+"street": "3907 Southwest SR 14",
+"city": "Madison",
+"state": "FL",
+"zip": "32340",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.43387,
+"longitude": -83.4535
+},
+"dateOpened": "2021-12-31",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 58,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Fast Track",
+"plugshareId": 356437,
+"osmId": 12923488219
+},
+{
+"id": 7448,
+"locationId": "409613",
+"name": "Franklin, NC",
+"status": "OPEN",
+"address": {
+"street": "273 Franklin Plaza",
+"city": "Franklin",
+"state": "NC",
+"zip": "28734",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.163904,
+"longitude": -83.392945
+},
+"dateOpened": "2024-03-28",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 655,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "McDonald's",
+"plugshareId": 590139,
+"osmId": 11908123225
+},
+{
+"id": 8976,
+"locationId": "27402",
+"name": "Thomasville, GA",
+"status": "PLAN",
+"address": {
+"street": "13911 US-19",
+"city": "Thomasville",
+"state": "GA",
+"zip": "31792",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.839935,
+"longitude": -83.945568
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 81,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 781,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Lowe's Home Improvement"
+},
+{
+"id": 8971,
+"locationId": "19327",
+"name": "Fayetteville, GA",
+"status": "OPEN",
+"address": {
+"street": "1135 GA-85",
+"city": "Fayetteville",
+"state": "GA",
+"zip": "30214",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.472454,
+"longitude": -84.442742
+},
+"dateOpened": "2025-06-20",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 277,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1
+},
+{
+"id": 8975,
+"locationId": "27309",
+"name": "Lake Park, GA",
+"status": "OPEN",
+"address": {
+"street": "1060 Lakes Blvd",
+"city": "Lake Park",
+"state": "GA",
+"zip": "31636",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.681366,
+"longitude": -83.217683
+},
+"dateOpened": "2025-02-07",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 53,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Winn-Dixie"
+},
+{
+"id": 11594,
+"locationId": "499203",
+"name": "[Island Center] Isle of Palms, SC",
+"status": "OPEN",
+"address": {
+"street": "1501 Palm Blvd",
+"city": "Isle of Palms",
+"state": "SC",
+"zip": "29451",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.789244,
+"longitude": -79.787875
+},
+"dateOpened": "2026-07-31",
+"stallCount": 4,
+"counted": true,
+"elevationMeters": 3,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 4,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 4,
+"ccs1": 4,
+"multi": 4
+},
+"parkingId": 1,
+"facilityName": "Island Center",
+"plugshareId": 2065469
+},
+{
+"id": 11667,
+"locationId": "458107",
+"name": "Florence, SC - West Lucas St",
+"status": "PLAN",
+"address": {
+"street": "1824 West Lucas St",
+"city": "Florence",
+"state": "SC",
+"zip": "29501",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.226696,
+"longitude": -79.796858
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 43,
+"powerKilowatt": 0,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 140,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 12271,
+"locationId": "494857",
+"name": "[TBD] Duncan, SC - Freeman Farm Rd",
+"status": "PLAN",
+"address": {
+"street": "30 Freeman Farm Rd",
+"city": "Duncan",
+"state": "SC",
+"zip": "29334",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.890097,
+"longitude": -82.159289
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 283,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 43,
+"urlDiscuss": true,
+"parkingId": 1
+},
+{
+"id": 12269,
+"locationId": "508555",
+"name": "[TBD] Charleston, SC - Savannah Hwy",
+"status": "PLAN",
+"address": {
+"street": "1125 Savannah Hwy",
+"city": "Charleston",
+"state": "SC",
+"zip": "29407",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.783615,
+"longitude": -79.996148
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 4,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 43,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "West Ashley Station"
+},
+{
+"id": 12284,
+"locationId": "505702",
+"name": "[TBD] Roswell, GA - Mansell Rd",
+"status": "PLAN",
+"address": {
+"street": "976 Mansell Rd",
+"city": "Roswell",
+"state": "GA",
+"zip": "30076",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.04314,
+"longitude": -84.332896
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 332,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 42,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "The Shops of Mansell"
+},
+{
+"id": 9095,
+"locationId": "58942",
+"name": "Brookhaven, GA",
+"status": "PLAN",
+"address": {
+"street": "655 Brookhaven Ave",
+"city": "Brookhaven",
+"state": "GA",
+"zip": "30319",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.872054,
+"longitude": -84.335088
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 299,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 771,
+"urlDiscuss": true
+},
+{
+"id": 9093,
+"locationId": "400320",
+"name": "Helen, GA",
+"status": "OPEN",
+"address": {
+"street": "7275 S Main St",
+"city": "Helen",
+"state": "GA",
+"zip": "30545",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.690983,
+"longitude": -83.714392
+},
+"dateOpened": "2024-12-03",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 430,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"facilityName": "Mully's Nacoochee Grill"
+},
+{
+"id": 11700,
+"locationId": "484412",
+"name": "North Charleston, SC - Mazyck Rd",
+"status": "PLAN",
+"address": {
+"street": "7351 Mazyck Rd",
+"city": "North Charleston",
+"state": "SC",
+"zip": "29406",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.933626,
+"longitude": -80.049018
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 11,
+"powerKilowatt": 0,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 131,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 11750,
+"locationId": "451254",
+"name": "Gaffney, SC - Lemmons Ln",
+"status": "CONSTRUCTION",
+"address": {
+"street": "101 Lemmons Lane",
+"city": "Gaffney",
+"state": "SC",
+"zip": "29341",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.080106,
+"longitude": -81.70439
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 243,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 49,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "QuikTrip",
+"plugshareId": 2252430
+},
+{
+"id": 8167,
+"locationId": "59362",
+"name": "Bluffton, SC",
+"status": "OPEN",
+"address": {
+"street": "1050 Fording Island Rd",
+"city": "Bluffton",
+"state": "SC",
+"zip": "29910",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.255819,
+"longitude": -80.851239
+},
+"dateOpened": "2025-05-16",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 8,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "8 AM–10 PM"
+},
+{
+"id": 11744,
+"name": "[EVIO] Lawrenceville, GA - W Pike St",
+"status": "PLAN",
+"address": {
+"street": "465 W Pike St",
+"city": "Lawrenceville",
+"state": "GA",
+"zip": "30046",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.961332,
+"longitude": -84.004683
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 305,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 121,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8,
+"ccs1": 8,
+"multi": 8
+},
+"parkingId": 1,
+"facilityName": "Wing Chef",
+"plugshareId": 2042579
+},
+{
+"id": 11802,
+"locationId": "484216",
+"name": "Raleigh, NC - Corners Pkwy",
+"status": "PLAN",
+"address": {
+"street": "4207 Corners Pkwy",
+"city": "Raleigh",
+"state": "NC",
+"zip": "27617",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.918995,
+"longitude": -78.786716
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 117,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 106,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8
+},
+"facilityName": "Harris Teeter"
+},
+{
+"id": 11806,
+"name": "Raleigh, NC - Old Wake Forest Rd",
+"status": "PERMIT",
+"address": {
+"street": "7900 Old Wake Forest Rd",
+"city": "Raleigh",
+"state": "NC",
+"zip": "27616",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.866295,
+"longitude": -78.569614
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 99,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 106,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8
+},
+"facilityName": "Target"
+},
+{
+"id": 7678,
+"locationId": "21111",
+"name": "Huntersville, NC",
+"status": "PERMIT",
+"address": {
+"street": "9801 Sam Furr Rd",
+"city": "Huntersville",
+"state": "NC",
+"zip": "28078",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.443113,
+"longitude": -80.862694
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 233,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 996,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+}
+},
+{
+"id": 12270,
+"locationId": "507382",
+"name": "[TBD] Mt Pleasant, SC - Coleman Blvd",
+"status": "PLAN",
+"address": {
+"street": "730 Coleman Blvd",
+"city": "Mt Pleasant",
+"state": "SC",
+"zip": "29464",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.79364,
+"longitude": -79.868976
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 5,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 43,
+"urlDiscuss": true,
+"parkingId": 1
+},
+{
+"id": 9097,
+"locationId": "30804",
+"name": "McDonough, GA - Jonesboro Rd",
+"status": "OPEN",
+"address": {
+"street": "1950 Jonesboro Rd",
+"city": "McDonough",
+"state": "GA",
+"zip": "30253",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.4663,
+"longitude": -84.2189
+},
+"dateOpened": "2025-01-31",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 247,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Henry Town Center"
+},
+{
+"id": 11804,
+"locationId": "504763",
+"name": "[Roam Energy] Jacksonville, FL - Arlington Expy",
+"status": "PLAN",
+"address": {
+"street": "9310 Arlington Expy",
+"city": "Jacksonville",
+"state": "FL",
+"zip": "32225",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.321339,
+"longitude": -81.556614
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 17,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 106,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Regency Court"
+},
+{
+"id": 11788,
+"locationId": "lithoniagaturnerhillrd",
+"name": "Suwanee, GA - Celebration Dr",
+"status": "PLAN",
+"address": {
+"street": "75 Celebration Dr",
+"city": "Suwanee",
+"state": "GA",
+"zip": "30024",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.027996,
+"longitude": -84.04792
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 334,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 111,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 5757,
+"locationId": "ColumbiaSCQ42022",
+"name": "Columbia, SC - Town Center Place",
+"status": "OPEN",
+"address": {
+"street": "Village at Sandhill, 494 Town Center Pl",
+"city": "Columbia",
+"state": "SC",
+"zip": "29229",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.126889,
+"longitude": -80.8779862
+},
+"dateOpened": "2023-01-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 135,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Village at Sandhill"
+},
+{
+"id": 12276,
+"locationId": "485656",
+"name": "Charlotte, NC - J M Keynes Dr",
+"status": "PLAN",
+"address": {
+"street": "8931 J M Keynes Dr",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28262",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.309788,
+"longitude": -80.748893
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 209,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 43,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "The Shoppes at University Place"
+},
+{
+"id": 12266,
+"name": "[EVIO] Decatur, GA - Wesley Chapel Rd",
+"status": "PLAN",
+"address": {
+"street": "2440 Wesley Chapel Rd",
+"city": "Decatur",
+"state": "GA",
+"zip": "30035",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.715922,
+"longitude": -84.212937
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 281,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 44,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8,
+"ccs1": 8,
+"multi": 8
+},
+"parkingId": 1,
+"facilityName": "Wesley Chapel Crossing",
+"plugshareId": 2289165
+},
+{
+"id": 11766,
+"locationId": "481663",
+"name": "Garner, NC - Jones Sausage Rd",
+"status": "PLAN",
+"address": {
+"street": "4000 Jones Sausage Rd",
+"city": "Garner",
+"state": "NC",
+"zip": "27529",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.726646,
+"longitude": -78.580945
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 87,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 116,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Smithfield's Chicken 'N Bar-B-Q"
+},
+{
+"id": 11791,
+"locationId": "491102",
+"name": "[Roam Energy] Statesville, NC - Garner Bagnal Blvd",
+"status": "OPEN",
+"address": {
+"street": "1215 Garner Bagnal Blvd",
+"city": "Statesville",
+"state": "NC",
+"zip": "28677",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.772427,
+"longitude": -80.861252
+},
+"dateOpened": "2026-07-03",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 274,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1
+},
+"plugs": {
+"nacs": 8,
+"ccs1": 8,
+"multi": 8
+},
+"parkingId": 1,
+"facilityName": "Sonesta Select Hotel",
+"plugshareId": 2034395
+},
+{
+"id": 11904,
+"name": "[EVIO] Greensboro, NC - Fernhurst Way",
+"status": "PLAN",
+"address": {
+"street": "4101 Fernhurst Way",
+"city": "Greensboro",
+"state": "NC",
+"zip": "27406",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.002738,
+"longitude": -79.790588
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 248,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 82,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8,
+"ccs1": 8,
+"multi": 8
+},
+"parkingId": 1,
+"facilityName": "Smithfield's Chicken 'N Bar-B-Q",
+"plugshareId": 2106738
+},
+{
+"id": 12265,
+"locationId": "494780",
+"name": "[Quick Pantry] Orangeburg, SC - Five Chop Rd",
+"status": "OPEN",
+"address": {
+"street": "3224 Five Chop Rd",
+"city": "Orangeburg",
+"state": "SC",
+"zip": "29115",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.456889,
+"longitude": -80.734664
+},
+"dateOpened": "2026-10-26",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 51,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8,
+"ccs1": 8,
+"multi": 8
+},
+"parkingId": 1,
+"facilityName": "Quick Pantry"
+},
+{
+"id": 12169,
+"locationId": "496353",
+"name": "[TBD] Savannah, GA - Wheaton St",
+"status": "PLAN",
+"address": {
+"street": "815 Wheaton St",
+"city": "Savannah",
+"state": "GA",
+"zip": "31401",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.068561,
+"longitude": -81.082402
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 5,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 49,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Wheaton Street Plaza"
+},
+{
+"id": 9286,
+"locationId": "407707",
+"name": "Cherokee, NC",
+"status": "OPEN",
+"address": {
+"street": "777 Casino Dr",
+"city": "Cherokee",
+"state": "NC",
+"zip": "28719",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.469045,
+"longitude": -83.30345
+},
+"dateOpened": "2026-10-16",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 610,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 2
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Harrah's Cherokee Casino Resort",
+"plugshareId": 2177931
+},
+{
+"id": 9287,
+"locationId": "32553",
+"name": "Asheville, NC - Westgate Pkwy",
+"status": "OPEN",
+"address": {
+"street": "40 Westgate Pkwy",
+"city": "Asheville",
+"state": "NC",
+"zip": "28806",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.592288,
+"longitude": -82.574316
+},
+"dateOpened": "2025-05-19",
+"stallCount": 20,
+"counted": true,
+"elevationMeters": 629,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 20,
+"accessible": 2,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 20
+},
+"parkingId": 1,
+"facilityName": "Westgate Regional Shopping Center"
+},
+{
+"id": 9290,
+"locationId": "437331",
+"name": "Bishopville, SC",
+"status": "OPEN",
+"address": {
+"street": "1071 Sumter Hwy",
+"city": "Bishopville",
+"state": "SC",
+"zip": "29010",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.197448,
+"longitude": -80.276576
+},
+"dateOpened": "2026-02-05",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 68,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Refuel Market",
+"plugshareId": 1009701
+},
+{
+"id": 12346,
+"locationId": "482568",
+"name": "Waycross, GA - Memorial Dr",
+"status": "VOTING",
+"address": {
+"street": "1725 Memorial Dr",
+"city": "Waycross",
+"state": "GA",
+"zip": "31501",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.206893,
+"longitude": -82.3358
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 43,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 38,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Wawa"
+},
+{
+"id": 9858,
+"locationId": "437123",
+"name": "Smyrna, GA",
+"status": "OPEN",
+"address": {
+"street": "2201 Cobb Pkwy SE",
+"city": "Smyrna",
+"state": "GA",
+"zip": "30080",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.896859,
+"longitude": -84.479107
+},
+"dateOpened": "2025-10-27",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 292,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "8 AM–10 PM",
+"plugshareId": 1223318,
+"osmId": 12887882761
+},
+{
+"id": 9818,
+"locationId": "455657",
+"name": "Richburg, SC",
+"status": "OPEN",
+"address": {
+"street": "3190 Lancaster Hwy",
+"city": "Richburg",
+"state": "SC",
+"zip": "29729",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.744412,
+"longitude": -81.03337
+},
+"dateOpened": "2025-10-16",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 181,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "QuikTrip",
+"facilityHours": "24/7",
+"plugshareId": 1067050
+},
+{
+"id": 9819,
+"locationId": "32404",
+"name": "Perry, GA",
+"status": "OPEN",
+"address": {
+"street": "101 Lect Dr",
+"city": "Perry",
+"state": "GA",
+"zip": "31069",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.447021,
+"longitude": -83.752644
+},
+"dateOpened": "2025-09-19",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 114,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1124383
+},
+{
+"id": 9909,
+"locationId": "32521",
+"name": "Greensboro, NC - Landview Dr",
+"status": "OPEN",
+"address": {
+"street": "4402 Landview Dr",
+"city": "Greensboro",
+"state": "NC",
+"zip": "27407",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.057253,
+"longitude": -79.897029
+},
+"dateOpened": "2026-04-27",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 274,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1634509
+},
+{
+"id": 9916,
+"locationId": "33706",
+"name": "Walterboro, SC - Cane Branch Rd",
+"status": "OPEN",
+"address": {
+"street": "59 Cane Branch Rd",
+"city": "Walterboro",
+"state": "SC",
+"zip": "29488",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.878252,
+"longitude": -80.71842
+},
+"dateOpened": "2026-05-29",
+"stallCount": 20,
+"counted": true,
+"elevationMeters": 33,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 20
+},
+"plugs": {
+"nacs": 20
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1810690
+},
+{
+"id": 9892,
+"locationId": "33695",
+"name": "Snellville, GA",
+"status": "PLAN",
+"address": {
+"street": "1905 Scenic Hwy N",
+"city": "Snellville",
+"state": "GA",
+"zip": "30078",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.873485,
+"longitude": -84.015248
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 320,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 561,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "8 AM–10 PM"
+},
+{
+"id": 9891,
+"locationId": "428603",
+"name": "Conyers, GA",
+"status": "OPEN",
+"address": {
+"street": "1182 Dogwood Dr SE",
+"city": "Conyers",
+"state": "GA",
+"zip": "30012",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.655111,
+"longitude": -84.005929
+},
+"dateOpened": "2025-08-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 273,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 9786,
+"locationId": "429515",
+"name": "Augusta, GA - Robert C Daniel Jr Pkwy",
+"status": "OPEN",
+"address": {
+"street": "235 Robert C Daniel Jr Pkwy",
+"city": "Augusta",
+"state": "GA",
+"zip": "30909",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.490104,
+"longitude": -82.080305
+},
+"dateOpened": "2025-06-30",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 109,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "8 AM–10 PM",
+"plugshareId": 795232
+},
+{
+"id": 9904,
+"locationId": "461362",
+"name": "Cumming, GA - Peachtree Pkwy",
+"status": "VOTING",
+"address": {
+"street": "1595 Peachtree Pkwy",
+"city": "Cumming",
+"state": "GA",
+"zip": "30041",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.123197,
+"longitude": -84.170807
+},
+"stallCount": 0,
+"counted": true,
+"elevationMeters": 374,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 560,
+"urlDiscuss": true,
+"parkingId": 1,
+"facilityName": "Kroger"
+},
+{
+"id": 12040,
+"locationId": "484170",
+"name": "Columbia, SC - LeGrand Rd",
+"status": "CONSTRUCTION",
+"address": {
+"street": "2300 LeGrand Rd",
+"city": "Columbia",
+"state": "SC",
+"zip": "29233",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.101051,
+"longitude": -80.956802
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 100,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 2,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 3581,
+"locationId": "GarnerNCSupercharger",
+"name": "Garner, NC",
+"status": "OPEN",
+"address": {
+"street": "5180 NC-42",
+"city": "Garner",
+"state": "NC",
+"zip": "27529",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.608443,
+"longitude": -78.563054
+},
+"dateOpened": "2021-09-04",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 92,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Smithfield's Chicken 'N Bar-B-Q",
+"plugshareId": 338166
+},
+{
+"id": 2542,
+"locationId": "YuleeFLsupercharger",
+"name": "Yulee, FL",
+"status": "OPEN",
+"address": {
+"street": "20 Homegrown Way",
+"city": "Yulee",
+"state": "FL",
+"zip": "32097",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.623983,
+"longitude": -81.637505
+},
+"dateOpened": "2021-04-02",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Tasty's Wildlight",
+"plugshareId": 313330,
+"osmId": 12923488273
+},
+{
+"id": 10067,
+"locationId": "19330",
+"name": "Manning, SC",
+"status": "OPEN",
+"address": {
+"street": "2742 Paxville Hwy",
+"city": "Manning",
+"state": "SC",
+"zip": "29102",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.702427,
+"longitude": -80.237707
+},
+"dateOpened": "2025-12-16",
+"stallCount": 60,
+"counted": true,
+"elevationMeters": 41,
+"powerKilowatt": 325,
+"solarCanopy": true,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 60
+},
+"plugs": {
+"nacs": 60
+},
+"parkingId": 1,
+"facilityName": "Shoney's",
+"plugshareId": 992081
+},
+{
+"id": 10084,
+"locationId": "440952",
+"name": "Apex, NC",
+"status": "PLAN",
+"address": {
+"street": "1201 Beaver Creek Commons Dr",
+"city": "Apex",
+"state": "NC",
+"zip": "27502",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.745301,
+"longitude": -78.876833
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 103,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 508,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Target"
+},
+{
+"id": 10066,
+"locationId": "19370",
+"name": "Waycross, GA",
+"status": "PLAN",
+"address": {
+"street": "2501 Memorial Dr",
+"city": "Waycross",
+"state": "GA",
+"zip": "31503",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.193576,
+"longitude": -82.318563
+},
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 43,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 508,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 7576,
+"locationId": "4002052",
+"name": "Gaffney, SC",
+"status": "OPEN",
+"address": {
+"street": "1 Factory Shops Blvd",
+"city": "Gaffney",
+"state": "SC",
+"zip": "29341",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.0817,
+"longitude": -81.709425
+},
+"dateOpened": "2024-02-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 249,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Gaffney Outlet Marketplace",
+"plugshareId": 594273,
+"osmId": 12944743692
+},
+{
+"id": 2451,
+"locationId": "jacksonvilleflchaffeeroadsupercharger",
+"name": "Jacksonville, FL - Chaffee Rd",
+"status": "OPEN",
+"address": {
+"street": "703 Chaffee Rd S",
+"city": "Jacksonville",
+"state": "FL",
+"zip": "32221",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.307077,
+"longitude": -81.847887
+},
+"dateOpened": "2020-09-19",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 21,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 8,
+"nacs": 0
+},
+"facilityName": "Winn-Dixie",
+"plugshareId": 268413,
+"osmId": 12923488284
+},
+{
+"id": 7789,
+"locationId": "409143",
+"name": "Atlanta, GA - Buckhead Loop NE",
+"status": "PERMIT",
+"address": {
+"street": "3495 Buckhead Loop NE",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30326",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.849935,
+"longitude": -84.371385
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 296,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 973,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 16,
+"nacs": 0
+}
+},
+{
+"id": 10469,
+"locationId": "459825",
+"name": "Tallahassee, FL - Capital Cir NW",
+"status": "PERMIT",
+"address": {
+"street": "1495 Capital Cir NW",
+"city": "Tallahassee",
+"state": "FL",
+"zip": "32303",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.470397,
+"longitude": -84.360339
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 48,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 235,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Wawa",
+"facilityHours": "24/7"
+},
+{
+"id": 6031,
+"locationId": "33847",
+"name": "Hickory, NC - NC-127",
+"status": "OPEN",
+"address": {
+"street": "2631 NC-127",
+"city": "Hickory",
+"state": "NC",
+"zip": "28602",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.692297,
+"longitude": -81.357075
+},
+"dateOpened": "2023-05-25",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 319,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Lowes Foods",
+"plugshareId": 527226,
+"osmId": 12944744198
+},
+{
+"id": 10474,
+"locationId": "456266",
+"name": "Charlotte, NC - Albemarle Rd",
+"status": "PLAN",
+"address": {
+"street": "8830 Albemarle Rd",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28227",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.210105,
+"longitude": -80.694465
+},
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 224,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 406,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1,
+"trailerFriendly": 2
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Target",
+"plugshareId": 1178086
+},
+{
+"id": 8342,
+"locationId": "59141",
+"name": "Alpharetta, GA - Holcomb Bridge Rd",
+"status": "OPEN",
+"address": {
+"street": "8500 Holcomb Bridge Rd",
+"city": "Alpharetta",
+"state": "GA",
+"zip": "30022",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.98784,
+"longitude": -84.27309
+},
+"dateOpened": "2024-11-01",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 303,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Starbucks",
+"plugshareId": 652613,
+"osmId": 12304917514
+},
+{
+"id": 8727,
+"locationId": "33704",
+"name": "Ridgeland, SC - E Main St",
+"status": "OPEN",
+"address": {
+"street": "8205 E Main St",
+"city": "Ridgeland",
+"state": "SC",
+"zip": "29936",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.479204,
+"longitude": -80.974186
+},
+"dateOpened": "2025-10-30",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 12,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "B&T's Food Fresh Market",
+"facilityHours": "7 AM–9 PM",
+"plugshareId": 829163
+},
+{
+"id": 8693,
+"locationId": "404552",
+"name": "Spartanburg, SC - Simuel Rd",
+"status": "OPEN",
+"address": {
+"street": "1110 Simuel Rd",
+"city": "Spartanburg",
+"state": "SC",
+"zip": "29301",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.969145,
+"longitude": -82.00052
+},
+"dateOpened": "2026-08-04",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 256,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Swift Shop",
+"plugshareId": 653866
+},
+{
+"id": 8728,
+"locationId": "417441",
+"name": "Hardeeville, SC - Brooks Willis Dr",
+"status": "PLAN",
+"address": {
+"street": "131 Brooks Willis Dr",
+"city": "Hardeeville",
+"state": "SC",
+"zip": "29927",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.313431,
+"longitude": -81.056172
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 7,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 794,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Starbucks"
+},
+{
+"id": 10514,
+"locationId": "453302",
+"name": "Columbia, SC - Bush River Rd",
+"status": "OPEN",
+"address": {
+"street": "2208 Bush River Rd",
+"city": "Columbia",
+"state": "SC",
+"zip": "29210",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.031673,
+"longitude": -81.123034
+},
+"dateOpened": "2026-03-24",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 70,
+"powerKilowatt": 500,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 8,
+"accessible": 1
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1305997
+},
+{
+"id": 8946,
+"locationId": "58952",
+"name": "Alpharetta, GA - Alpharetta Hwy",
+"status": "OPEN",
+"address": {
+"street": "12850 Alpharetta Hwy",
+"city": "Alpharetta",
+"state": "GA",
+"zip": "30004",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.095267,
+"longitude": -84.279232
+},
+"dateOpened": "2026-07-02",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 338,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Windward Commons",
+"plugshareId": 1982139,
+"osmId": 12887882766
+},
+{
+"id": 5562,
+"locationId": "14869",
+"name": "Decatur, GA - E Ponce de Leon Ave",
+"status": "OPEN",
+"address": {
+"street": "118 E Ponce de Leon Ave",
+"city": "Decatur",
+"state": "GA",
+"zip": "30030",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.776189,
+"longitude": -84.295612
+},
+"dateOpened": "2023-03-22",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 315,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 16,
+"nacs": 0
+},
+"parkingId": 5
+},
+{
+"id": 9535,
+"locationId": "412116",
+"name": "Orangeburg, SC - Citadel Rd",
+"status": "OPEN",
+"address": {
+"street": "699 Citadel Rd",
+"city": "Orangeburg",
+"state": "SC",
+"zip": "29118",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.556004,
+"longitude": -80.823055
+},
+"dateOpened": "2025-10-29",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 97,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1188511
+},
+{
+"id": 2797,
+"locationId": "AshevilleNCsupercharger",
+"name": "Asheville, NC - S Tunnel Rd",
+"status": "OPEN",
+"address": {
+"street": "4 South Tunnel Rd",
+"city": "Asheville",
+"state": "NC",
+"zip": "28805",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.584234,
+"longitude": -82.523932
+},
+"dateOpened": "2021-05-12",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 636,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Asheville Market",
+"plugshareId": 319316,
+"osmId": 12944744127
+},
+{
+"id": 3735,
+"locationId": "ashevillencthetfordstsupercharger",
+"name": "Asheville, NC - Thetford St",
+"status": "OPEN",
+"address": {
+"street": "264 Thetford St",
+"city": "Asheville",
+"state": "NC",
+"zip": "28803",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.484012,
+"longitude": -82.557638
+},
+"dateOpened": "2021-10-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 648,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Biltmore Park Town Square",
+"plugshareId": 344911
+},
+{
+"id": 6926,
+"locationId": "27356",
+"name": "Durham, NC - Fayetteville Rd",
+"status": "OPEN",
+"address": {
+"street": "6901 Fayetteville Rd",
+"city": "Durham",
+"state": "NC",
+"zip": "27713",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.903629,
+"longitude": -78.93706
+},
+"dateOpened": "2024-03-13",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 95,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Renaissance Center",
+"plugshareId": 580993,
+"osmId": 12944744022
+},
+{
+"id": 6985,
+"locationId": "59367",
+"name": "Fort Mill, SC - Carolina Pl",
+"status": "OPEN",
+"address": {
+"street": "1504 Carolina Pl",
+"city": "Fort Mill",
+"state": "SC",
+"zip": "29708",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.031556,
+"longitude": -80.965797
+},
+"dateOpened": "2023-10-17",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 206,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Cornerstone Commons"
+},
+{
+"id": 4237,
+"locationId": "19271",
+"name": "Charlotte, NC - Metropolitan Ave",
+"status": "OPEN",
+"address": {
+"street": "1111 Metropolitan Ave",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28204",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.2123,
+"longitude": -80.8351
+},
+"dateOpened": "2023-08-16",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 197,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 0,
+"nacs": 16
+},
+"facilityName": "Metropolitan",
+"plugshareId": 550556,
+"osmId": 12944743928
+},
+{
+"id": 4469,
+"locationId": "CharlotteNCQ322",
+"name": "Charlotte, NC - Providence Rd",
+"status": "OPEN",
+"address": {
+"street": "10828 Providence Rd",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28277",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.062335,
+"longitude": -80.770842
+},
+"dateOpened": "2022-09-30",
+"stallCount": 11,
+"counted": true,
+"elevationMeters": 211,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 11
+},
+"plugs": {
+"tpc": 0,
+"nacs": 11
+},
+"facilityName": "Promenade on Providence",
+"plugshareId": 438824,
+"osmId": 12188779972
+},
+{
+"id": 7670,
+"locationId": "32523",
+"name": "Lumberton, NC - W 5th St",
+"status": "OPEN",
+"address": {
+"street": "2950 W 5th St",
+"city": "Lumberton",
+"state": "NC",
+"zip": "28358",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.622532,
+"longitude": -79.049624
+},
+"dateOpened": "2024-02-29",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 37,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16,
+"accessible": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 16
+},
+"facilityName": "Ruby Tuesday"
+},
+{
+"id": 5773,
+"locationId": "19307",
+"name": "Marietta, GA - Roswell Rd",
+"status": "OPEN",
+"address": {
+"street": "4475 Roswell Rd",
+"city": "Marietta",
+"state": "GA",
+"zip": "30062",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.98666,
+"longitude": -84.421779
+},
+"dateOpened": "2023-04-25",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 317,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Avenue East Cobb",
+"plugshareId": 497463,
+"osmId": 12479782256
+},
+{
+"id": 5756,
+"locationId": "PoolerGAQ322",
+"name": "Pooler, GA - US 80",
+"status": "OPEN",
+"address": {
+"street": "907 US-80",
+"city": "Pooler",
+"state": "GA",
+"zip": "31322",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.11077,
+"longitude": -81.2358
+},
+"dateOpened": "2022-12-30",
+"stallCount": 11,
+"counted": true,
+"elevationMeters": 8,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 11,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 11
+},
+"parkingId": 1,
+"facilityName": "Enmarket",
+"plugshareId": 484083,
+"osmId": 12887833855
+},
+{
+"id": 8960,
+"locationId": "58817",
+"name": "Norcross, GA - Live Oak Pkwy",
+"status": "OPEN",
+"address": {
+"street": "6120 Live Oak Pkwy",
+"city": "Norcross",
+"state": "GA",
+"zip": "30093",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.906497,
+"longitude": -84.203519
+},
+"dateOpened": "2025-08-28",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 317,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Shell",
+"plugshareId": 828996
+},
+{
+"id": 5896,
+"locationId": "27360",
+"name": "Asheville, NC - 4 S Tunnel Rd",
+"status": "OPEN",
+"address": {
+"street": "4 S Tunnel Rd",
+"city": "Asheville",
+"state": "NC",
+"zip": "28805",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.581912,
+"longitude": -82.523642
+},
+"dateOpened": "2023-02-03",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 635,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Overlook Village",
+"plugshareId": 584818,
+"osmId": 12944743782
+},
+{
+"id": 6631,
+"locationId": "27271",
+"name": "Athens, GA - Alps Rd",
+"status": "OPEN",
+"address": {
+"street": "196 Alps Rd",
+"city": "Athens",
+"state": "GA",
+"zip": "30606",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.947718,
+"longitude": -83.410259
+},
+"dateOpened": "2023-07-29",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 220,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Beechwood Shopping Center",
+"plugshareId": 543292,
+"osmId": 12887833857
+},
+{
+"id": 5822,
+"locationId": "27244",
+"name": "Atlanta, GA - Krog St NE",
+"status": "OPEN",
+"address": {
+"street": "99 Krog St NE",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30307",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.757056,
+"longitude": -84.363381
+},
+"dateOpened": "2023-09-12",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 299,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Krog Street Market",
+"plugshareId": 548395,
+"osmId": 12887833853
+},
+{
+"id": 5825,
+"locationId": "34690",
+"name": "Greenville, SC - Haywood Rd",
+"status": "OPEN",
+"address": {
+"street": "605 Haywood Road",
+"city": "Greenville",
+"state": "SC",
+"zip": "29607",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.848232,
+"longitude": -82.339496
+},
+"dateOpened": "2023-04-29",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 306,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "The Gallery",
+"plugshareId": 494222,
+"osmId": 1263578718
+},
+{
+"id": 8972,
+"locationId": "27401",
+"name": "Savannah, GA - Abercorn St",
+"status": "OPEN",
+"address": {
+"street": "5501 Abercorn St",
+"city": "Savannah",
+"state": "GA",
+"zip": "31405",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.027084,
+"longitude": -81.109245
+},
+"dateOpened": "2025-06-05",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 7,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Enson Market",
+"plugshareId": 829030
+},
+{
+"id": 8977,
+"locationId": "428953",
+"name": "Augusta, GA - Jimmie Dyess Pkwy",
+"status": "OPEN",
+"address": {
+"street": "4086 Jimmie Dyess Pkwy",
+"city": "Augusta",
+"state": "GA",
+"zip": "30909",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.479968,
+"longitude": -82.128753
+},
+"dateOpened": "2025-06-12",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 154,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Exxon",
+"plugshareId": 829097
+},
+{
+"id": 5988,
+"locationId": "26293",
+"name": "Cary, NC - Tryon Rd",
+"status": "OPEN",
+"address": {
+"street": "6466 Tryon Rd",
+"city": "Cary",
+"state": "NC",
+"zip": "27518",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.745074,
+"longitude": -78.762269
+},
+"dateOpened": "2023-08-11",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 112,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Wellington Park Shopping Center",
+"plugshareId": 548773,
+"osmId": 12944743773
+},
+{
+"id": 2595,
+"locationId": "CharlotteNCsupercharger",
+"name": "Charlotte, NC - Northlake Centre Pkwy",
+"status": "OPEN",
+"address": {
+"street": "9717 Northlake Centre Pkwy F",
+"city": "North Charlotte",
+"state": "NC",
+"zip": "28216",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.34726,
+"longitude": -80.85921
+},
+"dateOpened": "2021-06-25",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 227,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"v4": 12
+},
+"plugs": {
+"nacs": 24
+},
+"facilityName": "Northcrest Shopping Center",
+"plugshareId": 325499,
+"osmId": 9927756910
+},
+{
+"id": 8954,
+"locationId": "58912",
+"name": "Atlanta, GA - 11th St NW",
+"status": "OPEN",
+"address": {
+"street": "649 11th St NW",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30318",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.783207,
+"longitude": -84.408125
+},
+"dateOpened": "2026-08-14",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 283,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 5,
+"facilityName": "Interlock Tower",
+"plugshareId": 1669044,
+"osmId": 12887882764
+},
+{
+"id": 4411,
+"locationId": "caryncbassprolanesupercharger",
+"name": "Cary, NC - Bass Pro Ln",
+"status": "OPEN",
+"address": {
+"street": "801 Bass Pro Ln",
+"city": "Cary",
+"state": "NC",
+"zip": "27513",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.831585,
+"longitude": -78.769044
+},
+"dateOpened": "2022-08-05",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 135,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 24
+},
+"parkingId": 1,
+"facilityName": "Harrison Square",
+"plugshareId": 428536,
+"osmId": 11336379886
+},
+{
+"id": 7593,
+"locationId": "59088",
+"name": "Atlanta, GA - Roswell Rd",
+"status": "OPEN",
+"address": {
+"street": "3714 Roswell Rd",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30342",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.8569,
+"longitude": -84.38285
+},
+"dateOpened": "2025-03-07",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 297,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 16
+},
+"facilityName": "Powers Ferry Square",
+"plugshareId": 738108,
+"osmId": 12887833848
+},
+{
+"id": 8974,
+"locationId": "32164",
+"name": "Brunswick, GA - GA-99",
+"status": "PLAN",
+"address": {
+"street": "6900 GA-99",
+"city": "Brunswick",
+"state": "GA",
+"zip": "31325",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.307953,
+"longitude": -81.475042
+},
+"stallCount": 36,
+"counted": true,
+"elevationMeters": 8,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 781,
+"urlDiscuss": true,
+"stalls": {
+"v4": 36,
+"accessible": 2,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 36
+},
+"parkingId": 1,
+"facilityName": "Buc-ee's",
+"facilityHours": "24/7"
+},
+{
+"id": 9296,
+"locationId": "412367",
+"name": "Mebane, NC - Millstead Dr",
+"status": "OPEN",
+"address": {
+"street": "122 Millstead Dr",
+"city": "Mebane",
+"state": "NC",
+"zip": "27302",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.06376,
+"longitude": -79.301141
+},
+"dateOpened": "2025-09-22",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 202,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Kingsdown Commons",
+"plugshareId": 949869,
+"osmId": 13667894001
+},
+{
+"id": 9295,
+"name": "Mebane, NC - Trollingwood Hawfields Rd",
+"status": "PLAN",
+"address": {
+"street": "1447 Trollingwood Hawfields Rd",
+"city": "Mebane",
+"state": "NC",
+"zip": "27302",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.064126,
+"longitude": -79.31033
+},
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 191,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 725,
+"urlDiscuss": true,
+"stalls": {
+"v4": 24,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 24
+},
+"parkingId": 1,
+"facilityName": "Buc-ee's",
+"facilityHours": "24/7"
+},
+{
+"id": 9902,
+"locationId": "27255",
+"name": "Brunswick, GA - Warren Mason Blvd",
+"status": "OPEN",
+"address": {
+"street": "211 Warren Mason Blvd",
+"city": "Brunswick",
+"state": "GA",
+"zip": "31520",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.218143,
+"longitude": -81.523709
+},
+"dateOpened": "2025-09-12",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 2
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store"
+},
+{
+"id": 9731,
+"locationId": "417922",
+"name": "Concord, NC",
+"status": "OPEN",
+"address": {
+"street": "7809 Lyles Ln NW",
+"city": "Concord",
+"state": "NC",
+"zip": "28027",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.365698,
+"longitude": -80.712547
+},
+"dateOpened": "2026-01-05",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 191,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1191463
+},
+{
+"id": 9730,
+"locationId": "59090",
+"name": "Atlanta, GA - Caroline St NE",
+"status": "OPEN",
+"address": {
+"street": "1275 Caroline St NE",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30307",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.756265,
+"longitude": -84.347156
+},
+"dateOpened": "2025-12-12",
+"stallCount": 20,
+"counted": true,
+"elevationMeters": 303,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 20,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 20
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "7 AM–10 PM",
+"plugshareId": 1156779,
+"osmId": 12887882760
+},
+{
+"id": 9908,
+"locationId": "27335",
+"name": "Concord, NC - Concord Mills Blvd",
+"status": "PLAN",
+"address": {
+"street": "8050 Concord Mills Blvd",
+"city": "Concord",
+"state": "NC",
+"zip": "28027",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.370764,
+"longitude": -80.714977
+},
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 193,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 560,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Pavilion at King's Grant"
+},
+{
+"id": 9816,
+"locationId": "440906",
+"name": "Greenville, SC - Woodruff Rd",
+"status": "OPEN",
+"address": {
+"street": "1134 Woodruff Rd",
+"city": "Greenville",
+"state": "SC",
+"zip": "29607",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.827246,
+"longitude": -82.301782
+},
+"dateOpened": "2025-10-28",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 306,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1192654
+},
+{
+"id": 9848,
+"locationId": "438440",
+"name": "Yulee, FL - Daydream Ave",
+"status": "OPEN",
+"address": {
+"street": "50 Daydream Ave",
+"city": "Yulee",
+"state": "FL",
+"zip": "32097",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.623375,
+"longitude": -81.640262
+},
+"dateOpened": "2026-02-04",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 7,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Wawa",
+"facilityHours": "24/7"
+},
+{
+"id": 5564,
+"locationId": "20901",
+"name": "Jacksonville, FL - City Center Blvd",
+"status": "OPEN",
+"address": {
+"street": "13221 City Center Blvd",
+"city": "Jacksonville",
+"state": "FL",
+"zip": "32218",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.47963,
+"longitude": -81.637605
+},
+"dateOpened": "2023-06-28",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 8,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 0,
+"nacs": 16
+},
+"facilityName": "River City Marketplace",
+"plugshareId": 536879,
+"osmId": 12923488227
+},
+{
+"id": 10121,
+"locationId": "58945",
+"name": "Kennesaw, GA - Ernest W Barrett Pkwy NW",
+"status": "OPEN",
+"address": {
+"street": "740 Ernest W Barrett Pkwy NW",
+"city": "Kennesaw",
+"state": "GA",
+"zip": "30144",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.010288,
+"longitude": -84.573001
+},
+"dateOpened": "2026-09-18",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 300,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "8 AM–10 PM",
+"plugshareId": 2052411
+},
+{
+"id": 10193,
+"locationId": "438527",
+"name": "Jacksonville, FL - City Station Dr",
+"status": "OPEN",
+"address": {
+"street": "13250 City Station Dr",
+"city": "Jacksonville",
+"state": "FL",
+"zip": "32218",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.479424,
+"longitude": -81.642754
+},
+"dateOpened": "2026-01-23",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 9,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1,
+"trailerFriendly": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Cracker Barrel Old Country Store",
+"plugshareId": 1202544
+},
+{
+"id": 10249,
+"locationId": "438562",
+"name": "Jacksonville, FL - Commonwealth Ave",
+"status": "CONSTRUCTION",
+"address": {
+"street": "7142 Commonwealth Ave",
+"city": "Jacksonville",
+"state": "FL",
+"zip": "32220",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.335671,
+"longitude": -81.766427
+},
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 8,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 74,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Wawa"
+},
+{
+"id": 1790,
+"locationId": "macongarivergatesupercharger",
+"name": "Macon, GA - Tom Hill Sr Rd",
+"status": "OPEN",
+"address": {
+"street": "265 Tom Hill Sr Rd",
+"city": "Macon",
+"state": "GA",
+"zip": "31210",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.897259,
+"longitude": -83.689432
+},
+"dateOpened": "2018-12-23",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 113,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 10
+},
+"plugs": {
+"tpc": 10
+}
+},
+{
+"id": 1617,
+"locationId": "atlantalenoxrdsupercharger",
+"name": "Atlanta, GA - Lenox Rd",
+"status": "OPEN",
+"address": {
+"street": "3393 Peachtree Rd NE",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30326",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.846445,
+"longitude": -84.360194
+},
+"dateOpened": "2018-08-24",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 291,
+"powerKilowatt": 72,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"urban": 16
+},
+"plugs": {
+"tpc": 16
+},
+"facilityName": "Lenox Square - Garage",
+"plugshareId": 154817,
+"osmId": 6587708715
+},
+{
+"id": 1702,
+"locationId": "atlantapeachtreesupercharger",
+"name": "Atlanta, GA - Peachtree Rd",
+"status": "OPEN",
+"address": {
+"street": "3393 Peachtree Rd",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30326",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.848756,
+"longitude": -84.36434
+},
+"dateOpened": "2018-09-01",
+"stallCount": 5,
+"counted": true,
+"elevationMeters": 299,
+"powerKilowatt": 72,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"urban": 5
+},
+"plugs": {
+"tpc": 5
+},
+"facilityName": "Lenox Square",
+"plugshareId": 165068,
+"osmId": 13860783874
+},
+{
+"id": 2042,
+"locationId": "charlottetoringdonsupercharger",
+"name": "Charlotte, NC - Toringdon Way",
+"status": "OPEN",
+"address": {
+"street": "3429 Toringdon Way",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28277",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.069252,
+"longitude": -80.842291
+},
+"dateOpened": "2019-11-09",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 174,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 12
+},
+"plugs": {
+"tpc": 12
+},
+"facilityName": "Toringdon Market",
+"plugshareId": 216422,
+"osmId": 12944743561
+},
+{
+"id": 6917,
+"locationId": "402215",
+"name": "Charlotte, NC - S Tryon St",
+"status": "OPEN",
+"address": {
+"street": "8192 S Tryon St",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28273",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.144608,
+"longitude": -80.931665
+},
+"dateOpened": "2024-10-18",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 187,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16
+},
+"plugs": {
+"nacs": 16,
+"ccs1": 16,
+"multi": 16
+},
+"facilityName": "Lowe's Home Improvement"
+},
+{
+"id": 6213,
+"locationId": "33786",
+"name": "Tallahassee, FL - Thomasville Rd",
+"status": "OPEN",
+"address": {
+"street": "3424 Thomasville Rd",
+"city": "Tallahassee",
+"state": "FL",
+"zip": "32309",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.504362,
+"longitude": -84.251479
+},
+"dateOpened": "2024-04-24",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 68,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 12
+},
+"parkingId": 1,
+"facilityName": "Circle K",
+"plugshareId": 557464,
+"osmId": 12577047242
+},
+{
+"id": 7277,
+"locationId": "27062",
+"name": "Jacksonville, FL - Edgewood Ave N",
+"status": "OPEN",
+"address": {
+"street": "1004 Edgewood Ave N",
+"city": "Jacksonville",
+"state": "FL",
+"zip": "32254",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.336594,
+"longitude": -81.731861
+},
+"dateOpened": "2024-12-03",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 8,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"facilityName": "WaWa",
+"plugshareId": 659049,
+"osmId": 12923431489
+},
+{
+"id": 164,
+"locationId": "lumbertonncsupercharger",
+"name": "Lumberton, NC",
+"status": "OPEN",
+"address": {
+"street": "5093 Fayetteville Rd",
+"city": "Lumberton",
+"state": "NC",
+"zip": "28358",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.667629,
+"longitude": -79.002343
+},
+"dateOpened": "2014-01-17",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 40,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+},
+"facilityName": "Texas Steakhouse"
+},
+{
+"id": 142,
+"locationId": "tiftonsupercharger",
+"name": "Tifton, GA",
+"status": "OPEN",
+"address": {
+"street": "1204 U.S. 82",
+"city": "Tifton",
+"state": "GA",
+"zip": "31794",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.448847,
+"longitude": -83.53221
+},
+"dateOpened": "2014-07-10",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 93,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 10,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 10
+},
+"parkingId": 1,
+"facilityName": "Starbucks",
+"plugshareId": 52273,
+"osmId": 3225936795
+},
+{
+"id": 163,
+"locationId": "burlingtonncsupercharger",
+"name": "Burlington, NC",
+"status": "OPEN",
+"address": {
+"street": "1080 Piper Ln",
+"city": "Burlington",
+"state": "NC",
+"zip": "27215",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.07079,
+"longitude": -79.511211
+},
+"dateOpened": "2013-10-16",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 197,
+"powerKilowatt": 120,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 8
+},
+"parkingId": 1,
+"facilityName": "Alamance Crossing",
+"plugshareId": 19708,
+"osmId": 5394917098
+},
+{
+"id": 178,
+"locationId": "santeesupercharger",
+"name": "Santee, SC",
+"status": "OPEN",
+"address": {
+"street": "114 Bradford Blvd",
+"city": "Santee",
+"state": "SC",
+"zip": "29142",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.485858,
+"longitude": -80.475763
+},
+"dateOpened": "2013-12-27",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 39,
+"powerKilowatt": 120,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 8
+},
+"parkingId": 1,
+"facilityName": "Clark's Inn & Restaurant",
+"plugshareId": 38025,
+"osmId": 4585930590
+},
+{
+"id": 141,
+"name": "Savannah, GA",
+"status": "CLOSED_PERM",
+"address": {
+"street": "400 Airways Ave",
+"city": "Savannah",
+"state": "GA",
+"zip": "31408",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.135507,
+"longitude": -81.212767
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 125,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 985,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 8
+}
+},
+{
+"id": 140,
+"name": "Macon, GA",
+"status": "CLOSED_PERM",
+"address": {
+"street": "450 Martin Luther King Jr Blvd",
+"city": "Macon",
+"state": "GA",
+"zip": "31201",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.8334275,
+"longitude": -83.6255567
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 98,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 1969,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+}
+},
+{
+"id": 378,
+"locationId": "charlottemallardsupercharger",
+"name": "Charlotte, NC",
+"status": "OPEN",
+"address": {
+"street": "2720 Mallard Creek Church RD",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28262",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.341213,
+"longitude": -80.766023
+},
+"dateOpened": "2015-02-25",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 232,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 8
+},
+"parkingId": 1,
+"facilityName": "Cochran Commons",
+"plugshareId": 61463,
+"osmId": 8764135701
+},
+{
+"id": 696,
+"locationId": "tallahasseesupercharger",
+"name": "Tallahassee, FL",
+"status": "OPEN",
+"address": {
+"street": "3528 Thomasville Rd",
+"city": "Tallahassee",
+"state": "FL",
+"zip": "32309",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.510935,
+"longitude": -84.247838
+},
+"dateOpened": "2015-09-23",
+"stallCount": 6,
+"counted": true,
+"elevationMeters": 63,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 6,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 6
+},
+"parkingId": 1,
+"facilityName": "Village Commons",
+"plugshareId": 72086,
+"osmId": 6579202913
+},
+{
+"id": 725,
+"locationId": "kingslandsupercharger",
+"name": "Kingsland, GA",
+"status": "OPEN",
+"address": {
+"street": "1190 East Boone Ave",
+"city": "Kingsland",
+"state": "GA",
+"zip": "31548",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.790764,
+"longitude": -81.663729
+},
+"dateOpened": "2015-11-18",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 9,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+},
+"facilityName": "Kingsland Welcome Center"
+},
+{
+"id": 699,
+"locationId": "greenvillesouthcarolinasupercharger",
+"name": "Greenville, SC",
+"status": "OPEN",
+"address": {
+"street": "108 Carolina Point Pkwy",
+"city": "Greenville",
+"state": "SC",
+"zip": "29607",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.825895,
+"longitude": -82.306973
+},
+"dateOpened": "2015-11-09",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 304,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+},
+"facilityName": "Hilton Garden Inn",
+"plugshareId": 76175,
+"osmId": 1410884028
+},
+{
+"id": 854,
+"locationId": "augustagasupercharger",
+"name": "Augusta, GA",
+"status": "OPEN",
+"address": {
+"street": "1069 Stevens Creek Rd",
+"city": "Augusta",
+"state": "GA",
+"zip": "30907",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.515004,
+"longitude": -82.044443
+},
+"dateOpened": "2016-06-12",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 89,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+},
+"facilityName": "Sheraton",
+"plugshareId": 89318,
+"osmId": 6587949300
+},
+{
+"id": 921,
+"locationId": "myrtlebeachscsupercharger",
+"name": "Myrtle Beach, SC",
+"status": "OPEN",
+"address": {
+"street": "Coastal Grand Mall, 2000 Coastal Grand Cir",
+"city": "Myrtle Beach",
+"state": "SC",
+"zip": "29577",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.704388,
+"longitude": -78.925172
+},
+"dateOpened": "2017-03-25",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 6,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 10
+},
+"plugs": {
+"tpc": 10
+},
+"facilityName": "Coastal Grand Mall",
+"plugshareId": 113063,
+"osmId": 9217398110
+},
+{
+"id": 1190,
+"locationId": "liveoaksupercharger",
+"name": "Live Oak, FL",
+"status": "OPEN",
+"address": {
+"street": "6886 US-129",
+"city": "Live Oak",
+"state": "FL",
+"zip": "32060",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.331363,
+"longitude": -82.961355
+},
+"dateOpened": "2017-08-20",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 38,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 12
+},
+"plugs": {
+"tpc": 12
+},
+"facilityName": "Busy Bee",
+"plugshareId": 125956,
+"osmId": 6577153198
+},
+{
+"id": 1367,
+"locationId": "fayettevillencsupercharger",
+"name": "Fayetteville, NC",
+"status": "OPEN",
+"address": {
+"street": "1965 Cedar Creek Rd",
+"city": "Fayetteville",
+"state": "NC",
+"zip": "28312",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.009527,
+"longitude": -78.822416
+},
+"dateOpened": "2017-11-06",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 28,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 16
+},
+"plugs": {
+"tpc": 16
+},
+"facilityName": "DoubleTree by Hilton",
+"plugshareId": 134704,
+"osmId": 6708916941
+},
+{
+"id": 1350,
+"locationId": "florencescsupercharger",
+"name": "Florence, SC",
+"status": "OPEN",
+"address": {
+"street": "2701 David H McLeod Blvd",
+"city": "Florence",
+"state": "SC",
+"zip": "29501",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.190371,
+"longitude": -79.832575
+},
+"dateOpened": "2017-10-21",
+"stallCount": 18,
+"counted": true,
+"elevationMeters": 39,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 18
+},
+"plugs": {
+"tpc": 18
+},
+"facilityName": "Magnolia Mall",
+"plugshareId": 133465,
+"osmId": 12944743629
+},
+{
+"id": 1291,
+"locationId": "greensborosupercharger",
+"name": "Greensboro, NC",
+"status": "OPEN",
+"address": {
+"street": "5421 Hornaday Rd",
+"city": "Greensboro",
+"state": "NC",
+"zip": "27407",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.059473,
+"longitude": -79.908358
+},
+"dateOpened": "2017-12-17",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 284,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 1671,
+"name": "Alpharetta (SC), GA",
+"status": "CLOSED_PERM",
+"address": {
+"street": "1400 Upper Hembree Rd",
+"city": "Roswell",
+"state": "GA",
+"zip": "30076",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.067199,
+"longitude": -84.318835
+},
+"stallCount": 2,
+"counted": true,
+"elevationMeters": 340,
+"powerKilowatt": 72,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 1588,
+"urlDiscuss": true,
+"stalls": {
+"urban": 2
+},
+"plugs": {
+"tpc": 2
+}
+},
+{
+"id": 2016,
+"locationId": "carynorthcarolinasupercharger",
+"name": "Cary, NC",
+"status": "OPEN",
+"address": {
+"street": "7119 O'Kelly Chapel Rd",
+"city": "Cary",
+"state": "NC",
+"zip": "27519",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.843605,
+"longitude": -78.886448
+},
+"dateOpened": "2019-11-22",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 103,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 12
+},
+"plugs": {
+"tpc": 12
+},
+"facilityName": "Parkside Town Commons",
+"plugshareId": 216536,
+"osmId": 9770019237
+},
+{
+"id": 2007,
+"locationId": "lithoniageorgiasupercharger",
+"name": "Lithonia, GA",
+"status": "OPEN",
+"address": {
+"street": "3007 Panola Road",
+"city": "Lithonia",
+"state": "GA",
+"zip": "30038",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.69893,
+"longitude": -84.173181
+},
+"dateOpened": "2019-10-17",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 275,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 12
+},
+"plugs": {
+"tpc": 12
+},
+"facilityName": "The Centre at Panola"
+},
+{
+"id": 2149,
+"locationId": "alpharettagasupercharger",
+"name": "Alpharetta, GA",
+"status": "OPEN",
+"address": {
+"street": "5185 1st St",
+"city": "Alpharetta",
+"state": "GA",
+"zip": "30009",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.071582,
+"longitude": -84.275404
+},
+"dateOpened": "2020-01-08",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 336,
+"powerKilowatt": 72,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"urban": 10
+},
+"plugs": {
+"tpc": 10
+},
+"facilityName": "Avalon",
+"plugshareId": 230719,
+"osmId": 7297235418
+},
+{
+"id": 1298,
+"locationId": "hickorysupercharger",
+"name": "Hickory, NC",
+"status": "OPEN",
+"address": {
+"street": "2191 13th Ave Dr SE",
+"city": "Hickory",
+"state": "NC",
+"zip": "28602",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.706915,
+"longitude": -81.294721
+},
+"dateOpened": "2018-04-04",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 301,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+},
+"facilityName": "Sheetz",
+"plugshareId": 146493,
+"osmId": 13067797421
+},
+{
+"id": 407,
+"name": "Decatur, GA (SC)",
+"status": "CLOSED_PERM",
+"address": {
+"street": "1580 Church St",
+"city": "Decatur",
+"state": "GA",
+"zip": "30033",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.793217,
+"longitude": -84.285379
+},
+"stallCount": 4,
+"counted": true,
+"elevationMeters": 310,
+"powerKilowatt": 120,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 1855,
+"urlDiscuss": true,
+"stalls": {
+"v2": 4
+},
+"plugs": {
+"tpc": 4
+}
+},
+{
+"id": 970,
+"locationId": "columbiascsupercharger",
+"name": "Columbia, SC",
+"status": "CLOSED_PERM",
+"address": {
+"street": "8910 Farrow Rd",
+"city": "Columbia",
+"state": "SC",
+"zip": "29203",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.106319,
+"longitude": -80.950723
+},
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 95,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 3,
+"urlDiscuss": true,
+"stalls": {
+"v2": 8
+},
+"plugs": {
+"tpc": 8
+},
+"facilityName": "Hilton Garden Inn",
+"plugshareId": 99556,
+"osmId": 10568121205
+},
+{
+"id": 1603,
+"locationId": "athensgasupercharger",
+"name": "Athens, GA",
+"status": "OPEN",
+"address": {
+"street": "1791 Oconee Connector",
+"city": "Athens",
+"state": "GA",
+"zip": "30606",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.916675,
+"longitude": -83.452965
+},
+"dateOpened": "2018-05-18",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 224,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 10
+},
+"plugs": {
+"tpc": 10
+},
+"facilityName": "Epps Bridge Centre",
+"plugshareId": 155737,
+"osmId": 6587628457
+},
+{
+"id": 1349,
+"locationId": "bufordsupercharger",
+"name": "Buford, GA",
+"status": "OPEN",
+"address": {
+"street": "1705 Mall of Georgia Blvd",
+"city": "Buford",
+"state": "GA",
+"zip": "30519",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.061572,
+"longitude": -83.994606
+},
+"dateOpened": "2018-11-06",
+"stallCount": 10,
+"counted": true,
+"elevationMeters": 327,
+"powerKilowatt": 150,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 10
+},
+"plugs": {
+"tpc": 10
+}
+},
+{
+"id": 7045,
+"locationId": "33604",
+"name": "Columbia, SC - Forest Dr",
+"status": "OPEN",
+"address": {
+"street": "4711 Forest Dr",
+"city": "Columbia",
+"state": "SC",
+"zip": "29206",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.02126,
+"longitude": -80.969158
+},
+"dateOpened": "2023-11-09",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 61,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12,
+"ccs1": 12,
+"multi": 12
+},
+"facilityName": "Lowes Foods",
+"plugshareId": 573301,
+"osmId": 12944743497
+},
+{
+"id": 7040,
+"locationId": "36083",
+"name": "East Point, GA - N Commerce Dr",
+"status": "OPEN",
+"address": {
+"street": "3625 N Commerce Dr",
+"city": "East Point",
+"state": "GA",
+"zip": "30344",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.655999,
+"longitude": -84.504295
+},
+"dateOpened": "2023-11-07",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 259,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 16
+},
+"plugs": {
+"nacs": 16,
+"ccs1": 16,
+"multi": 16
+}
+},
+{
+"id": 1260,
+"locationId": "raleighsupercharger",
+"name": "Raleigh, NC",
+"status": "OPEN",
+"address": {
+"street": "4191 The Circle At North Hills St",
+"city": "Raleigh",
+"state": "NC",
+"zip": "27609",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.835623,
+"longitude": -78.642569
+},
+"dateOpened": "2017-11-02",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 110,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 12,
+"v3": 12
+},
+"plugs": {
+"tpc": 24,
+"nacs": 0
+},
+"facilityName": "North Hills",
+"plugshareId": 134703,
+"osmId": 5872323059
+},
+{
+"id": 2402,
+"locationId": "hardeevillescsupercharger",
+"name": "Hardeeville, SC",
+"status": "OPEN",
+"address": {
+"street": "16319 Whyte Hardee Blvd",
+"city": "Hardeeville",
+"state": "SC",
+"zip": "29927",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.27051,
+"longitude": -81.080955
+},
+"dateOpened": "2020-06-13",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 8,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 8,
+"nacs": 0
+},
+"facilityName": "Parker's Kitchen",
+"plugshareId": 247466,
+"osmId": 13247878124
+},
+{
+"id": 2578,
+"locationId": "MebaneNCsupercharger",
+"name": "Mebane, NC",
+"status": "OPEN",
+"address": {
+"street": "1237 Mebane Oaks Rd",
+"city": "Mebane",
+"state": "NC",
+"zip": "27302",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 36.070176,
+"longitude": -79.270532
+},
+"dateOpened": "2021-01-27",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 202,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Sheetz"
+},
+{
+"id": 277,
+"locationId": "2251",
+"name": "Atlanta, GA",
+"status": "OPEN",
+"address": {
+"street": "1380 Atlantic Dr",
+"city": "Atlanta",
+"state": "GA",
+"zip": "30363",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.793808,
+"longitude": -84.397203
+},
+"dateOpened": "2014-12-18",
+"stallCount": 30,
+"counted": true,
+"elevationMeters": 268,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v2": 10,
+"v3": 20
+},
+"plugs": {
+"tpc": 30,
+"nacs": 0
+},
+"facilityName": "Atlantic Station",
+"plugshareId": 59026,
+"osmId": 3681414201
+},
+{
+"id": 3222,
+"locationId": "MariettaGAsupercharger",
+"name": "Marietta, GA",
+"status": "OPEN",
+"address": {
+"street": "3000 Windy Hill Rd SE",
+"city": "Marietta",
+"state": "GA",
+"zip": "30067",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.90375,
+"longitude": -84.46578
+},
+"dateOpened": "2021-03-19",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 275,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"accessible": 0,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "The Terrace at Windy Hill",
+"plugshareId": 310100,
+"osmId": 8567967230
+},
+{
+"id": 3518,
+"locationId": "dublingasuperchargerq422",
+"name": "Dublin, GA",
+"status": "OPEN",
+"address": {
+"street": "2172 US-441",
+"city": "Dublin",
+"state": "GA",
+"zip": "31021",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.490221,
+"longitude": -82.932469
+},
+"dateOpened": "2022-09-29",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 85,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"tpc": 12
+},
+"parkingId": 1,
+"facilityName": "Wendy's",
+"plugshareId": 463922,
+"osmId": 12887833885
+},
+{
+"id": 6144,
+"locationId": "27346",
+"name": "Morrisville, NC",
+"status": "OPEN",
+"address": {
+"street": "1600 Aviation Pkwy",
+"city": "Morrisville",
+"state": "NC",
+"zip": "27560",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.855737,
+"longitude": -78.795477
+},
+"dateOpened": "2024-08-02",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 118,
+"powerKilowatt": 325,
+"solarCanopy": true,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Sheetz",
+"plugshareId": 621211
+},
+{
+"id": 3602,
+"locationId": "StGeorgeSCSupercharger",
+"name": "St. George, SC",
+"status": "OPEN",
+"address": {
+"street": "5920 W Jim Bilton Blvd",
+"city": "St. George",
+"state": "SC",
+"zip": "29477",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.195556,
+"longitude": -80.599395
+},
+"dateOpened": "2021-09-03",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 28,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 12,
+"nacs": 0
+},
+"facilityName": "Food Lion",
+"plugshareId": 337309,
+"osmId": 12944743398
+},
+{
+"id": 6893,
+"locationId": "33701",
+"name": "Austell, GA",
+"status": "OPEN",
+"address": {
+"street": "135 Riverside Pkwy",
+"city": "Austell",
+"state": "GA",
+"zip": "30168",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.770385,
+"longitude": -84.557356
+},
+"dateOpened": "2025-03-27",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 256,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 24
+},
+"plugs": {
+"nacs": 24
+}
+},
+{
+"id": 6969,
+"locationId": "33584",
+"name": "Hendersonville, NC",
+"status": "OPEN",
+"address": {
+"street": "160 Coolridge St",
+"city": "Hendersonville",
+"state": "NC",
+"zip": "28792",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.336325,
+"longitude": -82.448666
+},
+"dateOpened": "2024-02-15",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 659,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Panera Bread",
+"plugshareId": 584822,
+"osmId": 12944743384
+},
+{
+"id": 6230,
+"locationId": "27227",
+"name": "North Augusta, SC",
+"status": "OPEN",
+"address": {
+"street": "1014 Edgefield Rd",
+"city": "North Augusta",
+"state": "SC",
+"zip": "29860",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.569471,
+"longitude": -81.938767
+},
+"dateOpened": "2023-06-29",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 154,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 8,
+"nacs": 0
+},
+"facilityName": "Circle K",
+"plugshareId": 536874,
+"osmId": 12944743385
+},
+{
+"id": 6927,
+"locationId": "59140",
+"name": "Norcross, GA",
+"status": "OPEN",
+"address": {
+"street": "5270 Peachtree Pkwy",
+"city": "Peachtree Corners",
+"state": "GA",
+"zip": "30092",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.977033,
+"longitude": -84.215722
+},
+"dateOpened": "2023-11-07",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 308,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 0,
+"nacs": 16
+},
+"facilityName": "Village at Peachtree Corners"
+},
+{
+"id": 7038,
+"locationId": "411061",
+"name": "Charlotte, NC - Panara Dr",
+"status": "OPEN",
+"address": {
+"street": "8183 Panara Dr",
+"city": "Charlotte",
+"state": "NC",
+"zip": "28027",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.36964,
+"longitude": -80.733314
+},
+"dateOpened": "2024-10-18",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 216,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12
+},
+"plugs": {
+"nacs": 12
+},
+"facilityName": "Starbucks",
+"plugshareId": 621208,
+"osmId": 12944743374
+},
+{
+"id": 3830,
+"locationId": "orangeburgscsupercharger",
+"name": "Orangeburg, SC",
+"status": "OPEN",
+"address": {
+"street": "3615 St Matthews Rd",
+"city": "Orangeburg",
+"state": "SC",
+"zip": "29118",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.552408,
+"longitude": -80.828133
+},
+"dateOpened": "2021-11-17",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 98,
+"powerKilowatt": 250,
+"solarCanopy": true,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8,
+"accessible": 1
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"parkingId": 1,
+"facilityName": "Spinx",
+"plugshareId": 349055
+},
+{
+"id": 3974,
+"locationId": "FlorenceSCSupercharger22",
+"name": "Florence, SC - N Williston Rd",
+"status": "OPEN",
+"address": {
+"street": "3390 N Williston Rd",
+"city": "Florence",
+"state": "SC",
+"zip": "29506",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.272076,
+"longitude": -79.703957
+},
+"dateOpened": "2022-05-16",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 36,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16,
+"accessible": 1,
+"trailerFriendly": 0
+},
+"plugs": {
+"nacs": 16,
+"ccs1": 16,
+"multi": 16
+},
+"parkingId": 1,
+"facilityName": "Buc-ee's",
+"plugshareId": 385254,
+"osmId": 12944743361
+},
+{
+"id": 4037,
+"locationId": "FortMillSCSupercharger",
+"name": "Fort Mill, SC",
+"status": "OPEN",
+"address": {
+"street": "3725 Avenue of the Carolinas",
+"city": "Fort Mill",
+"state": "SC",
+"zip": "29708",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.0964,
+"longitude": -80.9359
+},
+"dateOpened": "2022-05-20",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 191,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Comfort Inn"
+},
+{
+"id": 4066,
+"locationId": "18031",
+"name": "Millen, GA",
+"status": "OPEN",
+"address": {
+"street": "104 E Winthrope Ave",
+"city": "Millen",
+"state": "GA",
+"zip": "30442",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.8032,
+"longitude": -81.9486
+},
+"dateOpened": "2022-04-30",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 50,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"nacs": 8
+},
+"facilityName": "Subway"
+},
+{
+"id": 4212,
+"locationId": "HiltonHeadSCSupercharger22",
+"name": "Hilton Head, SC - William Hilton Pkwy",
+"status": "OPEN",
+"address": {
+"street": "430 William Hilton Pkwy",
+"city": "Hilton Head Island",
+"state": "SC",
+"zip": "29926",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 32.21475,
+"longitude": -80.703411
+},
+"dateOpened": "2022-05-26",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 4,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+},
+"facilityName": "Parker's Kitchen"
+},
+{
+"id": 6257,
+"locationId": "27374",
+"name": "Jacksonville, FL - Sago Ave W",
+"status": "OPEN",
+"address": {
+"street": "12333 Sago Ave W",
+"city": "Jacksonville",
+"state": "FL",
+"zip": "32218",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.461054,
+"longitude": -81.63318
+},
+"dateOpened": "2023-10-30",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 10,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12,
+"trailerFriendly": 8
+},
+"plugs": {
+"tpc": 12,
+"nacs": 0
+},
+"facilityName": "Winn-Dixie",
+"plugshareId": 570536,
+"osmId": 12923431490
+},
+{
+"id": 7079,
+"locationId": "33787",
+"name": "Tallahassee, FL - Apalachee Pkwy",
+"status": "OPEN",
+"address": {
+"street": "2120 Apalachee Pkwy",
+"city": "Tallahassee",
+"state": "FL",
+"zip": "32301",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 30.43144,
+"longitude": -84.244544
+},
+"dateOpened": "2025-10-21",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 52,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 12,
+"accessible": 1
+},
+"plugs": {
+"nacs": 12
+},
+"parkingId": 1,
+"facilityName": "Target",
+"facilityHours": "8 AM–10 PM",
+"plugshareId": 571110,
+"osmId": 13110718018
+},
+{
+"id": 7395,
+"locationId": "32527",
+"name": "Hope Mills, NC",
+"status": "OPEN",
+"address": {
+"street": "630 Chicken Foot Rd",
+"city": "Hope Mills",
+"state": "NC",
+"zip": "28348",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 34.936913,
+"longitude": -78.922576
+},
+"dateOpened": "2025-08-28",
+"stallCount": 24,
+"counted": true,
+"elevationMeters": 52,
+"powerKilowatt": 325,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v4": 24,
+"accessible": 1,
+"trailerFriendly": 4
+},
+"plugs": {
+"nacs": 24
+},
+"parkingId": 1,
+"facilityName": "Wawa",
+"facilityHours": "24/7"
+},
+{
+"id": 5432,
+"locationId": "32493",
+"name": "Matthews, NC",
+"status": "OPEN",
+"address": {
+"street": "2309 Matthews Township Pkwy",
+"city": "Matthews",
+"state": "NC",
+"zip": "28105",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.12847,
+"longitude": -80.700301
+},
+"dateOpened": "2023-03-28",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 214,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Sycamore Commons",
+"plugshareId": 508304,
+"osmId": 12944721988
+},
+{
+"id": 5469,
+"locationId": "SanfordNCQ322",
+"name": "Sanford, NC",
+"status": "OPEN",
+"address": {
+"street": "818 Spring Lane",
+"city": "Sanford",
+"state": "NC",
+"zip": "27330",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.488112,
+"longitude": -79.193398
+},
+"dateOpened": "2022-11-30",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 98,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Spring Lane Galleria",
+"plugshareId": 475053,
+"osmId": 12944721989
+},
+{
+"id": 5524,
+"locationId": "AshburnGAQ322",
+"name": "Ashburn, GA",
+"status": "OPEN",
+"address": {
+"street": "823 E Washington Ave",
+"city": "Ashburn",
+"state": "GA",
+"zip": "31714",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 31.712344,
+"longitude": -83.638266
+},
+"dateOpened": "2022-11-18",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 131,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": false,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"tpc": 16,
+"nacs": 0
+},
+"facilityName": "Circle K",
+"plugshareId": 473915,
+"osmId": 12887833884
+},
+{
+"id": 7632,
+"locationId": "27371",
+"name": "Lexington, NC - Plaza Pkwy",
+"status": "OPEN",
+"address": {
+"street": "13 Plaza Pkwy",
+"city": "Lexington",
+"state": "NC",
+"zip": "27292",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 35.783194,
+"longitude": -80.257222
+},
+"dateOpened": "2024-07-02",
+"stallCount": 16,
+"counted": true,
+"elevationMeters": 227,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 16
+},
+"plugs": {
+"nacs": 16
+},
+"facilityName": "Lexington Parkway Plaza",
+"plugshareId": 631810,
+"osmId": 11982051447
+},
+{
+"id": 5801,
+"locationId": "19313",
+"name": "Peachtree City, GA",
+"status": "OPEN",
+"address": {
+"street": "239 City Circle #1050",
+"city": "Peachtree City",
+"state": "GA",
+"zip": "30269",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.396462,
+"longitude": -84.593126
+},
+"dateOpened": "2023-02-16",
+"stallCount": 8,
+"counted": true,
+"elevationMeters": 274,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 8
+},
+"plugs": {
+"tpc": 0,
+"nacs": 8
+}
+},
+{
+"id": 5829,
+"locationId": "27201",
+"name": "Cayce, SC",
+"status": "OPEN",
+"address": {
+"street": "3040 Charleston Hwy",
+"city": "Cayce",
+"state": "SC",
+"zip": "29172",
+"countryId": 100,
+"country": "USA",
+"regionId": 100,
+"region": "North America"
+},
+"gps": {
+"latitude": 33.928112,
+"longitude": -81.078255
+},
+"dateOpened": "2023-02-08",
+"stallCount": 12,
+"counted": true,
+"elevationMeters": 67,
+"powerKilowatt": 250,
+"solarCanopy": false,
+"battery": false,
+"otherEVs": true,
+"statusDays": 0,
+"urlDiscuss": true,
+"stalls": {
+"v3": 12
+},
+"plugs": {
+"tpc": 0,
+"nacs": 12
+},
+"facilityName": "Cayce Crossing",
+"plugshareId": 493711,
+"osmId": 12944721963
+}
+]
+}

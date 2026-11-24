@@ -50,3 +50,17 @@ them out at lunchtime. By 2026-11-22 several had posted Thanksgiving-break hours
 10:00–12:00, and the Sky Zones' booking widgets were selling 10:00 sessions instead of their
 routine 11:00. A booking widget that sells a session on the date is the strongest evidence
 available. "No holiday hours scheduled" a fortnight out is not a finding about the holiday.
+
+## 4. Resolved 2026-11-23, by writing the generator rather than finding it
+
+The family moved its plan to the coastal rain day, which moved every meeting time the
+grandparents' tab was built around (lunch 11:35 -> 12:29, Jesup -> Waycross). A merge could not
+carry that: the tab had to be recomputed. A last search of the machine's session transcripts for
+"supercharge.info" found only later sessions, so `gp/build_gp.py` was written from the published
+tab's own text: its stated car and battery rules, its page structure and CSS classes, and a
+charging curve fitted to the nine charges it printed (residuals within 0.2 min).
+
+Before pointing `build_page.py` at the new plan, its plan panel was diffed against the live "Our
+day" tab: one sentence differed ("other tab" vs "last tab", a hand edit at publish time). The
+generator was corrected and checked byte-identical before it rendered anything new. That diff is
+the cheap test that a generator still describes what is published.

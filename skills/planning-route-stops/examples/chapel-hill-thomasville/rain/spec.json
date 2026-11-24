@@ -9,6 +9,20 @@
     "lat": 30.8366,
     "lon": -83.9788
   },
+  "plan": {
+    "option": "coast-rain-day",
+    "from": "coast-play-centre",
+    "decided": "2026-11-23",
+    "why": "rain is forecast along the whole route; the coast is the road already chosen, and Exhilarate is one indoor stop that has trampolines, a ninja course and climbing walls",
+    "lede": "Down I-95 to Savannah, then west on US-84, with four stops: breakfast at Buc-ee's in Florence, trampolines, a ninja course and climbing walls at Exhilarate, lunch at Richmond Hill, and a small museum at Waycross. Every stop is indoors.",
+    "spend_it": "Exhilarate is where to spend it.",
+    "notes": {
+      "bucees_florence": "Breakfast, restrooms and fuel, all under one roof and open around the clock. With the early start the boys should sleep most of the way here.",
+      "exhilarate": "The day's big stop. Its hours on the 25th are confirmed on its own page. Sign the waivers online the night before.",
+      "lunch_richmond_hill": "Four places within a few minutes of exit 87. Three of them publish hours I could check against your arrival; the supermarket does not. Pick on the day.",
+      "okefenokee_heritage": "A short indoor stop to break the last leg. Ring ahead: one guide gives it an earlier closing time than its own page does."
+    }
+  },
   "stops": {
     "bucees_florence": {
       "name": "Buc-ee's Florence",
@@ -613,6 +627,17 @@
         "lunch_dunwoody",
         "crg_atlanta",
         "bucees_warner_robins"
+      ]
+    },
+    "coast-rain-day": {
+      "label": "Coastal: trampolines in Savannah, lunch at Richmond Hill, a museum at Waycross",
+      "corridor": "coastal - I-95 then US-84",
+      "depart_h": 4.0,
+      "stops": [
+        "bucees_florence",
+        "exhilarate",
+        "lunch_richmond_hill",
+        "okefenokee_heritage"
       ]
     }
   },

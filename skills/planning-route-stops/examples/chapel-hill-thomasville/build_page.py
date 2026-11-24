@@ -588,7 +588,8 @@ if PLAN_K:
         li(f'<strong>Stay longer if you want to.</strong> A minute more at a stop is a minute '
            f'later in. You reach {M["dest"]["name"].split(",")[0]} '
            f'<span class="n">{hm_or_min(daylight_s)}</span> before sunset, so that is how much '
-           f'you can add and still arrive in daylight. The mound is where to spend it.'),
+           f'you can add and still arrive in daylight.'
+           + (f' {PLAN["spend_it"]}' if PLAN.get("spend_it") else '')),
         li(f'<strong>If you are behind, drop the last stop.</strong> It is '
            f'<span class="n">{int(PO["schedule"][-1]["dwell_min"])} min</span>, and after it '
            f'there is only the <span class="n">{hm_short(PO["legs_s"][-1])}</span> run in.'),
@@ -605,6 +606,14 @@ if PLAN_K:
         for f in next(sc["hours"]["facilities"] for sc in PO["schedule"] if sc["stop"] == s)
         if f["verdict"] == "unknown")
 
+    n_calls = sum(1 for s_ in PO["stops"] if stops[s_].get("phone"))
+    n_calls_txt = f'{NUMWORD[n_calls].capitalize()} number{"" if n_calls == 1 else "s"}'
+    n_unknown = plan_unknown.count("<li")
+    n_unknown_txt = "One thing" if n_unknown == 1 else f'{NUMWORD[n_unknown].capitalize()} things'
+    confirmed = [stops[s_]["name"] for s_ in PO["stops"]
+                 if any(f.get("status") == "confirmed" for f in stops[s_].get("facilities", []))]
+    confirmed_txt = (f'The hours at {names(confirmed)} were <strong>checked against the operator '
+                     f'for 25 November</strong>. ') if confirmed else ''
     plan_html = NL.join([
         '  <section class="note plan-top">',
         '    <p class="eyebrow">The day we are taking</p>',
@@ -617,7 +626,7 @@ if PLAN_K:
         '    <div class="mapcard">',
         f'      <svg class="map" viewBox="0 0 {VW:.0f} {VH:.0f}" role="img" aria-label="Map of the'
         ' route from Chapel Hill to Thomasville over a basemap of state boundaries and'
-        ' interstates, with its four stops numbered in order">',
+        f' interstates, with its {NUMWORD[len(PO["stops"])]} stops numbered in order">',
         basemap_groups,
         plan_route,
         plan_markers,
@@ -632,7 +641,7 @@ if PLAN_K:
         f'is baked in at build time: state lines from the '
         f'<a href="https://tigerweb.geo.census.gov/">US Census TIGERweb</a>, interstates from '
         f'<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. '
-        f'<strong>No traffic layer</strong>. The reason is in the other tab.</p>',
+        f'<strong>No traffic layer</strong>. The reason is in the last tab.</p>',
         '    </div>',
         '',
         '    <div>',
@@ -657,16 +666,16 @@ if PLAN_K:
         '',
         '  <section class="note">',
         '    <h2>Before you go</h2>',
-        '    <p>Two numbers to ring:</p>',
+        f'    <p>{n_calls_txt} to ring:</p>',
         '    <ul>', plan_calls, '    </ul>',
-        f'    <p>Every other time here is a <strong>published routine, not checked against 25 '
+        f'    <p>{confirmed_txt}Every other time here is a <strong>published routine, not checked against 25 '
         f'November</strong>. On those hours nothing is shut when you arrive, and nothing opens '
         f'after you leave. The drive times are <strong>free-flow</strong>: the engine has no '
         f'traffic model. You are driving the day before Thanksgiving, with '
         f'<span class="n">{i95_mi}</span> miles of southbound I&#8209;95, so '
         f'<span class="n">{PO["arrive"]}</span> is the earliest you could get in, not the '
         f'likeliest.</p>',
-        ('    <p>One thing I could not check:</p>' + NL + '    <ul>' + NL + plan_unknown + NL
+        (f'    <p>{n_unknown_txt} I could not check:</p>' + NL + '    <ul>' + NL + plan_unknown + NL
          + '    </ul>') if plan_unknown else '',
         '  </section>'])
 

@@ -20,6 +20,15 @@ one tab to it without touching the other three:
   5. assert the merged page is well formed: unique ids, every tab controls a panel that exists,
      the three original panels byte-identical to the snapshot.
 
+Since 2026-11-23 it also replaces two of those three panels, and the snapshot is now the source
+of only the page's frame and the "All nine" tab:
+
+  0a. "Our day" is the plan panel of the same build_page.py run, because rain/spec.json names
+      the family's plan (the coastal rain day). The same code rendered the old plan, and was
+      checked byte-identical to the live tab before it was pointed at the new one;
+  0b. "The grandparents' day" is gp/build_gp.py's output, a generator written on 2026-11-23 to
+      replace the one that never reached git. Its switcher script replaces the old one.
+
     python rain/assemble_rain_spec.py
     python ../../itinerary_compare.py --spec rain/spec.json --date 2026-11-25 --utc-offset -5 \\
         --out rain/measured.json          # run from the example directory, so the cache is shared
@@ -37,7 +46,8 @@ NL = "\n"
 SPEC = json.load(open(os.path.join(HERE, "spec.json"), encoding="utf-8"))
 M = json.load(open(os.path.join(HERE, "measured.json"), encoding="utf-8"))
 FC = json.load(open(os.path.join(HERE, "forecast-2026-11-22.json"), encoding="utf-8"))
-ORDER = list(M["options"])
+# the family's plan is measured as its own option; it is the first tab, not a rain option
+ORDER = [k for k in M["options"] if k != SPEC.get("plan", {}).get("option")]
 NUMWORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 N_OPT = NUMWORD[len(ORDER)]
 
@@ -48,6 +58,30 @@ if r.returncode:
 print(r.stdout.strip())
 gen = io.open(GEN, encoding="utf-8").read()
 base = io.open(BASE, encoding="utf-8").read()
+SNAPSHOT = base
+
+# ---- 0. the family's plan and the grandparents' tab (2026-11-23) ------------------------------
+r = subprocess.run([sys.executable, os.path.join(EX, "gp", "build_gp.py")], capture_output=True, text=True)
+if r.returncode:
+    raise SystemExit("gp/build_gp.py failed:\n" + r.stdout + r.stderr)
+print(r.stdout.strip())
+
+def panel_span(doc, pid):
+    a = doc.index(f'  <div class="panel" id="{pid}"')
+    return a, doc.index('  <div class="panel" id="', a + 10)
+
+a_, b_ = panel_span(gen, "panel-plan")
+NEW_PLAN = gen[a_:b_]
+assert "The day we are taking" in NEW_PLAN and SPEC["plan"]["lede"].split(",")[0] in NEW_PLAN
+a_, b_ = panel_span(base, "panel-plan")
+base = base[:a_] + NEW_PLAN + base[b_:]
+NEW_GP = io.open(os.path.join(EX, "gp", "gp-panel.html"), encoding="utf-8").read().rstrip() + NL + NL
+a_, b_ = panel_span(base, "panel-gp")
+base = base[:a_] + NEW_GP + base[b_:]
+GP_JS = io.open(os.path.join(EX, "gp", "gp-script.js"), encoding="utf-8").read().rstrip()
+a_ = base.index('(function(){\n  var ORDER = ["lunch-only"')
+b_ = base.index("})();", a_) + len("})();")
+base = base[:a_] + GP_JS + base[b_:]
 
 # ---- 1. lift the panel and its script out of the generated page ------------------------------
 i0 = gen.index('  <div class="panel" id="panel-compare"')
@@ -195,17 +229,21 @@ out = out[:k] + script + NL + NL + out[k:]
 old_lede = ("The nine options the family&rsquo;s day was chosen from are the third.</strong></p>")
 assert old_lede in out
 out = out.replace(old_lede, (
-    "The third is for rain: " + N_OPT + " days built around an indoor stop. The nine options the "
-    "family&rsquo;s day was chosen from are the fourth.</strong></p>"))
+    "The third is for rain: " + N_OPT + " days built around an indoor stop, and the family&rsquo;s day "
+    "is the coastal one of them. The fourth is the nine dry-weather options the first plan was chosen "
+    "from.</strong></p>"))
 
 prov_k = out.index("  </div>\n</div>\n\n<script>")
 out = out[:prov_k] + NL.join([
+    "    <p><strong>Our day</strong> &mdash; since " + esc(SPEC["plan"]["decided"]) + ", the coastal rain day, rendered",
+    "      by <span class=\"n\">build_page.py</span> from the plan in <span class=\"n\">rain/spec.json</span>; it replaces the",
+    "      dry-weather plan of 2026-11-15. Exhilarate&rsquo;s hours for the 25th are confirmed with the operator.</p>",
     "    <p><strong>Rain day</strong> &mdash; added " + esc(SPEC["rain"]["built"]) + ". The three options are",
     "      measured and rendered by the same tools as the nine. Spec, measurements, forecast and",
     "      builder are in <span class=\"n\">rain/</span> beside the files above, on branch",
-    "      <span class=\"n\">" + esc(SPEC["rain"]["branch"]) + "</span>. The grandparents&rsquo; tab has no generator in",
-    "      git, so the page is rebuilt by merging into a snapshot of it as published:",
-    "      <span class=\"n\">python rain/build_rain_tab.py</span>.</p>",
+    "      <span class=\"n\">" + esc(SPEC["rain"]["branch"]) + "</span>. The grandparents&rsquo; tab had no generator in",
+    "      git until 2026-11-23; it is now built by <span class=\"n\">gp/build_gp.py</span>, and the page by",
+    "      merging into a snapshot of the 2026-11-18 page: <span class=\"n\">python rain/build_rain_tab.py</span>.</p>",
     ""]) + out[prov_k:]
 
 # ---- 4. checks ------------------------------------------------------------------------------
@@ -225,6 +263,16 @@ for pid in ("panel-plan", "panel-gp", "panel-compare"):       # untouched, byte 
         assert grab(base) == grab(out).replace(panel + NL, ""), pid
     else:
         assert grab(base) == grab(out), pid
+# the new plan and grandparents' panels are exactly what their generators wrote, and the
+# comparison of the nine is still the snapshot's, byte for byte
+def grab_(doc, pid):
+    a, b = panel_span(doc, pid)
+    return doc[a:b]
+assert grab_(out, "panel-plan") == NEW_PLAN
+assert grab_(out, "panel-gp").startswith(NEW_GP.rstrip())
+assert out[out.index('  <div class="panel" id="panel-compare"'):out.index('<div class="prov">')] == \
+    SNAPSHOT[SNAPSHOT.index('  <div class="panel" id="panel-compare"'):SNAPSHOT.index('<div class="prov">')]
+assert '"lunch-only"' not in out and "Wayne County Railfan" not in grab_(out, "panel-plan")
 for k_ in ORDER:
     assert f'data-opt="{k_}"' in panel and f'id="rbtn-{k_}"' in panel, k_
     assert f'id="btn-{k_}"' not in out, k_

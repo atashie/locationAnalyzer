@@ -189,6 +189,7 @@ PLAN = {
   # re-measure has to be able to move them without anyone editing a sentence.
   "lede": "Down I-95, then west on US-84, with four stops: fuel at South of the Border, a "
           "mound to climb at Santee, lunch at Richmond Hill, and trains at Jesup.",
+  "spend_it": "The mound is where to spend it.",
   "notes": {
     "sob": "Fuel, restrooms and a walk round the giant sombrero. The shops, the tower and the "
            "arcade open later in the morning, so this is a short stop.",

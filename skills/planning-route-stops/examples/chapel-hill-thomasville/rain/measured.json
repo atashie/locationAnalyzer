@@ -2475,6 +2475,577 @@
    "sunset": "17:35",
    "after_sunset": true,
    "arrives_next_day": false
+  },
+  "coast-rain-day": {
+   "label": "Coastal: trampolines in Savannah, lunch at Richmond Hill, a museum at Waycross",
+   "stops": [
+    "bucees_florence",
+    "exhilarate",
+    "lunch_richmond_hill",
+    "okefenokee_heritage"
+   ],
+   "legs_s": [
+    9314.191,
+    10817.038,
+    1426.697,
+    5978.392,
+    6634.577
+   ],
+   "total_s": 34170.897,
+   "miles": 557.6,
+   "detour_s": 2856.877999999997,
+   "dwell_total_min": 225.0,
+   "cost_usd": 97.98,
+   "depart_h": 4.0,
+   "depart": "04:00",
+   "corridor": "coastal - I-95 then US-84",
+   "arrive_h": 17.2419,
+   "arrive": "17:15",
+   "days_spanned": 0,
+   "elapsed_s": 47670.897,
+   "schedule": [
+    {
+     "stop": "bucees_florence",
+     "arrive": "06:35",
+     "arrive_h": 6.5873,
+     "arrive_origin_clock": "06:35",
+     "utc_offset": -5.0,
+     "day_offset": 0,
+     "weekday_checked": true,
+     "dwell_min": 30.0,
+     "leg_s": 9314.191,
+     "hours": {
+      "rollup": "open-on-arrival",
+      "facilities": [
+       {
+        "name": "Store, restrooms and fuel (open 24 h)",
+        "verdict": "always",
+        "detail": "no fixed hours",
+        "usable_min": 30,
+        "url": "https://buc-ees.com/",
+        "status": "standing"
+       }
+      ],
+      "usable": 1,
+      "missed": 0,
+      "unknown": 0
+     }
+    },
+    {
+     "stop": "exhilarate",
+     "arrive": "10:06",
+     "arrive_h": 10.092,
+     "arrive_origin_clock": "10:06",
+     "utc_offset": -5.0,
+     "day_offset": 0,
+     "weekday_checked": true,
+     "dwell_min": 120.0,
+     "leg_s": 10817.038,
+     "hours": {
+      "rollup": "open-on-arrival",
+      "facilities": [
+       {
+        "name": "Trampolines, ninja course, X-Climb bouldering and auto-belay walls",
+        "verdict": "open",
+        "detail": "open until 20:00",
+        "usable_min": 120,
+        "url": "https://exhilaratesav.com/savannah-southside-savannah-exhilarate-savannah-happy-hours-specials",
+        "status": "confirmed"
+       },
+       {
+        "name": "Cafe",
+        "verdict": "shut",
+        "detail": "opens 15:00, 174 min after you leave",
+        "usable_min": 0,
+        "url": "https://exhilaratesav.com/",
+        "status": "standing"
+       }
+      ],
+      "usable": 1,
+      "missed": 1,
+      "unknown": 0
+     }
+    },
+    {
+     "stop": "lunch_richmond_hill",
+     "arrive": "12:29",
+     "arrive_h": 12.4883,
+     "arrive_origin_clock": "12:29",
+     "utc_offset": -5.0,
+     "day_offset": 0,
+     "weekday_checked": true,
+     "dwell_min": 45.0,
+     "leg_s": 1426.697,
+     "hours": {
+      "rollup": "open-on-arrival",
+      "facilities": [
+       {
+        "name": "Bubba's Bistro",
+        "verdict": "open",
+        "detail": "open until 20:00",
+        "usable_min": 45,
+        "url": "http://www.rhbubbasbistro.com",
+        "status": "standing"
+       },
+       {
+        "name": "Parker's Kitchen (US-17 at Ford Ave)",
+        "verdict": "open",
+        "detail": "open until 19:00",
+        "usable_min": 45,
+        "url": "https://bryancountynews.com/news/new-parkers-kitchen-location-open-on-hwy-17",
+        "status": "standing"
+       },
+       {
+        "name": "Kroger Richmond Hill (picnic supplies)",
+        "verdict": "unknown",
+        "detail": "hours not published in a form this could check",
+        "usable_min": null,
+        "url": "https://www.kroger.com/stores/search",
+        "status": "unknown"
+       },
+       {
+        "name": "Smokin Pig (BBQ, one option among several)",
+        "verdict": "open",
+        "detail": "open until 20:00",
+        "usable_min": 45,
+        "url": "https://www.smokinpigbbqjoint.com/",
+        "status": "standing"
+       }
+      ],
+      "usable": 3,
+      "missed": 0,
+      "unknown": 1
+     }
+    },
+    {
+     "stop": "okefenokee_heritage",
+     "arrive": "14:54",
+     "arrive_h": 14.899,
+     "arrive_origin_clock": "14:54",
+     "utc_offset": -5.0,
+     "day_offset": 0,
+     "weekday_checked": true,
+     "dwell_min": 30.0,
+     "leg_s": 5978.392,
+     "hours": {
+      "rollup": "open-on-arrival",
+      "facilities": [
+       {
+        "name": "Museum, including the Okefenokee Chief Train Museum",
+        "verdict": "open",
+        "detail": "open until 16:00",
+        "usable_min": 30,
+        "url": "https://okefenokeeheritagecenter.org/contact-details/",
+        "status": "standing"
+       }
+      ],
+      "usable": 1,
+      "missed": 0,
+      "unknown": 0
+     }
+    }
+   ],
+   "shut_on_arrival": [],
+   "opens_during_halt": [],
+   "geometry": [
+    [
+     35.9132,
+     -79.05581
+    ],
+    [
+     35.88295,
+     -79.06078
+    ],
+    [
+     35.84717,
+     -79.09067
+    ],
+    [
+     35.81634,
+     -79.08446
+    ],
+    [
+     35.79771,
+     -79.09501
+    ],
+    [
+     35.75853,
+     -79.16646
+    ],
+    [
+     35.71726,
+     -79.17891
+    ],
+    [
+     35.65278,
+     -79.176
+    ],
+    [
+     35.5827,
+     -79.19525
+    ],
+    [
+     35.51012,
+     -79.19
+    ],
+    [
+     35.50278,
+     -79.15089
+    ],
+    [
+     35.46805,
+     -79.11822
+    ],
+    [
+     35.43164,
+     -79.12304
+    ],
+    [
+     35.39116,
+     -79.10767
+    ],
+    [
+     35.3522,
+     -79.10893
+    ],
+    [
+     35.27847,
+     -79.0726
+    ],
+    [
+     35.2495,
+     -79.02506
+    ],
+    [
+     35.12342,
+     -78.94065
+    ],
+    [
+     35.10201,
+     -79.02183
+    ],
+    [
+     35.05365,
+     -79.02327
+    ],
+    [
+     35.03073,
+     -79.0373
+    ],
+    [
+     34.97093,
+     -79.03993
+    ],
+    [
+     34.96205,
+     -78.99749
+    ],
+    [
+     34.93674,
+     -78.99418
+    ],
+    [
+     34.90037,
+     -78.95871
+    ],
+    [
+     34.79168,
+     -78.99443
+    ],
+    [
+     34.69362,
+     -78.99877
+    ],
+    [
+     34.64358,
+     -79.01495
+    ],
+    [
+     34.55325,
+     -79.19496
+    ],
+    [
+     34.52643,
+     -79.27174
+    ],
+    [
+     34.49195,
+     -79.3285
+    ],
+    [
+     34.44769,
+     -79.36372
+    ],
+    [
+     34.34098,
+     -79.53666
+    ],
+    [
+     34.2667,
+     -79.71042
+    ],
+    [
+     34.26351,
+     -79.7442
+    ],
+    [
+     34.21015,
+     -79.82908
+    ],
+    [
+     34.17949,
+     -79.86313
+    ],
+    [
+     34.13889,
+     -79.88057
+    ],
+    [
+     34.05768,
+     -79.96978
+    ],
+    [
+     34.00645,
+     -80.00137
+    ],
+    [
+     33.97664,
+     -80.03832
+    ],
+    [
+     33.75451,
+     -80.18376
+    ],
+    [
+     33.69926,
+     -80.25056
+    ],
+    [
+     33.64147,
+     -80.28042
+    ],
+    [
+     33.60012,
+     -80.32846
+    ],
+    [
+     33.56601,
+     -80.39088
+    ],
+    [
+     33.49275,
+     -80.46777
+    ],
+    [
+     33.42018,
+     -80.49326
+    ],
+    [
+     33.39718,
+     -80.51315
+    ],
+    [
+     33.12566,
+     -80.64018
+    ],
+    [
+     33.04737,
+     -80.66951
+    ],
+    [
+     33.01776,
+     -80.66636
+    ],
+    [
+     32.93272,
+     -80.68833
+    ],
+    [
+     32.82674,
+     -80.74915
+    ],
+    [
+     32.69408,
+     -80.87896
+    ],
+    [
+     32.63014,
+     -80.88241
+    ],
+    [
+     32.5714,
+     -80.93852
+    ],
+    [
+     32.5044,
+     -80.971
+    ],
+    [
+     32.47735,
+     -80.97154
+    ],
+    [
+     32.27385,
+     -81.08227
+    ],
+    [
+     32.21086,
+     -81.07196
+    ],
+    [
+     32.18075,
+     -81.07888
+    ],
+    [
+     32.13847,
+     -81.05238
+    ],
+    [
+     32.07029,
+     -81.10685
+    ],
+    [
+     32.07299,
+     -81.13597
+    ],
+    [
+     32.04141,
+     -81.14633
+    ],
+    [
+     32.02816,
+     -81.10829
+    ],
+    [
+     31.9809,
+     -81.13437
+    ],
+    [
+     31.98529,
+     -81.21451
+    ],
+    [
+     32.00098,
+     -81.24752
+    ],
+    [
+     31.99572,
+     -81.27008
+    ],
+    [
+     31.95001,
+     -81.31239
+    ],
+    [
+     31.92602,
+     -81.2938
+    ],
+    [
+     31.95001,
+     -81.31239
+    ],
+    [
+     31.87969,
+     -81.39534
+    ],
+    [
+     31.86923,
+     -81.43263
+    ],
+    [
+     31.82832,
+     -81.49094
+    ],
+    [
+     31.82263,
+     -81.52047
+    ],
+    [
+     31.85897,
+     -81.56351
+    ],
+    [
+     31.84834,
+     -81.59005
+    ],
+    [
+     31.78583,
+     -81.61057
+    ],
+    [
+     31.66334,
+     -81.84599
+    ],
+    [
+     31.60265,
+     -81.8907
+    ],
+    [
+     31.60502,
+     -81.91895
+    ],
+    [
+     31.59119,
+     -81.95081
+    ],
+    [
+     31.49602,
+     -82.00642
+    ],
+    [
+     31.23019,
+     -82.33304
+    ],
+    [
+     31.23518,
+     -82.38284
+    ],
+    [
+     31.19234,
+     -82.3841
+    ],
+    [
+     31.15829,
+     -82.42657
+    ],
+    [
+     31.04072,
+     -82.7353
+    ],
+    [
+     31.00922,
+     -82.85008
+    ],
+    [
+     30.9888,
+     -82.87081
+    ],
+    [
+     30.79915,
+     -83.37072
+    ],
+    [
+     30.78492,
+     -83.62306
+    ],
+    [
+     30.79887,
+     -83.80646
+    ],
+    [
+     30.83499,
+     -83.93568
+    ],
+    [
+     30.83666,
+     -83.97885
+    ]
+   ],
+   "geometry_raw_points": 9682,
+   "rdp_epsilon_used": 0.0064,
+   "sunset": "17:35",
+   "after_sunset": false,
+   "arrives_next_day": false
   }
  },
  "bbox": {

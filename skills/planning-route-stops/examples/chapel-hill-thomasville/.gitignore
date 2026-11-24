@@ -9,3 +9,7 @@ motorways_raw.json
 route-options.html
 rain/rain-generated.html
 route-options-published.html
+
+# grandparents tab, written by gp/build_gp.py
+gp/gp-panel.html
+gp/gp-script.js
