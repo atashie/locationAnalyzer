@@ -245,6 +245,15 @@ for k_ in ORDER:
     dup = {b_ for b_ in brands if brands.count(b_) > 1}
     assert not dup, f"{k_} stops at the same chain twice: {dup}"
 
+# Every stop on every option is open when it is reached: the tab says each day leaves "late enough
+# that nothing on it is reached before it opens", and a 04:00 start (2026-11-23) first broke that at
+# two Cracker Barrels and two lunches. A stop whose hours are unknown is reported, not passed.
+for k_ in ORDER:
+    for row in M["options"][k_]["schedule"]:
+        if row["hours"]["rollup"] != "open-on-arrival":
+            raise SystemExit(f"{k_}: {row['stop']} reached at {row['arrive']} is {row['hours']['rollup']} "
+                             f"({[(f['name'], f['verdict']) for f in row['hours']['facilities']]})")
+
 # A rain option is built around its big indoor stop: if no facility there gives most of the halt,
 # the option is wrong, not merely annotated. Unknown hours are not a pass -- they are reported.
 for k_ in ORDER:

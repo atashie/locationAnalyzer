@@ -21,6 +21,14 @@ The three differ in kind, and each is labelled by what it is, not by rank:
                         the day's one big activity first thing, nor a 06:50 start)
   atlanta-climbing   -- a real climbing gym, the least certain of the three, with a confirmed
                         trampoline park on the same road as the fallback
+
+2026-11-23: all three leave at about 04:00 (they left at 05:00-05:15). An hour earlier is not a
+shift of the clock: the Cracker Barrels at Rock Hill and Gastonia open at 07:00 and would be
+reached around 06:30, and the Augusta and Dunwoody lunches before 11:00. So the fall line takes
+breakfast at Lizard's Thicket in Columbia (06:00) after a 24 h Love's, and has lunch beside the
+park in Macon; the Atlanta day has breakfast further down I-85, at Gaffney. The coast day keeps
+its stops and lengthens the Buc-ee's halt into breakfast so Exhilarate is not reached before
+10:00. A departure moves off 04:00 only where the first stop that keeps hours needs it.
 """
 import json, os, sys
 
@@ -35,7 +43,8 @@ for fn in ("rain_coastal.json", "rain_fall.json", "rain_atl.json"):
     for c in json.load(open(os.path.join(R, fn), encoding="utf-8")):
         RAIN[(fn, c["key"])] = c
 
-for fn in ("early_fall.json", "early_atl.json"):          # 2026-11-22, second pass: stops open early
+for fn in ("early_fall.json", "early_atl.json",           # 2026-11-22, second pass: stops open early
+           "lunch_fall.json"):                            # 2026-11-08: Lizard's Thicket, Nu-Way
     for c in json.load(open(os.path.join(R, fn), encoding="utf-8")):
         RAIN[(fn, c["key"])] = c
 
@@ -55,11 +64,12 @@ ATL = "Atlanta - I-85 the whole way, then I-75"
 
 # ---- coast: the road already chosen ----------------------------------------------------------
 c = rc("rain_coastal.json", "bucees_florence")
-S["bucees_florence"] = stop(c, "pit", 20, name="Buc-ee's Florence",
+S["bucees_florence"] = stop(c, "pit", 30, name="Buc-ee's Florence",
     facilities=[{"name": "Store, restrooms and fuel (open 24 h)", "always": True,
                  "url": c["url"], "status": "standing"}],
     kind="indoors", cost_usd=0, cost_note="Free to walk round; no play area",
-    kid_note="A huge, bright store to walk the length of, clean restrooms, snacks. Indoors throughout.")
+    kid_note="Breakfast from the hot counter, a huge, bright store to walk the length of, clean restrooms. "
+             "Indoors throughout.")
 
 c = rc("rain_coastal.json", "exhilarate_savannah")
 S["exhilarate"] = stop(c, "excursion", 120, name="Exhilarate - The Adventure Zone",
@@ -143,8 +153,29 @@ S["loves_lexington"] = stop(c, "pit", 20, name="Love's Travel Stop Lexington", k
     kid_note="A big truck stop: restrooms, a shop and a McDonald's inside. Just a leg-stretch.")
 S["lunch_augusta"] = lunch("mellow_mushroom_broad", "Lunch in downtown Augusta",
     "Broad St, Augusta, GA - I-20 exit 200", ["mellow_mushroom_broad", "boll_weevil", "farmhaus_burger", "nacho_mamas"], dwell=45)
-c = rc(EA, "early_cracker_barrel_gastonia")
-S["cb_gastonia"] = stop(c, "pit", 40, name="Cracker Barrel Gastonia", kind="indoors", cost_usd=0,
+# Leaving at 04:00 (revision of 2026-11-23). Rock Hill's Cracker Barrel opens at 07:00 and Augusta's
+# lunch places at 11:00, and both would be reached early; the morning is rebuilt from places open
+# at that hour, and lunch moves beside the park, where Urban Air opens at 12:00.
+c = rc(EF, "early_loves_fort_mill")
+S["loves_fort_mill"] = stop(c, "pit", 15, name="Love's Travel Stop Fort Mill", kind="indoors", cost_usd=0,
+    keep=[0, 1], cost_note="free to walk round",
+    kid_note="Restrooms, a shop and a Subway, all 24 hours. A wake-up stop just over the state line.")
+c = rc("lunch_fall.json", "lizards_thicket_broad_river")
+S["lizards_breakfast"] = stop(c, "pit", 45, name="Breakfast at Lizard's Thicket, Columbia", kind="indoors",
+    cost_usd=0, cost_note="breakfast not costed",
+    kid_note="A Columbia meat-and-three that serves breakfast; the 06:00 opening is the chain's own "
+             "statement, and this branch's hours are not checked. Fast, sit-down, family-friendly.")
+c = rc(EF, "early_kk_augusta")
+S["kk_augusta"] = stop(c, "pit", 15, name="Krispy Kreme Augusta", kind="indoors", cost_usd=0,
+    cost_note="doughnuts not costed",
+    kid_note="The one doughnut stop of the day, indoors.")
+S["lunch_by_park"] = lunch("nuway_northside", "Lunch beside the park, Macon",
+    "Northside Dr / Riverside Dr, Macon, GA - I-75 exit 171", ["nuway_northside", "early_cb_macon_riverside"],
+    dwell=40)
+# Gastonia's Cracker Barrel opens at 07:00 and a 04:00 start reaches it at about 06:30; Gaffney's,
+# further down I-85, opens at the same hour and is reached after it (revision of 2026-11-23).
+c = rc(EA, "early_cracker_barrel_gaffney")
+S["cb_gaffney"] = stop(c, "pit", 55, name="Cracker Barrel Gaffney", kind="indoors", cost_usd=0,
     cost_note="breakfast not costed",
     kid_note="Breakfast, the country store to wander, rocking chairs and checkers by the fire.")
 c = rc(EA, "early_bucees_warner_robins")
@@ -155,14 +186,16 @@ S["bucees_warner_robins"] = stop(c, "pit", 25, name="Buc-ee's Warner Robins", ki
 
 O = {
     "coast-play-centre": {"label": "Coastal: trampolines, ninja and climbing walls in Savannah",
-                          "corridor": COAST, "depart_h": 5.25,
+                          "corridor": COAST, "depart_h": 4.0,
                           "stops": ["bucees_florence", "exhilarate", "lunch_richmond_hill", "jesup_trains"]},
     "fall-late-play": {"label": "Fall line: an indoor adventure park in Macon after lunch",
-                       "corridor": FALL, "depart_h": 5.0,
-                       "stops": ["cb_rock_hill", "loves_lexington", "lunch_augusta", "urban_air_macon"]},
+                       "corridor": FALL, "depart_h": 4.0,
+                       "stops": ["loves_fort_mill", "lizards_breakfast", "kk_augusta", "lunch_by_park",
+                                 "urban_air_macon"]},
     "atlanta-climbing": {"label": "Atlanta: a climbing gym at Doraville",
-                         "corridor": ATL, "depart_h": 5.0,
-                         "stops": ["cb_gastonia", "lavonia_break", "lunch_dunwoody", "crg_atlanta", "bucees_warner_robins"]},
+                         # 04:00 reaches Gaffney's 07:00 opening a minute early; 04:05 does not
+                         "corridor": ATL, "depart_h": 4 + 5 / 60,
+                         "stops": ["cb_gaffney", "lavonia_break", "lunch_dunwoody", "crg_atlanta", "bucees_warner_robins"]},
 }
 
 # Every link here is the operator URL the research recorded, never typed in: the first draft of
@@ -182,15 +215,19 @@ CONSIDERED = [
     ("Big Air and Xtreme Air, Warner Robins", (FA, "big_air_warner_robins"),
      "both selling sessions on the 25th, half an hour past Macon; Big Air is Urban Air's fallback"),
     ("Bass Pro Shops Concord and Macon", (AT, "basspro_concord"),
-     "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave at 05:00"),
-    ("Krispy Kreme Rock Hill and Augusta", (EF, "early_kk_augusta"),
-     "open from 06:00 with the Hot Light 07:00-09:00; one would do as a short treat, but with lunch beside the park it put lunch after 13:00"),
+     "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave before dawn"),
+    ("Cracker Barrel Rock Hill and Gastonia", (EA, "early_cracker_barrel_gastonia"),
+     "breakfast on the inland days until they moved to a 04:00 start; both open at 07:00 and would be reached about half an hour before"),
+    ("Love's Travel Stop Lexington", (EF, "early_loves_lexington"),
+     "a 24 h stop past Columbia on the fall line; it would be a second Love's on a morning that starts at Fort Mill's"),
+    ("Krispy Kreme Rock Hill", (EF, "early_kk_rock_hill"),
+     "open from 06:00; one Krispy Kreme a day at most, and Augusta's is the one used"),
     ("Cracker Barrel Grovetown", (EF, "early_cb_grovetown"),
-     "a second Cracker Barrel on the same morning as Rock Hill's, and its hours are unknown"),
+     "near Augusta, but its hours are unknown, and breakfast is already taken in Columbia"),
     ("Tanger Outlets Commerce", (EA, "early_tanger_commerce"),
      "open 10:00-20:00 on the 25th, but an open-air centre to cross in the rain; the Lavonia stop is quicker"),
     ("Augusta Mall play area", (FA, "augusta_mall_play"),
-     "free and open from 11:00 on the 25th, but too late in the morning for a day that leaves at 05:00"),
+     "free and open from 11:00 on the 25th, but too late in the morning for a day that leaves before dawn"),
     ("EdVenture, Columbia", (FA, "edventure_columbia"),
      "open on the 25th (Thanksgiving pop-ups), hours not confirmed; built for younger children, the 9-year-old at the top of its range"),
     ("Urban Air Columbia", (FA, "urban_air_columbia"), "Wednesday opening still 16:00, no holiday hours posted"),

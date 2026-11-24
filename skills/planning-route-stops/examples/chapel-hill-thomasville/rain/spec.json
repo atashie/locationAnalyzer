@@ -15,14 +15,14 @@
       "where": "3390 N Williston Rd, Florence, SC - I-95 exit 170, adjacent",
       "lat": 34.2716936,
       "lon": -79.7023722,
-      "dwell_min": 20,
+      "dwell_min": 30,
       "cost_usd": 0,
       "cost_note": "Free to walk round; no play area",
       "url": "https://buc-ees.com/",
       "status": "standing",
       "kind": "indoors",
       "role": "pit",
-      "kid_note": "A huge, bright store to walk the length of, clean restrooms, snacks. Indoors throughout.",
+      "kid_note": "Breakfast from the hot counter, a huge, bright store to walk the length of, clean restrooms. Indoors throughout.",
       "facilities": [
         {
           "name": "Store, restrooms and fuel (open 24 h)",
@@ -391,15 +391,143 @@
         }
       ]
     },
-    "cb_gastonia": {
-      "name": "Cracker Barrel Gastonia",
-      "where": "1821 Remount Road, Gastonia, NC 28054 - I-85 exit 20; about 0.1 mi straight-line from I-85",
-      "lat": 35.26955,
-      "lon": -81.14701,
-      "dwell_min": 40,
+    "loves_fort_mill": {
+      "name": "Love's Travel Stop Fort Mill",
+      "where": "135 Sutton Ridge Ln, Fort Mill, SC 29708 - I-77 exit 83 (store page)",
+      "lat": 35.000639,
+      "lon": -80.977899,
+      "dwell_min": 15,
+      "cost_usd": 0,
+      "cost_note": "free to walk round",
+      "url": "https://www.loves.com/locations/sc/fort-mill/loves-travel-stop-fort-mill-333",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "Restrooms, a shop and a Subway, all 24 hours. A wake-up stop just over the state line.",
+      "facilities": [
+        {
+          "name": "Store",
+          "url": "https://www.loves.com/locations/sc/fort-mill/loves-travel-stop-fort-mill-333",
+          "status": "standing",
+          "note": "Store page: 'Open 24 hours'.",
+          "always": true
+        },
+        {
+          "name": "Subway",
+          "url": "https://www.loves.com/locations/sc/fort-mill/loves-travel-stop-fort-mill-333",
+          "status": "standing",
+          "note": "Listed as 24 hours.",
+          "always": true
+        }
+      ]
+    },
+    "lizards_breakfast": {
+      "name": "Breakfast at Lizard's Thicket, Columbia",
+      "where": "1824 Broad River Rd, Columbia, SC 29210 - near I-126 (exit not verified)",
+      "lat": 34.036175,
+      "lon": -81.089227,
+      "dwell_min": 45,
       "cost_usd": 0,
       "cost_note": "breakfast not costed",
-      "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+      "url": "https://www.lizardsthicket.com/locations/",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "A Columbia meat-and-three that serves breakfast; the 06:00 opening is the chain's own statement, and this branch's hours are not checked. Fast, sit-down, family-friendly.",
+      "facilities": [
+        {
+          "name": "dining room (chain-wide statement)",
+          "url": "https://www.lizardsthicket.com/locations/",
+          "status": "standing",
+          "days": "daily",
+          "open": "06:00",
+          "close": "21:00"
+        }
+      ]
+    },
+    "kk_augusta": {
+      "name": "Krispy Kreme Augusta",
+      "where": "2912 Washington Rd, Augusta, GA 30909 - I-20 exit 199 (Washington Rd); exit number not verified, off-interstate distance not measured",
+      "lat": 33.5112826,
+      "lon": -82.0400607,
+      "dwell_min": 15,
+      "cost_usd": 0,
+      "cost_note": "doughnuts not costed",
+      "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+      "status": "standing",
+      "kind": "indoors",
+      "role": "pit",
+      "kid_note": "The one doughnut stop of the day, indoors.",
+      "facilities": [
+        {
+          "name": "Shop (dining room)",
+          "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+          "status": "standing",
+          "note": "Weekly hours on store page; no date or holiday notice shown.",
+          "days": "Wed",
+          "open": "06:00",
+          "close": "22:00"
+        },
+        {
+          "name": "Drive-thru",
+          "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+          "status": "standing",
+          "note": "Weekly hours on store page.",
+          "days": "Wed",
+          "open": "06:00",
+          "close": "21:45"
+        },
+        {
+          "name": "Hot Light (fresh Original Glazed coming off the line)",
+          "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
+          "status": "standing",
+          "note": "Second Hot Light 17:00-19:00. A 09:30-10:45 arrival is AFTER the morning Hot Light (ends 09:00).",
+          "days": "daily",
+          "open": "07:00",
+          "close": "09:00"
+        }
+      ]
+    },
+    "lunch_by_park": {
+      "name": "Lunch beside the park, Macon",
+      "where": "Northside Dr / Riverside Dr, Macon, GA - I-75 exit 171",
+      "lat": 32.8969273,
+      "lon": -83.6927606,
+      "dwell_min": 40,
+      "cost_usd": 0,
+      "cost_note": "meals not costed",
+      "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+      "status": "standing",
+      "kind": "food",
+      "role": "lunch",
+      "facilities": [
+        {
+          "name": "Nu-Way Weiners Northside Dr",
+          "url": "https://nu-wayweiners.com/macon-nu-way-weiners-locations",
+          "status": "standing",
+          "days": "Mon-Sat",
+          "open": "07:00",
+          "close": "21:00",
+          "kid_note": "~0.4 km from Urban Air Macon (which opens 16:00 Wed)."
+        },
+        {
+          "name": "Cracker Barrel Old Country Store - Macon (Riverside Dr)",
+          "url": "https://www.crackerbarrel.com/Locations/States/ga/macon/46/",
+          "status": "unknown",
+          "note": "Not read from operator (URL taken from visitmacon.org; site unreadable). Roadtrippers and Birdeye give 07:00-21:00 Sun-Thu; CONTRADICTION: Sluurpy shows 23:00 closing on some nights. Open by 11:30 is likely but unverified.",
+          "kid_note": "Chain format (not checked for this store): covered front porch with rocking chairs, country store with toys and candy to browse, peg game on tables, breakfast all day. Porch is covered, so usable in rain."
+        }
+      ]
+    },
+    "cb_gaffney": {
+      "name": "Cracker Barrel Gaffney",
+      "where": "8 Factory Shops Blvd, Gaffney, SC 29341 - I-85 exit 90; about 0.1 mi straight-line from I-85",
+      "lat": 35.082371,
+      "lon": -81.708662,
+      "dwell_min": 55,
+      "cost_usd": 0,
+      "cost_note": "breakfast not costed",
+      "url": "https://www.crackerbarrel.com/locations/states/sc/gaffney/356",
       "status": "standing",
       "kind": "indoors",
       "role": "pit",
@@ -407,12 +535,12 @@
       "facilities": [
         {
           "name": "Restaurant and country store",
-          "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+          "url": "https://www.crackerbarrel.com/locations/states/sc/gaffney/356",
           "status": "standing",
-          "note": "Store page weekly table: Sun-Thu 7:00 AM-10:00 PM, Fri-Sat 7:00 AM-11:00 PM.",
+          "note": "Store page weekly table: Sun-Thu 7:00 AM-9:00 PM, Fri-Sat 7:00 AM-10:00 PM.",
           "days": "Wed",
           "open": "07:00",
-          "close": "22:00"
+          "close": "21:00"
         }
       ]
     },
@@ -450,7 +578,7 @@
     "coast-play-centre": {
       "label": "Coastal: trampolines, ninja and climbing walls in Savannah",
       "corridor": "coastal - I-95 then US-84",
-      "depart_h": 5.25,
+      "depart_h": 4.0,
       "stops": [
         "bucees_florence",
         "exhilarate",
@@ -461,20 +589,21 @@
     "fall-late-play": {
       "label": "Fall line: an indoor adventure park in Macon after lunch",
       "corridor": "fall line - I-77, I-20, Fall Line Fwy, I-75",
-      "depart_h": 5.0,
+      "depart_h": 4.0,
       "stops": [
-        "cb_rock_hill",
-        "loves_lexington",
-        "lunch_augusta",
+        "loves_fort_mill",
+        "lizards_breakfast",
+        "kk_augusta",
+        "lunch_by_park",
         "urban_air_macon"
       ]
     },
     "atlanta-climbing": {
       "label": "Atlanta: a climbing gym at Doraville",
       "corridor": "Atlanta - I-85 the whole way, then I-75",
-      "depart_h": 5.0,
+      "depart_h": 4.083333333333333,
       "stops": [
-        "cb_gastonia",
+        "cb_gaffney",
         "lavonia_break",
         "lunch_dunwoody",
         "crg_atlanta",
@@ -516,17 +645,27 @@
     {
       "name": "Bass Pro Shops Concord and Macon",
       "url": "https://stores.basspro.com/us/nc/concord/8181-concord-mills-blvd.html",
-      "reason": "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave at 05:00"
+      "reason": "aquarium stores open from 08:00 that week, which held the inland days to a 06:05 start; dropped so both can leave before dawn"
     },
     {
-      "name": "Krispy Kreme Rock Hill and Augusta",
-      "url": "https://site.krispykreme.com/ga/augusta/2912-washington-rd",
-      "reason": "open from 06:00 with the Hot Light 07:00-09:00; one would do as a short treat, but with lunch beside the park it put lunch after 13:00"
+      "name": "Cracker Barrel Rock Hill and Gastonia",
+      "url": "https://www.crackerbarrel.com/locations/states/nc/gastonia/41",
+      "reason": "breakfast on the inland days until they moved to a 04:00 start; both open at 07:00 and would be reached about half an hour before"
+    },
+    {
+      "name": "Love's Travel Stop Lexington",
+      "url": "https://www.loves.com/locations/sc/lexington/loves-travel-stop-lexington-424",
+      "reason": "a 24 h stop past Columbia on the fall line; it would be a second Love's on a morning that starts at Fort Mill's"
+    },
+    {
+      "name": "Krispy Kreme Rock Hill",
+      "url": "https://site.krispykreme.com/sc/rock-hill/1525-celanese-blvd",
+      "reason": "open from 06:00; one Krispy Kreme a day at most, and Augusta's is the one used"
     },
     {
       "name": "Cracker Barrel Grovetown",
       "url": "https://www.crackerbarrel.com/locations",
-      "reason": "a second Cracker Barrel on the same morning as Rock Hill's, and its hours are unknown"
+      "reason": "near Augusta, but its hours are unknown, and breakfast is already taken in Columbia"
     },
     {
       "name": "Tanger Outlets Commerce",
@@ -536,7 +675,7 @@
     {
       "name": "Augusta Mall play area",
       "url": "https://www.augustamall.com/en/visit",
-      "reason": "free and open from 11:00 on the 25th, but too late in the morning for a day that leaves at 05:00"
+      "reason": "free and open from 11:00 on the 25th, but too late in the morning for a day that leaves before dawn"
     },
     {
       "name": "EdVenture, Columbia",
