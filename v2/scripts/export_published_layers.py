@@ -91,6 +91,7 @@ METRO = get_metro()
 #: "supermarket, walk" and "any grocery, walk" are two answers to one question.
 SCOPE_GROUPS = {
     "own_triangle_supermarket_walk": "grocery-walk",
+    "own_triangle_specialty_grocery_walk": "grocery-walk",
     "own_triangle_grocery_walk": "grocery-walk",
     "own_triangle_supermarket_drive": "grocery-drive",
     "own_triangle_grocery_drive": "grocery-drive",
@@ -98,6 +99,13 @@ SCOPE_GROUPS = {
 
 SOURCES = [
     ("own_triangle_supermarket_walk", "Supermarket, walk", 100.0, True, 20),
+    # OWNER ASK 19, 2026-11-30. The owner's definition of 2026-11-17 was "a supermarket you could
+    # do a weekly shop at, with specialty grocers SELECTABLE", and until now the second half was
+    # not delivered: a household wanting the tortillerias or the halal, Asian, African and
+    # Caribbean markets had to switch on all 539 grocery records, which also admits the 258 nobody
+    # has checked. Third member of the `grocery-walk` scope group, so picking it switches the
+    # other two off -- criteria are INTERSECTED and two scopes at once can only narrow.
+    ("own_triangle_specialty_grocery_walk", "Specialty grocer, walk", 100.0, False, 20),
     ("own_triangle_grocery_walk", "Any grocery shop, walk", 100.0, False, 20),
     ("own_triangle_park_walk", "Park, walk", 100.0, False, 15),
     ("own_triangle_school_walk", "School, walk", 100.0, False, 20),

@@ -62,6 +62,32 @@ SUPERMARKET_BRANDS = frozenset({
     # is caught by `names_a_service_point` and `Jfe Sushi Bar In Kroger` by
     # `names_part_of_a_store`, which is what those two screens are for.
     "Kroger",
+    # OWNER ASK 23, 2026-11-30: *"23) yes to both"*. A discount grocery chain, and a weekly shop
+    # by the owner's own definition. It came up because publishing `specialty_grocery` for the
+    # first time showed Overture filing BOTH its Triangle stores as `international_grocery_store`,
+    # which put a discount supermarket in a layer labelled for specialty grocers.
+    #
+    # Both records carry the chain's OWN store pages, which is why this is a chain and not a
+    # guess: `savealot.com/grocery-stores/durham-27701-60012` at 812 Liberty St and
+    # `stores.save-a-lot.com/raleigh-nc` at 1610 Martin Luther King Jr Blvd. Two different
+    # addresses, so two stores, not a duplicate pair.
+    #
+    # MEASURED BEFORE ADDING, the way ask 9a was: `grocery` 542 -> 542 and `supermarket`
+    # 265 -> 265, because `classify_grocery` keys this table off the brand FIELD and no record in
+    # the frame carries `Save-A-Lot` as a brand. What it changes is `chain_in_name`, so the two
+    # records leave `specialty_grocery` for `unclassified` -- 31 -> 29. Entering `supermarket`
+    # would need footprint corroboration and a review, which is `recover_brandless_by_name.py`'s
+    # job and not this table's.
+    #
+    # One spelling, deliberately: `_normalise` turns both `Save-A-Lot` and `Save A Lot` into
+    # `save a lot`, so a single entry reads both. `Savers`, the thrift chain, has three records in
+    # the frame and does not collide -- `_contains_words` matches whole words.
+    #
+    # A THIRD record named `Save-A-Lot`, at 101 Reed St, is filed `drugstore` and is therefore
+    # outside the `grocery_store` hierarchy every grocery category selects on. This entry cannot
+    # admit it and does not try to. If it is a real grocery store, it needs an
+    # `INCLUDED_PLACE_IDS` decision, which nobody has made.
+    "Save-A-Lot",
     # NOT ADDED, and the fourth name in ask 9a: `Rowe's supermarket`. It is ONE record
     # (`3bc821c2`) whose address is the bare word "Raleigh" with no street, and it sits in the 78
     # uncorroborated because no source corroborates it. A table of chains is the wrong home for a

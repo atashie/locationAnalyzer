@@ -391,19 +391,51 @@ def test_explicit_specialty_evidence_outranks_the_chain_name_screen():
 
 
 def test_the_screen_cannot_catch_a_chain_that_is_not_in_the_table():
-    """Two real `Save-A-Lot` stores -- 812 Liberty St and 1610 Martin Luther King Jr Blvd, two
-    DIFFERENT stores, not duplicates -- are also filed `international_grocery_store`. Save-A-Lot
-    is NOT in `SUPERMARKET_BRANDS`, so this screen cannot see them, and it must not pretend to:
-    **adding a chain to the table is a decision**, never a side effect of a classifier noticing a
-    name. Both records stay in the specialty layer until somebody rules on the chain.
+    """The screen reaches exactly as far as `SUPERMARKET_BRANDS` does, and that limit is the
+    point: **adding a chain is a decision**, never a side effect of a classifier noticing a name.
 
-    This test exists so the screen's reach is written down rather than assumed. If Save-A-Lot is
-    added to `SUPERMARKET_BRANDS`, this test goes red and says so, and that is the moment to
-    rebuild the layer.
+    This test was written on 2026-11-30 naming Save-A-Lot, with the note that adding it would turn
+    the test red and that this would be the moment to rebuild the layer. Owner ask 23 added it the
+    same day, the test went red, and the layer was rebuilt. It now names `Costco`, which has SEVEN
+    records in the accepted frame and no decision against it.
+
+    An earlier draft named `Piggly Wiggly`. That chain has ZERO records in this frame, so it would
+    have tested `chain_in_name` while appearing to test something about the published layers.
     """
-    from locfinder.places.grocery import SUPERMARKET_BRANDS
+    from locfinder.places.grocery import SUPERMARKET_BRANDS, chain_in_name
 
-    assert not any("save" in brand.lower() for brand in SUPERMARKET_BRANDS), (
-        "Save-A-Lot reached SUPERMARKET_BRANDS, so the two records at 812 Liberty St and 1610 "
-        "Martin Luther King Jr Blvd now leave the specialty layer -- rebuild it")
-    assert classify_grocery(named("Save-A-Lot", "international_grocery_store")) == "specialty"
+    assert not any(chain_in_name(name) for name in ("Costco", "Costco Wholesale")), (
+        "Costco reached SUPERMARKET_BRANDS. That is a decision somebody is entitled to make, but "
+        "it moves `specialty_grocery` and `grocery`, so rebuild and republish both")
+    assert classify_grocery(named("Costco", "international_grocery_store")) == "specialty"
+    # And the chain that WAS added behaves as the docstring above says.
+    assert chain_in_name("Save A Lot") == "Save-A-Lot", "one spelling must read both"
+    assert chain_in_name("Save-A-Lot") == "Save-A-Lot"
+    assert "Save-A-Lot" in SUPERMARKET_BRANDS
+
+
+def test_ask_23_takes_the_save_a_lot_stores_out_of_specialty_without_promoting_them():
+    """`unclassified`, not `supermarket`. A name alone has never been allowed to put a record in
+    the weekly-shop layer; `NAME_CONFIRMED_SUPERMARKETS` needs footprint corroboration and a
+    review on top, and these two have had neither.
+    """
+    for spelling in ("Save A Lot", "Save-A-Lot"):
+        verdict = classify_grocery(named(spelling, "international_grocery_store"))
+        assert verdict == "unclassified", (spelling, verdict)
+
+
+def test_ask_23_does_not_admit_the_save_a_lot_that_overture_files_as_a_drugstore():
+    """A third record named `Save-A-Lot`, at 101 Reed St, carries primary `drugstore` and so sits
+    outside the `grocery_store` hierarchy every grocery category selects on. The brand entry must
+    not reach it: admitting it would be an `INCLUDED_PLACE_IDS` decision nobody has made.
+    """
+    assert classify_grocery(named("Save-A-Lot", "drugstore")) != "supermarket"
+
+
+def test_the_thrift_chain_does_not_collide_with_the_new_brand_entry():
+    """`Savers` has three records in the frame. `_contains_words` matches whole words, so this
+    holds -- but a one-line control is cheaper than discovering otherwise from a layer."""
+    from locfinder.places.grocery import chain_in_name
+
+    assert chain_in_name("Savers") is None
+    assert chain_in_name("Savers Thrift Superstore") is None

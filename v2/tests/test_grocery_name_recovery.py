@@ -62,18 +62,29 @@ def test_the_apostrophe_and_the_mojibake_do_not_matter():
 
 
 def test_only_the_existing_table_is_consulted():
-    """THE POINT OF THE RULE. `Save-A-Lot` and `Costco` trade nearby -- three and seven records in
-    the accepted frame -- and are NOT in `SUPERMARKET_BRANDS`, so the name must not conjure them.
-    Adding a chain stays an edit to the table.
+    """THE POINT OF THE RULE. `Costco` trades nearby -- SEVEN records in the accepted frame,
+    including `Costco`, `Costco Wholesale` and an `ATM Costco` -- and is NOT in
+    `SUPERMARKET_BRANDS`, so the name must not conjure it. Adding a chain stays an edit to the
+    table.
 
-    This test used to make the same point with Kroger and Wegmans. **Owner decision 2026-11-22
-    (ask 9a) put those in the table**, which is the edit this rule requires rather than an
-    exception to it, so the rule is now demonstrated with two chains nobody has decided about.
+    **This test has now been emptied twice by the rule working as intended**, which is worth
+    recording because it looks like erosion and is the opposite. It first made the point with
+    Kroger and Wegmans; owner ask 9a put those in the table on 2026-11-22. It then made the point
+    with Save-A-Lot and Costco; owner ask 23 put Save-A-Lot in on 2026-11-30, after publishing
+    `specialty_grocery` showed Overture filing both its Triangle stores as
+    `international_grocery_store`. Each addition is the edit this rule demands, not an exception
+    to it, and each time the demonstration moves to a chain nobody has decided about.
+
+    One chain rather than two, deliberately: the alternatives with no decision against them that
+    also have records in this frame are thin, and padding the list with a chain holding ZERO
+    records here would test `chain_in_name` while pretending to test something about our data.
     """
-    assert "Save-A-Lot" not in SUPERMARKET_BRANDS
     assert "Costco" not in SUPERMARKET_BRANDS
-    assert chain_in_name("Save-A-Lot") is None
+    assert chain_in_name("Costco") is None
     assert chain_in_name("Costco Wholesale") is None
+    # And the chain that was added is in, so this test cannot pass by the table being empty.
+    assert "Save-A-Lot" in SUPERMARKET_BRANDS
+    assert chain_in_name("Save A Lot") == "Save-A-Lot"
 
 
 def test_the_three_chains_the_owner_added_are_in_the_table():

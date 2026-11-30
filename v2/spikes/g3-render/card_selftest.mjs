@@ -1016,6 +1016,32 @@ const SCOPED = [
   { id: 'grocery_drive', label: 'Any grocery shop, drive', scope_group: 'grocery-drive' },
 ];
 
+// Owner ask 19, 2026-11-30: the grocery-walk group grew to THREE. Every check above was written
+// against a group of two, where "switch the sibling off" and "switch every sibling off" cannot be
+// told apart. These two can tell.
+const SCOPED3 = [
+  { id: 'supermarket_walk', label: 'Supermarket, walk', scope_group: 'grocery-walk' },
+  { id: 'specialty_walk', label: 'Specialty grocer, walk', scope_group: 'grocery-walk' },
+  { id: 'grocery_walk', label: 'Any grocery shop, walk', scope_group: 'grocery-walk' },
+  { id: 'park_walk', label: 'Park, walk' },
+];
+
+check('picking one of three scopes switches BOTH the others off', () => {
+  // The state a household could not reach before: two of the three on at once.
+  const next = C.enabledAfterToggle(SCOPED3, 1, true, [true, false, true, true]);
+  assert(next[1] === true, 'the chosen scope is not on');
+  assert(next[0] === false, 'the supermarket scope is still on, so the map only narrowed');
+  assert(next[2] === false, 'the any-grocery scope is still on, so the map only narrowed');
+  assert(next[3] === true, 'a layer in no scope group was switched off');
+});
+
+check('scopeSiblings reports both siblings in a group of three', () => {
+  const siblings = C.scopeSiblings(SCOPED3, 1);
+  assert(siblings.length === 2, `expected 2 siblings, got ${siblings.length}`);
+  assert(siblings.indexOf(0) !== -1 && siblings.indexOf(2) !== -1, 'wrong sibling indices');
+  assert(C.scopeSiblings(SCOPED3, 3).length === 0, 'an ungrouped layer reported siblings');
+});
+
 check('ticking the broader scope switches the narrower one off', () => {
   const next = C.enabledAfterToggle(SCOPED, 1, true, [true, false, false, false, false]);
   assert(next[1] === true, 'the layer just ticked is not on');

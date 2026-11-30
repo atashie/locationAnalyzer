@@ -95,6 +95,40 @@ def test_exactly_one_criterion_opens_enabled():
 
 
 @pytest.mark.skipif(not (PUBLISHED / "manifest.json").exists(), reason="not exported")
+def test_the_three_grocery_walk_scopes_are_one_group_with_one_of_them_open():
+    """Owner ask 19 added a third scope to a group that had two. Criteria are INTERSECTED, so two
+    scopes enabled at once can only narrow the map -- which is the defect ask 17 fixed. A third
+    member makes that easier to get wrong, so the manifest's own invariant is pinned here rather
+    than left to `card.js` alone.
+    """
+    import scripts.export_published_layers as exporter
+
+    walk = [stem for stem, group in exporter.SCOPE_GROUPS.items() if group == "grocery-walk"]
+    assert sorted(walk) == sorted([
+        "own_triangle_supermarket_walk",
+        "own_triangle_specialty_grocery_walk",
+        "own_triangle_grocery_walk",
+    ]), walk
+    by_stem = {row[0]: row for row in exporter.SOURCES}
+    open_in_group = [stem for stem in walk if by_stem[stem][3]]
+    assert open_in_group == ["own_triangle_supermarket_walk"], (
+        "exactly one grocery-walk scope opens enabled, and it is the supermarket layer owner "
+        f"decision 13(a) chose: {open_in_group}")
+
+
+def test_the_specialty_layer_is_published_and_asks_the_same_question_as_its_siblings():
+    """A scope group whose members ask at different thresholds is not a choice between scopes, it
+    is a choice between questions. All three grocery walk layers open at 20 minutes."""
+    import scripts.export_published_layers as exporter
+
+    by_stem = {row[0]: row for row in exporter.SOURCES}
+    walk = [s for s, g in exporter.SCOPE_GROUPS.items() if g == "grocery-walk"]
+    assert {by_stem[s][4] for s in walk} == {20}, {s: by_stem[s][4] for s in walk}
+    assert {by_stem[s][2] for s in walk} == {100.0}, "the scopes disagree about cell size"
+    label = by_stem["own_triangle_specialty_grocery_walk"][1]
+    assert label == "Specialty grocer, walk", label
+
+
 def test_every_exported_status_code_is_one_the_decoder_defines():
     manifest = json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
     for layer in manifest["layers"]:

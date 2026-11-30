@@ -321,6 +321,43 @@ EXCLUDED_PLACE_IDS: dict[str, str] = {
         "statement and the only one being made. The owner named this record specifically in ask 15. "
         "Nearest surviving grocery 1,479.3 m, 'Harris Teeter', so the 540 cells get a more distant "
         "answer. Owner ask 15, 2026-11-23.",
+    # ---- 2026-11-30, OWNER ASK 23: three records that are not grocery shops ----
+    #
+    # All three reached `specialty_grocery` through Overture's `organic_grocery_store` taxonomy
+    # value, which is the one membership rule in this project still decided by the data rather
+    # than by an explicit table. In this metro that value holds FOUR records and exactly one of
+    # them is a grocery: `Earth Fare`. So the value was not dropped -- that would have cost the
+    # real one -- and the other three are removed by id, which is what the owner chose.
+    #
+    # They are removed from `grocery` as well as from `specialty_grocery`, because none of them is
+    # a shop you can buy groceries in. That is the same ground as ask 15, and it moves the
+    # `grocery` layer: 542 -> 539.
+    "6da0566e-83cb-49ce-8741-eeaf58cb136f":
+        "'Akea' at 900 Ridgefield Dr Ste 170, Raleigh, Overture primary=organic_grocery_store, "
+        "confidence 0.75 from BrightQuery. A HEALTH AND NUTRITION PRODUCTS COMPANY, listed with "
+        "201-500 employees at a suite address -- a corporate office, not a shop. It was answering "
+        "8,307 cells of the specialty layer and would have been the seventh-largest destination "
+        "in it. The headcount and the industry come from a third-party aggregator rather than the "
+        "company, so the evidence is weaker than a store page; what is not in doubt is that "
+        "nothing identifies this as a retail grocery. Owner ask 23, 2026-11-30.",
+    "2f3d86e3-eb9d-4457-9828-28dcf3a3a03f":
+        "'Aloe Verapol, Llc' at 6409 Fayetteville Rd # 120-245, Overture "
+        "primary=organic_grocery_store, confidence 0.65 -- the LOWEST of the five records in this "
+        "ask -- from BrightQuery twice and nothing else. No website and no business listing could "
+        "be found for it at all. 'Verapol' is the name of a freeze-dried aloe vera extract "
+        "POWDER, an ingredient product, so the balance of evidence is an aloe-extract supplier or "
+        "a holding name rather than a shop. The address is a mailbox-style suite number. It was "
+        "answering 6,258 cells. Owner ask 23, 2026-11-30.",
+    "6b8b8321-a7dd-49b2-8f39-62e618505734":
+        "'Carolina Hemp Traders' at 213 S White St, Wake Forest, Overture "
+        "primary=organic_grocery_store, confidence 0.92 from Microsoft, with its own site at "
+        "carolinahemptraders.com. A HEMP AND CBD business, which is not a grocery shop whatever "
+        "else it is. A search found no directory listing for it at that address; the hemp "
+        "retailers that do list on that street are other businesses, so whether it still trades "
+        "there is unestablished -- but the category is the point, not the address. It was "
+        "answering 10,477 cells and was the SECOND-LARGEST destination in the specialty layer, "
+        "which is why publishing that layer with it in was not an option. Owner ask 23, "
+        "2026-11-30.",
 }
 
 #: Closures Overture asserts that we are NOT acting on, with why. Recorded rather than applied.

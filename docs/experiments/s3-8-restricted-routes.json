@@ -1,98 +1,98 @@
 {
   "what_this_is": "step 8's disclosure aggregation: which published answers depend on a restricted way. The owner's 2026-11-10 decision to keep the 120 s penalty was conditional on disclosing this gap rather than pricing it away",
-  "built": "2026-11-23 23:29:41",
+  "built": "2026-11-30 17:26:56",
   "mode": "walk",
   "category": "grocery",
   "graph": {
     "edges": 1436992,
     "restricted_edges": 123756,
-    "destination_nodes": 505
+    "destination_nodes": 502
   },
   "nodes": {
     "reachable": 539814,
-    "reachable_with_a_restricted_route": 72122
+    "reachable_with_a_restricted_route": 72140
   },
   "units": {
     "grid_cells": {
       "population": 330502,
       "thresholds": {
         "10": {
-          "included": 24203,
-          "included_on_a_restricted_route": 2376,
-          "share_of_included": 0.09816964839069536
+          "included": 24138,
+          "included_on_a_restricted_route": 2375,
+          "share_of_included": 0.09839257602121136
         },
         "15": {
-          "included": 47492,
-          "included_on_a_restricted_route": 5285,
-          "share_of_included": 0.11128190010949213
+          "included": 47360,
+          "included_on_a_restricted_route": 5286,
+          "share_of_included": 0.11161317567567568
         },
         "25": {
-          "included": 93831,
-          "included_on_a_restricted_route": 12145,
-          "share_of_included": 0.12943483496925323
+          "included": 93725,
+          "included_on_a_restricted_route": 12138,
+          "share_of_included": 0.12950653507602028
         },
         "45": {
-          "included": 162690,
-          "included_on_a_restricted_route": 26784,
-          "share_of_included": 0.16463212244145306
+          "included": 162652,
+          "included_on_a_restricted_route": 26779,
+          "share_of_included": 0.1646398445761503
         }
       },
       "answered_at_all": 255879,
-      "answered_on_a_restricted_route": 55963
+      "answered_on_a_restricted_route": 55968
     },
     "structures_at_their_own_coordinate": {
       "population": 512633,
       "thresholds": {
         "10": {
-          "included": 78068,
-          "included_on_a_restricted_route": 7242,
-          "share_of_included": 0.09276528154941846
+          "included": 77867,
+          "included_on_a_restricted_route": 7237,
+          "share_of_included": 0.09294052679569009
         },
         "15": {
-          "included": 163598,
-          "included_on_a_restricted_route": 16018,
-          "share_of_included": 0.09791073240504163
+          "included": 163201,
+          "included_on_a_restricted_route": 16042,
+          "share_of_included": 0.09829596632373576
         },
         "25": {
-          "included": 300239,
-          "included_on_a_restricted_route": 32426,
-          "share_of_included": 0.10800062616781964
+          "included": 299988,
+          "included_on_a_restricted_route": 32446,
+          "share_of_included": 0.10815765963971892
         },
         "45": {
-          "included": 427647,
-          "included_on_a_restricted_route": 49335,
-          "share_of_included": 0.11536383980245389
+          "included": 427535,
+          "included_on_a_restricted_route": 49357,
+          "share_of_included": 0.11544551908030921
         }
       },
       "answered_at_all": 498620,
-      "answered_on_a_restricted_route": 68675
+      "answered_on_a_restricted_route": 68706
     },
     "structures_at_their_published_cell": {
       "population": 512633,
       "thresholds": {
         "10": {
-          "included": 79555,
-          "included_on_a_restricted_route": 6535,
-          "share_of_included": 0.08214442838287977
+          "included": 79359,
+          "included_on_a_restricted_route": 6528,
+          "share_of_included": 0.08225910104714021
         },
         "15": {
-          "included": 164679,
-          "included_on_a_restricted_route": 14439,
-          "share_of_included": 0.08767966771719526
+          "included": 164300,
+          "included_on_a_restricted_route": 14464,
+          "share_of_included": 0.08803408399269629
         },
         "25": {
-          "included": 300557,
-          "included_on_a_restricted_route": 29964,
-          "share_of_included": 0.09969489980269966
+          "included": 300292,
+          "included_on_a_restricted_route": 29981,
+          "share_of_included": 0.09983948956349153
         },
         "45": {
-          "included": 427911,
-          "included_on_a_restricted_route": 46394,
-          "share_of_included": 0.10841974148830014
+          "included": 427808,
+          "included_on_a_restricted_route": 46415,
+          "share_of_included": 0.10849493230608123
         }
       },
       "answered_at_all": 498597,
-      "answered_on_a_restricted_route": 65345
+      "answered_on_a_restricted_route": 65375
     }
   },
   "which_unit_a_disclosure_figure_may_use": "structures_at_their_published_cell. The product answers for a cell, so that is what a household is told; the coordinate figures are model sensitivity. Pass 46 F2 found the first version's headline built on the coordinate unit -- 8,033 of 78,627 at T=10 -- where the published cell gives 7,271 of 80,067, and 23,330 structures carry a different flag between the two",

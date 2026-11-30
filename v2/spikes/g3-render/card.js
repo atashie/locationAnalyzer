@@ -443,7 +443,11 @@
   }
 
   /** The other layers a household is choosing BETWEEN when it picks this one, by index. Empty
-   *  where the layer declares no `scope_group`, which is every layer but the grocery pair. */
+   *  where the layer declares no `scope_group`.
+   *
+   *  A group may hold more than two: owner ask 19 made `grocery-walk` a choice of THREE --
+   *  supermarket, specialty grocer, any grocery shop -- so this returns a list rather than a
+   *  single sibling, and `enabledAfterToggle` switches off every sibling rather than one. */
   function scopeSiblings(layers, index) {
     const list = Array.isArray(layers) ? layers : [];
     const group = list[index] && list[index].scope_group;

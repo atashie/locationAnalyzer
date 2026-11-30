@@ -597,9 +597,23 @@ def test_the_published_grocery_count_is_the_one_recorded_in_the_notes():
     already holds, and answers `unclassified`. It cost the layer 48 cells and moved no threshold
     out to 45 minutes, so that record was nobody's nearest specialty grocer within a walk.
 
-    The screen reaches exactly as far as the table does. Two real `Save-A-Lot` stores are filed
-    the same way and are NOT caught, because Save-A-Lot is not in `SUPERMARKET_BRANDS` and adding
-    a chain is a decision. They are in the owner asks.
+    The screen reaches exactly as far as the table does. Two real `Save-A-Lot` stores were filed
+    the same way and were not caught, because Save-A-Lot was not in `SUPERMARKET_BRANDS` and
+    adding a chain is a decision. Owner ask 23 made it, 2026-11-30.
+
+    `specialty_grocery` 31 -> 26 and `grocery` 542 -> 539, under ask 23, in two separate moves:
+
+    * **Save-A-Lot into `SUPERMARKET_BRANDS`** takes both stores out of `specialty_grocery` --
+      `chain_in_name` now reads the chain, so the taxonomy claim is refused and they answer
+      `unclassified`. It does NOT put them into `supermarket`: their brand field is empty, and
+      that route needs footprint corroboration and a review. `supermarket` stays 265 with an
+      identical id set, which is the control on this change.
+    * **Three records removed by id**: `Akea`, a health-and-nutrition company at a suite address;
+      `Aloe Verapol, Llc`, with no listing anywhere and the lowest confidence of the five;
+      and `Carolina Hemp Traders`, a hemp and CBD business. All three arrived through Overture's
+      `organic_grocery_store` value, which holds four records in this metro of which exactly one,
+      `Earth Fare`, is a grocery -- so the value was kept and the three went individually. They
+      leave `grocery` too, because none is a shop you can buy groceries in.
 
     `supermarket` moved 242 -> 262 -> 265 on 2026-11-23, and every step is a decision rather than
     drift. Ask 18 added the last three: two Publix and a Walmart Supercenter whose Overture `brand`
@@ -612,9 +626,9 @@ def test_the_published_grocery_count_is_the_one_recorded_in_the_notes():
     carry no `brand` field and are pinned separately below.
     """
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
-    assert len(select_overture(places, "grocery")) == 542
+    assert len(select_overture(places, "grocery")) == 539
     assert len(select_overture(places, "supermarket")) == 265
-    assert len(select_overture(places, "specialty_grocery")) == 31
+    assert len(select_overture(places, "specialty_grocery")) == 26
 
 
 @pytest.mark.skipif(not ACCEPTED_PLACES_PARQUET.exists(),
