@@ -240,6 +240,23 @@ def main(argv: list[str] | None = None) -> int:
         ).reshape(grid.nrows, grid.ncols)
         path = V2 / "data" / "layers" / f"{STEM}_restricted_route.npy"
         np.save(path, np.asarray(grid_flag, dtype=np.uint8))
+        # The fingerprint below binds this flag plane to a surface, and until 2026-11-30 it was
+        # taken of whatever `<stem>.npy` sat beside it with nothing comparing the two -- so it
+        # matched by construction and the exporter's provenance check could only ever pass. The
+        # 2026-11-23 review found it (finding 5). `wire.earned_surface_fingerprint` returns a
+        # digest only after comparing, so this cannot regress by somebody forgetting a call.
+        if secs_grid is None:
+            raise SystemExit(
+                "there are no recomputed grid seconds to compare against the stored surface, so "
+                "this flag plane cannot earn its fingerprint. `secs_grid` is filled from the "
+                "`grid_cells` population; if that population was renamed, reordered or filtered "
+                "out, restore it rather than stamping a digest nothing checked")
+        stored_seconds = np.load(LAYERS_DIR / f"{STEM}.npy")
+        stored_reason = np.load(LAYERS_DIR / f"{STEM}_reason.npy")
+        fingerprint, binding = wire.earned_surface_fingerprint(
+            stored_seconds, stored_reason,
+            np.asarray(secs_grid).reshape(grid.nrows, grid.ncols),
+            label=f"{STEM}.npy")
         meta = {
             "built": stamp(), "mode": MODE, "category": CATEGORY,
             # Pass 48: the 5,145-cell defect WAS a horizon disagreement between this raster
@@ -249,8 +266,10 @@ def main(argv: list[str] | None = None) -> int:
             # Pass 48 F3: which SURFACE this flag describes. A flag plane cannot be validated
             # from its own contents -- a clear flag asserts nothing -- so the exporter checks
             # provenance instead and refuses a flag computed against different arrays.
-            "surface_fingerprint": wire.surface_fingerprint(
-                np.load(LAYERS_DIR / f"{STEM}.npy"), np.load(LAYERS_DIR / f"{STEM}_reason.npy")),
+            "surface_fingerprint": fingerprint,
+            # What was compared to earn that fingerprint, so a reader of this record can see the
+            # binding was established rather than assumed.
+            "surface_binding": binding,
             "cells": int(grid_flag.size), "flagged": int(grid_flag.sum()),
             "answered": int(np.isfinite(secs_grid).sum()) if secs_grid is not None else None,
             "what_it_means": ("1 where the cost-optimal route behind this cell's published answer "

@@ -2160,3 +2160,92 @@ Cell coverage weights Jordan Lake the same as downtown Durham. This reports cove
 | 1,127 | 0 | `OFF_NETWORK` | 100.0% | 0 | 0 | -78.67706, 36.02729 |
 
 - profile `speeds-v0+7bd6d52dbf33d8fe`, grid `grid-v0+7ab61db26b3cc98e`
+
+### S2.4 building-weighted coverage: specialty_grocery / walk (2026-11-30 15:39:55)
+
+**SUPERSEDED by the 15:44:09 section below, four minutes later.** This build selected **32**
+records, one of which was a `Food Lion` that Overture files as `international_grocery_store`
+with an empty brand field. `classify_grocery` now refuses a `SPECIALTY_PRIMARIES` claim
+contradicted by `SUPERMARKET_BRANDS`, so the layer selects **31** and answers 146,613 cells
+rather than 146,661. The 48-cell difference is the whole cost: no threshold out to 45 minutes
+moved, so that record was nobody's nearest specialty grocer within a walk.
+
+Cell coverage weights Jordan Lake the same as downtown Durham. This reports coverage weighted by **building count** alongside it. It is **building-weighted, not home-weighted**: Overture carries no reliable residential flag here, so sheds, barns and a hospital campus's several hundred structures all count as one building each. The weights are ODbL/CC BY rows admitted to this use only, as counts — a Produced Work, republishing no footprints.
+
+- 522,160 accepted buildings, **512,633 inside the grid** and 9,527 outside it (the download covers the grid's own WGS84 envelope, which is larger than the grid's UTM rectangle)
+
+| denominator | covered | total | share |
+|---|---|---|---|
+| cells | 146,661 | 330,502 | **44.3752%** |
+| buildings | 390,751 | 512,633 | **76.2243%** |
+
+| reason | cells | of cells | buildings | of buildings |
+|---|---|---|---|---|
+| `OK` | 146,661 | 44.3752% | 390,751 | 76.2243% |
+| `OFF_NETWORK` | 57,541 | 17.4102% | 3,657 | 0.7134% |
+| `BEYOND_HORIZON` | 126,300 | 38.2146% | 118,225 | 23.0623% |
+
+| threshold | of cells | of buildings |
+|---|---|---|
+| 10min | 0.6932% | **1.5459%** |
+| 15min | 1.5806% | **3.8109%** |
+| 25min | 4.2910% | **10.7231%** |
+| 45min | 12.3506% | **28.4315%** |
+
+**The missing region as places.** 473 contiguous components (4-connectivity, the conservative reading). The ten largest. `dominant` is the reason holding most of the region's *cells*; the two building columns split the same region by reason, which is the breakdown that can be acted on:
+
+| cells | buildings | dominant reason (cells) | share | off-network buildings | beyond-horizon buildings | centre (lon, lat) |
+|---|---|---|---|---|---|---|
+| 165,941 | 103,352 | `BEYOND_HORIZON` | 71.1% | 3,262 | 100,090 | -78.94135, 35.97049 |
+| 4,298 | 4,970 | `BEYOND_HORIZON` | 77.4% | 14 | 4,956 | -78.53204, 35.71858 |
+| 2,720 | 9,054 | `BEYOND_HORIZON` | 84.6% | 74 | 8,980 | -78.52986, 35.89219 |
+| 2,226 | 3,268 | `BEYOND_HORIZON` | 83.4% | 44 | 3,224 | -78.68304, 35.70152 |
+| 469 | 6 | `OFF_NETWORK` | 60.8% | 2 | 4 | -78.77673, 35.86942 |
+| 442 | 1 | `OFF_NETWORK` | 100.0% | 1 | 0 | -78.76361, 36.10627 |
+| 398 | 12 | `OFF_NETWORK` | 100.0% | 12 | 0 | -78.79623, 35.88349 |
+| 288 | 4 | `OFF_NETWORK` | 100.0% | 4 | 0 | -78.80209, 36.15061 |
+| 268 | 0 | `OFF_NETWORK` | 100.0% | 0 | 0 | -78.96921, 35.89956 |
+| 221 | 56 | `BEYOND_HORIZON` | 51.6% | 8 | 48 | -78.50152, 35.81718 |
+
+- profile `speeds-v0+7bd6d52dbf33d8fe`, grid `grid-v0+7ab61db26b3cc98e`
+
+### S2.4 building-weighted coverage: specialty_grocery / walk (2026-11-30 15:44:09)
+
+Cell coverage weights Jordan Lake the same as downtown Durham. This reports coverage weighted by **building count** alongside it. It is **building-weighted, not home-weighted**: Overture carries no reliable residential flag here, so sheds, barns and a hospital campus's several hundred structures all count as one building each. The weights are ODbL/CC BY rows admitted to this use only, as counts — a Produced Work, republishing no footprints.
+
+- 522,160 accepted buildings, **512,633 inside the grid** and 9,527 outside it (the download covers the grid's own WGS84 envelope, which is larger than the grid's UTM rectangle)
+
+| denominator | covered | total | share |
+|---|---|---|---|
+| cells | 146,613 | 330,502 | **44.3607%** |
+| buildings | 390,712 | 512,633 | **76.2167%** |
+
+| reason | cells | of cells | buildings | of buildings |
+|---|---|---|---|---|
+| `OK` | 146,613 | 44.3607% | 390,712 | 76.2167% |
+| `OFF_NETWORK` | 57,541 | 17.4102% | 3,657 | 0.7134% |
+| `BEYOND_HORIZON` | 126,348 | 38.2291% | 118,264 | 23.0699% |
+
+| threshold | of cells | of buildings |
+|---|---|---|
+| 10min | 0.6932% | **1.5459%** |
+| 15min | 1.5806% | **3.8109%** |
+| 25min | 4.2910% | **10.7231%** |
+| 45min | 12.3506% | **28.4315%** |
+
+**The missing region as places.** 473 contiguous components (4-connectivity, the conservative reading). The ten largest. `dominant` is the reason holding most of the region's *cells*; the two building columns split the same region by reason, which is the breakdown that can be acted on:
+
+| cells | buildings | dominant reason (cells) | share | off-network buildings | beyond-horizon buildings | centre (lon, lat) |
+|---|---|---|---|---|---|---|
+| 165,941 | 103,352 | `BEYOND_HORIZON` | 71.1% | 3,262 | 100,090 | -78.94135, 35.97049 |
+| 4,346 | 5,009 | `BEYOND_HORIZON` | 77.6% | 14 | 4,995 | -78.53226, 35.71826 |
+| 2,720 | 9,054 | `BEYOND_HORIZON` | 84.6% | 74 | 8,980 | -78.52986, 35.89219 |
+| 2,226 | 3,268 | `BEYOND_HORIZON` | 83.4% | 44 | 3,224 | -78.68304, 35.70152 |
+| 469 | 6 | `OFF_NETWORK` | 60.8% | 2 | 4 | -78.77673, 35.86942 |
+| 442 | 1 | `OFF_NETWORK` | 100.0% | 1 | 0 | -78.76361, 36.10627 |
+| 398 | 12 | `OFF_NETWORK` | 100.0% | 12 | 0 | -78.79623, 35.88349 |
+| 288 | 4 | `OFF_NETWORK` | 100.0% | 4 | 0 | -78.80209, 36.15061 |
+| 268 | 0 | `OFF_NETWORK` | 100.0% | 0 | 0 | -78.96921, 35.89956 |
+| 221 | 56 | `BEYOND_HORIZON` | 51.6% | 8 | 48 | -78.50152, 35.81718 |
+
+- profile `speeds-v0+7bd6d52dbf33d8fe`, grid `grid-v0+7ab61db26b3cc98e`

@@ -199,6 +199,76 @@ def surface_fingerprint(seconds, reason) -> str:
     return h.hexdigest()[:32]
 
 
+def check_seconds_describe_the_surface(stored, recomputed, *, label: str) -> dict:
+    """Compare a recomputation against a stored surface, exactly, and report.
+
+    This is the comparison that **earns** `surface_fingerprint`. A fingerprint is a binding, and a
+    binding taken of whatever happened to sit on disk binds nothing: it matches by construction,
+    so the consumer's provenance check can only ever pass.
+
+    **Pass 50 finding A2** is why the journey-presence mask is not enough. 256,276 cells of the
+    grocery walk surface can have 60 seconds added while staying finite and inside the horizon --
+    every published minute moves and no mask notices. So the values are compared.
+
+    The surface is stored `float32` and a recomputation arrives `float64`. Comparing them directly
+    disagrees at 251,506 cells by at most one `float32` ULP, 0.00049 s at 7,200 s: storage
+    precision, not disagreement. So the recomputation is cast the way the surface was written and
+    compared **exactly**, which leaves no tolerance to argue about -- a surface written from this
+    computation is bit-identical to it, and one differing bit is a real difference.
+
+    `SystemExit` rather than a custom error because every caller is a build step and that is the
+    contract the destination gate established; raising something new would leave two conventions
+    for the same refusal.
+    """
+    stored = np.asarray(stored)
+    recomputed = np.asarray(recomputed)
+    if stored.shape != recomputed.shape:
+        raise SystemExit(
+            f"the recomputation has shape {recomputed.shape} and {label} has shape "
+            f"{stored.shape}, so they cannot be compared cell by cell. Reshape the recomputation "
+            "to the surface's own shape rather than letting numpy broadcast part of it")
+    as_stored = recomputed.astype(stored.dtype)
+    finite_differs = int((np.isfinite(stored) != np.isfinite(as_stored)).sum())
+    both = np.isfinite(stored) & np.isfinite(as_stored)
+    differing = int((stored[both] != as_stored[both]).sum())
+    if differing or finite_differs:
+        worst = (float(np.abs(stored[both].astype(np.float64)
+                              - as_stored[both].astype(np.float64)).max())
+                 if both.any() else float("nan"))
+        raise SystemExit(
+            f"the journey times recomputed here disagree with {label} at {differing:,} cells "
+            f"(worst {worst:g} s) and their reachability differs at {finite_differs:,}. A "
+            "fingerprint would then bind this plane to a surface it does not describe -- pass 50 "
+            "finding A2. Rebuild the surface and this plane from the same graph")
+    return {
+        "cells_compared": int(both.sum()),
+        "cells_differing": differing,
+        "reachability_differing": finite_differs,
+        "compared_as": str(stored.dtype),
+        "why_this_is_here": (
+            "the fingerprint binds a derived plane to a surface, and the binding has to be "
+            "earned: these are the recomputed per-cell seconds against the stored ones, compared "
+            "EXACTLY after the cast the surface was written through -- pass 50 finding A2"),
+    }
+
+
+def earned_surface_fingerprint(seconds, reason, recomputed, *, label: str) -> tuple[str, dict]:
+    """The digest, and the comparison that earned it. Returns `(fingerprint, report)`.
+
+    **The shape is the repair, not the check.** The flag writer had a check available and did not
+    call it, and nothing in the code could tell: `surface_fingerprint` handed out a digest to
+    anyone who asked, and the gate was a separate thing somebody had to remember. Here a caller
+    cannot hold a digest it has not earned, because the only way to get one is through the
+    comparison. The 2026-11-23 review found the flag writer unguarded; it stayed unguarded for
+    seven days while the repair was "known".
+
+    `surface_fingerprint` is still public, because the EXPORTER has to recompute a stored digest
+    to compare against, and it has no recomputation of its own to offer.
+    """
+    report = check_seconds_describe_the_surface(seconds, recomputed, label=label)
+    return surface_fingerprint(seconds, reason), report
+
+
 # ------------------------------------------------------------------- the selected destination
 #: No published destination, because there is no published journey. The plane's sentinel.
 DEST_NONE = 65535

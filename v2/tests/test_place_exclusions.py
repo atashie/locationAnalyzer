@@ -588,6 +588,19 @@ def test_the_published_grocery_count_is_the_one_recorded_in_the_notes():
     `Body Agape Holistic`, carried Overture primary `organic_grocery_store` and was therefore
     published as a specialty grocer rather than as unclassified.
 
+    `specialty_grocery` 32 -> 31 on 2026-11-30, under owner ask 19. Publishing the category for
+    the first time put its membership rule under load, and 18 of the 32 rested on Overture's
+    `taxonomy.primary` field alone -- the one grocery rule in this project still decided by the
+    data rather than by an explicit table. That field files a `Food Lion` at 55 Ford Meadows Dr
+    as `international_grocery_store`, confidence 0.99, brand field empty. `classify_grocery` now
+    refuses a `SPECIALTY_PRIMARIES` claim where the NAME carries a chain `SUPERMARKET_BRANDS`
+    already holds, and answers `unclassified`. It cost the layer 48 cells and moved no threshold
+    out to 45 minutes, so that record was nobody's nearest specialty grocer within a walk.
+
+    The screen reaches exactly as far as the table does. Two real `Save-A-Lot` stores are filed
+    the same way and are NOT caught, because Save-A-Lot is not in `SUPERMARKET_BRANDS` and adding
+    a chain is a decision. They are in the owner asks.
+
     `supermarket` moved 242 -> 262 -> 265 on 2026-11-23, and every step is a decision rather than
     drift. Ask 18 added the last three: two Publix and a Walmart Supercenter whose Overture `brand`
     field is empty, admitted by id in `CURATED_CHAIN_SUPERMARKETS` on their OSM and store-locator
@@ -601,7 +614,7 @@ def test_the_published_grocery_count_is_the_one_recorded_in_the_notes():
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
     assert len(select_overture(places, "grocery")) == 542
     assert len(select_overture(places, "supermarket")) == 265
-    assert len(select_overture(places, "specialty_grocery")) == 32
+    assert len(select_overture(places, "specialty_grocery")) == 31
 
 
 @pytest.mark.skipif(not ACCEPTED_PLACES_PARQUET.exists(),

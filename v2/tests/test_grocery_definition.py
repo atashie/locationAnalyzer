@@ -325,3 +325,75 @@ def test_the_hand_added_doubt_on_the_aldi_entry_survives():
     assert "DOUBT" in aldi, "the hand-added doubt on the ALDI entry is gone"
     assert "4241 Louisburg" in aldi, "the doubt no longer names the address it concerns"
     assert "RELOCATED" in aldi, "the doubt no longer says what is doubted"
+# ----------------------------------------------------------------------------------------------
+# Ask 19, 2026-11-30: publishing `specialty_grocery` put its membership rule under load for the
+# first time. `supermarket` is decided by explicit tables; `specialty` is still decided by
+# Overture's own `taxonomy.primary`, and that field is wrong about chains.
+
+
+def named(name, primary, place_id="y", brand=None):
+    """A record with a NAME, which `rec` above does not carry."""
+    return {"id": place_id,
+            "names": {"primary": name},
+            "brand": ({"names": {"primary": brand}} if brand else None),
+            "taxonomy": {"primary": primary, "hierarchy": ["grocery_store"]}}
+
+
+def test_a_supermarket_chain_name_is_not_a_specialty_grocer_whatever_the_taxonomy_says():
+    """Overture files a `Food Lion` at 55 Ford Meadows Dr as `international_grocery_store`, with
+    confidence 0.99 and an EMPTY brand field. Nothing but the name contradicts it, and the name
+    matches a chain `SUPERMARKET_BRANDS` already holds.
+
+    The answer is `unclassified`, not `supermarket`: promoting a record into the weekly-shop layer
+    needs footprint corroboration and a review, and a name alone has never been allowed to do it.
+    What the name CAN do is refuse the taxonomy field's claim, which is a lookup in the same
+    explicit table the brand field is looked up in -- the owner's ruling of 2026-11-18.
+    """
+    verdict = classify_grocery(named("Food Lion", "international_grocery_store"))
+    assert verdict != "specialty", "a Food Lion is published as a specialty grocer"
+    assert verdict == "unclassified", verdict
+
+
+def test_the_screen_leaves_the_real_specialty_grocers_alone():
+    """The 13 tiendas, tortillerias and Asian, Indian and Korean markets reach the layer through
+    this same taxonomy field. The screen must cost none of them."""
+    for name, primary in (("Tienda El Primo", "mexican_grocery_store"),
+                          ("Tortilleria Exxpress", "mexican_grocery_store"),
+                          ("Far East Market", "asian_grocery_store"),
+                          ("Chapola Brothers Indian Groceries", "indian_grocery_store"),
+                          ("Shilla Oriental Market", "korean_grocery_store"),
+                          ("Earth Fare", "organic_grocery_store")):
+        assert classify_grocery(named(name, primary)) == "specialty", name
+
+
+def test_explicit_specialty_evidence_outranks_the_chain_name_screen():
+    """`OSM_CONFIRMED_SPECIALTY` is a surveyed shop tag, not a guess. A name lookup must not be
+    able to overturn it -- the screen exists to refuse an UNSUPPORTED taxonomy claim, and this
+    claim is supported.
+    """
+    from locfinder.places.grocery import OSM_CONFIRMED_SPECIALTY
+
+    confirmed = sorted(OSM_CONFIRMED_SPECIALTY)[0]
+    # The worst case the screen could do damage in: an OSM-confirmed specialty grocer whose name
+    # happens to carry a supermarket chain's.
+    record = named("Food Lion", "international_grocery_store", place_id=confirmed)
+    assert classify_grocery(record) == "specialty"
+
+
+def test_the_screen_cannot_catch_a_chain_that_is_not_in_the_table():
+    """Two real `Save-A-Lot` stores -- 812 Liberty St and 1610 Martin Luther King Jr Blvd, two
+    DIFFERENT stores, not duplicates -- are also filed `international_grocery_store`. Save-A-Lot
+    is NOT in `SUPERMARKET_BRANDS`, so this screen cannot see them, and it must not pretend to:
+    **adding a chain to the table is a decision**, never a side effect of a classifier noticing a
+    name. Both records stay in the specialty layer until somebody rules on the chain.
+
+    This test exists so the screen's reach is written down rather than assumed. If Save-A-Lot is
+    added to `SUPERMARKET_BRANDS`, this test goes red and says so, and that is the moment to
+    rebuild the layer.
+    """
+    from locfinder.places.grocery import SUPERMARKET_BRANDS
+
+    assert not any("save" in brand.lower() for brand in SUPERMARKET_BRANDS), (
+        "Save-A-Lot reached SUPERMARKET_BRANDS, so the two records at 812 Liberty St and 1610 "
+        "Martin Luther King Jr Blvd now leave the specialty layer -- rebuild it")
+    assert classify_grocery(named("Save-A-Lot", "international_grocery_store")) == "specialty"

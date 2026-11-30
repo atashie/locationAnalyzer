@@ -393,6 +393,21 @@ def _brand_name(record) -> str | None:
         return None
 
 
+def _record_name(record) -> str:
+    """The record's own primary name. Empty string when there is none, never `None`.
+
+    Separate from `_brand_name`: the whole point of the chain-name screen is that the BRAND field
+    is empty on exactly the records that need screening.
+    """
+    names = record.get("names") if hasattr(record, "get") else None
+    if names is None:
+        return ""
+    try:
+        return str(dict(names).get("primary") or "")
+    except Exception:
+        return ""
+
+
 def _primary(record) -> str | None:
     tax = record.get("taxonomy") if hasattr(record, "get") else None
     if tax is None:
@@ -446,7 +461,29 @@ def classify_grocery(record, consult_name_table: bool = True) -> str:
     if brand in SPECIALTY_BRANDS:
         return "specialty"
     if _primary(record) in SPECIALTY_PRIMARIES:
-        return "specialty"
+        # `SPECIALTY_PRIMARIES` is the one membership rule in this module that trusts Overture's
+        # own `taxonomy.primary` field instead of an explicit table, and the field is wrong about
+        # chains. Measured 2026-11-30, when `specialty_grocery` was published for the first time:
+        # a `Food Lion` at 55 Ford Meadows Dr arrives as `international_grocery_store` with
+        # confidence 0.99 and an EMPTY brand field. 18 of the 32 selected records rest on this
+        # field alone.
+        #
+        # So the field's claim is refused where the NAME carries a chain that
+        # `SUPERMARKET_BRANDS` already holds. That is a lookup in the SAME EXPLICIT TABLE the
+        # brand field is looked up in -- permitted by the owner's ruling of 2026-11-18 -- and not
+        # a heuristic about what kind of shop a name describes.
+        #
+        # The answer is `unclassified`, NOT `supermarket`. A name alone has never been allowed to
+        # put a record in the weekly-shop layer; `NAME_CONFIRMED_SUPERMARKETS` needs footprint
+        # corroboration and a review on top. `unclassified` says what is true: two sources
+        # disagree and nobody has settled it. The record stays in `grocery`, which applies no
+        # class filter, and leaves `specialty`.
+        #
+        # Its reach is exactly the table's. `Save-A-Lot`, filed the same way at two real stores,
+        # is not in `SUPERMARKET_BRANDS` and is not caught -- adding a chain stays a decision.
+        if chain_in_name(_record_name(record)) is None:
+            return "specialty"
+        return "unclassified"
     return "unclassified"
 # ----------------------------------------------------------------------------------------------
 # Reading the chain out of the NAME, when the `brand` field is empty.

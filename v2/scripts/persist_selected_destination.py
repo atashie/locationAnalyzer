@@ -153,7 +153,6 @@ def check_plane_describes_the_surface(ordinals, stored, recomputed, horizon_s: f
     to fail is decoration.
     """
     stored = np.asarray(stored)
-    as_stored = np.asarray(recomputed).astype(stored.dtype)
     journey = np.isfinite(stored) & (stored <= horizon_s)
     named = np.asarray(ordinals) != wire.DEST_NONE
     orphan = int((named & ~journey).sum())
@@ -164,31 +163,10 @@ def check_plane_describes_the_surface(ordinals, stored, recomputed, horizon_s: f
             f"leaves {missing:,} of the surface's journeys unnamed, so it does not describe "
             f"{label} and must not be stamped with its fingerprint. Rebuild the surface and the "
             "destinations from the same graph")
-    finite_differs = int((np.isfinite(stored) != np.isfinite(as_stored)).sum())
-    both = np.isfinite(stored) & np.isfinite(as_stored)
-    differing = int((stored[both] != as_stored[both]).sum())
-    if differing or finite_differs:
-        worst = (float(np.abs(stored[both].astype(np.float64)
-                              - as_stored[both].astype(np.float64)).max())
-                 if both.any() else float("nan"))
-        raise SystemExit(
-            f"the journey times recomputed here disagree with {label} at {differing:,} cells "
-            f"(worst {worst:g} s) and their reachability differs at {finite_differs:,}. The "
-            "fingerprint would then bind this plane to a surface it does not describe -- pass 50 "
-            "finding A2. Rebuild the surface and the destinations from the same graph")
-    return {
-        "cells_compared": int(both.sum()),
-        "cells_differing": differing,
-        "reachability_differing": finite_differs,
-        "compared_as": str(stored.dtype),
-        "why_this_is_here": (
-            "the fingerprint binds this plane to a surface, and binding it after comparing only "
-            "the journey-PRESENCE mask was not earned: 256,276 cells can have 60 s added while "
-            "that mask holds, changing every one of their published minutes. These are the "
-            "recomputed per-cell seconds against the stored ones, from the same function the "
-            "surface build uses, compared EXACTLY after the cast the surface was written "
-            "through -- pass 50 finding A2"),
-    }
+    # The value half is `wire.check_seconds_describe_the_surface`, which the flag writer calls
+    # too. It lived here first and was copied nowhere, which is how the flag writer came to have
+    # no comparison at all: the gate was somebody else's local function. One implementation now.
+    return wire.check_seconds_describe_the_surface(stored, recomputed, label=label)
 
 
 def place_record(row) -> dict:
