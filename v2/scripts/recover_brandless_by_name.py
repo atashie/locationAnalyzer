@@ -83,6 +83,7 @@ from locfinder.places.footprint import (  # noqa: E402
     why_not_corroborated,
 )
 from locfinder.places.grocery import (  # noqa: E402
+    NAME_RECOVERY_REFUSED,
     chain_in_name,
     classify_grocery,
     names_a_service_point,
@@ -133,7 +134,7 @@ def main() -> None:
     grocery = select_target(places, "grocery")
     rows, accepted = [], {}
     reached = {"named": 0, "service": 0, "footprint": 0}
-    fired = {"service": 0, "footprint": 0, "neighbour": 0}
+    fired = {"refused": 0, "service": 0, "footprint": 0, "neighbour": 0}
 
     for _, rec in grocery.iterrows():
         # `consult_name_table=False`: ask whether this record would be unclassified WITHOUT this
@@ -158,8 +159,18 @@ def main() -> None:
         geom = corroboration(rec.geometry, [bld.geometry.iloc[h] for h in near],
                              surveyed=surveyed)
 
-        reached["service"] += 1
-        if names_a_service_point(name):
+        # The owner's refusals come FIRST, for the same reason `classify_grocery` consults
+        # `NOT_A_WEEKLY_SHOP_SITES` before any table: a record ruled out on its identity cannot
+        # be argued back in by a name or a footprint. Both screens below PASS this record.
+        if pid in NAME_RECOVERY_REFUSED:
+            fired["refused"] += 1
+            outcome, why = "", (
+                f"named for {brand}, and both screens below pass it, but this proposal was "
+                f"EXAMINED AND REFUSED -- see NAME_RECOVERY_REFUSED: "
+                f"{NAME_RECOVERY_REFUSED[pid]}"
+            )
+        elif names_a_service_point(name):
+            reached["service"] += 1
             fired["service"] += 1
             outcome, why = "", (
                 f"named for {brand}, but the name says this is a service point -- a collection "
@@ -167,6 +178,7 @@ def main() -> None:
                 "sit on the chain's own full-size footprint"
             )
         else:
+            reached["service"] += 1
             reached["footprint"] += 1
             if not licenses_supermarket(geom):
                 fired["footprint"] += 1
@@ -203,6 +215,7 @@ def main() -> None:
         w.writerows(rows)
 
     print(f"\n{reached['named']} unclassified brandless records carry a chain name")
+    gate("the owner's refusal table", reached["named"], fired["refused"])
     gate("the service-point screen", reached["service"], fired["service"])
     gate("the footprint corroboration", reached["footprint"], fired["footprint"])
     gate("  of which: a NEIGHBOUR'S building", reached["footprint"], fired["neighbour"])

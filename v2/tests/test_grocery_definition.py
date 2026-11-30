@@ -240,3 +240,88 @@ def test_the_curated_chain_table_does_not_overlap_the_regenerable_ones():
     assert not (curated & set(NAME_CONFIRMED_SUPERMARKETS))
     assert not (curated & set(OSM_CONFIRMED_SUPERMARKETS))
     assert not (curated & set(CURATED_INDEPENDENT_SUPERMARKETS))
+# ----------------------------------------------------------------------------------------------
+# Ask 22, 2026-11-30: the eighth name-recovery proposal, examined and REFUSED.
+
+#: The id `recover_brandless_by_name.py` accepts and the owner-reviewed table does not hold.
+ASK_22_ID = "a2a12800-15dc-4554-a2bd-eeceab1e1fde"
+
+#: The record it duplicates, already published as a supermarket on OSM evidence.
+ASK_22_DUPLICATE_OF = "2b6dba45-4184-45ea-a387-246bdc12c796"
+
+
+def test_the_eighth_name_recovery_proposal_is_refused_and_the_entry_carries_the_evidence():
+    """`recover_brandless_by_name.py` accepts EIGHT ids; the table holds seven. The eighth is a
+    duplicate record for a store already in the layer, so the gap is a decision, not an oversight,
+    and it has to be written down where the next reader of the script will find it.
+
+    A reader must be able to re-check the refusal without this module, so the entry names the
+    record it duplicates, how far apart they are, and what each one rests on.
+    """
+    from locfinder.places.grocery import NAME_RECOVERY_REFUSED
+
+    reason = NAME_RECOVERY_REFUSED[ASK_22_ID]
+    assert "2026-11-30" in reason, "the refusal is not dated"
+    assert ASK_22_DUPLICATE_OF[:8] in reason, "the refusal does not name the record it duplicates"
+    assert "616" in reason, "the refusal does not say how far apart the two records are"
+    assert "6325" in reason and "6661" in reason, "the refusal does not contrast the addresses"
+    assert "0.44" in reason or "0.439" in reason, "the refusal does not give the confidence"
+
+
+def test_a_refused_proposal_reaches_none_of_the_supermarket_tables():
+    """The whole point of recording a refusal is that the id cannot arrive by another door."""
+    from locfinder.places.grocery import (CURATED_CHAIN_SUPERMARKETS,
+                                          CURATED_INDEPENDENT_SUPERMARKETS,
+                                          NAME_CONFIRMED_SUPERMARKETS,
+                                          NAME_RECOVERY_REFUSED,
+                                          OSM_CONFIRMED_SPECIALTY,
+                                          OSM_CONFIRMED_SUPERMARKETS)
+
+    refused = set(NAME_RECOVERY_REFUSED)
+    assert refused, "the refusal table is empty"
+    for name, table in (("NAME_CONFIRMED_SUPERMARKETS", NAME_CONFIRMED_SUPERMARKETS),
+                        ("OSM_CONFIRMED_SUPERMARKETS", OSM_CONFIRMED_SUPERMARKETS),
+                        ("CURATED_CHAIN_SUPERMARKETS", CURATED_CHAIN_SUPERMARKETS),
+                        ("CURATED_INDEPENDENT_SUPERMARKETS", CURATED_INDEPENDENT_SUPERMARKETS),
+                        ("OSM_CONFIRMED_SPECIALTY", OSM_CONFIRMED_SPECIALTY)):
+        overlap = refused & set(table)
+        assert not overlap, f"a refused id is also in {name}: {sorted(overlap)}"
+
+
+def test_the_refused_proposal_still_classifies_as_unclassified_not_a_supermarket():
+    """Refusing the PROMOTION is not the same as removing the record, and this says which one
+    happened. The record keeps answering cells in the switchable `grocery` layer exactly as it did
+    before; what it does not do is enter the layer a household opens with. Removing it from
+    `grocery` as well is a separate decision and is in the owner asks.
+    """
+    assert classify_grocery(rec(brand=None, place_id=ASK_22_ID)) == "unclassified"
+
+
+def test_the_recovery_script_consults_the_refusal_table():
+    """Without this the next `--emit` prints an eight-entry table and the refusal is undone by a
+    workflow somebody followed correctly. The same failure the module's own docstring records for
+    a derivation that erased itself on re-run.
+    """
+    import pathlib
+
+    script = (pathlib.Path(__file__).resolve().parents[1]
+              / "scripts" / "recover_brandless_by_name.py")
+    source = script.read_text(encoding="utf-8")
+    assert "NAME_RECOVERY_REFUSED" in source, (
+        "the recovery script does not consult the refusal table, so a re-run re-proposes the "
+        "record the owner's review refused")
+def test_the_hand_added_doubt_on_the_aldi_entry_survives():
+    """`--emit` prints the RAW derivation. The DOUBT paragraph on the ALDI entry was added by
+    hand afterwards, so the emitted block does not contain it, and the workflow the module
+    documents -- run `--emit`, paste the block -- deletes it.
+
+    Measured 2026-11-30: the emitted block for this id is the one-line evidence sentence only.
+    So this pins the judgement rather than the derivation. If it goes red after a regeneration,
+    the paste dropped something a person decided.
+    """
+    from locfinder.places.grocery import NAME_CONFIRMED_SUPERMARKETS
+
+    aldi = NAME_CONFIRMED_SUPERMARKETS["1630d1dc-61cd-4764-bc2b-2da3ebd2f5af"]
+    assert "DOUBT" in aldi, "the hand-added doubt on the ALDI entry is gone"
+    assert "4241 Louisburg" in aldi, "the doubt no longer names the address it concerns"
+    assert "RELOCATED" in aldi, "the doubt no longer says what is doubted"

@@ -327,6 +327,38 @@ NAME_CONFIRMED_SUPERMARKETS: dict[str, str] = {
 }
 
 
+#: Name-recovery proposals that were EXAMINED AND REFUSED, with the reason.
+#:
+#: `recover_brandless_by_name.py` accepts eight ids; `NAME_CONFIRMED_SUPERMARKETS` holds seven.
+#: Without this table that gap reads as an oversight, and the next person to run `--emit` closes
+#: it by pasting an eight-entry block -- undoing a decision by following the documented workflow
+#: correctly. The module has already been bitten once by a derivation that moved under a re-run.
+#:
+#: So this is a judgement about one record, kept where judgements go, next to the derivation it
+#: overrides rather than inside it. A refusal here is NOT a removal: the record keeps answering
+#: cells in the switchable `grocery` layer. It is refused entry to `supermarket`.
+NAME_RECOVERY_REFUSED: dict[str, str] = {
+    "a2a12800-15dc-4554-a2bd-eeceab1e1fde":
+        "The Fresh Market at 6661 Falls of Neuse Rd, Raleigh -- a DUPLICATE RECORD for a store "
+        "this layer ALREADY PUBLISHES, not a second store. `2b6dba45` is The Fresh Market at "
+        "6325 Falls of Neuse Rd, 616 m away, already in OSM_CONFIRMED_SUPERMARKETS, and the "
+        "chain's own store locator gives 6325 as the address of its one Falls of Neuse store. "
+        "The two records disagree the way a duplicate and its original disagree: this one carries "
+        "confidence 0.439 from a single Meta/Facebook page and the phone +1 919 676 1239, for "
+        "which a reverse search found no listing, while the published one carries 0.99 from DAC "
+        "and Overture-signals and the phone +1 919 872 8501, which the chain's own page gives. "
+        "Its host building is 962 m2, a unit rather than a full-size store, and the 10,990 m2 "
+        "building within 120 m is the surrounding centre -- which is exactly why the footprint "
+        "screen passed it: the host cleared the 650 m2 floor and a large neighbour stood nearby. "
+        "**REFUSED 2026-11-30.** The owner approved it the same day on a recommendation that "
+        "called it the same shape as ask 18; it is not. Ask 18's three stores were real shops "
+        "whose Overture `brand` field happened to be empty. This record already answers 236 "
+        "cells in the `grocery` layer, telling them a Fresh Market stands 616 m nearer than it "
+        "does, and admitting it would repeat that in the layer a household opens with. Whether "
+        "it should also LEAVE the `grocery` layer is a separate decision, in the owner asks.",
+}
+
+
 #: Place ids that are a chain's own NON-RETAIL site: a production plant, a depot, a commissary.
 #:
 #: **Found by the third adversarial review, 2026-11-18** (P1-1), which caught the name recovery
