@@ -43,8 +43,9 @@ it was built, at the top of the document a resuming session reads first.
 
 ### CURRENT STATE, 2026-11-30. Read this block first; everything below it is older.
 
-**Nothing is running.** `v2-rethink` at **`fb861db`**, pushed, working tree clean. V2 suite
-**1,875 passed, 0 failed, 0 errors, 26 skipped**.
+**Nothing is running.** `v2-rethink` at **`118c4b9`**, pushed, working tree clean. V2 suite
+**1,880 passed, 0 failed, 0 errors, 26 skipped**, plus **55 card checks** in
+`card_selftest.mjs`.
 
 **Run the suite with `v2/.venv/Scripts/python.exe -m pytest`, not `uv run`.** On 2026-11-30
 `uv run` resolved to a bare uv-managed interpreter with no pytest, and because `addopts = "-q"`
@@ -57,47 +58,57 @@ newer than the run that was supposed to write it.**
 
 | ask | decision | what actually happened | where |
 |---|---|---|---|
-| 19 | yes, publish a specialty scope | surface, destination and flag planes BUILT; **publication HELD**, see ask 23 | `7113910` |
+| 19 | yes, publish a specialty scope | built in `7113910`, **PUBLISHED** once ask 23 unblocked it | `7113910`, `118c4b9` |
 | 20 | leave the four farms held | no code; the tree already did this | — |
 | 21 | leave the 258 unchecked records | no code; the tree already did this | — |
 | 22 | yes, apply the Fresh Market recovery | **REFUSED.** My recommendation was wrong | `3965349` |
 
-**ASK 23 IS OPEN AND IT BLOCKS THE PUBLISH.** Five records in the specialty set are not specialty
-grocers and answer **39,234 of 146,613 cells, 26.8%**, with three of them in the top ten
-destinations: `Save-A-Lot` (11,576 cells), `Carolina Hemp Traders` (10,477), `Akea` (8,307),
-`Aloe Verapol, Llc` (6,258), `Save A Lot` (2,616). Two questions: add Save-A-Lot to
-`SUPERMARKET_BRANDS` (which removes both stores from specialty but does NOT add them to
-`supermarket` -- their brand field is empty, so that path needs footprint evidence); and remove the
-three `organic_grocery_store` records by id, that taxonomy value being 1-for-4 in this metro with
-`Earth Fare` the only real grocer in it.
+**ASK 23, ANSWERED THE SAME DAY: *"23) yes to both"*.** Five records in the specialty set were
+not specialty grocers and answered **39,234 of 146,613 cells, 26.8%**, three of them in the top ten
+destinations. Both parts were applied:
+
+* **`Save-A-Lot` into `SUPERMARKET_BRANDS`**, on the strength of both stores carrying the chain's
+  own store pages. It removes them from `specialty_grocery` and does NOT add them to
+  `supermarket` -- their brand field is empty, so that route needs footprint corroboration and a
+  review. A THIRD record named `Save-A-Lot`, at 101 Reed St, is filed `drugstore` and sits outside
+  the `grocery_store` hierarchy, so this entry cannot reach it; admitting it would need an
+  `INCLUDED_PLACE_IDS` decision nobody has made.
+* **Three records removed by id** into `EXCLUDED_PLACE_IDS`: `Carolina Hemp Traders` (10,477
+  cells), `Akea` (8,307), `Aloe Verapol, Llc` (6,258). They leave `grocery` as well, because none
+  is a shop you can buy groceries in. The `organic_grocery_store` taxonomy value was KEPT, because
+  `Earth Fare` is in that same bucket and is a real grocer.
+
+**No owner ask is outstanding.** The next ask number is **24**.
 
 **LIVE NUMBERS, AND WHAT THEY ARE NUMBERS OF.** Never write a bare count, and **never a cell count
 without naming the grid** -- source-grid and exported-grid counts differ and both are correct.
 
 | | count | what it counts |
 |---|---:|---|
-| `grocery`, selected | **542** | unchanged on 2026-11-30, with an identical id set |
-| `supermarket`, selected | **265** | unchanged on 2026-11-30, with an identical id set |
+| `grocery`, selected | **539** | 542 -> 539; ask 23 removed three records that are not shops |
+| `supermarket`, selected | **265** | unchanged all day, with an **identical id set**, through a commit that edited `SUPERMARKET_BRANDS` itself |
 | `supermarket`, inside the published grid | **209** | 56 of the 265 are OUTSIDE it |
-| `specialty_grocery`, selected | **31** | was 32; the chain screen removed a `Food Lion` |
-| specialty walk, **source grid** | **146,613** | the build's own count |
+| `specialty_grocery`, selected | **26** | 32 -> 31 (the chain screen, a `Food Lion`) -> 26 (ask 23) |
+| specialty walk, **source grid** | **128,490** | the build's own count, after ask 23 |
+| specialty walk, **exported grid** | **133,022** | what the manifest records, 40.2% of cells |
 | supermarket walk, **source grid** | **243,417** | the figure comparable to the one above |
 | supermarket walk, **exported grid** | **246,950** | what the manifest records, after reprojection |
-| cells within 20 min of a specialty grocer | **9,213** | source grid |
-| **layers in the published bundle** | **NINE** | specialty is built and NOT among them |
+| cells within 20 min of a specialty grocer | **7,368** | exported grid |
+| **layers in the published bundle** | **TEN** | `Specialty grocer, walk` is the tenth |
 
 Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRMED_CLOSURES` **12**,
 `INCLUDED_PLACE_IDS["grocery"]` **23**, `CURATED_CHAIN_SUPERMARKETS` **3**,
 `CURATED_INDEPENDENT_SUPERMARKETS` **2**, `NAME_CONFIRMED_SUPERMARKETS` **7**,
 **`NAME_RECOVERY_REFUSED` 1 (new)**, `OSM_CONFIRMED_SUPERMARKETS` **28**, `SUPERMARKET_BRANDS`
-**17**.
+**18** (Save-A-Lot, ask 23). `EXCLUDED_PLACE_IDS` is **30**, up from 27.
 
 **THE FOUR THINGS MOST LIKELY TO BE MISREAD AFTER COMPACTION.**
 
-1. **The specialty layer exists on disk and is not published.** Its three planes are in
-   `v2/data/layers/`, it is absent from `SOURCES` in `export_published_layers.py`, and the bundle
-   still holds nine layers. Publishing it is one exporter run **after ask 23 is decided**. Do not
-   read "the specialty layer is built" as "households can see it".
+1. **`supermarket` did not move all day, and that is a measured control rather than an
+   oversight.** 21 of the bundle's files came out byte-identical, every supermarket plane among
+   them, through a commit that edited `SUPERMARKET_BRANDS`. It could not move: the two Save-A-Lot
+   records carry an EMPTY brand field, so the table's brand route never sees them. If a future
+   reader "fixes" the supermarket layer because it looks stale, they will destroy the control.
 2. **A refusal is not a removal.** `NAME_RECOVERY_REFUSED` keeps `a2a12800` out of `supermarket`.
    The record still answers 236 cells in the switchable `grocery` layer. Whether it should leave
    that layer too is undecided and is in the owner asks.
@@ -136,10 +147,14 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
 
 **STILL OPEN.**
 
-1. **Ask 23**, above. Blocks the specialty publish.
-2. **Nothing has rendered any bundle in a browser.** Four republishes, no human looking at the
-   map. Still the largest gap. The overlay needs a panel-scrollbar drag to first paint; serve with
-   `cd v2/spikes/g3-render && ../../.venv/Scripts/python.exe -m http.server 8099 --bind 127.0.0.1`.
+1. **Nothing has rendered any bundle in a browser. FIVE republishes now**, no human looking at
+   the map, and it is the largest gap by a distance. Attempted 2026-11-30 and **blocked**: the
+   Claude-in-Chrome extension reported no connected browser and
+   `list_connected_browsers` returned an empty list, so this needs the extension connected or a
+   person with a browser. What WAS verified from the server side: every file 200s over loopback,
+   and the specialty value plane is exactly 330,502 bytes, one byte per cell. Serve with
+   `cd v2/spikes/g3-render && ../../.venv/Scripts/python.exe -m http.server 8099 --bind 127.0.0.1`
+   and open `http://127.0.0.1:8099/`. The overlay needs a panel-scrollbar drag to first paint.
 3. **`measure_drawn_pixel.py` and the walked-cell record still read `own_triangle_grocery_walk`**,
    which is not the layer a household opens with.
 4. **24 `symmetrise` call sites outside the tests** are on the old pattern. All walk-mode and
