@@ -230,8 +230,19 @@ def check_seconds_describe_the_surface(stored, recomputed, *, label: str) -> dic
     as_stored = recomputed.astype(stored.dtype)
     finite_differs = int((np.isfinite(stored) != np.isfinite(as_stored)).sum())
     both = np.isfinite(stored) & np.isfinite(as_stored)
-    differing = int((stored[both] != as_stored[both]).sum())
+    # Compared over EVERY cell, not only the ones finite in both, and with NaN handled
+    # explicitly because NaN equals nothing including itself.
+    #
+    # **2026-11-30 review, F3.** Restricting the comparison to `both` left a blind spot the
+    # reachability mask could not cover either: `np.isfinite` is False for `inf` AND for `NaN`,
+    # so a stored `+inf` against a recomputed `NaN` agreed on the mask and was excluded from the
+    # values -- zero differences reported for a surface whose unreachable cell had become
+    # undefined. A sign flip on an infinity was invisible the same way.
+    agree = (stored == as_stored) | (np.isnan(stored) & np.isnan(as_stored))
+    differing = int((~agree).sum())
     if differing or finite_differs:
+        # Over cells finite in BOTH, because a difference against an infinity has no magnitude
+        # worth printing. `differing` above still counts those cells.
         worst = (float(np.abs(stored[both].astype(np.float64)
                               - as_stored[both].astype(np.float64)).max())
                  if both.any() else float("nan"))
@@ -255,15 +266,22 @@ def check_seconds_describe_the_surface(stored, recomputed, *, label: str) -> dic
 def earned_surface_fingerprint(seconds, reason, recomputed, *, label: str) -> tuple[str, dict]:
     """The digest, and the comparison that earned it. Returns `(fingerprint, report)`.
 
-    **The shape is the repair, not the check.** The flag writer had a check available and did not
-    call it, and nothing in the code could tell: `surface_fingerprint` handed out a digest to
-    anyone who asked, and the gate was a separate thing somebody had to remember. Here a caller
-    cannot hold a digest it has not earned, because the only way to get one is through the
-    comparison. The 2026-11-23 review found the flag writer unguarded; it stayed unguarded for
-    seven days while the repair was "known".
+    **This makes forgetting the comparison harder. It does not make an unearned digest
+    impossible, and the first version of this docstring claimed it did.** The 2026-11-30 review
+    took that claim apart, and the correction belongs here rather than in a note nobody reads:
 
-    `surface_fingerprint` is still public, because the EXPORTER has to recompute a stored digest
-    to compare against, and it has no recomputation of its own to offer.
+    * `surface_fingerprint` is still public and importable, because the EXPORTER has to recompute
+      a stored digest to compare against and has no recomputation of its own to offer.
+    * The destination writer still calls the bare function, after its own separate gate.
+    * **Passing `seconds` itself as `recomputed` satisfies this function trivially.** Nothing here
+      can tell an independent recomputation from the stored array handed back.
+    * `reason` is hashed and never compared against anything.
+
+    What it does buy: the comparison is on the path of least resistance, so a writer that wants a
+    digest gets the check for free instead of having to remember a separate call. That is worth
+    having -- the flag writer had a check available and did not call it, and stayed that way for
+    seven days after the 2026-11-23 review found it -- but it is a smaller claim than the one
+    originally written here.
     """
     report = check_seconds_describe_the_surface(seconds, recomputed, label=label)
     return surface_fingerprint(seconds, reason), report

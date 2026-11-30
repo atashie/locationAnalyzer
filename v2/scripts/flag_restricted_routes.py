@@ -70,6 +70,48 @@ THRESHOLDS_MIN = (10, 15, 25, 45)
 STEM = "own_triangle_grocery_walk"
 
 
+def write_flag_plane(path, grid_flag, *, stored_seconds, stored_reason, recomputed,
+                     base_meta: dict, label: str) -> dict:
+    """Validate the binding, THEN write the raster and its metadata. Returns the metadata.
+
+    **2026-11-30 review, F1.** The first repair of this writer earned the fingerprint correctly
+    and still called `np.save` before doing it, so a refused build replaced the published flag
+    plane and the OLD `_build.json` survived -- carrying a digest that still matched the unchanged
+    surface, which is exactly what the exporter checks. A rejected build therefore published flags
+    nothing had validated, and a previously restricted cell could come back clear.
+
+    That is the SAME SHAPE as the 2026-11-23 finding that the exporter refused after overwriting
+    the bundle. The lesson there was written into `files_outside_these_layers`: a check that needs
+    the finished artifact can only run once the artifact has been written, which was the defect.
+    Seven days later the same mistake went into a different writer, so the rule is now a function
+    boundary rather than a comment -- there is no order left for a caller to get wrong, because
+    the caller no longer owns the order.
+
+    Both files are written together for the same reason: a raster without its metadata, or beside
+    the previous build's metadata, is the pairing the exporter trusts.
+    """
+    if recomputed is None:
+        raise SystemExit(
+            "there are no recomputed grid seconds to compare against the stored surface, so this "
+            "flag plane cannot earn its fingerprint and nothing has been written. `secs_grid` is "
+            "filled from the `grid_cells` population; if that population was renamed, reordered "
+            "or filtered out, restore it rather than stamping a digest nothing checked")
+    fingerprint, binding = wire.earned_surface_fingerprint(
+        stored_seconds, stored_reason, recomputed, label=label)
+    flags = np.asarray(grid_flag, dtype=np.uint8)
+    meta = dict(base_meta)
+    meta["surface_fingerprint"] = fingerprint
+    # What was compared to earn that fingerprint, so a reader of this record can see the binding
+    # was established rather than assumed.
+    meta["surface_binding"] = binding
+    meta["cells"] = int(flags.size)
+    meta["flagged"] = int(flags.sum())
+    np.save(path, flags)
+    pathlib.Path(str(path).replace(".npy", "_build.json")).write_text(
+        json.dumps(meta, indent=2, default=str), encoding="utf-8")
+    return meta
+
+
 def layer_stem(category: str, mode: str) -> str:
     """The stem of the surface triple this flag belongs beside. One expression, so a flag
     cannot be written next to a surface it was not computed against."""
@@ -239,38 +281,13 @@ def main(argv: list[str] | None = None) -> int:
             node_flag=flagged_n, node_cost=node_cost, cutoff_s=HORIZON_S
         ).reshape(grid.nrows, grid.ncols)
         path = V2 / "data" / "layers" / f"{STEM}_restricted_route.npy"
-        np.save(path, np.asarray(grid_flag, dtype=np.uint8))
-        # The fingerprint below binds this flag plane to a surface, and until 2026-11-30 it was
-        # taken of whatever `<stem>.npy` sat beside it with nothing comparing the two -- so it
-        # matched by construction and the exporter's provenance check could only ever pass. The
-        # 2026-11-23 review found it (finding 5). `wire.earned_surface_fingerprint` returns a
-        # digest only after comparing, so this cannot regress by somebody forgetting a call.
-        if secs_grid is None:
-            raise SystemExit(
-                "there are no recomputed grid seconds to compare against the stored surface, so "
-                "this flag plane cannot earn its fingerprint. `secs_grid` is filled from the "
-                "`grid_cells` population; if that population was renamed, reordered or filtered "
-                "out, restore it rather than stamping a digest nothing checked")
-        stored_seconds = np.load(LAYERS_DIR / f"{STEM}.npy")
-        stored_reason = np.load(LAYERS_DIR / f"{STEM}_reason.npy")
-        fingerprint, binding = wire.earned_surface_fingerprint(
-            stored_seconds, stored_reason,
-            np.asarray(secs_grid).reshape(grid.nrows, grid.ncols),
-            label=f"{STEM}.npy")
-        meta = {
+        # Nothing is written until the binding is earned; `write_flag_plane` owns that order.
+        base_meta = {
             "built": stamp(), "mode": MODE, "category": CATEGORY,
             # Pass 48: the 5,145-cell defect WAS a horizon disagreement between this raster
             # and the surface it describes, and nothing recorded which horizon either used.
             # `export_published_layers.load_route_flag` now refuses a mismatch.
             "horizon_s": float(HORIZON_S),
-            # Pass 48 F3: which SURFACE this flag describes. A flag plane cannot be validated
-            # from its own contents -- a clear flag asserts nothing -- so the exporter checks
-            # provenance instead and refuses a flag computed against different arrays.
-            "surface_fingerprint": fingerprint,
-            # What was compared to earn that fingerprint, so a reader of this record can see the
-            # binding was established rather than assumed.
-            "surface_binding": binding,
-            "cells": int(grid_flag.size), "flagged": int(grid_flag.sum()),
             "answered": int(np.isfinite(secs_grid).sum()) if secs_grid is not None else None,
             "what_it_means": ("1 where the cost-optimal route behind this cell's published answer "
                               "uses an access-restricted way, counting both the matched edge the "
@@ -287,8 +304,16 @@ def main(argv: list[str] | None = None) -> int:
                 "edge count is true everywhere and discloses nothing about any particular "
                 "answer"),
         }
-        pathlib.Path(str(path).replace(".npy", "_build.json")).write_text(
-            json.dumps(meta, indent=2, default=str), encoding="utf-8")
+        # Pass 48 F3 is why a fingerprint is recorded at all: a flag plane cannot be validated
+        # from its own contents, because a CLEAR flag asserts nothing. So the exporter checks
+        # provenance instead and refuses a flag computed against different arrays.
+        meta = write_flag_plane(
+            path, grid_flag,
+            stored_seconds=np.load(LAYERS_DIR / f"{STEM}.npy"),
+            stored_reason=np.load(LAYERS_DIR / f"{STEM}_reason.npy"),
+            recomputed=(np.asarray(secs_grid).reshape(grid.nrows, grid.ncols)
+                        if secs_grid is not None else None),
+            base_meta=base_meta, label=f"{STEM}.npy")
         print(f"\nwrote {path.name}: {meta['flagged']:,} of {meta['cells']:,} cells flagged")
 
     args.out.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")

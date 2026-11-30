@@ -38,7 +38,16 @@ Neuse store, and the phone on that page is the one the published record carries.
 for the candidate's phone number found no listing at all. The candidate's 962 m² host is a unit,
 not a full-size store; the 10,990 m² building 120 m away is the surrounding centre.
 
-Two Fresh Markets 616 m apart is not a configuration this chain operates.
+**The decisive evidence came from the review, not from me.** A Providence Group leasing brochure
+for the 6661 unit states that Fresh Market **vacated it in May 2008 and relocated to 6325**. That
+is direct evidence for what I had inferred from proximity and a confidence gap, and it changes the
+reading from "probably a duplicate" to "a stale former-location record".
+
+**And there is conflicting evidence, which belongs here rather than nowhere:** the chain's own
+2026 recruitment page still gives 6661. One current page from the operator disagreeing is exactly
+what would reopen this, so it is recorded with the rest.
+
+Two Fresh Markets 616 m apart is still not a configuration this chain operates.
 
 # Why both screens passed it
 
@@ -74,11 +83,16 @@ and the refusal table is where the answer goes.
 
 # What it would have cost
 
-The record already answers **236 cells** in the switchable `grocery` layer, where it tells them a
-Fresh Market stands 616 m nearer than it does. Admitting it to `supermarket` would have repeated
-that in the layer a household opens with — a shorter walk to a shop that is not there. That is the
-same defect class ask 14 removed when `Pet Dairy` and `Market at Colonnade Center` stopped
-answering 303 cells.
+**236 cells** name this record as their selected destination in the switchable `grocery` walk
+layer. That is what was measured, and it is worth being exact about what it is not: 616.5 m is the
+distance between two POINTS, not a per-cell walking error, and no travel time has been recomputed
+with the record removed, so **how much any cell's published minutes would move is unmeasured**. An
+earlier draft of this note and of the refusal entry said these cells were told a shop stands 616 m
+nearer than it does, which claimed a measurement nobody made; the 2026-11-30 review caught it.
+
+What is clear is the direction. Admitting the record to `supermarket` would carry the same
+unmeasured error into the layer a household opens with, and that is the defect class ask 14
+removed when `Pet Dairy` and `Market at Colonnade Center` stopped answering 303 cells.
 
 # A second hazard, found in the same run
 

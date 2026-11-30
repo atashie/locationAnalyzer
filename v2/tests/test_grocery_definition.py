@@ -266,6 +266,16 @@ def test_the_eighth_name_recovery_proposal_is_refused_and_the_entry_carries_the_
     assert "616" in reason, "the refusal does not say how far apart the two records are"
     assert "6325" in reason and "6661" in reason, "the refusal does not contrast the addresses"
     assert "0.44" in reason or "0.439" in reason, "the refusal does not give the confidence"
+    # The 2026-11-30 review found evidence that outranks the proximity this refusal first rested
+    # on, and conflicting evidence that has to travel with it. Both are pinned: a refusal resting
+    # on the weaker argument alone is one a future reader can reasonably overturn.
+    assert "2008" in reason, "the refusal does not carry the relocation evidence"
+    assert "CONFLICTING EVIDENCE" in reason, (
+        "the refusal does not record the chain's own 2026 page still giving the old address")
+    # And the overstated sentence must not come back. 616 m is the distance between two POINTS.
+    assert "616 m nearer" not in reason, (
+        "the refusal claims a per-cell walking error that was never measured")
+    assert "UNMEASURED" in reason, "the refusal does not say which part is unmeasured"
 
 
 def test_a_refused_proposal_reaches_none_of_the_supermarket_tables():

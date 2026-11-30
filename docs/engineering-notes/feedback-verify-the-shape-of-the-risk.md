@@ -1737,3 +1737,92 @@ number, and the only defence is the one this ledger keeps arriving at -- say wha
 measures, in the sentence that quotes it.
 
 Sixty-four instances now.
+
+## 65. I checked that the digest was earned, not that the artifact was safe
+
+2026-11-30. The 2026-11-23 review found that `flag_restricted_routes.py` stamped a surface
+fingerprint it had never compared against anything. I repaired it with
+`wire.earned_surface_fingerprint`, which returns a digest only after comparing the recomputation
+to the stored surface, cell by cell and exactly. That repair is correct and it is tested.
+
+**It left the defect in place.** The writer still called `np.save` on the published raster at line
+242 and validated at 248. So a refused build replaced the flag plane a household is shown, and the
+previous `_build.json` survived carrying a digest that still matched the unchanged surface --
+which is exactly what the exporter checks. The exporter then accepted flag bytes nothing had
+validated. Codex executed the block against an in-memory filesystem and watched a restricted cell
+come back clear.
+
+The risk was never "is the digest earned". The risk was "can a bad build change what is
+published". I verified the narrower one and wrote the broader one down as done.
+
+**And this was a repeat with the lesson already in my own words.** Seven days earlier the same
+review found the exporter refusing *after* overwriting the bundle. I fixed it by adding a check
+that runs before a byte is touched, and I wrote into that function's docstring that a check
+needing the finished artifact "can only run once the bundle has been written -- which was the
+defect." Then I put a gate after a write in a different writer. Knowing a rule, and having written
+it down in a docstring, is not the same as having it where the code must obey it. The repair this
+time is a function boundary: `write_flag_plane` validates and writes, so the caller no longer owns
+the order and cannot get it wrong.
+
+**Two things I wrote about the repair were also unearned**, which is the same act at a smaller
+scale. I claimed in the commit message and in the docstring that "a caller cannot obtain a digest
+it has not earned". False three ways: `surface_fingerprint` is still public, the destination writer
+still calls it directly, and passing `seconds` itself as `recomputed` satisfies the wrapper
+trivially. And the comparison could not see a stored `+inf` replaced by a recomputed `NaN` --
+`np.isfinite` is False for both, so the mask agreed and the value comparison excluded the cell.
+Reproduced in one line. Both are now fixed or stated truthfully in the docstring.
+
+**The tests passed throughout.** Two of them scan the source for the earned call, and they were
+green while the raster was being overwritten before validation, because a test that reads the
+source for a call cannot see *when* the call happens. A test that cannot fail for the reason the
+defect exists is not coverage. The replacements write real bytes to a real directory and assert
+the bytes did not change.
+
+## 66. A source-grid count against an exported one
+
+2026-11-30, and the **fourth** in two weeks. The commit publishing the specialty layer set its
+146,613 answered cells against the supermarket layer's 246,950 to say how much sparser it is. Both
+numbers are current and correct. They are counts of different grids: 146,613 comes straight from
+the build on the source grid, and 246,950 is what the manifest records after the exporter
+reprojects and crops. The source-grid supermarket figure is **243,417**, and the republish note of
+2026-11-23 already states both, in a sentence written to prevent exactly this.
+
+The family is now: a saturated coverage total read as proximity; 265 selected supermarkets read as
+265 shops on the map; a net threshold difference read as a gross loss of answers; and a source
+count set beside an exported one. Each time the arithmetic was right.
+
+What the first three have that this one does not is a guard. The rule that keeps working is the
+one from instance 64 -- say what the measure measures in the sentence that quotes it -- and the
+grid is now part of what a cell count must name. A cell count with no grid named is not a
+measurement, it is two measurements wearing one number.
+
+Sixty-six instances now.
+
+## 67. A sixteen-day-old test result, read as today's
+
+Same day, an hour later. After the repairs above I ran the suite and the reader printed
+`tests 1460 failures 0 errors 0 skipped 24` beside `exit=1`. A suite with no failures and a
+non-zero exit makes no sense, which is the only reason the log got opened. Its entire contents:
+`No module named pytest`.
+
+**The suite had not run.** `uv run` resolved to a bare uv-managed interpreter instead of the
+project venv, and the junitxml path I read already held a file from **14 November**, left in the
+same session scratchpad by a session sixteen days earlier. So `1,460 tests, 0 failures` was a true
+measurement of a different day. The real figure for that tree was 1,875.
+
+The reader asked the file what it contained and never asked whether the file was this run's. A
+junitxml path is an argument, not a result: pytest writes it on success and leaves whatever was
+there on failure, so a reader that opens it unconditionally reports history as news.
+
+What makes this one worth a number rather than a footnote: I had already reported suite totals
+four times in the same session through the same kind of read, and those four were genuine only
+because their filenames happened not to collide with anything. The defence was luck, and luck had
+been holding long enough to look like a method.
+
+The rule and the runner that enforces it are in
+`docs/engineering-notes/reference-a-stale-junitxml-reports-another-day.md`: delete the target
+first, record the start time, refuse to read a file that is not newer than it, cross-check the
+exit code against the contents, and call `.venv/Scripts/python.exe -m pytest` directly so an
+interpreter without pytest becomes impossible rather than unlikely.
+
+Sixty-seven instances now.

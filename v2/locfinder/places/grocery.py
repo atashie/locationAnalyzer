@@ -339,23 +339,34 @@ NAME_CONFIRMED_SUPERMARKETS: dict[str, str] = {
 #: cells in the switchable `grocery` layer. It is refused entry to `supermarket`.
 NAME_RECOVERY_REFUSED: dict[str, str] = {
     "a2a12800-15dc-4554-a2bd-eeceab1e1fde":
-        "The Fresh Market at 6661 Falls of Neuse Rd, Raleigh -- a DUPLICATE RECORD for a store "
-        "this layer ALREADY PUBLISHES, not a second store. `2b6dba45` is The Fresh Market at "
-        "6325 Falls of Neuse Rd, 616 m away, already in OSM_CONFIRMED_SUPERMARKETS, and the "
-        "chain's own store locator gives 6325 as the address of its one Falls of Neuse store. "
-        "The two records disagree the way a duplicate and its original disagree: this one carries "
+        "The Fresh Market at 6661 Falls of Neuse Rd, Raleigh -- a STALE FORMER-LOCATION record "
+        "for a store this layer ALREADY PUBLISHES at its current address, not a second store. "
+        "`2b6dba45` is The Fresh Market at 6325 Falls of Neuse Rd, 616.5 m away, already in "
+        "OSM_CONFIRMED_SUPERMARKETS. "
+        "THE EVIDENCE THAT SETTLES IT, found by the 2026-11-30 review and stronger than the "
+        "proximity I first rested this on: a Providence Group leasing brochure for the 6661 unit "
+        "states that Fresh Market VACATED it in May 2008 and relocated to 6325. The chain's own "
+        "store locator now gives 6325, with the same phone the published record carries. "
+        "CONFLICTING EVIDENCE, recorded because it is the one thing that would overturn this: "
+        "the chain's own 2026 recruitment page still gives 6661. "
+        "The two records differ the way a stale record and a current one do. This one carries "
         "confidence 0.439 from a single Meta/Facebook page and the phone +1 919 676 1239, for "
-        "which a reverse search found no listing, while the published one carries 0.99 from DAC "
-        "and Overture-signals and the phone +1 919 872 8501, which the chain's own page gives. "
-        "Its host building is 962 m2, a unit rather than a full-size store, and the 10,990 m2 "
-        "building within 120 m is the surrounding centre -- which is exactly why the footprint "
-        "screen passed it: the host cleared the 650 m2 floor and a large neighbour stood nearby. "
+        "which a reverse search found no listing; the published one carries 0.99 from DAC and "
+        "Overture-signals and the phone +1 919 872 8501. Its host building is 962 m2, a unit "
+        "rather than a full-size store, and the 10,990 m2 building within 120 m is the "
+        "surrounding centre -- which is exactly why the footprint screen passed it: the host "
+        "cleared the 650 m2 floor and a large neighbour stood nearby. "
         "**REFUSED 2026-11-30.** The owner approved it the same day on a recommendation that "
         "called it the same shape as ask 18; it is not. Ask 18's three stores were real shops "
-        "whose Overture `brand` field happened to be empty. This record already answers 236 "
-        "cells in the `grocery` layer, telling them a Fresh Market stands 616 m nearer than it "
-        "does, and admitting it would repeat that in the layer a household opens with. Whether "
-        "it should also LEAVE the `grocery` layer is a separate decision, in the owner asks.",
+        "whose Overture `brand` field happened to be empty. "
+        "WHAT IS MEASURED, stated as measured. 236 cells name this record as their selected "
+        "destination in the `grocery` walk layer, and 616.5 m is the distance between the two "
+        "POINTS. Neither is a per-cell error: no walking time has been recomputed with this "
+        "record removed, so how much any cell's published minutes would move is UNMEASURED. An "
+        "earlier version of this entry described these cells as being told a shorter walk by that "
+        "margin, which claimed a measurement nobody made. Admitting the record would carry "
+        "the same unmeasured error into the layer a household opens with. Whether it should also "
+        "LEAVE the `grocery` layer is a separate decision, in the owner asks.",
 }
 
 
