@@ -562,8 +562,8 @@ code. Report at `docs/research/55-codex-review-pass54-fitness/REPORT.md`.
 **Queue item 3's first half is done, 2026-11-15**, in the decomposition pass 54 asked for: the
 drawn pixel against the published pixel in Python, with the browser left to confirm a predeclared
 expectation rather than to discover one. The figures are in item 3 below; the headline is that
-**5,801 structures at the threshold the page opens on stand where the painted colour contradicts
-their own card**, 2,771 of them painted outside the coloured area although the publication
+**6,274 structures at the threshold the page opens on stand where the painted colour contradicts
+their own card**, 3,014 of them painted outside the coloured area although the publication
 includes them.
 
 **Item 3 is finished, 2026-11-15. A browser has now drawn this publication.** The owner
@@ -1785,8 +1785,8 @@ because folding the two together hands a correct measurement the wrong interpret
   agreement 514 times and established nothing. The probes are near row boundaries for that reason.
 * **The household figure is not the row movement.** 131,571 structures read a moved row, which
   reproduces the published figure exactly, but a moved row only matters if the colour moves with
-  it. At the twenty minutes the page opens on, **5,801 structures stand where the painted colour
-  contradicts their own card** — **2,771 painted out while the publication includes them**, 2,798
+  it. At the twenty minutes the page opens on, **6,274 structures stand where the painted colour
+  contradicts their own card** — **3,014 painted out while the publication includes them**, 3,028
   the other way. The first of those is a **false exclusion in the picture**, which is the risk
   Codex pass 54 named as unexamined: nobody opens a card in a neighbourhood they have already
   ruled out.
@@ -1800,7 +1800,7 @@ machine, the page served on loopback from the working tree, the shipped bundle, 
 minutes:
 
 * **Zero disagreements with the oracle at all eleven probes.** The sub-row displacement is drawn
-  exactly as computed, so the 5,801 and the 2,771 above describe the page a household gets rather
+  exactly as computed, so the 6,274 and the 3,014 above describe the page a household gets rather
   than a model of it.
 * **All three sensitive probes contradicted the card in the live page** — blue cell, transparent
   pixel, and the reverse — which is the failure mode itself, observed rather than predicted.

@@ -149,12 +149,23 @@ Costco, Sam's Club and BJ's are not destinations at all**, and Walmart is split 
 fifteen minutes and omits 12,182; MapLibre's placement shifts 131,571 by one row (analytical, not a
 screenshot). **And that second number now has a household form.** The drawn raster sits up to
 **0.37 of a row — 36 m — north** of the published one, zero at the footprint's north and south
-edges and largest in the middle, so at the twenty minutes the page opens on, **5,801 structures
-stand where the colour the map paints contradicts their own card** — **2,771** of them painted
+edges and largest in the middle, so at the twenty minutes the page opens on, **6,274 structures
+stand where the colour the map paints contradicts their own card** — **3,014** of them painted
 *outside* the coloured area although the publication includes them, which is an exclusion a
-household can act on without ever opening a card. **Confirmed in a browser on 2026-11-15**: eleven
-probes written before any browser ran, zero disagreements, and all three sensitive probes showed
-the live page naming one cell while painting the colour of the row below it. The placement error
+household can act on without ever opening a card.
+
+*(**Both figures were corrected on 2026-12-01 and they went UP.** They read 5,801 and 2,771 until
+then, which was the `Any grocery shop, walk` layer measured before three republishes.
+`measure_drawn_pixel.py` named its layer in a string constant, and the page's opening criterion
+became `Supermarket, walk` on 2026-11-22. Of the 473 difference, 351 is the layer and the rest is
+the republishes:
+[the measurement was of the wrong layer](engineering-notes/project-phase1-s3-the-measurement-was-of-the-wrong-layer.md).)*
+
+**Confirmed in a browser on 2026-12-01**: twelve predeclared probes, zero disagreements, and all
+three sensitive probes showed the live page naming one cell while painting the colour of the row
+below it. The 2026-11-15 session that first established this was read against the grocery oracle
+and is superseded; the current run is `s3-14-placement-rerun-headless.json`, driven headlessly
+over the DevTools Protocol with nothing clicked. The placement error
 the probe cannot see — a whole-row offset — is ruled out by a picture at a colour edge with the
 alternatives drawn beside it.
 [s3-10](experiments/s3-10-drawn-pixel.json), [s3-11](experiments/s3-11-browser-placement.json)
@@ -185,10 +196,18 @@ is why it now carries dates:
 
 **What is not done is being seen by a household.** A browser drew this page on 2026-11-15 and
 all three disclosures appeared in one card, so they have now reached one reader: the model that
-wrote them. The placement they are drawn at was confirmed in the same session — eleven predeclared
-probes, zero disagreements — so the cost above is measured rather than modelled: 5,801 structures
-at twenty minutes stand where the picture contradicts the card, and nothing about that changed when
-a browser was finally pointed at it. `s3-11-browser-placement.json`.
+wrote them. The placement they are drawn at was confirmed in the same session, and again on
+2026-12-01 against the current bundle — twelve predeclared probes, zero disagreements — so the
+cost above is measured rather than modelled: **6,274** structures at twenty minutes stand where
+the picture contradicts the card, and nothing about that changed when a browser was finally
+pointed at it. `s3-14-placement-rerun-headless.json`.
+
+**And one thing a browser found that nothing else could.** The 2026-12-01 run moved a REAL
+pointer, not the synthesised event both earlier runs used, and at the footprint's south-east
+corner a real pointer lands on the OpenStreetMap credit rather than the map: the attribution
+control covers 0.609% of the map pane along the bottom edge, so a household hovering there gets
+no card for the place underneath. Not repaired — the credit has to stay visible and clickable —
+and raised as an ask.
 
 Also outstanding: **phone decode latency is unmeasured** (it needs a device), the
 **recomputation-eligibility UI** is absent although the format carries what it needs, there is

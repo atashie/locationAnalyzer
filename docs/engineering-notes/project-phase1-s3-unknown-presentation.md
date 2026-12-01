@@ -130,7 +130,9 @@ remove scale dependence entirely, and it needs the polygonizer and a `fill-patte
   unmarked**, fed the shipped one it reports none.
 * The drawn-pixel oracle (`docs/experiments/s3-10-drawn-pixel.json`) carried its own copy of the
   paint rule and had to be regenerated. **Its headline findings did not move** -- 131,571 structures
-  read a moved row, 5,801 contradictions at 20 minutes, 2,771 painted-out-but-included -- because
+  read a moved row, 6,274 contradictions at 20 minutes, 3,014 painted-out-but-included (5,801
+  and 2,771 until 2026-12-01, when the measurement was retargeted onto the layer the page opens
+  with) -- because
   the row displacement does not depend on the paint. But one of its three sensitive probes had an
   expected pixel of `[0, 0, 0, 0]`: an UNKNOWN cell the old renderer drew **exactly like an excluded
   one**, sitting in the committed oracle the whole time.
