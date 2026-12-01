@@ -89,16 +89,32 @@ LOAD_PROBE_JS = r"""
 #: if that layer is the only one folded into the mask.
 OPENING_STATE_JS = r"""
   (() => {
+    // Each row's OWN slider, read per row. The first version read
+    // `document.querySelector('#layers input[type=range]')` -- the first row's -- which is
+    // correct only because the opening layer happens to be layer 0. Move the default to a later
+    // layer and the runner compared a disabled row's minute to the opening layer's and rejected
+    // a perfectly good page. Review finding C5.
     const rows = [...document.querySelectorAll('#layers .layer')].map((row) => {
       const box = row.querySelector('input[type=checkbox]');
+      const slider = row.querySelector('input[type=range]');
       return { label: ((row.querySelector('.name') || {}).textContent || '').trim(),
-               checked: !!(box && box.checked) };
+               checked: !!(box && box.checked),
+               slider_id: slider ? slider.id : null,
+               // What the page COMPUTES from, which is `parseInt(slider.value)` in getState().
+               threshold_min: slider ? parseInt(slider.value, 10) : null,
+               slider_bounds: slider
+                 ? { lo: Number(slider.min), hi: Number(slider.max), step: Number(slider.step) }
+                 : null };
     });
-    const slider = document.querySelector('#layers input[type=range]');
+    const on = rows.filter((r) => r.checked);
     return {
       rows,
-      enabled: rows.filter((r) => r.checked).map((r) => r.label),
-      threshold_min: slider ? Number(slider.value) : null,
+      enabled: on.map((r) => r.label),
+      // The minute of the ENABLED row, or null when that is not exactly one row -- in which case
+      // there is no single opening threshold and the caller must say so rather than pick.
+      threshold_min: on.length === 1 ? on[0].threshold_min : null,
+      enabled_slider_bounds: on.length === 1 ? on[0].slider_bounds : null,
+      device_pixel_ratio: window.devicePixelRatio,
       card_before_any_pointer: (document.getElementById('card').textContent || '').trim(),
       reset_enabled: !document.getElementById('btn-reset').disabled,
     };
@@ -132,6 +148,9 @@ WHAT_IS_UNDER_JS = r"""
 #: over: the boxes overlap, so the total was meaningless, and the element a pointer actually
 #: lands on can be a padded container that a leaf-only filter never lists. `elementFromPoint` is
 #: the browser's own hit test, which is the thing being measured.
+#: Substituted with `.replace`, not `%`: the prose below quotes a percentage, and `%.` is not a
+#: format specifier. `FURNITURE_JS % 4` raised `unsupported format character` the moment the
+#: comment about the old 0.245% figure went in.
 FURNITURE_JS = r"""
   ((step) => {
     const canvas = document.querySelector('#map canvas');
@@ -166,18 +185,28 @@ FURNITURE_JS = r"""
       points_sampled: sampled,
       points_a_pointer_cannot_reach_the_map_at: covered,
       share_of_the_map_pane_percent: +((100 * covered) / sampled).toFixed(3),
-      bounding_box_of_the_covered_points: covered
-        ? { left: Math.round(minX), top: Math.round(minY),
-            width: Math.round(maxX - minX) + step, height: Math.round(maxY - minY) + step }
+      // The envelope of the covered 4x4 SITES, so the half-step on each side is included. The
+      // first version reported the minimum sample CENTRE as left/top while adding a whole step
+      // to the span, which put the box half a step off in both directions.
+      bounding_box_of_the_covered_sample_cells: covered
+        ? { left: Math.round(minX - step / 2), top: Math.round(minY - step / 2),
+            width: Math.round(maxX - minX) + step, height: Math.round(maxY - minY) + step,
+            what_it_is: 'the envelope of the covered sample cells, each ' + step + 'px square, '
+              + 'not a measured rectangle of the covering element' }
         : null,
       what_a_pointer_lands_on_instead: [...seen.values()].sort((a, b) => b.points - a.points),
       how_this_was_measured: ('elementFromPoint, which is the hit test the browser itself uses, '
-        + 'on a ' + step + '-pixel grid over the map canvas. Bounding boxes were tried first and '
-        + 'answered a different question: they overlap, and the element a pointer lands on can '
-        + 'be a padded container no leaf-only filter lists'),
+        + 'on a ' + step + '-pixel grid over the map canvas. THIS IS A LATTICE ESTIMATE, not an '
+        + 'area: a strip thinner than the step, lying between two sample rows, would be missed '
+        + 'entirely, and moving an edge across a row adds a whole row of sites at once. Bounding '
+        + 'boxes were tried first and gave 0.245%. The reason recorded for that at the time -- '
+        + 'that the boxes overlap -- was wrong, because overlap would make a sum too LARGE: the '
+        + 'actual mechanism is that the element a pointer lands on is a padded container, and a '
+        + 'leaf-only filter never listed it. The pinned MapLibre stylesheet gives the compact '
+        + 'attribution padding 2px 28px 2px 8px'),
       published_rows_and_columns_for_scale: grid,
     };
-  })(%d)
+  })(__STEP__)
 """
 
 #: Waits for the card to CHANGE from whatever stood there immediately before the pointer moved,
@@ -397,11 +426,24 @@ def main(argv: list[str] | None = None) -> int:
                 f"the page opened with {state['enabled']} enabled and the oracle is for "
                 f"{want_label!r} alone; the mask is a fold of every enabled criterion, so this "
                 "run would compare the oracle against an intersection")
-        want_min = wire.opening_threshold_min(opening)
+        # **What the slider HOLDS**, not what `layerOpeningThreshold` returns: the page assigns
+        # the function's answer to a range input that sanitises it, and computes from the
+        # sanitised value. Review finding C3. The bounds come from the page itself here, and are
+        # cross-checked against the ones read out of `app.js`.
+        declared = wire.slider_bounds((SPIKE / "app.js").read_text(encoding="utf-8"))
+        live = state.get("enabled_slider_bounds")
+        if live is not None and live != declared:
+            failures.append(
+                f"the enabled row's slider reports bounds {live} and `app.js` declares "
+                f"{declared}; one of the two is not what it claims, and the opening minute is "
+                "computed through them")
+        want_min = wire.opening_slider_min(opening, **declared)
         if state["threshold_min"] != want_min:
             failures.append(
-                f"the slider opened at {state['threshold_min']} min and the oracle was computed "
-                f"for {want_min}; the verdicts would be a different question's answers")
+                f"the enabled criterion's slider opened at {state['threshold_min']} min and the "
+                f"oracle was computed for {want_min} (the function alone would say "
+                f"{wire.opening_threshold_min(opening)}); the verdicts would be a different "
+                "question's answers")
         if failures:
             for line in failures:
                 print("  -", line)
@@ -443,7 +485,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  FINDING  {item['probe']}: a real pointer lands on "
                       f"{item['the_real_pointer_landed_on']}, not the map")
 
-        furniture = js(ws, FURNITURE_JS % 4)
+        furniture = js(ws, FURNITURE_JS.replace("__STEP__", "4"))
         print(f"  the pointer cannot reach the map at "
               f"{furniture['share_of_the_map_pane_percent']}% of the pane "
               f"({furniture['points_a_pointer_cannot_reach_the_map_at']:,} of "
@@ -461,16 +503,62 @@ def main(argv: list[str] | None = None) -> int:
                 "how_much_of_the_map_pane": furniture,
                 "why_it_is_not_just_a_corner": (
                     f"{furniture['share_of_the_map_pane_percent']}% of the map pane is "
-                    "unreachable, measured with the browser's own hit test on a 4-pixel grid. "
-                    "The published footprint's SE corner falls inside it, which is why a probe "
-                    "found it, but every cell under that area is unreadable"),
+                    "unreachable, ESTIMATED with the browser's own hit test on a 4-pixel "
+                    "lattice. The published footprint's SE corner falls inside it, which is why "
+                    "a probe found it, but every cell under that area is unreadable"),
+                "what_this_share_is_of": (
+                    f"this pane, {furniture['map_canvas']['width']}x"
+                    f"{furniture['map_canvas']['height']} at window {args.window}. The control's "
+                    "own size barely changes with the window, so a NARROWER page makes it a much "
+                    "larger share: below the 880px layout breakpoint the pane becomes 52vh with "
+                    "a 260px floor. Camera zoom does not change the share, but does change which "
+                    "cells lie underneath"),
                 "not_repaired_here": (
                     "the attribution has to stay visible and clickable, so making it ignore the "
                     "pointer is not obviously right. Raised as an ask rather than decided"),
             })
 
+        # ---- validate BEFORE writing, so the record cannot be success-shaped and wrong -----
+        # Review finding R5: the artifact used to be written first and the failures evaluated
+        # after it, and its `what_this_establishes` asserted the two pointers agreed "at every
+        # probe" unconditionally -- already false for corner_se in the file it wrote.
+        if counted:
+            failures.append(f"{counted} disagreements with the oracle in pass 1")
+        if not real.get("ran"):
+            failures.append(f"the real-pointer pass did not run: {real.get('why')}")
+        else:
+            stuck = [p["id"] for p in real["probes"]
+                     if p["timed_out"] and p["the_pointer_reaches_the_map_here"]]
+            if stuck:
+                failures.append(
+                    f"a real-pointer read timed out at {stuck} where the pointer DID reach the "
+                    "map, so that card was never seen and nothing explains why")
+            if agreement["differences"]:
+                failures.append(
+                    f"a real pointer and a synthetic MouseEvent disagree at "
+                    f"{len(agreement['differences'])} probe/field pairs")
+            # **Comparability is its own quantity** -- review finding R4. Covered probes are
+            # skipped, so a page covered everywhere compared nothing and had no differences to
+            # report. "Nothing disagreed" is not a result when nothing was comparable.
+            comparable = agreement.get("probes_compared", 0)
+            floor = max(1, len(run["probes"]) - 1)
+            if comparable < floor:
+                failures.append(
+                    f"only {comparable} of {len(run['probes'])} probes could be compared between "
+                    f"a real pointer and a synthetic event ({floor} is the floor); the rest are "
+                    "unreachable, so this run establishes almost nothing about the two agreeing")
+        if state.get("device_pixel_ratio") != 1:
+            failures.append(
+                f"devicePixelRatio is {state.get('device_pixel_ratio')}, and every figure here "
+                "is recorded as being at 1. Re-run at 1 or record the real value")
+
         args.png.parent.mkdir(parents=True, exist_ok=True)
         screenshot(ws, args.png)
+        # A `--png` outside the repository crashed here on `relative_to`, after the capture.
+        try:
+            screenshot_path = str(args.png.resolve().relative_to(V2.parent)).replace("\\", "/")
+        except ValueError:
+            screenshot_path = str(args.png.resolve())
 
         report = {
             "what_this_is": (
@@ -516,12 +604,28 @@ def main(argv: list[str] | None = None) -> int:
             "do_the_two_kinds_of_pointer_agree": agreement,
             "findings": findings,
             "the_furniture_over_the_map_pane": furniture,
-            "the_screenshot": str(args.png.relative_to(V2.parent)).replace("\\", "/"),
+            "the_screenshot": screenshot_path,
+            "the_runs_own_verdict": {
+                "clean": not failures,
+                "problems": list(failures),
+                "what_clean_means": ("every probe agreed with the oracle, every real-pointer read "
+                                     "landed and matched its synthetic twin wherever the pointer "
+                                     "could reach the map, and enough probes were comparable for "
+                                     "that to mean something. A record is written either way; "
+                                     "this field is how a reader tells which one they have"),
+            },
             "what_this_establishes": (
                 "that the current bundle has been drawn by a browser, that the page places the "
                 "raster as measure_drawn_pixel.py predicts including the sub-row displacement, "
                 "and that a real pointer and a synthetic MouseEvent put the same words on the "
-                "screen at every probe"),
+                f"screen at {agreement.get('probes_compared', 0)} of {len(run['probes'])} probes "
+                "-- every one where a real pointer can reach the map. It said `at every probe` "
+                "until review finding R5, which was already false for corner_se in the file "
+                "that sentence was written into"
+                if not failures else
+                "NOTHING YET. This run reported problems, listed in `the_runs_own_verdict`, and "
+                "a record of a run that did not come out clean is a record of a problem rather "
+                "than evidence for a claim"),
             "what_this_does_not_establish": [
                 "anything about a phone. One desktop Chrome at devicePixelRatio 1, headless.",
                 "anything about the walked route: band15min_pass-03 was walked for the grocery "
@@ -539,24 +643,9 @@ def main(argv: list[str] | None = None) -> int:
         args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {args.out.name} and {args.png.name}")
 
-        # A FINDING about the page is not a FAILURE of this run. Coverage is reported, counted
-        # and written into the artifact; the run fails only where nothing accounts for what it
-        # saw -- otherwise the script is permanently red and its exit code stops meaning anything.
-        if counted:
-            failures.append(f"{counted} disagreements with the oracle in pass 1")
-        if not real.get("ran"):
-            failures.append(f"the real-pointer pass did not run: {real.get('why')}")
-        else:
-            stuck = [p["id"] for p in real["probes"]
-                     if p["timed_out"] and p["the_pointer_reaches_the_map_here"]]
-            if stuck:
-                failures.append(
-                    f"a real-pointer read timed out at {stuck} where the pointer DID reach the "
-                    "map, so that card was never seen and nothing explains why")
-            if agreement["differences"]:
-                failures.append(
-                    f"a real pointer and a synthetic MouseEvent disagree at "
-                    f"{len(agreement['differences'])} probe/field pairs")
+        # The failures were evaluated BEFORE the artifact was written, a few lines above, so the
+        # record carries its own verdict. A FINDING about the page -- the attribution covering
+        # part of the map -- is not a failure of this run: it is reported, counted and written in.
         ws.close()
     finally:
         proc.terminate()

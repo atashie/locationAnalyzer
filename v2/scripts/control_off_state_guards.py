@@ -167,6 +167,55 @@ MUTATIONS = [
              CARD_RULE + "\n.card.state-offstage .card-title { text-decoration: line-through; }",
              False, False, "`.card.state-offstage` is not `.card.state-off`; a substring test "
              "would call it one", guard=CARDS),
+
+    # ---- the nine the ask-25/26 review handed me. ALL NINE PASSED BOTH GUARDS before the
+    # ---- repair, because the browser check collected these properties and then accepted
+    # ---- whatever they said. Review finding R2, and C4 for the contrast bypass.
+    Mutation("the title hidden rather than dimmed", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-title { visibility: hidden; }",
+             False, True, "the text guard has no business judging `visibility`; the rendered "
+             "one must, and did not until MUST_HOLD was added", guard=CARDS),
+    Mutation("the title filtered to nothing", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-title { filter: opacity(0); }",
+             False, True, guard=CARDS),
+    Mutation("the title faded with opacity", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-title { opacity: 0; }", False, True,
+             "effectiveOpacity was computed from the CARD upward, so a faded TITLE was invisible "
+             "to it; it is now computed per element from that element upward", guard=CARDS),
+    Mutation("the title clipped away", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-title { clip-path: inset(50%); }",
+             False, True, guard=CARDS),
+    Mutation("the way back made unclickable", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off [data-action=toggle] { pointer-events: none; }",
+             False, True,
+             "THE SHARPEST OF THE NINE: `MUTE_JS` presses the button with `btn.click()`, which "
+             "ignores pointer-events, so every scripted transition kept working while a "
+             "household could not press it", guard=CARDS),
+    Mutation("a line drawn with a gradient instead", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-title { background-image: linear-gradient("
+             "transparent 45%, currentColor 45%, currentColor 55%, transparent 55%); }",
+             False, True, "a visible line through the title with no text-decoration anywhere",
+             guard=CARDS),
+    Mutation("the title put on its own identical grey", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-head { background-color: var(--muted); }",
+             False, True,
+             "the contrast bypass, finding C4: the title's own background is transparent, and "
+             "the check fell back to the CARD's white rather than to the nearest PAINTED "
+             "ancestor, so it read 6:1 for grey on identical grey", guard=CARDS),
+    Mutation("a strikethrough only below 800 pixels", "shared.css", CARD_RULE,
+             CARD_RULE + "\n:root { --strike: line-through; }\n"
+             "@media (max-width: 800px) { .card.state-off .card-title "
+             "{ text-decoration: var(--strike); } }",
+             False, True,
+             "no literal keyword in a state-off declaration, and invisible to a run at one wide "
+             "viewport. Caught by the narrow pass, which exists for this", guard=CARDS),
+    Mutation("un-muting deletes the card instead", "shared.js", "      c.off = !c.off;",
+             "      if (c.off) { S.cards = S.cards.filter(function (x) { return x.id !== c.id; })"
+             "; } else { c.off = true; }",
+             False, True,
+             "finding R3: the check asked only for two cards and no state-off, and the rail "
+             "still had two valid-looking cards afterwards. Caught now by comparing ids, titles "
+             "and aria-pressed against the pre-mute snapshot", guard=CARDS),
 ]
 
 

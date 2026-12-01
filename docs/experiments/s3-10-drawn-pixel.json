@@ -21,7 +21,17 @@
     "why_it_matters": "this file was pinned to own_triangle_grocery_walk by a string constant. The ask-7 republish of 2026-11-22 moved the page's default to own_triangle_supermarket_walk and nothing compared the two, so every figure below described a layer no household sees unless they tick it. Ask 26, answered `rerun both headlessly` on 2026-12-01"
   },
   "page_default_threshold_min": 20,
-  "where_that_threshold_comes_from": "`wire.opening_threshold_min`, mirroring `card.js::layerOpeningThreshold`: this layer's own `default_threshold_min` when it publishes a finite number, else the mode's default. It was the literal 20 here, a second constant that could drift the same way the layer did",
+  "where_that_threshold_comes_from": {
+    "the_rule": "`wire.opening_slider_min`: `card.js::layerOpeningThreshold` answers first -- this layer's own `default_threshold_min` when it publishes a finite number, else the mode's default -- and then `app.js` assigns that to a range input which SANITISES it, and every verdict on screen is computed from the sanitised value",
+    "what_the_function_returns": 20,
+    "what_the_slider_holds": 20,
+    "the_sliders_bounds_read_from_app_js": {
+      "lo": 1.0,
+      "hi": 60.0,
+      "step": 1.0
+    },
+    "why_two_numbers": "they differ for five of eight published values -- 0 and -5 arrive as 1, 12.5 as 13, 61 and 90 as 60, measured in Chrome. Measuring at the function's answer would measure a minute the page cannot show. Review finding C3; this was the literal 20 until ask 26, a second constant that drifted the way the layer did, and then the function's answer for half a day"
+  },
   "displacement": {
     "what_moves": "which published ROW is painted at a latitude. Columns do not move at all: Mercator x is linear in longitude, so the column the page draws and the column it names are the same column",
     "max_offset_rows": 0.3656,

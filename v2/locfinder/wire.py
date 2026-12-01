@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 
 import numpy as np
 
@@ -538,6 +539,66 @@ def opening_threshold_min(layer: dict | None) -> int | float:
         return published
     mode = (layer or {}).get("mode")
     return OPENING_THRESHOLD_MIN_BY_MODE.get(mode, OPENING_THRESHOLD_MIN_BY_MODE["walk"])
+
+
+def opening_slider_min(layer: dict | None, *, lo: float, hi: float,
+                       step: float) -> int | float:
+    """The minute the page's slider actually HOLDS, which is not always what the function returns.
+
+    `card.js::layerOpeningThreshold` answers first, and then `app.js` assigns that answer to an
+    `<input type="range">` with its own `min`, `max` and `step`. An HTML range input **sanitises**
+    the value it is given, and `getState()` computes from `parseInt(slider.value)` -- so the
+    sanitised number is the one a household sees and the one every verdict on screen is computed
+    from. Measured in Chrome at `min=1 max=60 step=1`, five of eight published values diverge from
+    the raw function: 0 and -5 arrive as 1, 12.5 as 13, 61 and 90 as 60.
+
+    Review finding C3. `opening_threshold_min` is still the mirror of the function and is still
+    compared against it under node; this is the mirror of the control, and a measurement of what
+    the page shows has to use this one. Pass `lo`, `hi` and `step` from the page rather than
+    defaulting them: a default here would be the fourth copy of a page constant in this module's
+    history, and the first three all drifted.
+
+    The sanitisation rule is HTML's: snap to the nearest step from `lo`, tie going up, then clamp
+    into range -- which is what Chrome was observed to do with 12.5 at step 1.
+
+    **What this is established for, and only for: `lo=1 hi=60 step=1`.** Both bounds sit on the
+    step lattice there, so snapping and clamping COMMUTE and a control swapping their order
+    cannot fail. With an off-lattice maximum they would differ, and nothing here has measured
+    what a browser does then. If the page's slider ever gets such bounds, measure before
+    trusting this function; `slider_bounds` raising on unfamiliar markup is the warning.
+    """
+    value = opening_threshold_min(layer)
+    # SNAP first, then clamp -- the order HTML uses, and the order that reproduces all eight
+    # measurements. An early `if value <= lo: return lo` and its upper twin were here and were
+    # DEAD: the clamp below already covered both, so a control could not make either fail.
+    # Removed rather than left as lines no mutation can reach.
+    if step > 0:
+        value = lo + math.floor((value - lo) / step + 0.5) * step
+    value = min(max(value, lo), hi)
+    return int(value) if float(value).is_integer() else value
+
+
+#: Where the page's slider bounds are written, so they are READ and not restated. A regex over
+#: `app.js` is a weak instrument and says so: if the markup moves, `slider_bounds` raises rather
+#: than returning a default that would quietly be wrong.
+SLIDER_PATTERN = (r'<input type="range" id="th-\$\{i\}"'
+                  r'\s+min="([\d.]+)"\s+max="([\d.]+)"\s+step="([\d.]+)"')
+
+
+def slider_bounds(app_js: str) -> dict[str, float]:
+    """`min`, `max` and `step` of the per-criterion threshold slider, read from `app.js`.
+
+    Raises when it cannot find exactly one. A caller that needs these numbers to be the page's
+    must not be handed a guess.
+    """
+    found = re.findall(SLIDER_PATTERN, app_js)
+    if len(found) != 1:
+        raise ValueError(
+            f"found {len(found)} threshold-slider declarations in app.js, expected exactly one. "
+            "The markup has moved; read the new bounds rather than assuming the old ones, "
+            "because the page sanitises every published default through them")
+    lo, hi, step = (float(v) for v in found[0])
+    return {"lo": lo, "hi": hi, "step": step}
 
 
 def opening_layer(manifest: dict) -> dict:

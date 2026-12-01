@@ -2016,6 +2016,76 @@ published `0` is honoured and a published `false` is not -- and looked both case
 `assert 0 == 20`. The cases are held as named objects and looked up by `id()` now. A test written
 about a value-identity trap, defeated by that trap, inside the same function.
 
-Seventy instances now.
+Seventy instances at that point.
+
+## 71. A watched property with no rule is a property you have accepted
+
+2026-12-01, the ask-25/26 review. `check_prototype_card_state.py` snapshotted sixteen computed
+properties per element, including `visibility`, `filter`, `backgroundImage` and `opacity`, and
+listed them in a constant called `WATCHED`. Three assertions ran over those snapshots: nothing may
+carry a `text-decoration-line`, the muted title must clear 4.5:1, and the muted card must differ
+from an applied one somewhere.
+
+**Nothing read the other thirteen properties for their values.** They were collected, compared
+against the other card, and whatever they said was accepted as a difference. So every one of these
+passed the guard:
+
+```css
+.card.state-off .card-title { visibility: hidden; }
+.card.state-off .card-title { filter: opacity(0); }
+.card.state-off .card-title { clip-path: inset(50%); }
+.card.state-off [data-action=toggle] { pointer-events: none; }
+.card.state-off .card-title {
+  background-image: linear-gradient(transparent 45%, currentColor 45%,
+                                    currentColor 55%, transparent 55%);
+}
+```
+
+The last one draws a visible line through the title with no `text-decoration` anywhere. The fourth
+is the sharpest: the check presses Mute with `btn.click()`, which **ignores `pointer-events`**, so
+the scripted transition kept working perfectly while a household could not press the button at
+all. A guard that acts through an API a person does not have cannot see what a person cannot do.
+
+Two more properties were absent from the list entirely — `clip-path` and `content-visibility` —
+and adding them would have changed nothing, which is the point. The defect was never the length of
+the list. **Watching a property felt like checking it.**
+
+### The rule
+
+**Every property an instrument records must have a rule, or the recording is decoration.** For
+each one, write down what value it is allowed to hold and fail on anything else; if no value can
+be named, it does not belong in the list, because its presence will be read later as coverage. The
+repair is a `MUST_HOLD` table beside `WATCHED`, one entry per property, and a separate table for
+the properties that only matter on a control a person has to press.
+
+And the corollary, which is instance 70 wearing different clothes: `effectiveOpacity` was computed
+once from the card upward, so `.card-title { opacity: 0 }` was invisible to it. A property
+measured on the wrong element is not measured.
+
+### The same day, three repeats
+
+**A grep read as proof of an impossibility. Again, in the paragraph citing instance 69.** The
+pytest tripwire's docstring said `shared.js` cannot be executed under node, because `regions.js`
+is `window.REGIONS = {...}` with no module export. `global.window = {}` and it loads;
+`cardStatus` answers `off`, `ambiguous`, `unknown`, `ok`. I wrote that sentence directly beneath a
+citation of instance 69, whose rule is that a search for a literal only rules out a literal. The
+tripwire now calls the function.
+
+**A summary beside a run, trusted instead of recomputed. Again.** Codex pass 55's F7 was exactly
+this: a `disagreements: 0` written beside a browser run and asserted, so a run doctored to contain
+timed-out hovers and explicit per-probe disagreements passed. I re-read that finding while
+restructuring the placement tests, and then wrote
+`assert agreement["differences"] == []` against a value the runner had written four hours earlier.
+Fabricate one card text in the probe list and every assertion still passed. The test recomputes
+from the two saved lists now, with the runner's own function, and checks the summary **against**
+the recomputation.
+
+**And a line no mutation can reach is not doing anything.** `opening_slider_min` opened with an
+early `if value <= lo: return lo` and its upper twin. The control table reported both as MISSED,
+and MISSED was correct: a later `min(max(value, lo), hi)` already covered them, so neither branch
+could be made to fail. Deleted. A control group whose rows all pass is worth less than one that
+tells you which of your lines are inert.
+
+Seventy-one instances now.
 
 

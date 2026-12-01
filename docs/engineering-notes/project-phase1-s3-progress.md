@@ -205,9 +205,11 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    `wire.opening_layer` and the opening minute from `wire.opening_threshold_min`, both compared
    against `card.js` under node; `--layer` keeps the old figures recomputable. The headline moved
    with the subject: at the opening 20 minutes it is **6,274** structures seeing a colour their
-   own card contradicts, not the published 5,801, and 3,014 painted out while included rather
-   than 2,771. The current bundle has also now been drawn by a browser -- 12 probes, 0
-   disagreements, `s3-14-placement-rerun-headless.json`.
+   own card contradicts and **3,014** painted out while included. The published figures were
+   5,801 and 2,771, but **only 351 and 164 of that gap is the layer** -- the current grocery layer
+   recomputes to 5,923 / 2,850 and three republishes account for the rest. The first version of
+   this line said otherwise; review finding C1. The current bundle has also now been drawn by a
+   browser -- 12 probes, 0 disagreements, `s3-14-placement-rerun-headless.json`.
 5. **24 `symmetrise` call sites outside the tests** are on the old pattern. All walk-mode and
    correct today; the product builder `s2_building_weighted_coverage.py` guards correctly with
    `if args.mode == "walk"`, so the published drive layers are sound.
@@ -345,7 +347,8 @@ Table sizes, which have been wrong in prose before: `EXCLUDED_PLACE_IDS` **27**,
 5. ~~**`measure_drawn_pixel.py` and the walked-cell record still read
    `own_triangle_grocery_walk`**~~ **Resolved 2026-12-01, ask 26** --
    [[project-phase1-s3-the-measurement-was-of-the-wrong-layer]]. The retarget changed the
-   published figure: 6,274 structures at the opening threshold, not 5,801.
+   published figure: 6,274 structures at the opening threshold against the published 5,801, of
+   which 351 is the layer and the rest three republishes.
 6. Carried from before: the 43 WEAK rows, the three remaining held bays, the pharmacy shortlist,
    FSQ promotion to the identity pass, a reading test with a non-technical person, one click of
    Auto-bench, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question, the

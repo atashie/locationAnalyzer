@@ -34,49 +34,125 @@
     "rows": [
       {
         "label": "Supermarket, walk",
-        "checked": true
+        "checked": true,
+        "slider_id": "th-0",
+        "threshold_min": 20,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "Specialty grocer, walk",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-1",
+        "threshold_min": 20,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "Any grocery shop, walk",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-2",
+        "threshold_min": 20,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "Park, walk",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-3",
+        "threshold_min": 15,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "School, walk",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-4",
+        "threshold_min": 20,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "Supermarket, drive",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-5",
+        "threshold_min": 10,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "Any grocery shop, drive",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-6",
+        "threshold_min": 10,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "Coffee shop, bike",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-7",
+        "threshold_min": 15,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "Duke University Hospital, drive",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-8",
+        "threshold_min": 30,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       },
       {
         "label": "RDU airport, drive",
-        "checked": false
+        "checked": false,
+        "slider_id": "th-9",
+        "threshold_min": 40,
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
       }
     ],
     "enabled": [
       "Supermarket, walk"
     ],
     "threshold_min": 20,
+    "enabled_slider_bounds": {
+      "lo": 1,
+      "hi": 60,
+      "step": 1
+    },
+    "device_pixel_ratio": 1,
     "card_before_any_pointer": "Move the pointer over the map.",
     "reset_enabled": true,
     "why_this_is_asserted": "the page folds every enabled criterion into one mask, so a run with a second criterion ticked compares the oracle against an intersection. Nothing was clicked before probing: the oracle follows the page's own default_on, so the opening state IS the state under test"
@@ -993,11 +1069,12 @@
         "points_sampled": 62752,
         "points_a_pointer_cannot_reach_the_map_at": 382,
         "share_of_the_map_pane_percent": 0.609,
-        "bounding_box_of_the_covered_points": {
-          "left": 918,
-          "top": 871,
+        "bounding_box_of_the_covered_sample_cells": {
+          "left": 916,
+          "top": 869,
           "width": 256,
-          "height": 24
+          "height": 24,
+          "what_it_is": "the envelope of the covered sample cells, each 4px square, not a measured rectangle of the covering element"
         },
         "what_a_pointer_lands_on_instead": [
           {
@@ -1021,7 +1098,7 @@
             "text": ""
           }
         ],
-        "how_this_was_measured": "elementFromPoint, which is the hit test the browser itself uses, on a 4-pixel grid over the map canvas. Bounding boxes were tried first and answered a different question: they overlap, and the element a pointer lands on can be a padded container no leaf-only filter lists",
+        "how_this_was_measured": "elementFromPoint, which is the hit test the browser itself uses, on a 4-pixel grid over the map canvas. THIS IS A LATTICE ESTIMATE, not an area: a strip thinner than the step, lying between two sample rows, would be missed entirely, and moving an edge across a row adds a whole row of sites at once. Bounding boxes were tried first and gave 0.245%. The reason recorded for that at the time -- that the boxes overlap -- was wrong, because overlap would make a sum too LARGE: the actual mechanism is that the element a pointer lands on is a padded container, and a leaf-only filter never listed it. The pinned MapLibre stylesheet gives the compact attribution padding 2px 28px 2px 8px",
         "published_rows_and_columns_for_scale": {
           "nrows": 514,
           "ncols": 643,
@@ -1033,7 +1110,8 @@
           ]
         }
       },
-      "why_it_is_not_just_a_corner": "0.609% of the map pane is unreachable, measured with the browser's own hit test on a 4-pixel grid. The published footprint's SE corner falls inside it, which is why a probe found it, but every cell under that area is unreadable",
+      "why_it_is_not_just_a_corner": "0.609% of the map pane is unreachable, ESTIMATED with the browser's own hit test on a 4-pixel lattice. The published footprint's SE corner falls inside it, which is why a probe found it, but every cell under that area is unreadable",
+      "what_this_share_is_of": "this pane, 1184x848 at window 1600,1000. The control's own size barely changes with the window, so a NARROWER page makes it a much larger share: below the 880px layout breakpoint the pane becomes 52vh with a 260px floor. Camera zoom does not change the share, but does change which cells lie underneath",
       "not_repaired_here": "the attribution has to stay visible and clickable, so making it ignore the pointer is not obviously right. Raised as an ask rather than decided"
     }
   ],
@@ -1048,11 +1126,12 @@
     "points_sampled": 62752,
     "points_a_pointer_cannot_reach_the_map_at": 382,
     "share_of_the_map_pane_percent": 0.609,
-    "bounding_box_of_the_covered_points": {
-      "left": 918,
-      "top": 871,
+    "bounding_box_of_the_covered_sample_cells": {
+      "left": 916,
+      "top": 869,
       "width": 256,
-      "height": 24
+      "height": 24,
+      "what_it_is": "the envelope of the covered sample cells, each 4px square, not a measured rectangle of the covering element"
     },
     "what_a_pointer_lands_on_instead": [
       {
@@ -1076,7 +1155,7 @@
         "text": ""
       }
     ],
-    "how_this_was_measured": "elementFromPoint, which is the hit test the browser itself uses, on a 4-pixel grid over the map canvas. Bounding boxes were tried first and answered a different question: they overlap, and the element a pointer lands on can be a padded container no leaf-only filter lists",
+    "how_this_was_measured": "elementFromPoint, which is the hit test the browser itself uses, on a 4-pixel grid over the map canvas. THIS IS A LATTICE ESTIMATE, not an area: a strip thinner than the step, lying between two sample rows, would be missed entirely, and moving an edge across a row adds a whole row of sites at once. Bounding boxes were tried first and gave 0.245%. The reason recorded for that at the time -- that the boxes overlap -- was wrong, because overlap would make a sum too LARGE: the actual mechanism is that the element a pointer lands on is a padded container, and a leaf-only filter never listed it. The pinned MapLibre stylesheet gives the compact attribution padding 2px 28px 2px 8px",
     "published_rows_and_columns_for_scale": {
       "nrows": 514,
       "ncols": 643,
@@ -1089,7 +1168,12 @@
     }
   },
   "the_screenshot": "docs/experiments/s3-14/page-as-probed.png",
-  "what_this_establishes": "that the current bundle has been drawn by a browser, that the page places the raster as measure_drawn_pixel.py predicts including the sub-row displacement, and that a real pointer and a synthetic MouseEvent put the same words on the screen at every probe",
+  "the_runs_own_verdict": {
+    "clean": true,
+    "problems": [],
+    "what_clean_means": "every probe agreed with the oracle, every real-pointer read landed and matched its synthetic twin wherever the pointer could reach the map, and enough probes were comparable for that to mean something. A record is written either way; this field is how a reader tells which one they have"
+  },
+  "what_this_establishes": "that the current bundle has been drawn by a browser, that the page places the raster as measure_drawn_pixel.py predicts including the sub-row displacement, and that a real pointer and a synthetic MouseEvent put the same words on the screen at 11 of 12 probes -- every one where a real pointer can reach the map. It said `at every probe` until review finding R5, which was already false for corner_se in the file that sentence was written into",
   "what_this_does_not_establish": [
     "anything about a phone. One desktop Chrome at devicePixelRatio 1, headless.",
     "anything about the walked route: band15min_pass-03 was walked for the grocery layer and this oracle is about the supermarket layer, so the probe at that coordinate is a located cell centre and not a check against a walk.",

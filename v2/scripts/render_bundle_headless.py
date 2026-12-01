@@ -347,20 +347,35 @@ def wait_ready(ws: WS, timeout: float = 40.0, settle: float = 3.0) -> bool:
 
 
 def attach(port: int, match: str) -> WS:
+    """The page serving `match`, and nothing else.
+
+    **This used to fall back to ANY page when no URL matched.** An existing debugging listener on
+    the port -- a Chrome left open from an earlier run, or a developer's own session -- plus a
+    failed startup would attach to an unrelated tab and every measurement afterwards would be of
+    some other document. Nothing checked, nothing said. Found by the ask-25/26 review, R11.
+
+    It now waits for a page whose URL contains `match` and says what it did see if none arrives.
+    """
     end = time.time() + 40
     last = None
+    seen: list[str] = []
     while time.time() < end:
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=5) as r:
                 targets = json.loads(r.read().decode())
             pages = [t for t in targets if t.get("type") == "page"]
-            pages = [t for t in pages if match in (t.get("url") or "")] or pages
-            if pages:
-                return WS(pages[0]["webSocketDebuggerUrl"])
+            seen = [t.get("url") or "" for t in pages]
+            wanted = [t for t in pages if match in (t.get("url") or "")]
+            if wanted:
+                return WS(wanted[0]["webSocketDebuggerUrl"])
         except Exception as exc:  # chrome still coming up
             last = exc
         time.sleep(0.5)
-    raise SystemExit(f"could not attach to Chrome on {port}: {last}")
+    raise SystemExit(
+        f"could not attach to a page serving {match!r} on debugging port {port}. "
+        f"Pages seen: {seen or 'none'}. Last error: {last}. If another Chrome is already "
+        f"listening on {port}, close it or pass a different --debug-port; this used to attach "
+        "to whatever page it found, which measured the wrong document silently")
 
 
 # --------------------------------------------------------------------------------------

@@ -93,9 +93,15 @@ def test_every_historical_record_declares_what_superseded_it(doc, rerun_doc, ora
     too: the committed oracle is about a different layer and a different probe set from the one
     either record was read against.
     """
-    assert oracle["published"]["layer"] == "own_triangle_supermarket_walk", (
-        "the committed oracle has moved again; re-check what these two records are evidence for "
-        "before trusting the reasoning below")
+    # **The premise, stated as a difference rather than as today's layer name.** This asserted
+    # `oracle["published"]["layer"] == "own_triangle_supermarket_walk"` -- a forward dependency
+    # that would make a legitimate future default change edit a test about history. What matters
+    # is that the committed oracle is NOT the one these records were read against.
+    assert oracle["published"]["layer"] != "own_triangle_grocery_walk", (
+        "the committed oracle is for own_triangle_grocery_walk again, which is what both these "
+        "records were read against. If the page now opens with it, these records may be live "
+        "evidence once more -- check their probe sets against it rather than trusting the "
+        "supersession declarations below")
     for name, record in (("s3-11", doc), ("s3-12", rerun_doc)):
         assert superseded(record), (
             f"{name} declares no `superseded_by`, and it was read against an oracle for "
@@ -131,6 +137,29 @@ def test_the_supersession_declaration_is_complete(doc, rerun_doc):
         assert "s3-14" in s["what_is_current_instead"], (name, s["what_is_current_instead"])
 
 
+HISTORICAL_PROBE_IDS = [
+    "corner_nw", "corner_ne", "corner_sw", "corner_se", "the_walked_cell",
+    "boundary_north", "boundary_mid", "boundary_south", "inert_interior",
+    "outside_west", "outside_north",
+]
+
+
+def test_the_rerun_is_kept_as_what_it_was(current_run):
+    """s3-12's rerun was not pinned for completeness, and four probes satisfied everything.
+
+    Review finding R10: keep only `boundary_north`, `boundary_mid`, `boundary_south` and
+    `inert_interior` in the rerun's probe array and every loop in this file was still content --
+    the run need not even have carried `ran: true`. A historical record that can be thinned
+    until it says only what one wants is not a record.
+    """
+    run = current_run["run"]
+    assert run["ran"] is True
+    assert [p["id"] for p in run["probes"]] == HISTORICAL_PROBE_IDS, (
+        [p["id"] for p in run["probes"]])
+    assert current_run["disagreements"] == 0
+    assert current_run["sensitive_probes_contradicting_the_card"] == 3
+
+
 def test_the_first_run_is_kept_as_what_it_was(doc):
     """The 2026-11-15 record is not edited to agree with a file written after it.
 
@@ -141,10 +170,8 @@ def test_the_first_run_is_kept_as_what_it_was(doc):
     """
     run = doc["the_run"]
     assert run["ran"] is True
-    assert [p["id"] for p in run["probes"]] == [
-        "corner_nw", "corner_ne", "corner_sw", "corner_se", "the_walked_cell",
-        "boundary_north", "boundary_mid", "boundary_south", "inert_interior",
-        "outside_west", "outside_north"], [p["id"] for p in run["probes"]]
+    assert [p["id"] for p in run["probes"]] == HISTORICAL_PROBE_IDS, (
+        [p["id"] for p in run["probes"]])
     assert doc["oracle"].startswith("docs/experiments/s3-10-drawn-pixel.json"), doc["oracle"]
 
 

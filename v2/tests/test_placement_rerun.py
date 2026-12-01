@@ -26,11 +26,16 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import sys
 
 import pytest
 
 V2 = pathlib.Path(__file__).resolve().parents[1]
 DOCS = V2.parent / "docs"
+sys.path.insert(0, str(V2 / "scripts"))
+import run_placement_probe_headless as runner  # noqa: E402
+sys.path.insert(0, str(V2))
+from locfinder import wire  # noqa: E402
 ARTIFACT = DOCS / "experiments" / "s3-14-placement-rerun-headless.json"
 ORACLE = DOCS / "experiments" / "s3-10-drawn-pixel.json"
 RUNNER = V2 / "scripts" / "run_placement_probe_headless.py"
@@ -118,9 +123,22 @@ def test_it_ran_on_the_opening_state_with_nothing_touched(doc, oracle):
         "the card was not idle, so a pointer had been over the map before this run started")
     # Every criterion in the bundle is on screen: a panel with rows missing has fewer places for
     # the fold to go wrong, and the oracle assumes the page carries the bundle it was built from.
-    assert len(state["rows"]) == len(
-        json.loads((V2 / "spikes" / "g3-render" / "fixtures" / "published" / "manifest.json")
-                   .read_text(encoding="utf-8"))["layers"])
+    man = json.loads(
+        (V2 / "spikes" / "g3-render" / "fixtures" / "published" / "manifest.json")
+        .read_text(encoding="utf-8"))
+    assert len(state["rows"]) == len(man["layers"])
+    # **And the LIVE manifest still opens where this record says it did** -- review finding R9.
+    # Reading only the layer count let somebody flip `default_on` to another criterion while
+    # every saved-evidence test went on passing, which is the drift this whole ask was about.
+    assert wire.opening_layer(man)["id"] == oracle["published"]["layer"], (
+        f"the bundle now opens with {wire.opening_layer(man)['id']!r} and this record was made "
+        f"against {oracle['published']['layer']!r}. Regenerate the oracle and re-run the probe; "
+        "this record is no longer about the page a household gets")
+    bounds = wire.slider_bounds(
+        (V2 / "spikes" / "g3-render" / "app.js").read_text(encoding="utf-8"))
+    assert state["threshold_min"] == wire.opening_slider_min(
+        wire.opening_layer(man), **bounds), (
+        "the minute the page's slider holds has moved since this run")
 
 
 def test_the_sensitive_probes_showed_the_displacement_in_the_live_page(run):
@@ -152,12 +170,48 @@ def test_a_real_pointer_and_a_synthetic_event_read_the_same_card(doc):
     """
     real = doc["the_real_pointer_pass"]
     assert real["ran"] is True
-    agreement = doc["do_the_two_kinds_of_pointer_agree"]
-    assert agreement["compared"] is True
-    assert agreement["differences"] == [], agreement["differences"]
-    assert agreement["probes_the_real_pass_did_not_cover"] == []
-    assert agreement["probes_compared"] >= 11, agreement["probes_compared"]
     assert "Input.dispatchMouseEvent" in real["probes"][0]["pointer"]["dispatched_by"]
+
+    # **RECOMPUTED from the two saved probe lists, never read from the summary** -- review
+    # finding R1, which is pass 55's F7 a second time. This test used to assert
+    # `agreement["differences"] == []`, a value the runner wrote beside the run. Rewriting one
+    # real probe's `card_text` to "Fabricated disagreement" left every assertion true, and
+    # keeping only that one probe still satisfied `probes_compared >= 11`. The runner's own
+    # function is used, so there is one implementation of what agreement means.
+    recomputed = runner.compare_passes(doc["the_run"], real)
+    assert recomputed["compared"] is True
+    assert recomputed["differences"] == [], (
+        "a real pointer and a synthetic MouseEvent read different words, recomputed from the "
+        f"saved probes: {recomputed['differences']}")
+    assert recomputed["probes_the_real_pass_did_not_cover"] == []
+
+    # And the summary is checked AGAINST the recomputation, so a summary that disagrees with its
+    # own run is a failure rather than the thing being trusted.
+    summary = doc["do_the_two_kinds_of_pointer_agree"]
+    for field in ("compared", "differences", "probes_compared",
+                  "probes_the_real_pass_did_not_cover"):
+        assert summary[field] == recomputed[field], (
+            f"the saved summary says {field}={summary[field]!r} and the probes say "
+            f"{recomputed[field]!r}")
+
+    # Completeness and uniqueness of the real list, so a truncated list cannot pass by having
+    # nothing left to disagree.
+    synthetic_ids = [p["id"] for p in doc["the_run"]["probes"]]
+    real_ids = [p["id"] for p in real["probes"]]
+    assert real_ids == synthetic_ids, (
+        f"the real pass covered {real_ids} and the synthetic pass {synthetic_ids}")
+    assert len(set(real_ids)) == len(real_ids), f"a probe id appears twice: {real_ids}"
+
+    # Comparability is its own quantity -- review finding R4. Coverage is reported as a finding,
+    # and a run that compared almost nothing because the map was covered is not evidence of
+    # agreement, however few differences it then has to report.
+    reachable = [p for p in real["probes"] if p["the_pointer_reaches_the_map_here"]]
+    assert recomputed["probes_compared"] == len(reachable), (
+        f"{recomputed['probes_compared']} probes compared against {len(reachable)} where the "
+        "pointer reached the map")
+    assert len(reachable) >= len(synthetic_ids) - 1, (
+        f"only {len(reachable)} of {len(synthetic_ids)} probes could be compared; the rest are "
+        "unreachable, and a run that compares almost nothing establishes almost nothing")
 
     for probe in real["probes"]:
         assert probe["card_was_reset_before_this_probe"] is True, (
@@ -191,17 +245,46 @@ def test_the_attribution_covering_the_map_stays_recorded_and_measured(doc):
     measured = covering["how_much_of_the_map_pane"]
     assert measured["sample_step_px"] == 4
     assert measured["points_sampled"] > 50_000, measured["points_sampled"]
-    # Around 0.6% of the pane, a strip at the bottom right. The band is wide enough not to fail
-    # on a different window size and narrow enough that the control growing to cover a corner of
-    # the map proper would break it.
-    assert 0.2 < measured["share_of_the_map_pane_percent"] < 2.0, (
-        measured["share_of_the_map_pane_percent"])
-    box = measured["bounding_box_of_the_covered_points"]
+
+    # **The share is of THIS pane at THIS window, and the record has to say so** -- review
+    # finding R7. The control's own size barely changes with the window, so the same strip is a
+    # much larger share of a narrow pane; a band wide enough to survive any viewport is a band
+    # that cannot fail. The configuration is pinned and the band is tight around what was
+    # measured.
+    assert "1600,1000" in doc["where"]["browser"], doc["where"]["browser"]
     canvas = measured["map_canvas"]
+    assert (canvas["width"], canvas["height"]) == (1184, 848), canvas
+    assert 0.50 < measured["share_of_the_map_pane_percent"] < 0.75, (
+        f"{measured['share_of_the_map_pane_percent']}% of the pane is unreachable, against "
+        "0.609% when this was measured. Either the control has changed size or the pane has; "
+        "re-measure and re-pin rather than widening this band")
+
+    # Recomputed, never read: the share is arithmetic over two counts in the same record.
+    recomputed = round(100 * measured["points_a_pointer_cannot_reach_the_map_at"]
+                       / measured["points_sampled"], 3)
+    assert recomputed == measured["share_of_the_map_pane_percent"], (
+        f"the record says {measured['share_of_the_map_pane_percent']}% and its own counts give "
+        f"{recomputed}%")
+    assert (sum(e["points"] for e in measured["what_a_pointer_lands_on_instead"])
+            == measured["points_a_pointer_cannot_reach_the_map_at"]), (
+        "the per-element sample counts do not add up to the covered total, so one of the two is "
+        "describing something else")
+
+    box = measured["bounding_box_of_the_covered_sample_cells"]
     assert box["height"] < 0.1 * canvas["height"], (
         "the unreachable area is no longer a strip along one edge, which is what made this a "
         "footnote rather than a hole in the middle of the map")
-    assert box["top"] > canvas["top"] + 0.5 * canvas["height"], "it has moved off the bottom edge"
+    # It must reach the bottom-right CORNER, not merely start in the lower half: a strip floating
+    # in the middle of the lower half would have passed the first version of this.
+    assert box["top"] + box["height"] >= canvas["top"] + canvas["height"] - 4 * 4, (
+        f"the unreachable strip no longer reaches the bottom edge of the pane: {box} against "
+        f"{canvas}")
+    assert box["left"] + box["width"] >= canvas["left"] + canvas["width"] - 4 * 4, (
+        f"the unreachable strip no longer reaches the right edge of the pane: {box} against "
+        f"{canvas}")
+    assert "lattice" in measured["how_this_was_measured"].lower(), (
+        "the record no longer says this is a lattice estimate rather than an area, which is the "
+        "difference between what was measured and what a reader would assume")
 
     landed_on = " ".join(e["element"] for e in measured["what_a_pointer_lands_on_instead"])
     assert "attrib" in landed_on, (
@@ -209,6 +292,32 @@ def test_the_attribution_covering_the_map_stays_recorded_and_measured(doc):
     assert "hit test the browser itself uses" in measured["how_this_was_measured"], (
         "the measurement no longer says it used the browser's own hit test; bounding boxes "
         "answered a different question and the record has to say which was used")
+
+
+def test_the_record_carries_its_own_verdict(doc):
+    """A record of a run that did not come out clean is a record of a problem. Finding R5.
+
+    The artifact used to be written BEFORE the failures were evaluated, and its
+    `what_this_establishes` asserted unconditionally that the two pointers agreed "at every
+    probe" -- already false for `corner_se` in the very file that sentence was written into. The
+    runner now validates first and writes its verdict in, so a reader can tell which kind of
+    record they have without re-deriving it.
+    """
+    verdict = doc["the_runs_own_verdict"]
+    assert verdict["clean"] is True, verdict["problems"]
+    assert verdict["problems"] == []
+    # The claim must carry the COUNT, not a universal. A string check for "at every probe" was
+    # the first attempt and it failed on the record's own history sentence, which quotes the
+    # phrase it replaced -- the quote is the point of keeping it. The count is the property.
+    establishes = doc["what_this_establishes"]
+    total = len(doc["the_run"]["probes"])
+    compared = doc["do_the_two_kinds_of_pointer_agree"]["probes_compared"]
+    assert f"{compared} of {total} probes" in establishes, (
+        f"the record does not say how many of the {total} probes were actually compared, so it "
+        f"reads as a universal: {establishes}")
+    assert compared < total, (
+        "every probe is now comparable, so the qualified sentence is no longer needed and this "
+        "test is asserting a caveat that has stopped being true")
 
 
 def test_the_claim_stays_inside_the_evidence(doc):

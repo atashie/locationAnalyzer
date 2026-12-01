@@ -689,3 +689,94 @@ def test_the_shipped_bundle_opens_on_exactly_one_layer():
     assert layer["value_file"] and layer["status_file"]
     assert isinstance(layer["default_threshold_min"], (int, float))
     assert math.isfinite(layer["default_threshold_min"])
+
+
+# ---- the minute the page's slider actually holds -------------------------------------------
+#
+# MEASURED IN CHROME on 2026-12-01, over a range input built exactly as `app.js` builds it
+# (`min="1" max="60" step="1"`), by assigning each published value and reading back
+# `parseInt(el.value, 10)` -- which is what `getState()` in app.js does. Five of the eight
+# diverge from `opening_threshold_min`, which is review finding C3: the function is a faithful
+# mirror of `card.js` and the page still opens somewhere else.
+#
+# These are observations, not a specification. If Chrome's sanitisation ever changes, this table
+# is what has to be re-measured, and `verify_slider.py` in the session scratchpad is how.
+SLIDER_OBSERVATIONS = [
+    # (published default, what parseInt(slider.value) read back)
+    (20, 20),
+    (0, 1),
+    (1, 1),
+    (-5, 1),
+    (90, 60),
+    (12.5, 13),
+    (60, 60),
+    (61, 60),
+]
+
+
+def test_the_python_slider_rule_is_what_chrome_was_measured_to_do():
+    """`wire.opening_slider_min` against eight values read back out of a real range input.
+
+    The two that matter most are the ones a careless rule gets wrong in opposite directions: `0`
+    clamps UP to 1, and `12.5` snaps to 13 rather than truncating to 12.
+    """
+    disagreements = []
+    for published, measured in SLIDER_OBSERVATIONS:
+        got = wire.opening_slider_min({"mode": "walk", "default_threshold_min": published},
+                                      lo=1, hi=60, step=1)
+        if got != measured:
+            disagreements.append((published, got, measured))
+    assert not disagreements, (
+        "the Python rule disagrees with what Chrome was measured to hold: "
+        + "; ".join(f"published {p!r} -> wire {g!r}, Chrome {m!r}"
+                    for p, g, m in disagreements))
+    # And the table has to separate the cases it was written for, or it is eight copies of one.
+    assert len({m for _, m in SLIDER_OBSERVATIONS}) >= 3, SLIDER_OBSERVATIONS
+    assert any(wire.opening_threshold_min({"mode": "walk", "default_threshold_min": p}) != m
+               for p, m in SLIDER_OBSERVATIONS), (
+        "no published value in this table now diverges between the function and the slider, so "
+        "the reason `opening_slider_min` exists has gone and the two should be merged")
+
+
+def test_the_slider_bounds_are_read_from_the_page_and_not_restated():
+    """A default for `lo`/`hi`/`step` would be the fourth copy of a page constant here.
+
+    The first three -- the layer stem, the opening minute, and the opening minute again -- all
+    drifted. `slider_bounds` raises rather than guessing, so markup that moves is loud.
+    """
+    spike = pathlib.Path(__file__).resolve().parents[1] / "spikes" / "g3-render"
+    app_js = (spike / "app.js").read_text(encoding="utf-8")
+    bounds = wire.slider_bounds(app_js)
+    assert bounds == {"lo": 1.0, "hi": 60.0, "step": 1.0}, bounds
+    with pytest.raises(ValueError, match="threshold-slider declarations"):
+        wire.slider_bounds("nothing resembling a slider in here")
+    # Two declarations must also be refused: a page with two sliders has no single answer.
+    with pytest.raises(ValueError, match="threshold-slider declarations"):
+        wire.slider_bounds(app_js + app_js)
+
+
+def test_the_opening_slider_minute_is_what_the_measurement_uses():
+    """The published artifact has to record the minute the page holds, and say both numbers.
+
+    A record that carries only the function's answer is the drift again: a reader cannot tell
+    whether the figure describes the slider a household sees.
+    """
+    v2 = pathlib.Path(__file__).resolve().parents[1]
+    spike = v2 / "spikes" / "g3-render"
+    artifact = v2.parent / "docs" / "experiments" / "s3-10-drawn-pixel.json"
+    if not artifact.exists():
+        pytest.skip("s3-10-drawn-pixel.json has not been generated")
+    doc = json.loads(artifact.read_text(encoding="utf-8"))
+    where = doc["where_that_threshold_comes_from"]
+    assert isinstance(where, dict), (
+        "the artifact records a sentence where it needs two numbers; review finding C3")
+    man = json.loads((spike / "fixtures" / "published" / "manifest.json")
+                     .read_text(encoding="utf-8"))
+    opening = wire.opening_layer(man)
+    bounds = wire.slider_bounds((spike / "app.js").read_text(encoding="utf-8"))
+    assert where["what_the_slider_holds"] == wire.opening_slider_min(opening, **bounds)
+    assert where["the_sliders_bounds_read_from_app_js"] == bounds
+    assert where["what_the_function_returns"] == wire.opening_threshold_min(opening)
+    assert where["the_sliders_bounds_read_from_app_js"] == bounds
+    assert doc["page_default_threshold_min"] == where["what_the_slider_holds"], (
+        "the figure the exposure table is keyed on is not the minute the page holds")

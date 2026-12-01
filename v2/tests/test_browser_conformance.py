@@ -11,6 +11,7 @@ a silent pass would be worse than no test.
 """
 from __future__ import annotations
 
+import functools
 import inspect
 import json
 import os
@@ -680,23 +681,47 @@ PROTOS = pathlib.Path(__file__).resolve().parents[1] / "spikes" / "g5a-protos"
 SHARED_CSS = PROTOS / "shared.css"
 SHARED_JS = PROTOS / "shared.js"
 
-#: The one site that builds a card's state class, and the branch that answers `off`. Both are
-#: read as whole strings: a rename of either fails here rather than quietly producing a class
-#: nothing styles. `shared.js` cannot be executed to settle this -- it requires `regions.js`,
-#: which is `window.REGIONS = {...}` with no module export, so node cannot load either -- and
-#: that is precisely why `scripts/check_prototype_card_state.py` exists.
+#: The prefix a card's state class is built from. This is the only half that must still be read
+#: as text, because `renderCards` is not exported and needs a DOM; the STATUS half is executed.
 CLASS_PREFIX = re.compile(r"'card state-'\s*\+\s*(\w+)")
-OFF_BRANCH = re.compile(r"if \(c\.off\)\s*\{\s*return '(\w+)';")
+
+#: Cards whose status `cardStatus` is asked about, chosen to separate the five values it returns.
+CARD_STATUS_CASES = [
+    {"off": True},
+    {"off": True, "kind": "amenity", "category": "park"},
+    {"kind": "amenity", "category": "park"},
+    {"kind": "amenity", "category": "no-such-category"},
+    {"options": [{"id": "a"}, {"id": "b"}], "optionsOf": "main street"},
+    {},
+]
+
+#: **`global.window = {}` is the whole trick**, and not knowing it cost a false claim.
+#: `shared.js` branches on `isNode` and `require`s `fixtures.js` and `regions.js`; the latter is
+#: `window.REGIONS = {...}` with no module export, which throws a ReferenceError under node and
+#: returns an empty `exports`. The shim prevents the throw, and an empty regions object is
+#: sufficient for `cardStatus`, which touches only the card.
+NODE_CARD_STATUS = """
+const path = require('path');
+global.window = global.window || {};
+const api = require(path.join(process.env.PROTOS, 'shared.js'));
+const cases = JSON.parse(process.env.CASES);
+console.log(JSON.stringify(cases.map((c) => api.cardStatus(c))));
+"""
 
 
+@functools.lru_cache(maxsize=1)
 def _muted_card_class() -> str:
-    """The class a muted card carries, read from `shared.js` and declared to be a text read.
+    """The class a muted card carries, with the status half EXECUTED and only the prefix read.
 
-    **This is a tripwire and it must say so.** It matches two source spellings. A status built
-    with double quotes, a template literal, a lookup table or a different branch shape is simply
-    not seen -- which is the mistake ledger instance 69 records, made once already about this
-    very file. `scripts/check_prototype_card_state.py` clicks Mute in a browser and reads the
-    computed style; that is the guard that settles anything.
+    **This docstring used to say `shared.js` cannot be executed.** It said so on the strength of
+    `regions.js` having no module export, and it said so in the same paragraph that cites ledger
+    instance 69 -- a grep result read as proof of absence. Review finding C2: `global.window = {}`
+    and it loads. So `cardStatus` is called here rather than pattern-matched, which closes every
+    "a status written with double quotes / a template literal / a lookup table" hole at once.
+
+    What is still a text read is the `'card state-' + st` prefix, because `renderCards` builds it
+    inline and needs a DOM. `scripts/check_prototype_card_state.py` clicks Mute in a browser and
+    reads the computed style; that remains the guard that settles anything.
     """
     source = SHARED_JS.read_text(encoding="utf-8")
     prefixes = CLASS_PREFIX.findall(source)
@@ -705,18 +730,25 @@ def _muted_card_class() -> str:
         "is built from a prefix and a status, so this tripwire can only follow one such site; "
         "`scripts/check_prototype_card_state.py` reads the rendered card instead."
     )
-    branches = OFF_BRANCH.findall(source)
-    assert len(branches) == 1, (
-        f"`cardStatus`'s muted branch is written {len(branches)} ways in shared.js: {branches}. "
-        "This tripwire can no longer tell which status a muted card gets; the browser guard can."
+    env = dict(os.environ, PROTOS=str(PROTOS), CASES=json.dumps(CARD_STATUS_CASES))
+    done = subprocess.run(["node", "-e", NODE_CARD_STATUS], capture_output=True, text=True,
+                          timeout=120, env=env)
+    assert done.returncode == 0, (
+        f"shared.js would not execute under node, which this test depends on since review "
+        f"finding C2:\n{done.stdout}\n{done.stderr}")
+    statuses = json.loads(done.stdout.strip())
+    assert statuses[0] == "off", (
+        f"`cardStatus` answers {statuses[0]!r} for a muted card, so the class this test goes on "
+        "to check is not the one the page puts there"
     )
-    assert branches[0] == "off", (
-        f"a muted card's status is now {branches[0]!r}, so the class this test goes on to check "
-        "is not the one the page puts there"
+    # A build where every case answered 'off' would also satisfy the line above.
+    assert len(set(statuses)) >= 4, (
+        f"`cardStatus` no longer separates the states it is asked about: {statuses}"
     )
-    return "state-" + branches[0]
+    return "state-" + statuses[0]
 
 
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
 def test_a_muted_prototype_card_is_not_struck_through():
     """Ask 25, answered *fix* on 2026-12-01.
 
@@ -741,6 +773,7 @@ def test_a_muted_prototype_card_is_not_struck_through():
         )
 
 
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
 def test_a_muted_prototype_card_still_says_it_is_muted_and_stays_readable():
     """Deleting the strikethrough must not leave a muted card looking applied.
 

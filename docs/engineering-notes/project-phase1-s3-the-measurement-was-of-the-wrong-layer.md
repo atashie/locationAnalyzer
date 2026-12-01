@@ -73,16 +73,28 @@ The layer comes from `wire.opening_layer` now — the page's own `default_on` ru
 the real `card.js` under node — and `--layer` keeps the earlier figures recomputable, because a
 published number should not become unrecoverable when a default moves.
 
-**The headline moved with it.** At the opening 20 minutes:
+**The headline moved with it.** At the opening 20 minutes, structures standing where the
+painted colour contradicts their own card:
 
-| | structures seeing a colour their own card contradicts | painted out while included |
-|---|---|---|
-| `own_triangle_grocery_walk` (what was published) | 5,801 | 2,771 |
-| `own_triangle_supermarket_walk` (what households open) | **6,274** | **3,014** |
+| planes | layer | contradictions | painted out while included |
+|---|---|---|---|
+| pre-republish, what was PUBLISHED | grocery | 5,801 | 2,771 |
+| current | grocery | 5,923 | 2,850 |
+| current | **supermarket, what households open** | **6,274** | **3,014** |
 
-The published figure was both about the wrong layer and lower than the right one. The 131,571
-structures that read a moved row are unchanged, that count being a property of the grid rather
-than of any layer.
+**The first version of this table had two rows, and it was wrong.** It set 5,801 beside 6,274 as
+though the difference were the layer. It is not: three republishes rebuilt the planes in between,
+and **the layer accounts for 351 of the 473**. The middle row is the comparison that isolates it,
+recomputed with `--layer own_triangle_grocery_walk`, and Codex re-derived the same 5,923 / 2,850
+independently from the parquet. Review finding C1.
+
+So `--layer` keeps the earlier **layer** measurable on today's planes; it does not reproduce the
+earlier figures. Reproducing 5,801 needs the pre-republish bundle, kept at
+`v2/data/layers/prerepublish-2026-11-22/`.
+
+The 131,571 structures that read a moved row are unchanged across both layers. That count is a
+property of **the grid and the building cohort** -- not of the grid alone, as this note first said:
+duplicate a building inside a disagreement strip and it rises by one.
 
 ### A second constant of the same kind, one property over
 
@@ -91,7 +103,13 @@ Same construction, same failure mode available to it. It is `wire.opening_thresh
 mirroring `card.js::layerOpeningThreshold`, and the two are compared under node over a table whose
 edges do not line up with the ON/OFF rule's:
 
-* **`0` is honoured** — it is a finite number, so the page opens the slider at zero minutes.
+* **`0` is honoured by the FUNCTION** -- it is a finite number, so `layerOpeningThreshold`
+  returns 0. **The page does not open at zero minutes**, which this note claimed until review
+  finding C3: `app.js` builds the slider as `min="1" max="60" step="1"` and the page computes from
+  `parseInt(slider.value)`, so the browser sanitises before anything reads it. Measured in Chrome
+  over eight published values, five diverge from the raw function -- 0 and -5 arrive as 1, 12.5 as
+  13, 61 and 90 as 60. `wire.opening_slider_min` is the rule for what the page actually holds, and
+  it is what the measurement now uses.
 * **`false` is not** — `typeof false === 'boolean'`, so the page falls back to the mode's default.
   And `isinstance(False, int)` is True in Python, so a mirror that asks only "is it a number?"
   reads it as the minute 0. The opposite direction to `opens_on`'s `is not False`.
@@ -156,8 +174,17 @@ cannot see anything drawn over the map. Ledger instance 70, and the third instan
 error in three places: asking something cheaper than the question.
 
 **Not repaired.** The attribution has to stay visible and clickable, so making it ignore the
-pointer is a decision rather than a refactor. Raised as an ask. `tests/test_placement_rerun.py`
-pins the finding with its measurement, so it cannot quietly change size or move off the edge.
+pointer is a decision rather than a refactor. Raised as an ask.
+
+`tests/test_placement_rerun.py` pins the finding with its measurement **for the window this run
+used**, 1600x1000. That is narrower than this note first claimed. The test reads the saved record,
+so a change to the live page cannot fail it until somebody regenerates the record, and the share
+is a share OF THE PANE: below the 880px layout breakpoint the pane becomes 52vh with a 260px
+floor, and the same control covers much more of it. Review finding R7.
+
+And the measurement is a lattice estimate, not an area: 382 of 62,752 sample sites at a 4-pixel
+step. A strip thinner than the step between sample rows would be missed entirely. The figure to
+quote is the one the record carries, with its step.
 
 ## What the historical records now are
 
@@ -176,3 +203,65 @@ true when written. [[feedback-fix-the-claim-not-the-defect]].
 Suite 1,904 passed / 0 failed / 0 errors / 24 skipped — two fewer skips than before, because two
 of these tests had been skipping on a supersession and are live again against a run that is
 current.
+
+## What the review did to all of this
+
+[[../reviews/2026-12-01-wrong-layer-and-real-pointer-review-findings]], the same day, before any
+repair. Codex ran no Python and no Chrome — its sandbox refused to start a command runner — so
+every finding is an independent JavaScript recomputation, a VM execution, or a source
+construction it labelled as such.
+
+**The measurement survived, and strongly.** `recompute.mjs` re-derived the exposure counts from
+the parquet with hyparquet and proj4 and none of this project's Python: its own WKB reader,
+centroid, UTM filter, inverse projection, row lookup and counting loops. 6,274 contradictions at
+the opening twenty minutes, 3,014 painted out while included, five null controls at zero, five
+one-row controls matching, 131,571 moved rows — every figure. It also sharpened the last claim:
+that count is a property of the grid **and the building cohort**, since duplicating a building in
+a disagreement strip raises it by one.
+
+**Five of the eight findings were errors in what I wrote, not in what the code does.** The figure
+table above is the worst of them and is corrected there. The others:
+
+* **The page does not open on what the mirror returns.** Review finding C3, and the subject of
+  this note one property over for the third time. `wire.opening_slider_min` is the rule for what
+  the slider holds, with the bounds read out of `app.js`; the measurement uses it, and the
+  artifact records both numbers so a reader can see them differ.
+* **`shared.js` loads under node.** `global.window = {}`. The tripwire called that impossible,
+  directly beneath its own citation of ledger 69. It calls `cardStatus` now.
+* **The prototype guard accepted an invisible title and an unclickable button**, because thirteen
+  of its sixteen watched properties had no rule. Ledger instance 71, and the nine constructions
+  are nine new rows in `control_off_state_guards.py` — all nine passed both guards before the
+  repair and all nine are caught now.
+* **The contrast check read the wrong background.** It fell back to the card's white rather than
+  to the nearest painted ancestor, so a grey `.card-head` put the muted title on identical grey
+  and the check still reported ~6:1.
+* **The runner read the first row's slider**, correct only because the opening layer is layer 0.
+* And "for five weeks" was nine days.
+
+**Two P1s, both about guards rather than the page.** The agreement test asserted a summary the
+runner itself had written, so fabricating one card text in the probe list left every assertion
+true — pass 55's F7 a second time, in a test written hours after re-reading it. And the runner
+could exit 0 having compared nothing at all, because covered probes are skipped and nothing set a
+floor.
+
+**Four things it checked and cleared:** `Browser.getVersion`, the oracle inlined into
+`Runtime.evaluate`, truncated-artifact acceptance, and `thresholds_for`'s deduplication. One it
+raised and withdrew itself: the settling-loop race needs the reset to have failed first, and all
+twelve recorded reset flags are true.
+
+### What the repair added beyond the fixes
+
+* A second viewport. The prototype check now runs at 700px as well as 1600px, which is what makes
+  a strikethrough inside `@media (max-width: 800px)` visible to it at all.
+* `scripts/control_opening_rules.py` — four control groups, thirteen mutations, **committed**.
+  They lived in a session temp directory until the review pointed out that this is exactly what
+  it had faulted about the first ask-24a controls. A control that cannot be re-run is an anecdote.
+* The record carries its own verdict. The artifact is written **after** validation now, with
+  `the_runs_own_verdict`, because its `what_this_establishes` had claimed agreement "at every
+  probe" unconditionally — already false for `corner_se` in the file that sentence was written
+  into.
+* `attach()` no longer falls back to any page when no URL matches the port. A stale Chrome on the
+  debugging port plus a failed startup would have measured an unrelated document in silence.
+
+31 off-state mutations and 13 opening-rule mutations all behave as recorded. Suite 1,909 passed /
+0 failed / 0 errors / 24 skipped.

@@ -45,9 +45,10 @@ with the sensitive probes marked, because a probe at a cell centre is inert by c
         --out /tmp/grocery-drawn-pixel.json
 
 **Which layer.** The layer the page OPENS with, from the bundle's own `default_on`, never a
-constant: this script named `own_triangle_grocery_walk` in a string for five weeks after the
-default moved to `own_triangle_supermarket_walk`, and went on reporting household exposure for a
-layer nobody sees unless they tick it. `--layer` keeps the earlier figures reproducible.
+constant: this script named `own_triangle_grocery_walk` in a string for nine days after the
+default moved to `own_triangle_supermarket_walk` on 2026-11-22, and went on reporting household
+exposure for a layer nobody sees unless they tick it. `--layer` makes the other layers measurable
+on TODAY's planes; it does not reproduce a figure published from an earlier bundle.
 """
 from __future__ import annotations
 
@@ -507,7 +508,15 @@ def main(argv: list[str] | None = None) -> int:
     entry = measured_layer(man, args.layer)
     stem = entry["id"]
     opening = wire.opening_layer(man)
-    page_default_min = wire.opening_threshold_min(entry)
+    # **What the page HOLDS, not what the function returns.** `card.js::layerOpeningThreshold`
+    # answers, and then `app.js` puts the answer in a range input that sanitises it, and every
+    # verdict on screen is computed from the sanitised value. Review finding C3: five of eight
+    # published values diverge, so measuring at the function's answer would measure a minute the
+    # page cannot show. The bounds come out of `app.js` rather than being restated here.
+    bounds = wire.slider_bounds(
+        (PUBLISHED.parents[1] / "app.js").read_text(encoding="utf-8"))
+    declared_min = wire.opening_threshold_min(entry)
+    page_default_min = wire.opening_slider_min(entry, **bounds)
     thresholds_min = thresholds_for(page_default_min)
 
     def plane(key: str, dtype=np.uint8) -> np.ndarray:
@@ -557,11 +566,22 @@ def main(argv: list[str] | None = None) -> int:
                                "headlessly` on 2026-12-01"),
         },
         "page_default_threshold_min": page_default_min,
-        "where_that_threshold_comes_from": (
-            "`wire.opening_threshold_min`, mirroring `card.js::layerOpeningThreshold`: this "
-            "layer's own `default_threshold_min` when it publishes a finite number, else the "
-            "mode's default. It was the literal 20 here, a second constant that could drift the "
-            "same way the layer did"),
+        "where_that_threshold_comes_from": {
+            "the_rule": ("`wire.opening_slider_min`: `card.js::layerOpeningThreshold` answers "
+                         "first -- this layer's own `default_threshold_min` when it publishes a "
+                         "finite number, else the mode's default -- and then `app.js` assigns "
+                         "that to a range input which SANITISES it, and every verdict on screen "
+                         "is computed from the sanitised value"),
+            "what_the_function_returns": declared_min,
+            "what_the_slider_holds": page_default_min,
+            "the_sliders_bounds_read_from_app_js": bounds,
+            "why_two_numbers": ("they differ for five of eight published values -- 0 and -5 "
+                                "arrive as 1, 12.5 as 13, 61 and 90 as 60, measured in Chrome. "
+                                "Measuring at the function's answer would measure a minute the "
+                                "page cannot show. Review finding C3; this was the literal 20 "
+                                "until ask 26, a second constant that drifted the way the layer "
+                                "did, and then the function's answer for half a day"),
+        },
         "displacement": displacement(north, south, nrows),
         "structures": {"total": int(len(pts)), "inside_the_published_bounds": int(inside.sum()),
                        "omitted": int((~inside).sum())},
