@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import inspect
 import json
+import os
 import pathlib
 import re
 import sys
@@ -22,6 +23,7 @@ import subprocess
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from locfinder import wire  # noqa: E402
 from locfinder.wire import READABLE_ENCODINGS  # noqa: E402
 
 SPIKE = pathlib.Path(__file__).resolve().parents[1] / "spikes" / "g3-render"
@@ -412,3 +414,58 @@ def test_an_unused_criterions_label_stays_readable():
                 "Dimmed past readable is the strikethrough problem again: the household cannot "
                 "read the thing it needs to click (ask 24a)."
             )
+
+
+# ---- the opening-layer rule, in two languages -----------------------------------------------
+
+OPENS_ON_CASES = [
+    {},
+    {"default_on": True},
+    {"default_on": False},
+    {"default_on": None},
+    {"default_on": 0},
+    {"default_on": 1},
+    {"default_on": ""},
+    {"default_on": "false"},
+    {"default_on": "no"},
+    {"default_on": []},
+]
+
+NODE_OPENS_ON = """
+const vm = require('vm');
+const fs = require('fs');
+vm.runInThisContext(fs.readFileSync(process.env.CARD_JS, 'utf8'));
+const cases = JSON.parse(process.env.CASES);
+console.log(JSON.stringify(cases.map((c) => globalThis.G3Card.layerOpensOn(c))));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
+def test_the_python_opening_rule_is_the_pages_opening_rule():
+    """`wire.opens_on` decides which layer a Python measurement describes; `layerOpensOn` in
+    `card.js` decides which criterion the page actually opens with. The same sentence in two
+    languages, and nothing compared them until a measurement script drifted onto a layer no
+    household sees unless they tick it.
+
+    The falsy cases are the whole point. `card.js` asks `default_on !== false`, so `null`, `0`
+    and `""` all open ON; a mirror written as `not layer["default_on"]`, or with `!=` instead of
+    `is not`, agrees on `true` and `false` and disagrees on every one of those.
+    """
+    env = dict(os.environ, CARD_JS=str(SPIKE / "card.js"), CASES=json.dumps(OPENS_ON_CASES))
+    done = subprocess.run(["node", "-e", NODE_OPENS_ON], capture_output=True, text=True,
+                          timeout=120, env=env)
+    assert done.returncode == 0, f"{done.stdout}\n{done.stderr}"
+    from_page = json.loads(done.stdout.strip())
+    from_python = [wire.opens_on(case) for case in OPENS_ON_CASES]
+
+    assert len(from_page) == len(OPENS_ON_CASES), "node answered a different number of cases"
+    disagreements = [(case, page, py) for case, page, py
+                     in zip(OPENS_ON_CASES, from_page, from_python) if page != py]
+    assert not disagreements, (
+        "the page and Python disagree about which criteria open on: "
+        + "; ".join(f"{case} -> card.js {page}, wire {py}" for case, page, py in disagreements)
+    )
+    # A run where card.js answered `true` to everything would also show no disagreement.
+    assert from_page.count(False) == 1 and from_page.count(True) == len(OPENS_ON_CASES) - 1, (
+        f"the table no longer separates the two answers: {from_page}"
+    )

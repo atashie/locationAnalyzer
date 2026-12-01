@@ -640,3 +640,52 @@ def test_the_page_accepts_the_encoding_the_exporter_writes():
         assert encoding in listed, (
             f"{name} would refuse {encoding!r}, which is the encoding of the bundle in "
             f"fixtures/published")
+
+
+# ---- which layer the page opens with --------------------------------------------------------
+
+
+def test_the_opening_layer_is_the_one_the_page_opens_with():
+    """`measure_drawn_pixel.py` named its layer in a string constant and the default moved out
+    from under it, so a measurement about what the page shows was taken on a layer no household
+    sees unless they tick it. The manifest already carries the answer."""
+    man = {"layers": [{"id": "a", "default_on": False}, {"id": "b", "default_on": True}]}
+    assert wire.opening_layer(man)["id"] == "b"
+
+
+@pytest.mark.parametrize("value", [None, 0, "", "false", "no"])
+def test_only_an_explicit_false_closes_a_layer(value):
+    """`card.js` asks `layer.default_on !== false`, so every falsy value that is not `false`
+    itself opens on. A Python mirror using `not layer["default_on"]` would disagree with the
+    page on all five of these, and the bundle is written by Python."""
+    assert wire.opens_on({"id": "a", "default_on": value}) is True
+
+
+def test_a_layer_with_no_default_on_field_opens_on():
+    """An absent field is not `false`. A bundle written before the field existed opened every
+    layer it carried, and that is still what the page does with one."""
+    assert wire.opens_on({"id": "a"}) is True
+    assert wire.opening_layer({"layers": [{"id": "a"}]})["id"] == "a"
+
+
+def test_the_opening_layer_refuses_to_guess():
+    """Both failures are real states of a manifest and neither has a sensible single answer, so
+    the call raises rather than picking. With several layers open the page shows their
+    INTERSECTION, which is no single layer's planes; with none open it shows the empty
+    intersection, which is every cell -- the 81.15% finding from the first render."""
+    with pytest.raises(ValueError, match="opens on no layer"):
+        wire.opening_layer({"layers": [{"id": "a", "default_on": False}]})
+    with pytest.raises(ValueError, match="opens on 2 layers"):
+        wire.opening_layer({"layers": [{"id": "a"}, {"id": "b", "default_on": True}]})
+
+
+def test_the_shipped_bundle_opens_on_exactly_one_layer():
+    """The id is deliberately not asserted: pinning it here would re-create the constant this
+    function exists to remove. What matters is that the page has one opening answer and that it
+    is usable as one -- a finite opening threshold, and planes to read."""
+    spike = pathlib.Path(__file__).resolve().parents[1] / "spikes" / "g3-render"
+    man = json.loads((spike / "fixtures" / "published" / "manifest.json").read_text("utf-8"))
+    layer = wire.opening_layer(man)
+    assert layer["value_file"] and layer["status_file"]
+    assert isinstance(layer["default_threshold_min"], (int, float))
+    assert math.isfinite(layer["default_threshold_min"])

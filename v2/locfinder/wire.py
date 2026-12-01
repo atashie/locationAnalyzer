@@ -495,3 +495,43 @@ def combine_planes(outcomes) -> np.ndarray:
     out = np.where(any_fail, np.int8(Verdict.EXCLUDED),
                    np.where(any_unknown, np.int8(Verdict.UNKNOWN), np.int8(Verdict.INCLUDED)))
     return out.astype(np.int8)
+
+
+def opens_on(layer: dict) -> bool:
+    """Whether the page starts with this criterion enabled.
+
+    The rule is `card.js::layerOpensOn`, which asks `layer.default_on !== false`, and the `!==`
+    is load bearing. An **absent** field opens on, because a bundle written before the field
+    existed opened every layer it carried, and so does any other falsy value that is not `false`
+    itself. A mirror written as `not layer["default_on"]` would disagree with the page on `null`,
+    `0` and `""`, and the bundle this reads is written by Python.
+    """
+    return layer.get("default_on", True) is not False
+
+
+def opening_layer(manifest: dict) -> dict:
+    """The one layer a household meets before touching anything.
+
+    A measurement that claims to describe what the page shows has to follow the page, and
+    `default_on` is the page's own answer. Naming the stem in a constant instead is how
+    `measure_drawn_pixel.py` came to measure `own_triangle_grocery_walk` after the default moved
+    to `own_triangle_supermarket_walk`: nothing failed, and the artifact went on describing a
+    layer no household sees unless they tick it.
+
+    Raises rather than picking when the bundle does not open on exactly one layer. Neither case
+    has a sensible single answer: with several open the page shows their **intersection**, which
+    is no single layer's planes, and with none open it shows the empty intersection, which is
+    every cell the bundle covers.
+    """
+    layers = manifest.get("layers", [])
+    open_layers = [layer for layer in layers if opens_on(layer)]
+    if len(open_layers) != 1:
+        named = ", ".join(str(layer.get("id", "?")) for layer in open_layers) or "nothing"
+        raise ValueError(
+            f"the bundle opens on {len(open_layers)} layers ({named}) out of {len(layers)}; "
+            "a measurement of what the page shows needs exactly one"
+            if len(open_layers) > 1 else
+            f"the bundle opens on no layer out of {len(layers)}; the page would open on the "
+            "empty intersection, which shades every cell it covers"
+        )
+    return open_layers[0]

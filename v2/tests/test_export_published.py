@@ -86,7 +86,9 @@ def test_exactly_one_criterion_opens_enabled():
     a layer used to be.
     """
     manifest = json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
-    on = [l["id"] for l in manifest["layers"] if l.get("default_on", True)]
+    # `wire.opens_on`, not a truthy test: the page asks `default_on !== false`, so a
+    # layer carrying `null`, `0` or `""` opens ON and a truthy test would call it closed.
+    on = [l["id"] for l in manifest["layers"] if wire.opens_on(l)]
     assert len(on) == 1, f"{len(on)} of {len(manifest['layers'])} criteria open enabled: {on}"
     for layer in manifest["layers"]:
         opens = layer.get("default_threshold_min")
