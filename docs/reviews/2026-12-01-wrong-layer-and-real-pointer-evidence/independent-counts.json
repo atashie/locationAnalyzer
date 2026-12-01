@@ -1,0 +1,278 @@
+{
+  "population": 512633,
+  "inside": 500451,
+  "layers": {
+    "own_triangle_supermarket_walk": {
+      "10": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 4288,
+          "painted_out_included": 1982,
+          "painted_in_excluded": 2059,
+          "minute_differs": 102128
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 15840,
+          "painted_out_included": 7029,
+          "painted_in_excluded": 7723,
+          "minute_differs": 385848
+        }
+      },
+      "15": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 5891,
+          "painted_out_included": 2706,
+          "painted_in_excluded": 2953,
+          "minute_differs": 102128
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 22323,
+          "painted_out_included": 10364,
+          "painted_in_excluded": 10924,
+          "minute_differs": 385848
+        }
+      },
+      "20": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 6274,
+          "painted_out_included": 3014,
+          "painted_in_excluded": 3028,
+          "minute_differs": 102128
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 23709,
+          "painted_out_included": 11524,
+          "painted_in_excluded": 11152,
+          "minute_differs": 385848
+        }
+      },
+      "25": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 5536,
+          "painted_out_included": 2718,
+          "painted_in_excluded": 2586,
+          "minute_differs": 102128
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 21443,
+          "painted_out_included": 10688,
+          "painted_in_excluded": 9722,
+          "minute_differs": 385848
+        }
+      },
+      "45": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 2349,
+          "painted_out_included": 983,
+          "painted_in_excluded": 1134,
+          "minute_differs": 102128
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 8766,
+          "painted_out_included": 3829,
+          "painted_in_excluded": 3904,
+          "minute_differs": 385848
+        }
+      }
+    },
+    "own_triangle_grocery_walk": {
+      "10": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 6422,
+          "painted_out_included": 2939,
+          "painted_in_excluded": 3236,
+          "minute_differs": 102575
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 24544,
+          "painted_out_included": 10998,
+          "painted_in_excluded": 12458,
+          "minute_differs": 389613
+        }
+      },
+      "15": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 6946,
+          "painted_out_included": 3211,
+          "painted_in_excluded": 3503,
+          "minute_differs": 102575
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 26901,
+          "painted_out_included": 12677,
+          "painted_in_excluded": 13189,
+          "minute_differs": 389613
+        }
+      },
+      "20": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 5923,
+          "painted_out_included": 2850,
+          "painted_in_excluded": 2841,
+          "minute_differs": 102575
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 22514,
+          "painted_out_included": 11105,
+          "painted_in_excluded": 10376,
+          "minute_differs": 389613
+        }
+      },
+      "25": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 4600,
+          "painted_out_included": 2171,
+          "painted_in_excluded": 2197,
+          "minute_differs": 102575
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 18185,
+          "painted_out_included": 8883,
+          "painted_in_excluded": 8269,
+          "minute_differs": 389613
+        }
+      },
+      "45": {
+        "real": {
+          "structures": 500451,
+          "moved": 131571,
+          "contradictions": 1968,
+          "painted_out_included": 794,
+          "painted_in_excluded": 942,
+          "minute_differs": 102575
+        },
+        "null": {
+          "structures": 500451,
+          "moved": 0,
+          "contradictions": 0,
+          "painted_out_included": 0,
+          "painted_in_excluded": 0,
+          "minute_differs": 0
+        },
+        "one_row": {
+          "structures": 500451,
+          "moved": 499694,
+          "contradictions": 7452,
+          "painted_out_included": 3161,
+          "painted_in_excluded": 3258,
+          "minute_differs": 389613
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "overture_buildings_accepted.parquet": "96f3690c17a923b06515d6372032111e5eb46063ab2822cdeef76fc1e52ad54c",
+    "manifest.json": "6c23c65aad4fea745cdb3a6dc4118c6de651d6f85c6035a4452775cf74a981bc",
+    "own_triangle_supermarket_walk.value.bin": "e9e9940b3f41f49d8375434059d30b1675efa32ab61aa5ec62c64403deaf5aa4",
+    "own_triangle_supermarket_walk.status.bin": "38cc988c96b88eddcc557dfe4b16f4b312ba284702b728f80515263702456c31",
+    "own_triangle_grocery_walk.value.bin": "be3c7e043292eb52ddcb689d245debee0837c6c6ed7b73298ce98edd79349e35",
+    "own_triangle_grocery_walk.status.bin": "7a87f8715cab482fd5916ea9074365273dbee213963398c58f185e6e557cd159"
+  }
+}

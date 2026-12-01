@@ -1,0 +1,34 @@
+{
+  "commit": "bc67bf573ebfe42754367c865c1736d42fcee3ba",
+  "path": "docs/experiments/s3-10-drawn-pixel.json",
+  "published": {
+    "encoding": "published-v4",
+    "nrows": 514,
+    "ncols": 643,
+    "bounds_wgs84": [
+      -79.2,
+      35.7,
+      -78.5,
+      36.15
+    ],
+    "layer": "own_triangle_grocery_walk"
+  },
+  "exposure_20": {
+    "structures_compared": 500451,
+    "rows_that_move": 131571,
+    "the_outcome_contradicts_the_card": 5923,
+    "the_colour_contradicts_the_card": 5923,
+    "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
+    "painted_excluded_card_included": 2850,
+    "painted_included_card_excluded": 2841,
+    "every_direction": {
+      "painted_PASS_card_FAIL": 2841,
+      "painted_PASS_card_UNKNOWN": 31,
+      "painted_FAIL_card_PASS": 2850,
+      "painted_FAIL_card_UNKNOWN": 98,
+      "painted_UNKNOWN_card_PASS": 18,
+      "painted_UNKNOWN_card_FAIL": 85
+    },
+    "and_the_minute_differs": 102575
+  }
+}

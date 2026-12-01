@@ -1,0 +1,14 @@
+import fsSync from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const ctx=vm.createContext({console,setTimeout,clearTimeout,performance,process:{exit:c=>{ctx.testExit=c;}}});
+const require=p=>vm.runInContext('(function(){'+fsSync.readFileSync(p,'utf8')+'\n})()',ctx,{filename:p});
+require.cache={};require.resolve=p=>p;
+Object.assign(ctx,{fs:fsSync,path,require,__dirname:path.join(root,'v2/spikes/g3-render')});
+ctx.vm={runInThisContext:(src,opts)=>vm.runInContext(src,ctx,opts)};
+const source=fsSync.readFileSync(path.join(ctx.__dirname,'probe_placement_selftest.mjs'),'utf8');
+const body=source.replace(/^import .*;\r?\n/gm,'').replace(/const require = createRequire\(import.meta.url\);/,'').replace(/const __dirname = path.dirname\(fileURLToPath\(import.meta.url\)\);/,'');
+await vm.runInContext('(async()=>{'+body+'})()',ctx);
+if(ctx.testExit!==0)throw new Error('placement selftest failed: '+ctx.testExit);
