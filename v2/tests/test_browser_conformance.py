@@ -337,7 +337,7 @@ def _strip_css_noise(css: str) -> str:
     return "".join(out)
 
 
-def _css_rules(css: str) -> list[tuple[str, str]]:
+def _css_rules(css: str, *, name: str = "styles.css") -> list[tuple[str, str]]:
     """(selector, declarations) for every rule, including rules inside `@media`.
 
     Depth-aware rather than a regex, so a `.layer` rule that moves inside a media query is still
@@ -354,14 +354,14 @@ def _css_rules(css: str) -> list[tuple[str, str]]:
             stack.append(buffer.strip())
             buffer = ""
         elif char == "}":
-            assert stack, "styles.css has a closing brace with nothing open; cannot be read"
+            assert stack, f"{name} has a closing brace with nothing open; cannot be read"
             selector = stack.pop()
             if not selector.startswith("@"):
                 out.append((selector, buffer))
             buffer = ""
         else:
             buffer += char
-    assert not stack, f"styles.css leaves {len(stack)} block(s) unclosed; cannot be read"
+    assert not stack, f"{name} leaves {len(stack)} block(s) unclosed; cannot be read"
     return out
 
 
@@ -387,7 +387,7 @@ def _mentions_layer(selector: str) -> bool:
                for part in re.split(r"[\s>+~]+", selector.strip()) if part)
 
 
-def _css_variables(css: str) -> dict[str, str]:
+def _css_variables(css: str, *, name: str = "styles.css") -> dict[str, str]:
     """The `:root` custom properties that hold a hex colour, LAST declaration winning.
 
     The first version returned on the first `:root` block it found. Appending
@@ -395,10 +395,10 @@ def _css_variables(css: str) -> dict[str, str]:
     browser painted white, which the review reproduced.
     """
     found: dict[str, str] = {}
-    for selector, body in _css_rules(css):
+    for selector, body in _css_rules(css, name=name):
         if selector == ":root":
             found.update(re.findall(r"--([a-z-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;", body))
-    assert found, "styles.css has no :root colour variables"
+    assert found, f"{name} has no :root colour variables"
     return found
 
 
@@ -414,8 +414,10 @@ def _resolve_colour(raw: str, variables: dict[str, str]) -> str:
         value = "#" + "".join(ch * 2 for ch in value[1:])
     assert re.fullmatch(r"#[0-9a-fA-F]{6}", value), (
         f"this tripwire cannot evaluate the colour {raw.strip()!r}. Add it to NAMED_COLOURS or "
-        "rely on `render_bundle_headless.py::check_panel`, which reads what the browser "
-        "computed -- but do not let it pass unread, which is how `color: white` got through"
+        "rely on the browser guard for this page -- `render_bundle_headless.py::check_panel` "
+        "for the criteria panel, `check_prototype_card_state.py` for the prototype cards -- "
+        "which read what the browser computed. But do not let it pass unread, which is how "
+        "`color: white` got through"
     )
     return value.lower()
 
@@ -581,3 +583,136 @@ def test_the_python_opening_rule_is_the_pages_opening_rule():
     assert from_page.count(False) == 1 and from_page.count(True) == len(OPENS_ON_CASES) - 1, (
         f"the table no longer separates the two answers: {from_page}"
     )
+
+
+# ---- ask 25: the same signal in the G5a prototypes ------------------------------------------
+#
+# `spikes/g5a-protos/shared.css` struck the TITLE of a muted card through, which is ask 24a's
+# defect on another page: the badge beside it already reads "Muted - removed from the region
+# (not just hidden)", so the words carry the meaning and the line only misstated it.
+#
+# **This tripwire exists under a correction.** I reported that rule as dead code because a grep
+# for `state-off` found the stylesheet and nothing else. The class is assembled -- `shared.js`
+# builds `'card state-' + st` -- so no search for the whole name could have found the call site,
+# and the rule was live the whole time (ledger instance 69). What settles it is
+# `scripts/check_prototype_card_state.py`, which clicks Mute in a real browser and reads the
+# computed style. This is the cheap half, and it says below what it cannot see.
+
+PROTOS = pathlib.Path(__file__).resolve().parents[1] / "spikes" / "g5a-protos"
+SHARED_CSS = PROTOS / "shared.css"
+SHARED_JS = PROTOS / "shared.js"
+
+#: The one site that builds a card's state class, and the branch that answers `off`. Both are
+#: read as whole strings: a rename of either fails here rather than quietly producing a class
+#: nothing styles. `shared.js` cannot be executed to settle this -- it requires `regions.js`,
+#: which is `window.REGIONS = {...}` with no module export, so node cannot load either -- and
+#: that is precisely why `scripts/check_prototype_card_state.py` exists.
+CLASS_PREFIX = re.compile(r"'card state-'\s*\+\s*(\w+)")
+OFF_BRANCH = re.compile(r"if \(c\.off\)\s*\{\s*return '(\w+)';")
+
+
+def _muted_card_class() -> str:
+    """The class a muted card carries, read from `shared.js` and declared to be a text read.
+
+    **This is a tripwire and it must say so.** It matches two source spellings. A status built
+    with double quotes, a template literal, a lookup table or a different branch shape is simply
+    not seen -- which is the mistake ledger instance 69 records, made once already about this
+    very file. `scripts/check_prototype_card_state.py` clicks Mute in a browser and reads the
+    computed style; that is the guard that settles anything.
+    """
+    source = SHARED_JS.read_text(encoding="utf-8")
+    prefixes = CLASS_PREFIX.findall(source)
+    assert len(prefixes) == 1, (
+        f"`'card state-' + …` appears {len(prefixes)} times in shared.js. A card's state class "
+        "is built from a prefix and a status, so this tripwire can only follow one such site; "
+        "`scripts/check_prototype_card_state.py` reads the rendered card instead."
+    )
+    branches = OFF_BRANCH.findall(source)
+    assert len(branches) == 1, (
+        f"`cardStatus`'s muted branch is written {len(branches)} ways in shared.js: {branches}. "
+        "This tripwire can no longer tell which status a muted card gets; the browser guard can."
+    )
+    assert branches[0] == "off", (
+        f"a muted card's status is now {branches[0]!r}, so the class this test goes on to check "
+        "is not the one the page puts there"
+    )
+    return "state-" + branches[0]
+
+
+def test_a_muted_prototype_card_is_not_struck_through():
+    """Ask 25, answered *fix* on 2026-12-01.
+
+    Muting a card removes its criterion from the region, which is the same meaning as unticking
+    one in the criteria panel, and the prototypes are what later interface work gets copied
+    from. The state is carried by the grey left border, the muted text and the badge; the line
+    through the name said "gone" instead.
+    """
+    css = SHARED_CSS.read_text(encoding="utf-8")
+    off = _muted_card_class()
+
+    for selector, body in _css_rules(css, name="shared.css"):
+        if not any(off in set(re.findall(r"\.(-?[_a-zA-Z][\w-]*)", part))
+                   for part in re.split(r"[\s>+~]+", selector.strip()) if part):
+            continue
+        # Case-insensitively: CSS keywords are, and `LINE-THROUGH` got through the first version
+        # of the ask-24a guard.
+        assert "line-through" not in body.lower(), (
+            f"`{selector}` strikes a muted criterion out. A struck-through name reads as "
+            "unavailable, and this card is what a household clicks to bring the criterion "
+            "back (ask 25)."
+        )
+
+
+def test_a_muted_prototype_card_still_says_it_is_muted_and_stays_readable():
+    """Deleting the strikethrough must not leave a muted card looking applied.
+
+    Two things replace it, and both are load bearing: the card dims to `--muted`, and its left
+    border goes from `--ok` to `--off`. A rule that removed either would leave the only
+    difference in a button's label. How far it dims matters for the same reason as in ask 24a --
+    un-muting starts with reading the card -- so the dimmed colour has to clear WCAG AA against
+    the panel it sits on and the page behind it.
+
+    `scripts/check_prototype_card_state.py` measures the rendered colour, which is the
+    authority. This reads the declaration, so it cannot see `opacity`, specificity,
+    `!important`, a runtime style, or the assembled class that fooled me in the first place.
+    """
+    css = SHARED_CSS.read_text(encoding="utf-8")
+    variables = _css_variables(css, name="shared.css")
+    off = _muted_card_class()
+
+    colours: list[str] = []
+    borders: list[str] = []
+    for selector, body in _css_rules(css, name="shared.css"):
+        compounds = [set(re.findall(r"\.(-?[_a-zA-Z][\w-]*)", part))
+                     for part in re.split(r"[\s>+~]+", selector.strip()) if part]
+        # The card itself, not a descendant of it: `.card.state-off` is where both live.
+        if not compounds or not ({"card", off} <= compounds[-1]):
+            continue
+        # `(?<![\w-])` so `background-color` and `border-left-color` stop matching.
+        colours += re.findall(r"(?<![\w-])color\s*:\s*([^;}]+)", body)
+        borders += re.findall(r"border-left-color\s*:\s*([^;}]+)", body)
+
+    assert colours, (
+        f"nothing sets a text colour on `.card.{off}`, so a muted card reads exactly like an "
+        "applied one apart from its border. The state has to be visible in more than one way."
+    )
+    assert borders, (
+        f"nothing sets `border-left-color` on `.card.{off}`, so a muted card keeps the green "
+        "stripe that means applied."
+    )
+    for raw in borders:
+        assert _resolve_colour(raw, variables) != variables["ok"], (
+            "a muted card's left border is the same colour as an applied one's"
+        )
+    for raw in colours:
+        foreground = _resolve_colour(raw, variables)
+        assert foreground != variables["ink"], (
+            "a muted card's text is the same colour as an applied one's"
+        )
+        for background in (variables["panel"], variables["bg"]):
+            ratio = _contrast(foreground, background)
+            assert ratio >= 4.5, (
+                f"a muted card is {foreground} on {background}, {ratio:.2f}:1. Dimmed past "
+                "readable is the strikethrough problem again: the household cannot read the "
+                "card it needs in order to un-mute it (ask 25)."
+            )

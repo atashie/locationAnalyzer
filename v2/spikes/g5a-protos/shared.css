@@ -230,8 +230,11 @@ footer {
   padding: 10px 12px;
   box-shadow: var(--shadow);
 }
+/* A muted criterion is OFF, not unavailable. Dimmed and re-bordered, never struck through: this
+   card is what a household clicks to bring the criterion back, so its name stays readable. The
+   grey left border, the muted text and the badge ("Muted - removed from the region") carry the
+   state between them. Ask 25, the same change as ask 24a in `spikes/g3-render/styles.css`. */
 .card.state-off { border-left-color: var(--off); color: var(--muted); }
-.card.state-off .card-title { text-decoration: line-through; }
 .card.state-ambiguous, .card.state-unknown { border-left-color: var(--warn); }
 .card.state-outside { border-left-color: var(--bad); }
 .card.relaxed { border-left-color: var(--relaxed); }

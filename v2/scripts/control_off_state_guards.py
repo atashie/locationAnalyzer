@@ -1,48 +1,78 @@
-"""Prove the ask-24a guards can fail, by breaking the page on purpose.
+"""Prove the off-state guards can fail, by breaking the pages on purpose. Asks 24a and 25.
 
-A green assertion nobody has watched fail is not evidence, and the controls that established
-these ones lived in a session scratchpad, one cleanup away from gone. `CLAUDE.md` already says
+A green assertion nobody has watched fail is not evidence, and the controls that established the
+ask-24a ones lived in a session scratchpad, one cleanup away from gone. `CLAUDE.md` already says
 anything needed to rebuild an artifact is committed alongside it; a control is exactly that for a
 claim. The review of the first repair made the point concretely: it could not check the mutations,
 the isolation or the restoration, because none of it was in the repository.
 
-Each mutation below edits `spikes/g3-render/styles.css` or `app.js`, runs the guard that is meant
-to object, and restores the file. The originals are read once, up front, and written back in a
-`finally`, so an interrupted run still leaves the tree clean -- but the run also verifies that
-afterwards rather than trusting it.
+Each mutation below edits one file in one spike, runs the guards that are meant to object, and
+restores the file. The originals are read once, up front, and written back in a `finally`, so an
+interrupted run still leaves the tree clean -- but the run also verifies that afterwards rather
+than trusting it.
 
-Two guards, and the point of the table is that they are NOT interchangeable:
+Two kinds of guard per page, and the point of the table is that they are NOT interchangeable:
 
 * `tests/test_browser_conformance.py` reads the files. Cheap, runs in the suite, and blind to
   anything that needs a browser to evaluate.
-* `scripts/render_bundle_headless.py::check_panel` reads what Chrome computed. Authoritative,
-  needs Chrome and about forty seconds.
+* a headless Chrome check reads what the browser computed. Authoritative, needs Chrome and about
+  forty seconds: `render_bundle_headless.py::check_panel` for the criteria panel,
+  `check_prototype_card_state.py` for the prototype cards.
 
-A row expecting `file` means the text tripwire must object; `browser` means only the rendered
-check can see it. **Both columns are asserted**, so a mutation that stops being caught by the
-guard that used to catch it fails this script.
+A row expecting `file` means the text tripwire must object; `browser` means the rendered check
+must. **Both columns are asserted**, so a mutation that stops being caught by the guard that used
+to catch it fails this script, and so does one that starts objecting to something harmless.
 
     v2/.venv/Scripts/python.exe scripts/control_off_state_guards.py
     v2/.venv/Scripts/python.exe scripts/control_off_state_guards.py --file-only
+    v2/.venv/Scripts/python.exe scripts/control_off_state_guards.py --guard cards
 """
 from __future__ import annotations
 
 import argparse
 import dataclasses
 import pathlib
+import re
 import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 V2 = HERE.parent
-SPIKE = V2 / "spikes" / "g3-render"
+SPIKES = V2 / "spikes"
 PYTHON = V2 / ".venv" / "Scripts" / "python.exe"
 
-#: The rule as it stands. Several mutations replace it; the rest are appended after it, which is
-#: the more realistic attack: the readable declaration stays and satisfies a naive reader.
+
+@dataclasses.dataclass(frozen=True)
+class Guard:
+    """One page, and the two checks that answer for it.
+
+    `tests` is a `-k` expression rather than a test list so a renamed test shows up here as a
+    guard that stopped objecting, instead of as a selection that silently matches nothing -- the
+    run asserts that the expression selects something before it trusts a single row.
+    """
+    key: str
+    page: str
+    spike: str
+    tests: str
+    browser: tuple[str, ...]
+
+
+PANEL = Guard("panel", "the criteria panel", "g3-render", "criterion or readable",
+              ("scripts/render_bundle_headless.py", "--out", "files/renders"))
+CARDS = Guard("cards", "the G5a prototype cards", "g5a-protos", "muted_prototype_card",
+              ("scripts/check_prototype_card_state.py",))
+GUARDS = {g.key: g for g in (PANEL, CARDS)}
+
+#: The criteria-panel rule as it stands. Several mutations replace it; the rest are appended
+#: after it, which is the more realistic attack: the readable declaration stays and satisfies a
+#: naive reader.
 RULE = ".layer.off .name { color: var(--muted); }"
 SYNC_CALL = "row.classList.toggle('off', !checkbox.checked);"
 RESET_CALL = "$(`th-${i}`).closest('.layer').classList.toggle('off', !on);"
+
+#: The prototype-card rule as it stands, after ask 25 removed the strikethrough from the title.
+CARD_RULE = ".card.state-off { border-left-color: var(--off); color: var(--muted); }"
+CARD_CLASS_BUILD = "'card state-' + st"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -54,10 +84,11 @@ class Mutation:
     caught_by_file: bool
     caught_by_browser: bool
     note: str = ""
+    guard: Guard = PANEL
 
 
 MUTATIONS = [
-    # ---- the naive reintroductions, which the text tripwire exists for --------------------
+    # ---- ask 24a: the naive reintroductions, which the text tripwire exists for -----------
     Mutation("the strikethrough put straight back", "styles.css", RULE,
              ".layer.off .name { color: var(--muted); text-decoration: line-through; }",
              True, True),
@@ -102,64 +133,138 @@ MUTATIONS = [
     Mutation("a selector that only looks like the off one", "styles.css", RULE,
              RULE + "\n.layer.offstage .name { color: #ffffff; }", False, False,
              "`.layer.offstage` is not `.layer.off`; a substring test called it one"),
+
+    # ---- ask 25: the same signal in the G5a prototypes ------------------------------------
+    Mutation("the title struck through again", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-title { text-decoration: line-through; }",
+             True, True, guard=CARDS),
+    Mutation("a brace in a comment, then a strike", "shared.css", CARD_RULE,
+             ".card.state-off { border-left-color: var(--off); color: var(--muted); "
+             "/* } */ text-decoration: line-through; }",
+             True, True, "the payload that beat the first ask-24a guard, aimed at this page",
+             guard=CARDS),
+    Mutation("the card dimmed past readable", "shared.css", CARD_RULE,
+             ".card.state-off { border-left-color: var(--off); color: #d8d8dc; }",
+             True, True, "un-muting starts with reading the card", guard=CARDS),
+    Mutation("the muted text colour dropped", "shared.css", CARD_RULE,
+             ".card.state-off { border-left-color: var(--off); }", True, False,
+             "the rendered check does NOT object: the border, the badge and the pressed button "
+             "still differ, so it is the text guard that insists the state be visible in more "
+             "than one way", guard=CARDS),
+    Mutation("the left border left as applied", "shared.css", CARD_RULE,
+             ".card.state-off { border-left-color: var(--ok); color: var(--muted); }",
+             True, False, "likewise: the muted text still differs, so only the text guard "
+             "notices that the green stripe meaning `applied` is back", guard=CARDS),
+    Mutation("white on the title, one level down", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-off .card-title { color: white; }", False, True,
+             "THE LAYERING ARGUMENT IN ONE ROW: the text guard reads declarations on the card "
+             "itself and cannot follow a descendant override, and the browser reads the title "
+             "and sees white on white", guard=CARDS),
+    Mutation("the state class renamed in the script only", "shared.js", CARD_CLASS_BUILD,
+             "'card muted-' + st", True, True,
+             "nothing styles `muted-off`, so every card renders as applied", guard=CARDS),
+    Mutation("a selector that only looks like the muted one", "shared.css", CARD_RULE,
+             CARD_RULE + "\n.card.state-offstage .card-title { text-decoration: line-through; }",
+             False, False, "`.card.state-offstage` is not `.card.state-off`; a substring test "
+             "would call it one", guard=CARDS),
 ]
 
 
-def run_file_guard() -> bool:
-    """True when the pytest tripwire objects."""
+def run_file_guard(guard: Guard) -> bool:
+    """True when the pytest tripwire for this page objects."""
     done = subprocess.run(
         [str(PYTHON), "-m", "pytest", "tests/test_browser_conformance.py",
-         "-k", "criterion or readable", "-q"],
+         "-k", guard.tests, "-q"],
         cwd=V2, capture_output=True, text=True, timeout=600)
     return done.returncode != 0
 
 
-def run_browser_guard() -> bool:
-    """True when the rendered-panel check objects."""
+def selected_tests(guard: Guard) -> int:
+    """How many tests this guard's `-k` expression actually selects.
+
+    A renamed test would otherwise turn every row for that page into "missed", and a reader
+    would look for the hole in the guard rather than in the selection.
+    """
     done = subprocess.run(
-        [str(PYTHON), "scripts/render_bundle_headless.py", "--out", "files/renders"],
-        cwd=V2, capture_output=True, text=True, timeout=900)
+        [str(PYTHON), "-m", "pytest", "tests/test_browser_conformance.py",
+         "-k", guard.tests, "--collect-only", "-q"],
+        cwd=V2, capture_output=True, text=True, timeout=600)
+    # Two output shapes, because `-q --collect-only` prints one id per line in some pytest
+    # versions and a `path: N` tally in others. Counting only the first shape read zero from
+    # the second and condemned a guard that was fine.
+    named = sum(1 for line in done.stdout.splitlines() if "::test_" in line)
+    if named:
+        return named
+    return sum(int(m.group(1))
+               for m in (re.search(r":\s*(\d+)\s*$", line)
+                         for line in done.stdout.splitlines() if ".py" in line)
+               if m)
+
+
+def run_browser_guard(guard: Guard) -> bool:
+    """True when this page's rendered check objects."""
+    done = subprocess.run([str(PYTHON), *guard.browser],
+                          cwd=V2, capture_output=True, text=True, timeout=900)
     return done.returncode != 0
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--file-only", action="store_true",
-                    help="skip the browser guard, which needs Chrome and ports 8099 and 9222")
+                    help="skip the browser guards, which need Chrome and ports 8099/9222 "
+                         "(the panel) and 8101/9224 (the cards)")
+    ap.add_argument("--guard", choices=sorted(GUARDS), default=None,
+                    help="run only the rows for one page")
     args = ap.parse_args(argv)
 
-    names = {m.file for m in MUTATIONS}
-    originals = {name: (SPIKE / name).read_bytes() for name in names}
-    for name, raw in originals.items():
+    rows = [m for m in MUTATIONS if args.guard is None or m.guard.key == args.guard]
+    if not rows:
+        print("no mutations selected")
+        return 2
+
+    # Keyed by (spike, file): two spikes now, and `shared.css` and `styles.css` are different
+    # files with the same job.
+    targets = {(m.guard.spike, m.file) for m in rows}
+    originals = {key: (SPIKES / key[0] / key[1]).read_bytes() for key in targets}
+    for key, raw in originals.items():
         text = raw.decode("utf-8")
-        for mutation in (m for m in MUTATIONS if m.file == name):
+        for mutation in (m for m in rows if (m.guard.spike, m.file) == key):
             if text.count(mutation.find) != 1:
-                print(f"ANCHOR MISSING in {name}: {mutation.find[:60]!r} appears "
+                print(f"ANCHOR MISSING in {key[0]}/{key[1]}: {mutation.find[:60]!r} appears "
                       f"{text.count(mutation.find)} times. The page has moved on; update this "
                       f"control rather than deleting it.")
                 return 2
 
-    # The unmutated tree must be green, or every row below is meaningless.
-    if run_file_guard():
-        print("the tripwire objects to the CURRENT page; fix that before running controls")
-        return 2
-    print("  baseline: the file tripwire passes on the page as it stands")
+    # The unmutated tree must be green, and each guard's selection must select something, or
+    # every row below is meaningless.
+    for guard in {m.guard.key: m.guard for m in rows}.values():
+        count = selected_tests(guard)
+        if count == 0:
+            print(f"`-k {guard.tests}` selects no test, so every row for {guard.page} would "
+                  "report `missed` for the wrong reason")
+            return 2
+        if run_file_guard(guard):
+            print(f"the tripwire objects to {guard.page} AS IT STANDS; fix that before "
+                  "running controls")
+            return 2
+        print(f"  baseline: {count} test(s) guard {guard.page}, and they pass unmutated")
 
     failures: list[str] = []
     try:
-        for mutation in MUTATIONS:
+        for mutation in rows:
             # EVERY file back to original first, not just the one this row touches. The first
             # version of this script restored only the mutated file, so an `app.js` mutation
             # stayed in place while the next row mutated `styles.css`, and every later row
             # reported "caught" on the leftover breakage instead of its own.
-            for name, raw in originals.items():
-                (SPIKE / name).write_bytes(raw)
-            path = SPIKE / mutation.file
-            text = originals[mutation.file].decode("utf-8")
+            for key, raw in originals.items():
+                (SPIKES / key[0] / key[1]).write_bytes(raw)
+            key = (mutation.guard.spike, mutation.file)
+            path = SPIKES / key[0] / key[1]
+            text = originals[key].decode("utf-8")
             path.write_bytes(text.replace(mutation.find, mutation.replace, 1).encode("utf-8"))
 
-            by_file = run_file_guard()
-            by_browser = None if args.file_only else run_browser_guard()
+            by_file = run_file_guard(mutation.guard)
+            by_browser = None if args.file_only else run_browser_guard(mutation.guard)
 
             marks = []
             for who, got, want in (("file", by_file, mutation.caught_by_file),
@@ -171,17 +276,18 @@ def main(argv: list[str] | None = None) -> int:
                              f"{'' if got == want else ' <- NOT AS RECORDED'}")
                 if got != want:
                     failures.append(
-                        f"{mutation.what}: the {who} guard "
+                        f"[{mutation.guard.key}] {mutation.what}: the {who} guard "
                         f"{'caught' if got else 'missed'} it, recorded as "
                         f"{'caught' if want else 'missed'}")
-            print(f"  {mutation.what:<44} {', '.join(marks)}")
+            print(f"  {mutation.guard.key:<6} {mutation.what:<44} {', '.join(marks)}")
     finally:
-        for name, raw in originals.items():
-            (SPIKE / name).write_bytes(raw)
-        restored = all((SPIKE / name).read_bytes() == raw for name, raw in originals.items())
+        for key, raw in originals.items():
+            (SPIKES / key[0] / key[1]).write_bytes(raw)
+        restored = all((SPIKES / key[0] / key[1]).read_bytes() == raw
+                       for key, raw in originals.items())
         print(f"  files restored: {restored}")
         if not restored:
-            print("  THE TREE IS NOT CLEAN -- `git checkout` the spike before trusting it")
+            print("  THE TREE IS NOT CLEAN -- `git checkout` the spikes before trusting it")
             return 2
 
     print()
@@ -192,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\nA guard that no longer catches what it caught, or that now objects to something "
               "harmless, has changed meaning. Fix the guard or correct this table.")
         return 1
-    print(f"all {len(MUTATIONS)} mutations behaved as recorded")
+    print(f"all {len(rows)} mutations behaved as recorded")
     return 0
 
 
