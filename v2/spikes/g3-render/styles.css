@@ -104,7 +104,10 @@ h2 {
   touch-action: pan-y;
 }
 
-.layer.disabled .name, .layer.disabled .val { color: var(--muted); text-decoration: line-through; }
+/* A criterion you are not using is OFF, not unavailable. Dimmed, never struck through:
+   strikethrough reads as "gone" and this label is what a household clicks to switch the
+   criterion ON, so it stays readable. The unticked checkbox carries the state. Ask 24a. */
+.layer.off .name { color: var(--muted); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
 

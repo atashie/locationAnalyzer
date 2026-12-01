@@ -1,7 +1,7 @@
 ---
 title: "The bundle rendered at last: what six months of planes look like, and two things the picture showed"
 date: 2026-12-01
-status: render unblocked permanently; two findings open as ask 24
+status: render unblocked permanently; ask 24a repaired, 24b decided to leave
 ---
 
 # Somebody finally looked at the map
@@ -55,6 +55,9 @@ Both are now assertions in the render script, so they fail a run rather than nee
 
 ## Finding 1: every criterion you are not using is styled as broken
 
+*The state as found, before the repair at the end of this section. The line numbers are the
+ones that existed then: `styles.css` has since gained three comment lines above the rule.*
+
 `app.js:581` -- `row.classList.toggle('disabled', !checkbox.checked)`. The class is applied on
 **unchecked**, and `styles.css:107` renders it:
 
@@ -76,6 +79,37 @@ The class name is carrying the confusion: in `worker.js` a "disabled layer" corr
 contributing nothing to the fold, and the stylesheet has borrowed that word for a control that is
 merely unticked.
 
+### Repaired the same day
+
+The owner answered **yes** on 2026-12-01. The row class is `off`, the strikethrough is gone, and
+the rule dims the label and nothing else:
+
+```css
+.layer.off .name { color: var(--muted); }
+```
+
+The unticked checkbox carries the state, which matters: it is a cue that is not colour, so colour
+is not the only thing distinguishing a criterion in use from one that is not. Measured in the
+browser rather than read off the cascade -- `rgb(29,29,31)` at 16.83:1 for a row in use,
+`rgb(107,107,112)` at 5.30:1 for one that is not, `text-decoration-line: none` on every element of
+every row. Both clear WCAG AA for body text, because this label is what a household clicks to
+switch the criterion **on**. The `.val` readout was already `--muted` from `.layer-head .val`, so
+it is no longer named in the selector, and measuring confirmed it is unchanged at
+`rgb(107,107,112)` either way.
+
+Two guards hold it, in the two places it can break:
+
+* `tests/test_browser_conformance.py` reads the files. It refuses a `.layer` rule that strikes
+  anything out, a row class called `disabled`, a rename finished in one file only, and a label
+  dimmed below 4.5:1 against either background. All four assertions were run against a deliberate
+  mutation and each took the suite red; two of them had been green from the moment they were
+  written, which is not evidence of anything.
+* `scripts/render_bundle_headless.py` reads what Chrome computed, over every descendant of every
+  row, and carries its own control: it makes a line-through on a throwaway node and reads it back,
+  so a probe that cannot see one does not get to pass by staying silent. Putting the old rule back
+  takes the run red with **18** struck elements -- nine unticked rows times `label.name` and
+  `span.val`, which is the arithmetic that proves the walk goes into the subtree.
+
 ## Finding 2: with nothing ticked, the whole region is "in region"
 
 Unchecking the one default layer takes the shaded area to **81.15%** -- everything the bundle
@@ -87,8 +121,12 @@ that shades everything looks like a map that has found everywhere worth living, 
 the user has asked for nothing. The alternative -- shade nothing until a criterion is chosen -- is
 equally defensible and would need a deliberate special case in the fold.
 
-Neither finding is a correctness bug and neither is being repaired here, per the standing rule that
-findings are committed before repairs.
+**Decided on 2026-12-01: leave it.** The owner's call, and the cheaper one: the only way to change
+it is a deliberate special case in the fold, and the empty intersection is otherwise behaving as
+the architecture requires.
+
+Neither finding was a correctness bug, and both were recorded before either was touched, per the
+standing rule that findings are committed before repairs.
 
 ## How the picture nearly lied twice
 
@@ -112,6 +150,11 @@ element, not to a subtree**.
 * The render is machine-driven. A **non-technical person has still never read this page**, and
   finding 1 is exactly the kind of thing only that test settles.
 * `measure_drawn_pixel.py` still probes `own_triangle_grocery_walk` rather than the default layer.
+* `spikes/g5a-protos/shared.css:234` carries the same idea that finding 1 was about --
+  `.card.state-off .card-title { text-decoration: line-through; }` -- and nothing in that spike
+  ever adds `state-off`, so it is a dead rule rather than a live defect. Left alone: it is a
+  different spike and the decision was about the criteria panel. It is the form a later reader
+  copies forward, though, which is the argument for deleting it.
 * The three PNGs are the headless Chrome's rendering. No real-browser, real-GPU, real-pointer pass
   has happened, so hover cards, the `THIS SPOT` readout, Polygonize and Auto-bench are all still
   unexercised -- the timings panel in every capture is empty because nothing has moved a slider.

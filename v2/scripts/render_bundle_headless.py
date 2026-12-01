@@ -220,6 +220,48 @@ COUNT_JS = r"""
   })(%s)
 """
 
+DECO_JS = r"""
+  (() => {
+    const rows = [...document.querySelectorAll('#layers .layer')];
+    const struck = [];
+    for (const row of rows) {
+      const box = row.querySelector('input[type=checkbox]');
+      const label = ((row.querySelector('.name') || {}).textContent || '').trim();
+      // Every DESCENDANT, never the row alone. The rule this guards sat on `label.name` and
+      // `span.val`, children of the row, and the row answered `none` for a subtree that was
+      // struck through: a computed style belongs to an element, not to a subtree.
+      for (const node of [row, ...row.querySelectorAll('*')]) {
+        const line = window.getComputedStyle(node).textDecorationLine;
+        if (line && line !== 'none') {
+          struck.push({
+            label,
+            checked: !!(box && box.checked),
+            node: node.tagName.toLowerCase() + (node.className ? '.' + node.className : ''),
+            line,
+          });
+        }
+      }
+    }
+    // The control. "Nothing is struck through" is worthless from a probe that cannot see a
+    // strikethrough at all, so make one and read it back on a throwaway node.
+    const probe = document.createElement('span');
+    probe.style.textDecoration = 'line-through';
+    probe.textContent = 'control';
+    document.body.appendChild(probe);
+    const control = window.getComputedStyle(probe).textDecorationLine;
+    probe.remove();
+    return {
+      rows: rows.length,
+      struck,
+      control,
+      allClickable: rows.every((r) => {
+        const b = r.querySelector('input[type=checkbox]');
+        return !!b && !b.disabled;
+      }),
+    };
+  })()
+"""
+
 ROWS_JS = r"""
   [...document.querySelectorAll('#layers input[type=checkbox]')].map((c) => {
     const row = c.closest('.layer') || c.parentElement;
@@ -361,6 +403,36 @@ def main(argv: list[str] | None = None) -> int:
         rows = js(ws, ROWS_JS)
         on = [r["label"] for r in rows if r["checked"]]
         print(f"  layers on by default: {on}")
+
+        # ---- ask 24a: an unused criterion must not be dressed as an unavailable one ----
+        deco = js(ws, DECO_JS)
+        print(
+            f"  {deco['rows']} criteria on screen, {len(deco['struck'])} struck through; "
+            f"probe control reads {deco['control']!r}"
+        )
+        if deco["control"] != "line-through":
+            failures.append(
+                f"the strikethrough probe cannot see a strikethrough (control read "
+                f"{deco['control']!r}), so it cannot report one either"
+            )
+        elif deco["rows"] < 2:
+            failures.append(
+                f"only {deco['rows']} criterion rows on screen; a panel that never rendered "
+                "has nothing struck through for trivial reasons"
+            )
+        elif deco["struck"]:
+            worst = deco["struck"][0]
+            failures.append(
+                f"{len(deco['struck'])} elements are struck through, e.g. {worst['node']} in "
+                f"{worst['label']!r} (checked={worst['checked']}): struck-through text reads "
+                "as unavailable rather than off"
+            )
+        if not deco["allClickable"]:
+            failures.append(
+                "a criterion's checkbox is genuinely disabled; every one is meant to stay "
+                "clickable, because clicking it is how a household chooses"
+            )
+
 
         # ---- scope group: specialty must switch supermarket off ------------------------
         rows = set_layer(ws, "Specialty grocer, walk", True)

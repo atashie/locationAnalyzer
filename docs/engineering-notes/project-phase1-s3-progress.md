@@ -157,12 +157,17 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    [[project-phase1-s3-the-bundle-rendered-at-last]]. The Claude-in-Chrome extension does remain
    unreachable (installed and enabled, same account, empty `list_connected_browsers`), which is now
    a convenience problem rather than a blocker.
-   **Two things the picture showed, open as ask 24 and deliberately not repaired yet:** every
-   UNCHECKED criterion is styled `.layer.disabled` -- struck through and greyed -- while staying
-   fully clickable (`app.js:581`, `styles.css:107`), which to a non-technical reader says
-   "unavailable" rather than "off"; and with nothing ticked the whole region shades "in region"
-   (81.15% of the pane), the empty intersection behaving as specified and reading as the opposite
-   of what a newcomer expects.
+   **Both things the picture showed are now decided.** **24a, repaired:** every unchecked
+   criterion used to be styled `.layer.disabled`, struck through and greyed while staying fully
+   clickable, which to a non-technical reader says "unavailable" rather than "off". The class is
+   now `off`, the rule is `.layer.off .name { color: var(--muted); }`, and the label measures
+   5.30:1 against the panel where a row in use measures 16.83:1 -- dimmed, readable, not struck.
+   Guarded in two places: four file assertions in `tests/test_browser_conformance.py`, each one
+   verified by mutation, and a computed-style walk over every descendant of every row in
+   `scripts/render_bundle_headless.py` that carries its own line-through control. **24b, left
+   alone by decision:** with nothing ticked the whole region shades "in region" (81.15% of the
+   pane), the empty intersection behaving as specified; changing it needs a special case in the
+   fold.
    **The claim that the overlay "needs a panel-scrollbar drag to first paint" is RETRACTED.** It
    does not reproduce: from `about:blank`, with nothing clicked, scrolled or resized, the overlay
    is complete 0.5 s after navigate and identical through twelve seconds. The bare-basemap frame

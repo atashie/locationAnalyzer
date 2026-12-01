@@ -14,6 +14,7 @@ from __future__ import annotations
 import inspect
 import json
 import pathlib
+import re
 import sys
 import shutil
 import subprocess
@@ -284,3 +285,130 @@ def test_the_vectors_carry_two_naming_layers_and_a_byte_swap_survivor():
                 for n in (q["names"] or [])]
     assert 1 in ordinals and 256 in ordinals, (
         f"the group must exercise a byte-swap PAIR; it uses {sorted(set(ordinals))}")
+
+
+# ---- ask 24a: a criterion you are not using must not look like one you cannot have ----------
+
+STYLES = SPIKE / "styles.css"
+APP = SPIKE / "app.js"
+
+
+def _css_rules(css: str) -> list[tuple[str, str]]:
+    """(selector, declarations) for every rule, including rules inside `@media`.
+
+    Depth-aware rather than a regex, so a `.layer` rule that moves inside a media query is
+    still checked. A regex over braces reads the at-rule's own body as a declaration block and
+    quietly stops looking.
+    """
+    out: list[tuple[str, str]] = []
+    buffer = ""
+    stack: list[str] = []
+    for char in css:
+        if char == "{":
+            stack.append(buffer.strip())
+            buffer = ""
+        elif char == "}":
+            selector = stack.pop() if stack else ""
+            if not selector.startswith("@"):
+                out.append((selector, buffer))
+            buffer = ""
+        else:
+            buffer += char
+    return out
+
+
+def _css_variables(css: str) -> dict[str, str]:
+    """The `:root` custom properties that hold a hex colour."""
+    for selector, body in _css_rules(css):
+        if selector == ":root":
+            return dict(re.findall(r"--([a-z-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;", body))
+    raise AssertionError("styles.css has no :root block")
+
+
+def _off_class(app_js: str) -> str:
+    """The one class the panel puts on a row whose criterion is not in use."""
+    toggled = set(re.findall(r"classList\.toggle\(\s*'([A-Za-z-]+)'", app_js))
+    assert toggled, "no row class is toggled in app.js -- has the panel been rewritten?"
+    assert len(toggled) == 1, (
+        f"the row's off state is written two ways: {sorted(toggled)}. Both call sites (the "
+        "checkbox sync and `resetAll`) must name the same class, or reset leaves rows styled "
+        "by a selector nothing else sets."
+    )
+    return toggled.pop()
+
+
+def _contrast(foreground: str, background: str) -> float:
+    """WCAG 2.x contrast ratio between two `#rrggbb` colours."""
+    def luminance(colour: str) -> float:
+        channels = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        channels = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+                    for c in channels]
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+    lighter, darker = sorted((luminance(foreground), luminance(background)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def test_a_criterion_you_are_not_using_is_styled_off_not_unavailable():
+    """Ask 24a, answered yes on 2026-12-01.
+
+    The first render of the bundle showed nine of ten criteria struck through and greyed while
+    every checkbox stayed clickable, so each criterion a household was NOT using was dressed as
+    one it could not have. Strikethrough means "gone" nearly everywhere else on the web, and
+    `CLAUDE.md`'s first line names the audience as non-tech-savvy.
+
+    This pins the three properties that were wrong rather than the stylesheet's current text.
+    """
+    app = APP.read_text(encoding="utf-8")
+    css = STYLES.read_text(encoding="utf-8")
+    off = _off_class(app)
+
+    assert off != "disabled", (
+        "an unticked criterion is OFF, not disabled: its checkbox stays clickable and clicking "
+        "it is the whole point of the panel (`input.disabled` is false on every row). "
+        "`worker.js` correctly calls a layer contributing nothing to the fold disabled; the "
+        "panel must not borrow that word for a control that is merely unticked."
+    )
+
+    styled = [selector for selector, _ in _css_rules(css) if f".layer.{off}" in selector]
+    assert styled, (
+        f"app.js puts `.{off}` on the row and styles.css styles no `.layer.{off}`. A rename "
+        "finished in one file leaves the off state with no appearance at all, which is harder "
+        "to notice than the bug it replaced."
+    )
+
+    for selector, body in _css_rules(css):
+        if ".layer" in selector:
+            assert "line-through" not in body, (
+                f"`{selector}` strikes a criterion out. Struck-through text reads as "
+                "unavailable, not as off (ask 24a)."
+            )
+
+
+def test_an_unused_criterions_label_stays_readable():
+    """Dimming is what replaced the strikethrough, so how far it dims is now load bearing.
+
+    A label nobody can read is the same defect in a quieter form: this is the control a
+    household has to find in order to switch the criterion ON. WCAG AA for body text is 4.5:1,
+    and the panel sits on `--panel` while the page behind it is `--bg`, so both have to clear
+    it.
+    """
+    css = STYLES.read_text(encoding="utf-8")
+    variables = _css_variables(css)
+    off = _off_class(APP.read_text(encoding="utf-8"))
+
+    colours: list[str] = []
+    for selector, body in _css_rules(css):
+        if f".layer.{off}" in selector and ".name" in selector:
+            colours += [variables[name]
+                        for name in re.findall(r"color\s*:\s*var\(--([a-z-]+)\)", body)]
+            colours += re.findall(r"color\s*:\s*(#[0-9a-fA-F]{6})", body)
+    assert colours, f"no text colour is set for `.layer.{off} .name`"
+
+    for foreground in colours:
+        for background in (variables["panel"], variables["bg"]):
+            ratio = _contrast(foreground, background)
+            assert ratio >= 4.5, (
+                f"an off criterion's label is {foreground} on {background}, {ratio:.2f}:1. "
+                "Dimmed past readable is the strikethrough problem again: the household cannot "
+                "read the thing it needs to click (ask 24a)."
+            )

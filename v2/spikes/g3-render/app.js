@@ -578,7 +578,7 @@
 
       const sync = () => {
         valSpan.textContent = `<= ${slider.value} min`;
-        row.classList.toggle('disabled', !checkbox.checked);
+        row.classList.toggle('off', !checkbox.checked);
       };
       syncs.push(sync);
       sync();
@@ -921,7 +921,7 @@
       $(`th-${i}`).value = String(min);
       $(`en-${i}`).checked = on;
       $(`val-${i}`).textContent = `<= ${min} min`;
-      $(`th-${i}`).closest('.layer').classList.toggle('disabled', !on);
+      $(`th-${i}`).closest('.layer').classList.toggle('off', !on);
     });
     state.window = [];
     recompute('reset');
