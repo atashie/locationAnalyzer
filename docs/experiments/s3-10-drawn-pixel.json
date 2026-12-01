@@ -10,9 +10,18 @@
       -78.5,
       36.15
     ],
-    "layer": "own_triangle_grocery_walk"
+    "layer": "own_triangle_supermarket_walk",
+    "layer_label": "Supermarket, walk"
+  },
+  "which_layer_and_why": {
+    "measured": "own_triangle_supermarket_walk",
+    "the_page_opens_with": "own_triangle_supermarket_walk",
+    "is_the_layer_a_household_meets_first": true,
+    "how_that_is_decided": "`wire.opening_layer`, which is `card.js::layerOpensOn` -- `default_on !== false` -- and the two are compared under node by tests/test_browser_conformance.py",
+    "why_it_matters": "this file was pinned to own_triangle_grocery_walk by a string constant. The ask-7 republish of 2026-11-22 moved the page's default to own_triangle_supermarket_walk and nothing compared the two, so every figure below described a layer no household sees unless they tick it. Ask 26, answered `rerun both headlessly` on 2026-12-01"
   },
   "page_default_threshold_min": 20,
+  "where_that_threshold_comes_from": "`wire.opening_threshold_min`, mirroring `card.js::layerOpeningThreshold`: this layer's own `default_threshold_min` when it publishes a finite number, else the mode's default. It was the literal 20 here, a second constant that could drift the same way the layer did",
   "displacement": {
     "what_moves": "which published ROW is painted at a latitude. Columns do not move at all: Mercator x is linear in longitude, so the column the page draws and the column it names are the same column",
     "max_offset_rows": 0.3656,
@@ -44,92 +53,92 @@
     "20": {
       "structures_compared": 500451,
       "rows_that_move": 131571,
-      "the_outcome_contradicts_the_card": 5923,
-      "the_colour_contradicts_the_card": 5923,
+      "the_outcome_contradicts_the_card": 6274,
+      "the_colour_contradicts_the_card": 6274,
       "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-      "painted_excluded_card_included": 2850,
-      "painted_included_card_excluded": 2841,
+      "painted_excluded_card_included": 3014,
+      "painted_included_card_excluded": 3028,
       "every_direction": {
-        "painted_PASS_card_FAIL": 2841,
-        "painted_PASS_card_UNKNOWN": 31,
-        "painted_FAIL_card_PASS": 2850,
-        "painted_FAIL_card_UNKNOWN": 98,
-        "painted_UNKNOWN_card_PASS": 18,
-        "painted_UNKNOWN_card_FAIL": 85
+        "painted_PASS_card_FAIL": 3028,
+        "painted_PASS_card_UNKNOWN": 11,
+        "painted_FAIL_card_PASS": 3014,
+        "painted_FAIL_card_UNKNOWN": 118,
+        "painted_UNKNOWN_card_PASS": 10,
+        "painted_UNKNOWN_card_FAIL": 93
       },
-      "and_the_minute_differs": 102575
+      "and_the_minute_differs": 102128
     },
     "10": {
       "structures_compared": 500451,
       "rows_that_move": 131571,
-      "the_outcome_contradicts_the_card": 6422,
-      "the_colour_contradicts_the_card": 6422,
+      "the_outcome_contradicts_the_card": 4288,
+      "the_colour_contradicts_the_card": 4288,
       "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-      "painted_excluded_card_included": 2939,
-      "painted_included_card_excluded": 3236,
+      "painted_excluded_card_included": 1982,
+      "painted_included_card_excluded": 2059,
       "every_direction": {
-        "painted_PASS_card_FAIL": 3236,
-        "painted_PASS_card_UNKNOWN": 11,
-        "painted_FAIL_card_PASS": 2939,
-        "painted_FAIL_card_UNKNOWN": 128,
-        "painted_UNKNOWN_card_PASS": 9,
-        "painted_UNKNOWN_card_FAIL": 99
+        "painted_PASS_card_FAIL": 2059,
+        "painted_PASS_card_UNKNOWN": 7,
+        "painted_FAIL_card_PASS": 1982,
+        "painted_FAIL_card_UNKNOWN": 132,
+        "painted_UNKNOWN_card_PASS": 4,
+        "painted_UNKNOWN_card_FAIL": 104
       },
-      "and_the_minute_differs": 102575
+      "and_the_minute_differs": 102128
     },
     "15": {
       "structures_compared": 500451,
       "rows_that_move": 131571,
-      "the_outcome_contradicts_the_card": 6946,
-      "the_colour_contradicts_the_card": 6946,
+      "the_outcome_contradicts_the_card": 5891,
+      "the_colour_contradicts_the_card": 5891,
       "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-      "painted_excluded_card_included": 3211,
-      "painted_included_card_excluded": 3503,
+      "painted_excluded_card_included": 2706,
+      "painted_included_card_excluded": 2953,
       "every_direction": {
-        "painted_PASS_card_FAIL": 3503,
-        "painted_PASS_card_UNKNOWN": 25,
-        "painted_FAIL_card_PASS": 3211,
-        "painted_FAIL_card_UNKNOWN": 104,
-        "painted_UNKNOWN_card_PASS": 12,
-        "painted_UNKNOWN_card_FAIL": 91
+        "painted_PASS_card_FAIL": 2953,
+        "painted_PASS_card_UNKNOWN": 9,
+        "painted_FAIL_card_PASS": 2706,
+        "painted_FAIL_card_UNKNOWN": 120,
+        "painted_UNKNOWN_card_PASS": 6,
+        "painted_UNKNOWN_card_FAIL": 97
       },
-      "and_the_minute_differs": 102575
+      "and_the_minute_differs": 102128
     },
     "25": {
       "structures_compared": 500451,
       "rows_that_move": 131571,
-      "the_outcome_contradicts_the_card": 4600,
-      "the_colour_contradicts_the_card": 4600,
+      "the_outcome_contradicts_the_card": 5536,
+      "the_colour_contradicts_the_card": 5536,
       "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-      "painted_excluded_card_included": 2171,
-      "painted_included_card_excluded": 2197,
+      "painted_excluded_card_included": 2718,
+      "painted_included_card_excluded": 2586,
       "every_direction": {
-        "painted_PASS_card_FAIL": 2197,
-        "painted_PASS_card_UNKNOWN": 38,
-        "painted_FAIL_card_PASS": 2171,
-        "painted_FAIL_card_UNKNOWN": 91,
-        "painted_UNKNOWN_card_PASS": 23,
-        "painted_UNKNOWN_card_FAIL": 80
+        "painted_PASS_card_FAIL": 2586,
+        "painted_PASS_card_UNKNOWN": 17,
+        "painted_FAIL_card_PASS": 2718,
+        "painted_FAIL_card_UNKNOWN": 112,
+        "painted_UNKNOWN_card_PASS": 15,
+        "painted_UNKNOWN_card_FAIL": 88
       },
-      "and_the_minute_differs": 102575
+      "and_the_minute_differs": 102128
     },
     "45": {
       "structures_compared": 500451,
       "rows_that_move": 131571,
-      "the_outcome_contradicts_the_card": 1968,
-      "the_colour_contradicts_the_card": 1968,
+      "the_outcome_contradicts_the_card": 2349,
+      "the_colour_contradicts_the_card": 2349,
       "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-      "painted_excluded_card_included": 794,
-      "painted_included_card_excluded": 942,
+      "painted_excluded_card_included": 983,
+      "painted_included_card_excluded": 1134,
       "every_direction": {
-        "painted_PASS_card_FAIL": 942,
-        "painted_PASS_card_UNKNOWN": 56,
-        "painted_FAIL_card_PASS": 794,
-        "painted_FAIL_card_UNKNOWN": 73,
-        "painted_UNKNOWN_card_PASS": 28,
-        "painted_UNKNOWN_card_FAIL": 75
+        "painted_PASS_card_FAIL": 1134,
+        "painted_PASS_card_UNKNOWN": 38,
+        "painted_FAIL_card_PASS": 983,
+        "painted_FAIL_card_UNKNOWN": 91,
+        "painted_UNKNOWN_card_PASS": 20,
+        "painted_UNKNOWN_card_FAIL": 83
       },
-      "and_the_minute_differs": 102575
+      "and_the_minute_differs": 102128
     }
   },
   "controls": {
@@ -199,92 +208,92 @@
         "20": {
           "structures_compared": 500451,
           "rows_that_move": 499694,
-          "the_outcome_contradicts_the_card": 22514,
-          "the_colour_contradicts_the_card": 22514,
+          "the_outcome_contradicts_the_card": 23709,
+          "the_colour_contradicts_the_card": 23709,
           "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-          "painted_excluded_card_included": 11105,
-          "painted_included_card_excluded": 10376,
+          "painted_excluded_card_included": 11524,
+          "painted_included_card_excluded": 11152,
           "every_direction": {
-            "painted_PASS_card_FAIL": 10376,
-            "painted_PASS_card_UNKNOWN": 105,
-            "painted_FAIL_card_PASS": 11105,
-            "painted_FAIL_card_UNKNOWN": 359,
-            "painted_UNKNOWN_card_PASS": 83,
-            "painted_UNKNOWN_card_FAIL": 486
+            "painted_PASS_card_FAIL": 11152,
+            "painted_PASS_card_UNKNOWN": 47,
+            "painted_FAIL_card_PASS": 11524,
+            "painted_FAIL_card_UNKNOWN": 417,
+            "painted_UNKNOWN_card_PASS": 34,
+            "painted_UNKNOWN_card_FAIL": 535
           },
-          "and_the_minute_differs": 389613
+          "and_the_minute_differs": 385848
         },
         "10": {
           "structures_compared": 500451,
           "rows_that_move": 499694,
-          "the_outcome_contradicts_the_card": 24544,
-          "the_colour_contradicts_the_card": 24544,
+          "the_outcome_contradicts_the_card": 15840,
+          "the_colour_contradicts_the_card": 15840,
           "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-          "painted_excluded_card_included": 10998,
-          "painted_included_card_excluded": 12458,
+          "painted_excluded_card_included": 7029,
+          "painted_included_card_excluded": 7723,
           "every_direction": {
-            "painted_PASS_card_FAIL": 12458,
-            "painted_PASS_card_UNKNOWN": 34,
-            "painted_FAIL_card_PASS": 10998,
-            "painted_FAIL_card_UNKNOWN": 464,
-            "painted_UNKNOWN_card_PASS": 26,
-            "painted_UNKNOWN_card_FAIL": 564
+            "painted_PASS_card_FAIL": 7723,
+            "painted_PASS_card_UNKNOWN": 13,
+            "painted_FAIL_card_PASS": 7029,
+            "painted_FAIL_card_UNKNOWN": 485,
+            "painted_UNKNOWN_card_PASS": 11,
+            "painted_UNKNOWN_card_FAIL": 579
           },
-          "and_the_minute_differs": 389613
+          "and_the_minute_differs": 385848
         },
         "15": {
           "structures_compared": 500451,
           "rows_that_move": 499694,
-          "the_outcome_contradicts_the_card": 26901,
-          "the_colour_contradicts_the_card": 26901,
+          "the_outcome_contradicts_the_card": 22323,
+          "the_colour_contradicts_the_card": 22323,
           "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-          "painted_excluded_card_included": 12677,
-          "painted_included_card_excluded": 13189,
+          "painted_excluded_card_included": 10364,
+          "painted_included_card_excluded": 10924,
           "every_direction": {
-            "painted_PASS_card_FAIL": 13189,
-            "painted_PASS_card_UNKNOWN": 70,
-            "painted_FAIL_card_PASS": 12677,
-            "painted_FAIL_card_UNKNOWN": 395,
-            "painted_UNKNOWN_card_PASS": 55,
-            "painted_UNKNOWN_card_FAIL": 515
+            "painted_PASS_card_FAIL": 10924,
+            "painted_PASS_card_UNKNOWN": 23,
+            "painted_FAIL_card_PASS": 10364,
+            "painted_FAIL_card_UNKNOWN": 442,
+            "painted_UNKNOWN_card_PASS": 26,
+            "painted_UNKNOWN_card_FAIL": 544
           },
-          "and_the_minute_differs": 389613
+          "and_the_minute_differs": 385848
         },
         "25": {
           "structures_compared": 500451,
           "rows_that_move": 499694,
-          "the_outcome_contradicts_the_card": 18185,
-          "the_colour_contradicts_the_card": 18185,
+          "the_outcome_contradicts_the_card": 21443,
+          "the_colour_contradicts_the_card": 21443,
           "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-          "painted_excluded_card_included": 8883,
-          "painted_included_card_excluded": 8269,
+          "painted_excluded_card_included": 10688,
+          "painted_included_card_excluded": 9722,
           "every_direction": {
-            "painted_PASS_card_FAIL": 8269,
-            "painted_PASS_card_UNKNOWN": 130,
-            "painted_FAIL_card_PASS": 8883,
-            "painted_FAIL_card_UNKNOWN": 334,
-            "painted_UNKNOWN_card_PASS": 114,
-            "painted_UNKNOWN_card_FAIL": 455
+            "painted_PASS_card_FAIL": 9722,
+            "painted_PASS_card_UNKNOWN": 69,
+            "painted_FAIL_card_PASS": 10688,
+            "painted_FAIL_card_UNKNOWN": 395,
+            "painted_UNKNOWN_card_PASS": 61,
+            "painted_UNKNOWN_card_FAIL": 508
           },
-          "and_the_minute_differs": 389613
+          "and_the_minute_differs": 385848
         },
         "45": {
           "structures_compared": 500451,
           "rows_that_move": 499694,
-          "the_outcome_contradicts_the_card": 7452,
-          "the_colour_contradicts_the_card": 7452,
+          "the_outcome_contradicts_the_card": 8766,
+          "the_colour_contradicts_the_card": 8766,
           "why_both_names": "the second is the old name, kept so a reader of an earlier quotation finds the same number. It was never a colour count",
-          "painted_excluded_card_included": 3161,
-          "painted_included_card_excluded": 3258,
+          "painted_excluded_card_included": 3829,
+          "painted_included_card_excluded": 3904,
           "every_direction": {
-            "painted_PASS_card_FAIL": 3258,
-            "painted_PASS_card_UNKNOWN": 204,
-            "painted_FAIL_card_PASS": 3161,
-            "painted_FAIL_card_UNKNOWN": 260,
-            "painted_UNKNOWN_card_PASS": 179,
-            "painted_UNKNOWN_card_FAIL": 390
+            "painted_PASS_card_FAIL": 3904,
+            "painted_PASS_card_UNKNOWN": 143,
+            "painted_FAIL_card_PASS": 3829,
+            "painted_FAIL_card_UNKNOWN": 321,
+            "painted_UNKNOWN_card_PASS": 132,
+            "painted_UNKNOWN_card_FAIL": 437
           },
-          "and_the_minute_differs": 389613
+          "and_the_minute_differs": 385848
         }
       }
     }
@@ -421,9 +430,9 @@
         "status_byte": 0,
         "status_name": "OK",
         "route_flag_byte": 1,
-        "destination_index": 292,
+        "destination_index": 148,
         "destination": {
-          "ordinal": 292,
+          "ordinal": 148,
           "place_count": 1,
           "place_names": [
             "Food Lion"
@@ -449,8 +458,8 @@
       "the_picture_contradicts_the_card_here": false
     },
     {
-      "id": "the_walked_cell",
-      "why": "the centre of published cell (282, 126), which is the cell containing the QUERY COORDINATE of band15min_pass-03 (-79.062476, 35.902334) -- the centre of the UTM cell that journey was computed for, not a recorded door: that row's start_lon and start_lat are blank. A cell centre, so it is inert for the displacement, and present because its card is the one a person can check against a walk. NOT published cell (286, 129): that index pair is the UTM grid's, this probe read it as this raster's until 2026-11-16, and they are about 400 m apart",
+      "id": "the_walked_cell_location",
+      "why": "the centre of published cell (282, 126), which is the cell containing the QUERY COORDINATE of band15min_pass-03 (-79.062476, 35.902334) -- the centre of the UTM cell that journey was computed for, not a recorded door: that row's start_lon and start_lat are blank. A cell centre, so it is inert for the displacement. **the recorded walk is NOT about this layer.** band15min_pass-03 was computed and walked for own_triangle_grocery_walk, and this measurement is of own_triangle_supermarket_walk, so the card here names a different journey to a different kind of shop and nothing about it has been checked on foot. The probe stays as a LOCATED cell centre -- a second inert control, at a coordinate this project knows the ground truth of for one layer. NOT published cell (286, 129): that index pair is the UTM grid's, this probe read it as this raster's until 2026-11-16, and they are about 400 m apart. **Called `the_walked_cell` until 2026-12-01**, which was a name that claimed a provenance on every layer while the walk belongs to one",
       "lon": -79.0622862,
       "lat": 35.9026751,
       "sensitive": false,
@@ -461,35 +470,35 @@
       "expected_drawn_row": 282,
       "expected_drawn_minus_published": 0,
       "expected_card": {
-        "value_byte": 14,
+        "value_byte": 21,
         "status_byte": 0,
         "status_name": "OK",
         "route_flag_byte": 1,
-        "destination_index": 52,
+        "destination_index": 51,
         "destination": {
-          "ordinal": 52,
+          "ordinal": 51,
           "place_count": 1,
           "place_names": [
-            "Hill's Family Asian Markets"
+            "Harris Teeter"
           ]
         },
-        "outcome": "PASS",
-        "paint_of_the_cell_the_card_names": "blue (included)",
+        "outcome": "FAIL",
+        "paint_of_the_cell_the_card_names": "transparent (excluded)",
         "rgba_of_the_cell_the_card_names": [
-          24,
-          119,
-          242,
-          150
+          0,
+          0,
+          0,
+          0
         ]
       },
-      "expected_paint_under_the_pointer": "blue (included)",
+      "expected_paint_under_the_pointer": "transparent (excluded)",
       "expected_rgba_under_the_pointer": [
-        24,
-        119,
-        242,
-        150
+        0,
+        0,
+        0,
+        0
       ],
-      "expected_outcome_under_the_pointer": "PASS",
+      "expected_outcome_under_the_pointer": "FAIL",
       "the_picture_contradicts_the_card_here": false
     },
     {
@@ -509,9 +518,9 @@
         "status_byte": 0,
         "status_name": "OK",
         "route_flag_byte": 1,
-        "destination_index": 415,
+        "destination_index": 203,
         "destination": {
-          "ordinal": 415,
+          "ordinal": 203,
           "place_count": 1,
           "place_names": [
             "Aldi"
@@ -549,16 +558,16 @@
       "expected_drawn_row": 258,
       "expected_drawn_minus_published": 1,
       "expected_card": {
-        "value_byte": 22,
+        "value_byte": 24,
         "status_byte": 0,
         "status_name": "OK",
         "route_flag_byte": 0,
-        "destination_index": 98,
+        "destination_index": 50,
         "destination": {
-          "ordinal": 98,
+          "ordinal": 50,
           "place_count": 1,
           "place_names": [
-            "Mikyins Asian Market"
+            "Food Lion"
           ]
         },
         "outcome": "FAIL",
@@ -583,12 +592,12 @@
     {
       "id": "boundary_south",
       "why": "a tenth of a row above the southern edge of published row 420, at a column where rows 420 and 421 differ in verdict. The card must name row 420 while the pixel under the pointer is painted from row 421: this is the probe that can fail, and it is where a household could be shown the wrong colour",
-      "lon": -78.9730171,
+      "lon": -78.8619751,
       "lat": 35.7815078,
       "sensitive": true,
       "expected_published_cell": {
         "row": 420,
-        "col": 208
+        "col": 310
       },
       "expected_drawn_row": 421,
       "expected_drawn_minus_published": 1,
@@ -597,12 +606,12 @@
         "status_byte": 0,
         "status_name": "OK",
         "route_flag_byte": 0,
-        "destination_index": 375,
+        "destination_index": 40,
         "destination": {
-          "ordinal": 375,
+          "ordinal": 40,
           "place_count": 1,
           "place_names": [
-            "Jean's Neighborhood Market"
+            "Harris Teeter"
           ]
         },
         "outcome": "PASS",
@@ -625,6 +634,51 @@
       "the_picture_contradicts_the_card_here": true
     },
     {
+      "id": "shared_destination_node",
+      "why": "the centre of published cell (94, 89), whose nearest destination is ONE node carrying 2 places (Food Lion, Food Lion Grocery Store of Food Lion Plaza). A cell centre, so it is inert for the displacement; it is here for the sentence rather than the geometry. `destinationText` in card.js names every place on a shared node, and on this layer no other probe lands on one -- 15 of the destination records carry more than one place and the probe set missed all of them until 2026-12-01, so that sentence had never been read in a browser on the layer households open",
+      "lon": -79.1025661,
+      "lat": 36.0672665,
+      "sensitive": false,
+      "expected_published_cell": {
+        "row": 94,
+        "col": 89
+      },
+      "expected_drawn_row": 94,
+      "expected_drawn_minus_published": 0,
+      "expected_card": {
+        "value_byte": 9,
+        "status_byte": 0,
+        "status_name": "OK",
+        "route_flag_byte": 0,
+        "destination_index": 2,
+        "destination": {
+          "ordinal": 2,
+          "place_count": 2,
+          "place_names": [
+            "Food Lion",
+            "Food Lion Grocery Store of Food Lion Plaza"
+          ]
+        },
+        "outcome": "PASS",
+        "paint_of_the_cell_the_card_names": "blue (included)",
+        "rgba_of_the_cell_the_card_names": [
+          24,
+          119,
+          242,
+          150
+        ]
+      },
+      "expected_paint_under_the_pointer": "blue (included)",
+      "expected_rgba_under_the_pointer": [
+        24,
+        119,
+        242,
+        150
+      ],
+      "expected_outcome_under_the_pointer": "PASS",
+      "the_picture_contradicts_the_card_here": false
+    },
+    {
       "id": "inert_interior",
       "why": "a cell centre whose rows above and below agree with it, so this probe MUST report agreement. It is the control on the sensitive ones: if it also disagrees, the comparison is broken rather than the placement",
       "lon": -79.0644635,
@@ -641,9 +695,9 @@
         "status_byte": 0,
         "status_name": "OK",
         "route_flag_byte": 0,
-        "destination_index": 96,
+        "destination_index": 35,
         "destination": {
-          "ordinal": 96,
+          "ordinal": 35,
           "place_count": 1,
           "place_names": [
             "Harris Teeter"

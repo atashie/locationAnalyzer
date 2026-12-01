@@ -36,7 +36,19 @@ from tests.test_wire import declarations, executable_mask  # noqa: E402
 SPIKE = V2 / "spikes" / "g3-render"
 PUBLISHED = SPIKE / "fixtures" / "published"
 ARTIFACT = V2.parent / "docs" / "experiments" / "s3-10-drawn-pixel.json"
-STEM = "own_triangle_grocery_walk"
+
+sys.path.insert(0, str(V2))
+from locfinder import wire  # noqa: E402
+
+
+def manifest() -> dict:
+    return json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
+
+
+#: The layer under test, from the bundle's own `default_on` rather than a constant. This was a
+#: literal `"own_triangle_grocery_walk"`, a third copy of a stem the script also held, and the
+#: two agreed with each other long after both had stopped agreeing with the page. Ask 26.
+STEM = wire.opening_layer(manifest())["id"]
 
 
 @pytest.fixture(scope="module")
@@ -239,3 +251,37 @@ def test_the_artifact_says_what_it_does_not_establish(artifact):
     assert "s3-5-export-regrid.json" in text, (
         "the artifact no longer points at the other half of the comparison, which is how the two "
         "steps get folded back into one number")
+
+
+def test_the_measured_layer_is_the_one_the_page_opens_with():
+    """Ask 26. A measurement of what the page draws has to be about what the page draws.
+
+    `measure_drawn_pixel.py` named its layer in a string constant. The ask-7 republish of
+    2026-11-22 moved the default from `own_triangle_grocery_walk` to
+    `own_triangle_supermarket_walk`, nothing compared the two, and a measurement whose entire
+    subject is the picture a household gets went on describing a layer nobody sees unless they
+    tick it. `wire.opening_layer` is the rule, checked against the real `card.js` under node by
+    `test_browser_conformance.py`, so there is one answer rather than three constants.
+    """
+    import measure_drawn_pixel as m
+
+    man = manifest()
+    opens = wire.opening_layer(man)["id"]
+    assert m.measured_layer(man)["id"] == opens, (
+        f"the script measures {m.measured_layer(man)['id']!r} and the page opens with "
+        f"{opens!r}. A figure about the wrong layer is worse than no figure: it reads as a "
+        "statement about what households see."
+    )
+
+
+def test_the_artifact_names_the_layer_the_page_opens_with(artifact):
+    """And the committed file says so, because the file is what a report quotes.
+
+    A retargeted script beside a stale artifact is the same defect one step along, and this one
+    is the half a reader meets.
+    """
+    opens = wire.opening_layer(manifest())["id"]
+    assert artifact["published"]["layer"] == opens, (
+        f"{ARTIFACT.name} describes {artifact['published']['layer']!r} and the page opens with "
+        f"{opens!r}; regenerate it"
+    )

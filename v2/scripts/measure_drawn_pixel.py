@@ -41,6 +41,13 @@ session, and the `probes` section is its predeclared oracle — written here, be
 with the sensitive probes marked, because a probe at a cell centre is inert by construction.
 
     v2/.venv/Scripts/python.exe scripts/measure_drawn_pixel.py
+    v2/.venv/Scripts/python.exe scripts/measure_drawn_pixel.py --layer own_triangle_grocery_walk \
+        --out /tmp/grocery-drawn-pixel.json
+
+**Which layer.** The layer the page OPENS with, from the bundle's own `default_on`, never a
+constant: this script named `own_triangle_grocery_walk` in a string for five weeks after the
+default moved to `own_triangle_supermarket_walk`, and went on reporting household exposure for a
+layer nobody sees unless they tick it. `--layer` keeps the earlier figures reproducible.
 """
 from __future__ import annotations
 
@@ -64,13 +71,44 @@ from locfinder.status import Outcome                                     # noqa:
 V2 = pathlib.Path(__file__).resolve().parents[1]
 LAYERS = V2 / "data" / "layers"
 PUBLISHED = V2 / "spikes" / "g3-render" / "fixtures" / "published"
-STEM = "own_triangle_grocery_walk"
 METRO = get_metro()
 ARTIFACT = V2.parent / "docs" / "experiments" / "s3-10-drawn-pixel.json"
 
-#: The page opens with this threshold on the one published walk layer -- `defaultThreshold` in
-#: `app.js`. It leads the list because it is the number a household meets before touching anything.
-PAGE_DEFAULT_MIN = 20
+
+def manifest() -> dict:
+    return json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
+
+
+def measured_layer(man: dict, layer_id: str | None = None) -> dict:
+    """The layer this measurement is about: the one the page opens with, or a named one.
+
+    **This was a constant, and the constant drifted.** It read `own_triangle_grocery_walk` from
+    the day the bundle carried one layer. The ask-7 republish of 2026-11-22 moved the default to
+    `own_triangle_supermarket_walk`; nothing compared the two, so a measurement whose entire
+    subject is the picture a household gets went on describing a layer nobody sees unless they
+    tick it. `wire.opening_layer` is the page's own rule, checked against `card.js` under node.
+
+    `layer_id` is here so the earlier figures stay reproducible: a published number should not
+    become unrecomputable because the default moved.
+    """
+    if layer_id is None:
+        return wire.opening_layer(man)
+    found = next((l for l in man["layers"] if l["id"] == layer_id), None)
+    if found is None:
+        raise SystemExit(f"no layer {layer_id!r} in the manifest; it carries "
+                         + ", ".join(l["id"] for l in man["layers"]))
+    return found
+
+
+def thresholds_for(default_min: int | float) -> tuple[int | float, ...]:
+    """The sweep, with the slider's opening minute first.
+
+    It leads because it is the number a household meets before touching anything, and the rest
+    are the published sweep. Deduplicated: when the opening minute is already one of them, a
+    repeat would report the same column twice and read as two agreeing measurements.
+    """
+    rest = [t for t in (10, 15, 25, 45) if t != default_min]
+    return (default_min, *rest)
 #: The QUERY coordinate of `band15min_pass-03` in
 #: `docs/experiments/audit/triangle-grocery-walk-chapelhill.csv`: `query_lon`/`query_lat`, which
 #: is the centre of the UTM cell the journey was computed for. **Not its row/col columns**, which
@@ -81,7 +119,11 @@ PAGE_DEFAULT_MIN = 20
 #: recording one is the entire point of the re-walk. Calling a query point a door would have let
 #: the next walk claim a provenance it does not have.
 WALKED_QUERY_LON, WALKED_QUERY_LAT = -79.062476, 35.902334
-THRESHOLDS_MIN = (PAGE_DEFAULT_MIN, 10, 15, 25, 45)
+
+#: The layer the recorded walk belongs to. `band15min_pass-03` was computed and walked for the
+#: GROCERY layer, so on any other layer the card at that coordinate is about a different journey
+#: and the probe there is a located cell centre rather than a check against a walk.
+WALKED_LAYER = "own_triangle_grocery_walk"
 
 #: What `worker.js` paints for each outcome: included is translucent blue, unknown is a uniform
 #: grey tint, excluded is fully transparent and shows the basemap. The names are the words a report
@@ -270,6 +312,33 @@ def inert_probe(outcome: np.ndarray, nrows: int, ncols: int) -> tuple[int, int] 
     return int(rows[0]) + 201, int(cols[0]) + 100
 
 
+def shared_node_probe(dest: np.ndarray, records: list, outcome: np.ndarray, nrows: int,
+                      ncols: int, margin: int = 50) -> tuple[int, int] | None:
+    """A cell whose destination is a node carrying MORE THAN ONE place.
+
+    `destinationText` in `card.js` names every place on the node when there is more than one, and
+    that sentence has to be read in a browser at least once or it is prose nobody has seen. On
+    the grocery layer a boundary probe happened to land on such a node; on the supermarket layer
+    none did, and a selftest that pinned the shop's name failed rather than the gap being noticed.
+
+    Prefers a PASS, because a household reading "2 places at this junction" on a spot the map
+    paints them INTO is the case the sentence was written for, and takes the lowest minute among
+    those so the cell is comfortably inside rather than on a verdict edge.
+    """
+    shared = {i for i, rec in enumerate(records) if (rec.get("place_count") or 0) > 1}
+    if not shared:
+        return None
+    inner = (slice(margin, nrows - margin), slice(margin, ncols - margin))
+    rows, cols = np.where(np.isin(dest[inner], sorted(shared)))
+    if not len(rows):
+        return None
+    rows, cols = rows + margin, cols + margin
+    passing = outcome[rows, cols] == int(Outcome.PASS)
+    if passing.any():
+        rows, cols = rows[passing], cols[passing]
+    return int(rows[0]), int(cols[0])
+
+
 def destination_record(records: list, di: int) -> dict | None:
     """What the card has to name, straight from the side table the plane indexes.
 
@@ -284,9 +353,15 @@ def destination_record(records: list, di: int) -> dict | None:
             "place_names": [p.get("name") for p in rec.get("places", []) if p.get("name")]}
 
 
-def build_probes(man: dict, value: np.ndarray, status: np.ndarray, flag: np.ndarray,
-                 dest: np.ndarray, dest_records: list, outcome: np.ndarray) -> list[dict]:
-    """The predeclared oracle for the browser session, written before any browser ran."""
+def build_probes(man: dict, layer: dict, value: np.ndarray, status: np.ndarray,
+                 flag: np.ndarray, dest: np.ndarray, dest_records: list,
+                 outcome: np.ndarray) -> list[dict]:
+    """The predeclared oracle for the browser session, written before any browser ran.
+
+    `layer` is here for one probe only: whether the cell with a recorded walk behind it is a
+    check against that walk depends on which layer is being measured, and overstating that is
+    the mistake this probe has already made once.
+    """
     nrows, ncols = man["nrows"], man["ncols"]
     west, south, east, north = man["bounds_wgs84"]
     row_h, col_w = (north - south) / nrows, (east - west) / ncols
@@ -351,14 +426,24 @@ def build_probes(man: dict, value: np.ndarray, status: np.ndarray, flag: np.ndar
     # walk". Found by reading the page before the re-walk, which is what that reading was for.
     walked_row = int(published_rows(np.array([WALKED_QUERY_LAT]), north, south, nrows)[0])
     walked_col = int(np.floor((WALKED_QUERY_LON - west) / (east - west) * ncols))
-    add("the_walked_cell",
+    this_is_the_walked_layer = layer["id"] == WALKED_LAYER
+    provenance = (
+        "present because its card is the one a person can check against a walk"
+        if this_is_the_walked_layer else
+        f"**the recorded walk is NOT about this layer.** band15min_pass-03 was computed and "
+        f"walked for {WALKED_LAYER}, and this measurement is of {layer['id']}, so the card here "
+        f"names a different journey to a different kind of shop and nothing about it has been "
+        f"checked on foot. The probe stays as a LOCATED cell centre -- a second inert control, "
+        f"at a coordinate this project knows the ground truth of for one layer")
+    add("the_walked_cell_location",
         f"the centre of published cell ({walked_row}, {walked_col}), which is the cell containing "
         f"the QUERY COORDINATE of band15min_pass-03 ({WALKED_QUERY_LON}, {WALKED_QUERY_LAT}) -- "
         f"the centre of the UTM cell that journey was computed for, not a recorded door: that "
         f"row's start_lon and start_lat are blank. A cell centre, so it is inert for the "
-        f"displacement, and present because its card is the one a person can check against a "
-        f"walk. NOT published cell (286, 129): that index pair is the UTM grid's, this probe read "
-        f"it as this raster's until 2026-11-16, and they are about 400 m apart",
+        f"displacement. {provenance}. NOT published cell (286, 129): that index pair is the UTM "
+        f"grid's, this probe read it as this raster's until 2026-11-16, and they are about 400 m "
+        f"apart. **Called `the_walked_cell` until 2026-12-01**, which was a name that claimed a "
+        f"provenance on every layer while the walk belongs to one",
         west + (walked_col + 0.5) * col_w, north - (walked_row + 0.5) * row_h, sensitive=False)
 
     # The probes that can actually fail.
@@ -373,6 +458,21 @@ def build_probes(man: dict, value: np.ndarray, status: np.ndarray, flag: np.ndar
             f"pixel under the pointer is painted from row {row + 1}: this is the probe that can "
             f"fail, and it is where a household could be shown the wrong colour",
             west + (c + 0.5) * col_w, lat, sensitive=True)
+
+    found = shared_node_probe(dest, dest_records, outcome, nrows, ncols)
+    if found is not None:
+        r, c = found
+        rec = dest_records[int(dest[r, c])]
+        names = [p.get("name") for p in rec.get("places", []) if p.get("name")]
+        add("shared_destination_node",
+            f"the centre of published cell ({r}, {c}), whose nearest destination is ONE node "
+            f"carrying {rec.get('place_count')} places ({', '.join(names)}). A cell centre, so "
+            f"it is inert for the displacement; it is here for the sentence rather than the "
+            f"geometry. `destinationText` in card.js names every place on a shared node, and on "
+            f"this layer no other probe lands on one -- 15 of the destination records carry more "
+            f"than one place and the probe set missed all of them until 2026-12-01, so that "
+            f"sentence had never been read in a browser on the layer households open",
+            west + (c + 0.5) * col_w, north - (r + 0.5) * row_h, sensitive=False)
 
     found = inert_probe(outcome, nrows, ncols)
     if found is not None:
@@ -396,12 +496,19 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=pathlib.Path, default=ARTIFACT)
+    ap.add_argument("--layer", default=None,
+                    help="measure this layer instead of the one the page opens with; the earlier "
+                         "figures were for own_triangle_grocery_walk")
     args = ap.parse_args(argv)
 
-    man = json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
+    man = manifest()
     nrows, ncols = man["nrows"], man["ncols"]
     west, south, east, north = man["bounds_wgs84"]
-    entry = next(l for l in man["layers"] if l["id"] == STEM)
+    entry = measured_layer(man, args.layer)
+    stem = entry["id"]
+    opening = wire.opening_layer(man)
+    page_default_min = wire.opening_threshold_min(entry)
+    thresholds_min = thresholds_for(page_default_min)
 
     def plane(key: str, dtype=np.uint8) -> np.ndarray:
         return np.frombuffer((PUBLISHED / entry[key]).read_bytes(),
@@ -414,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
 
     outcomes = {t: np.asarray(wire.outcome_planes(value, status, threshold_min=t,
                                                   horizon_s=entry["horizon_s"]))
-                for t in THRESHOLDS_MIN}
+                for t in thresholds_min}
 
     grid = METRO.grid()
     _ids, pts, _total = structure_population(
@@ -433,8 +540,28 @@ def main(argv: list[str] | None = None) -> int:
                          "514 x 643 raster; the only thing that changes is which row MapLibre "
                          "paints at a latitude"),
         "published": {"encoding": man["encoding"], "nrows": nrows, "ncols": ncols,
-                      "bounds_wgs84": man["bounds_wgs84"], "layer": STEM},
-        "page_default_threshold_min": PAGE_DEFAULT_MIN,
+                      "bounds_wgs84": man["bounds_wgs84"], "layer": stem,
+                      "layer_label": entry.get("label")},
+        "which_layer_and_why": {
+            "measured": stem,
+            "the_page_opens_with": opening["id"],
+            "is_the_layer_a_household_meets_first": stem == opening["id"],
+            "how_that_is_decided": ("`wire.opening_layer`, which is `card.js::layerOpensOn` -- "
+                                    "`default_on !== false` -- and the two are compared under "
+                                    "node by tests/test_browser_conformance.py"),
+            "why_it_matters": ("this file was pinned to own_triangle_grocery_walk by a string "
+                               "constant. The ask-7 republish of 2026-11-22 moved the page's "
+                               "default to own_triangle_supermarket_walk and nothing compared "
+                               "the two, so every figure below described a layer no household "
+                               "sees unless they tick it. Ask 26, answered `rerun both "
+                               "headlessly` on 2026-12-01"),
+        },
+        "page_default_threshold_min": page_default_min,
+        "where_that_threshold_comes_from": (
+            "`wire.opening_threshold_min`, mirroring `card.js::layerOpeningThreshold`: this "
+            "layer's own `default_threshold_min` when it publishes a finite number, else the "
+            "mode's default. It was the literal 20 here, a second constant that could drift the "
+            "same way the layer did"),
         "displacement": displacement(north, south, nrows),
         "structures": {"total": int(len(pts)), "inside_the_published_bounds": int(inside.sum()),
                        "omitted": int((~inside).sum())},
@@ -454,8 +581,8 @@ def main(argv: list[str] | None = None) -> int:
                                    np.clip(r_pub + 1, 0, nrows - 1), col),
             },
         },
-        "probes": build_probes(man, value, status, flag, dest, records,
-                              outcomes[PAGE_DEFAULT_MIN]),
+        "probes": build_probes(man, entry, value, status, flag, dest, records,
+                              outcomes[page_default_min]),
         "what_this_establishes": (
             "that the picture the page draws is displaced from the publication it draws, by up to "
             "0.37 of a row, and how many structures stand where that displacement puts a colour "
@@ -481,7 +608,7 @@ def main(argv: list[str] | None = None) -> int:
         if rec["the_colour_contradicts_the_card"]:
             raise SystemExit(f"the null control reports {rec['the_colour_contradicts_the_card']} "
                              f"contradictions at {t} minutes, so the comparison is broken")
-    for t in map(str, THRESHOLDS_MIN):
+    for t in map(str, thresholds_min):
         real = report["exposure"][t]["the_colour_contradicts_the_card"]
         shifted = report["controls"]["one_row"]["result"][t]["the_colour_contradicts_the_card"]
         if shifted <= real:
@@ -496,10 +623,13 @@ def main(argv: list[str] | None = None) -> int:
     args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     d = report["displacement"]
     print(f"wrote {args.out.name}")
+    print(f"  layer: {stem} ({entry.get('label')}), "
+          f"{'the one the page opens with' if stem == opening['id'] else 'NOT the opening layer'}"
+          f"; slider opens at {page_default_min} min")
     print(f"  displacement: up to {d['max_offset_rows']} rows "
           f"({d['max_offset_metres']} m) at lat {d['at_latitude']}; "
           f"{d['row_centres_where_the_two_rules_disagree']} of {nrows} row centres disagree")
-    for t in map(str, THRESHOLDS_MIN):
+    for t in map(str, thresholds_min):
         e = report["exposure"][t]
         print(f"  {t:>2} min: {e['rows_that_move']:,} structures read a moved row; "
               f"{e['the_colour_contradicts_the_card']:,} see a colour that contradicts the card "

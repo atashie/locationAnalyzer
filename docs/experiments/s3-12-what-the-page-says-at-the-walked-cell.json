@@ -6,6 +6,15 @@
     "page": "spikes/g3-render served on 127.0.0.1:8099 from the working tree",
     "bundle": "the shipped published-v4 fixtures, layer own_triangle_grocery_walk"
   },
+  "superseded_by": {
+    "event": "the ask-7 republish of 2026-11-22, then the ask-26 retarget of 2026-12-01",
+    "when": "2026-12-01",
+    "why": "This record's re-run was read against s3-10-drawn-pixel.json as it stood on 2026-11-16. Two things have moved it since. The ask-7 republish rebuilt the grocery-walk planes, which re-chooses the probe set because probes are placed where the painted colour can contradict the card. Then ask 26 found that this file's whole subject was the wrong layer: measure_drawn_pixel.py named own_triangle_grocery_walk in a string constant while the page had opened with own_triangle_supermarket_walk since 2026-11-22. The oracle now describes the supermarket layer, one probe is renamed and one is new.",
+    "what_is_no_longer_established": "That the page a household opens draws its publication where the publication says it does. This remains a true record of a browser drawing the 2026-11-16 grocery-walk bundle, and of the reading that found the walked-cell probe to be 400 m from the walked cell. What it is not is evidence about the layer anybody sees first.",
+    "what_would_restore_it": "Nothing restores this record: it is a record of a session and the session is over. The question it answered has been answered again, for the right layer, headlessly.",
+    "the_oracle_it_was_read_against": "s3-10-drawn-pixel.json as it stood on 2026-11-16",
+    "what_is_current_instead": "docs/experiments/s3-14-placement-rerun-headless.json, which runs the same probe set against the retargeted oracle and adds a second pass with a REAL pointer. The reading of the walked cell in this file is not superseded by it and is not meant to be: band15min_pass-03 was walked for the grocery layer, so the supermarket oracle's probe at that coordinate is a located cell centre and not a check against any walk."
+  },
   "how_to_reproduce": [
     "serve spikes/g3-render on loopback and open it",
     "set the walk threshold to 15, which is the band this journey is in",
@@ -51,8 +60,8 @@
   },
   "the_reading": {
     "cell_label_the_page_printed": "(row 282, col 126)",
-    "at_the_pages_default_20_min": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS14 min · your limit 20 minThis route uses a way that is not clearly public — a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Hill's Family Asian Markets",
-    "at_the_15_min_band_this_journey_is_in": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS14 min · your limit 15 minThis route uses a way that is not clearly public — a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Hill's Family Asian Markets",
+    "at_the_pages_default_20_min": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS14 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Hill's Family Asian Markets",
+    "at_the_15_min_band_this_journey_is_in": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS14 min \u00b7 your limit 15 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Hill's Family Asian Markets",
     "painted_pixel_under_the_pointer": [
       24,
       119,
@@ -168,7 +177,7 @@
           "the_picture_contradicts_the_card_here": false,
           "hover": {
             "cell_label": "(row 0, col 0)",
-            "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkUNKNOWNmore than 2 min · your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+            "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkUNKNOWNmore than 2 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 278,
@@ -221,7 +230,7 @@
           "the_picture_contradicts_the_card_here": false,
           "hover": {
             "cell_label": "(row 0, col 642)",
-            "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkUNKNOWNmore than 3 min · your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+            "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkUNKNOWNmore than 3 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 1242,
@@ -274,7 +283,7 @@
           "the_picture_contradicts_the_card_here": false,
           "hover": {
             "cell_label": "(row 513, col 0)",
-            "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkUNKNOWNmore than 2 min · your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+            "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkUNKNOWNmore than 2 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 278,
@@ -327,7 +336,7 @@
           "the_picture_contradicts_the_card_here": false,
           "hover": {
             "cell_label": "(row 513, col 642)",
-            "card_text": "At least one criterion is not satisfied here.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkFAIL76 min · your limit 20 minThis route uses a way that is not clearly public — a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Food Lion",
+            "card_text": "At least one criterion is not satisfied here.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkFAIL76 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Food Lion",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 1242,
@@ -380,7 +389,7 @@
           "the_picture_contradicts_the_card_here": false,
           "hover": {
             "cell_label": "(row 282, col 126)",
-            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS14 min · your limit 20 minThis route uses a way that is not clearly public — a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Hill's Family Asian Markets",
+            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS14 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Hill's Family Asian Markets",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 467,
@@ -433,7 +442,7 @@
           "the_picture_contradicts_the_card_here": true,
           "hover": {
             "cell_label": "(row 100, col 73)",
-            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS20 min · your limit 20 minThis route uses a way that is not clearly public — a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to one of 2 places at this junction: Weaver Street Market, Inc, Weaver Street Market Administration",
+            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS20 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to one of 2 places at this junction: Weaver Street Market, Inc, Weaver Street Market Administration",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 388,
@@ -486,7 +495,7 @@
           "the_picture_contradicts_the_card_here": true,
           "hover": {
             "cell_label": "(row 257, col 104)",
-            "card_text": "At least one criterion is not satisfied here.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkFAIL22 min · your limit 20 minmeasured to Mikyins Asian Market",
+            "card_text": "At least one criterion is not satisfied here.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkFAIL22 min \u00b7 your limit 20 minmeasured to Mikyins Asian Market",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 434,
@@ -539,7 +548,7 @@
           "the_picture_contradicts_the_card_here": true,
           "hover": {
             "cell_label": "(row 420, col 208)",
-            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS20 min · your limit 20 minmeasured to Jean's Neighborhood Market",
+            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS20 min \u00b7 your limit 20 minmeasured to Jean's Neighborhood Market",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 590,
@@ -592,7 +601,7 @@
           "the_picture_contradicts_the_card_here": false,
           "hover": {
             "cell_label": "(row 201, col 124)",
-            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS12 min · your limit 20 minmeasured to Harris Teeter",
+            "card_text": "The model estimates this cell meets your limits.Times are estimates: measured from the centre of this cell, and rounded up to the whole minute.own_triangle_grocery_walkPASS12 min \u00b7 your limit 20 minmeasured to Harris Teeter",
             "timed_out": false,
             "pointer_landed_at": {
               "x": 464,

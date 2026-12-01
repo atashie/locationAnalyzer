@@ -52,6 +52,7 @@ this is a guard rather than a live path.
 from __future__ import annotations
 
 import hashlib
+import math
 
 import numpy as np
 
@@ -507,6 +508,36 @@ def opens_on(layer: dict) -> bool:
     `0` and `""`, and the bundle this reads is written by Python.
     """
     return layer.get("default_on", True) is not False
+
+
+#: The minute each mode's slider opens on when the layer publishes no default of its own.
+#: `DEFAULT_THRESHOLD_MIN` in `card.js`, and the two are compared under node by
+#: `tests/test_browser_conformance.py::test_the_python_opening_threshold_is_the_pages_opening_threshold`.
+OPENING_THRESHOLD_MIN_BY_MODE = {"walk": 20, "bike": 15, "drive": 10}
+
+
+def opening_threshold_min(layer: dict | None) -> int | float:
+    """The minute this layer's slider opens on: the layer's own, else the mode's.
+
+    The rule is `card.js::layerOpeningThreshold`, and two of its edges do not survive a careless
+    translation:
+
+    * **`0` is honoured.** It is a finite number, so the page opens the slider at zero minutes.
+    * **`False` is not.** `typeof false === 'boolean'` in the page, so it falls back to the
+      mode's default -- and `isinstance(False, int)` is True in Python, so a mirror that asks
+      only "is it a number?" reads it as the minute 0 and disagrees with the slider a household
+      is looking at. The same shape as `opens_on`'s `is not False`, in the opposite direction.
+
+    An unknown mode falls back to walking, which is what the page does with a `||` over a lookup
+    that came back `undefined`.
+    """
+    published = (layer or {}).get("default_threshold_min")
+    if isinstance(published, bool):
+        published = None
+    if isinstance(published, (int, float)) and math.isfinite(published):
+        return published
+    mode = (layer or {}).get("mode")
+    return OPENING_THRESHOLD_MIN_BY_MODE.get(mode, OPENING_THRESHOLD_MIN_BY_MODE["walk"])
 
 
 def opening_layer(manifest: dict) -> dict:

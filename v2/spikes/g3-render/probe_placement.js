@@ -31,7 +31,72 @@
  */
 'use strict';
 
-/* exported g3RunPlacementProbe */
+/* exported g3RunPlacementProbe, g3MakePointerPlacer, g3PointerTargets */
+
+/** Where a pointer can actually be put, which is not where a probe points.
+ *
+ *  `MouseEvent`'s clientX/clientY are IDL `long`, so a fractional value is TRUNCATED when the
+ *  event is constructed -- measured in Chrome, 464.378 arrives as 464. A cell is about a cell
+ *  and a half of screen pixel at a whole-footprint view, so the nearest whole pixel to a probe
+ *  point can sit in the next cell, and a card read there is a card about somewhere else.
+ *
+ *  So the whole pixel is chosen deliberately rather than left to the truncation: the nearest
+ *  one whose OWN coordinates resolve to the cell this probe is about. If no pixel in the
+ *  neighbourhood does, the hover cannot be placed on this cell at this zoom; that is recorded
+ *  as a disagreement rather than passed over, because the oracle's expectation for this probe
+ *  then went unchecked.
+ *
+ *  Hoisted out of `g3RunPlacementProbe` on 2026-12-01 so a run driving a REAL pointer over the
+ *  DevTools Protocol lands on the same pixel as the synthetic `MouseEvent` below. Two passes
+ *  that choose their own pixels are not comparing the same thing.
+ */
+function g3MakePointerPlacer() {
+  const P = window.G3Probe;
+  const C = window.G3Card;
+  const rect = P.canvasRect();
+  const grid = P.grid();
+  return (x, y, wantCell) => {
+    const cands = [];
+    for (const dx of [0, -1, 1]) {
+      for (const dy of [0, -1, 1]) {
+        const ix = Math.round(rect.left + x) + dx;
+        const iy = Math.round(rect.top + y) + dy;
+        const cx = ix - rect.left;
+        const cy = iy - rect.top;
+        const at = P.unproject(cx, cy);
+        const cell = C.cellForLonLat(grid.bounds, grid.ncols, grid.nrows, at.lon, at.lat);
+        const hit = wantCell
+          ? Boolean(cell) && cell.row === wantCell.row && cell.col === wantCell.col
+          : !cell;
+        cands.push({ ix, iy, cx, cy, cell, hit, d2: (cx - x) ** 2 + (cy - y) ** 2 });
+      }
+    }
+    cands.sort((a, b) => a.d2 - b.d2);
+    const chosen = cands.find((c) => c.hit) || cands[0];
+    return { ...chosen, placed_on_the_probe_cell: Boolean(chosen.hit) };
+  };
+}
+
+/** The screen pixel each probe's hover must land on, for a caller that moves the pointer itself.
+ *
+ *  `ix`/`iy` are VIEWPORT coordinates -- what `MouseEvent.clientX` takes and what
+ *  `Input.dispatchMouseEvent` takes -- so the two kinds of pointer move go to the same place.
+ */
+function g3PointerTargets(oracle) {
+  const P = window.G3Probe;
+  if (!P || !P.ready()) return { ran: false, why: 'the page has not painted a mask yet' };
+  const place = g3MakePointerPlacer();
+  return {
+    ran: true,
+    targets: oracle.probes.map((probe) => {
+      const scr = P.project(probe.lon, probe.lat);
+      const spot = place(scr.x, scr.y, probe.expected_published_cell);
+      return { id: probe.id, sensitive: !!probe.sensitive, ix: spot.ix, iy: spot.iy,
+               cell_under_the_pixel_the_pointer_reached: spot.cell,
+               placed_on_the_probe_cell: spot.placed_on_the_probe_cell };
+    }),
+  };
+}
 async function g3RunPlacementProbe(oracle, options) {
   const opts = options || {};
   const P = window.G3Probe;
@@ -92,38 +157,9 @@ async function g3RunPlacementProbe(oracle, options) {
   const canvas = document.querySelector('#map canvas');
   const rect = P.canvasRect();
 
-  /** Where the pointer can actually be put, which is not where the probe points.
-   *
-   *  `MouseEvent`'s clientX/clientY are IDL `long`, so a fractional value is TRUNCATED when the
-   *  event is constructed -- measured in Chrome, 464.378 arrives as 464. A cell is about a cell
-   *  and a half of screen pixel at a whole-footprint view, so the nearest whole pixel to a probe
-   *  point can sit in the next cell, and a card read there is a card about somewhere else.
-   *
-   *  So the whole pixel is chosen deliberately rather than left to the truncation: the nearest
-   *  one whose OWN coordinates resolve to the cell this probe is about. If no pixel in the
-   *  neighbourhood does, the hover cannot be placed on this cell at this zoom; that is recorded
-   *  as a disagreement rather than passed over, because the oracle's expectation for this probe
-   *  then went unchecked. */
-  const placePointer = (x, y, wantCell) => {
-    const cands = [];
-    for (const dx of [0, -1, 1]) {
-      for (const dy of [0, -1, 1]) {
-        const ix = Math.round(rect.left + x) + dx;
-        const iy = Math.round(rect.top + y) + dy;
-        const cx = ix - rect.left;
-        const cy = iy - rect.top;
-        const at = P.unproject(cx, cy);
-        const cell = C.cellForLonLat(grid.bounds, grid.ncols, grid.nrows, at.lon, at.lat);
-        const hit = wantCell
-          ? Boolean(cell) && cell.row === wantCell.row && cell.col === wantCell.col
-          : !cell;
-        cands.push({ ix, iy, cx, cy, cell, hit, d2: (cx - x) ** 2 + (cy - y) ** 2 });
-      }
-    }
-    cands.sort((a, b) => a.d2 - b.d2);
-    const chosen = cands.find((c) => c.hit) || cands[0];
-    return { ...chosen, placed_on_the_probe_cell: Boolean(chosen.hit) };
-  };
+  /** The pointer placement, defined once at module scope so a run that moves a REAL pointer
+   *  over the DevTools Protocol lands on exactly the pixel this pass uses. */
+  const placePointer = g3MakePointerPlacer();
 
   /** Move a real pointer to a whole screen pixel and wait for the card the page renders there. */
   const hoverAndRead = async (ix, iy) => {

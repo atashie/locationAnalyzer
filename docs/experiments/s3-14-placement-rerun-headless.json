@@ -1,0 +1,1099 @@
+{
+  "what_this_is": "the placement probe run against the CURRENT bundle, in a headless Chrome driven over the DevTools Protocol, with no browser extension -- and run twice, once with the synthetic MouseEvent both earlier records used and once with a real browser input event over the same screen pixels",
+  "when": "2026-12-01",
+  "where": {
+    "browser": "Chrome/158.0.8127.37, headless=new, window 1600,1000, devicePixelRatio 1",
+    "driven_by": "scripts/run_placement_probe_headless.py over the DevTools Protocol; the page is served from loopback by the same script",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "why_this_run_exists": "s3-11 declared itself superseded by the ask-7 republish of 2026-11-22: nothing had rendered the current bundle. Ask 26 was answered `rerun both headlessly` on 2026-12-01. The oracle also MOVED LAYER in the same change -- it described own_triangle_grocery_walk while the page opened with own_triangle_supermarket_walk -- so this is the first run against an oracle about the layer a household actually meets",
+  "the_oracle_it_was_read_against": {
+    "file": "docs/experiments/s3-10-drawn-pixel.json",
+    "layer": "own_triangle_supermarket_walk",
+    "layer_label": "Supermarket, walk",
+    "is_the_layer_the_page_opens_with": true,
+    "page_default_threshold_min": 20,
+    "max_offset_rows": 0.3656,
+    "max_offset_metres": 35.63,
+    "probe_ids": [
+      "corner_nw",
+      "corner_ne",
+      "corner_sw",
+      "corner_se",
+      "the_walked_cell_location",
+      "boundary_north",
+      "boundary_mid",
+      "boundary_south",
+      "shared_destination_node",
+      "inert_interior",
+      "outside_west",
+      "outside_north"
+    ]
+  },
+  "the_opening_state_it_ran_in": {
+    "rows": [
+      {
+        "label": "Supermarket, walk",
+        "checked": true
+      },
+      {
+        "label": "Specialty grocer, walk",
+        "checked": false
+      },
+      {
+        "label": "Any grocery shop, walk",
+        "checked": false
+      },
+      {
+        "label": "Park, walk",
+        "checked": false
+      },
+      {
+        "label": "School, walk",
+        "checked": false
+      },
+      {
+        "label": "Supermarket, drive",
+        "checked": false
+      },
+      {
+        "label": "Any grocery shop, drive",
+        "checked": false
+      },
+      {
+        "label": "Coffee shop, bike",
+        "checked": false
+      },
+      {
+        "label": "Duke University Hospital, drive",
+        "checked": false
+      },
+      {
+        "label": "RDU airport, drive",
+        "checked": false
+      }
+    ],
+    "enabled": [
+      "Supermarket, walk"
+    ],
+    "threshold_min": 20,
+    "card_before_any_pointer": "Move the pointer over the map.",
+    "reset_enabled": true,
+    "why_this_is_asserted": "the page folds every enabled criterion into one mask, so a run with a second criterion ticked compares the oracle against an intersection. Nothing was clicked before probing: the oracle follows the page's own default_on, so the opening state IS the state under test"
+  },
+  "the_run": {
+    "ran": true,
+    "oracle": {
+      "what": "the DRAWN pixel against the PUBLISHED pixel, which is the first of the two steps Codex pass 54 asked be kept apart. Both grids are the shipped 514 x 643 raster; the only thing that changes is which row MapLibre paints at a latitude",
+      "max_offset_rows": 0.3656,
+      "max_offset_metres": 35.63
+    },
+    "view": {
+      "bearing": 0,
+      "pitch": 0,
+      "corner_screen_y": {
+        "north": 16,
+        "south": 832
+      },
+      "drawn_rows_per_screen_pixel": 0.63
+    },
+    "probes": [
+      {
+        "id": "corner_nw",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 78.858,
+          "y": 16.796
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 0,
+          "col": 0
+        },
+        "drawn_cell": {
+          "row": 0,
+          "col": 0
+        },
+        "drawn_minus_published_row": 0,
+        "rgba_of_the_cell_the_card_names": [
+          60,
+          60,
+          60,
+          64
+        ],
+        "rgba_under_the_pointer": [
+          60,
+          60,
+          60,
+          64
+        ],
+        "the_picture_contradicts_the_card_here": false,
+        "hover": {
+          "cell_label": "(row 0, col 0)",
+          "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkUNKNOWNmore than 2 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 79,
+            "y": 16.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": 0.142,
+            "y": 0.017
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 0,
+            "col": 0
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "corner_ne",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 1105.142,
+          "y": 16.796
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 0,
+          "col": 642
+        },
+        "drawn_cell": {
+          "row": 0,
+          "col": 642
+        },
+        "drawn_minus_published_row": 0,
+        "rgba_of_the_cell_the_card_names": [
+          60,
+          60,
+          60,
+          64
+        ],
+        "rgba_under_the_pointer": [
+          60,
+          60,
+          60,
+          64
+        ],
+        "the_picture_contradicts_the_card_here": false,
+        "hover": {
+          "cell_label": "(row 0, col 642)",
+          "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkUNKNOWNmore than 3 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 1105,
+            "y": 16.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.142,
+            "y": 0.017
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 0,
+            "col": 642
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "corner_sw",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 78.858,
+          "y": 831.209
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 513,
+          "col": 0
+        },
+        "drawn_cell": {
+          "row": 513,
+          "col": 0
+        },
+        "drawn_minus_published_row": 0,
+        "rgba_of_the_cell_the_card_names": [
+          60,
+          60,
+          60,
+          64
+        ],
+        "rgba_under_the_pointer": [
+          60,
+          60,
+          60,
+          64
+        ],
+        "the_picture_contradicts_the_card_here": false,
+        "hover": {
+          "cell_label": "(row 513, col 0)",
+          "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkUNKNOWNmore than 2 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 79,
+            "y": 830.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": 0.142,
+            "y": -0.396
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 513,
+            "col": 0
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "corner_se",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 1105.142,
+          "y": 831.209
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 513,
+          "col": 642
+        },
+        "drawn_cell": {
+          "row": 513,
+          "col": 642
+        },
+        "drawn_minus_published_row": 0,
+        "rgba_of_the_cell_the_card_names": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rgba_under_the_pointer": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "the_picture_contradicts_the_card_here": false,
+        "hover": {
+          "cell_label": "(row 513, col 642)",
+          "card_text": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL76 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Food Lion",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 1105,
+            "y": 830.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.142,
+            "y": -0.396
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 513,
+            "col": 642
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "the_walked_cell_location",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 280.278,
+          "y": 465.057
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 282,
+          "col": 126
+        },
+        "drawn_cell": {
+          "row": 282,
+          "col": 126
+        },
+        "drawn_minus_published_row": 0,
+        "rgba_of_the_cell_the_card_names": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rgba_under_the_pointer": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "the_picture_contradicts_the_card_here": false,
+        "hover": {
+          "cell_label": "(row 282, col 126)",
+          "card_text": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL21 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Harris Teeter",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 280,
+            "y": 464.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.278,
+            "y": -0.244
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 282,
+            "col": 126
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "boundary_north",
+        "sensitive": true,
+        "disagreements": [],
+        "screen": {
+          "x": 243.511,
+          "y": 176.551
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 100,
+          "col": 103
+        },
+        "drawn_cell": {
+          "row": 101,
+          "col": 103
+        },
+        "drawn_minus_published_row": 1,
+        "rgba_of_the_cell_the_card_names": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rgba_under_the_pointer": [
+          24,
+          119,
+          241,
+          150
+        ],
+        "the_picture_contradicts_the_card_here": true,
+        "hover": {
+          "cell_label": "(row 100, col 103)",
+          "card_text": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL21 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Aldi",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 244,
+            "y": 175.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": 0.489,
+            "y": -0.738
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 100,
+            "col": 103
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "boundary_mid",
+        "sensitive": true,
+        "disagreements": [],
+        "screen": {
+          "x": 245.11,
+          "y": 426.009
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 257,
+          "col": 104
+        },
+        "drawn_cell": {
+          "row": 258,
+          "col": 104
+        },
+        "drawn_minus_published_row": 1,
+        "rgba_of_the_cell_the_card_names": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rgba_under_the_pointer": [
+          24,
+          119,
+          241,
+          150
+        ],
+        "the_picture_contradicts_the_card_here": true,
+        "hover": {
+          "cell_label": "(row 257, col 104)",
+          "card_text": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL24 min \u00b7 your limit 20 minmeasured to Food Lion",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 245,
+            "y": 425.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.11,
+            "y": -0.197
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 257,
+            "col": 104
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "boundary_south",
+        "sensitive": true,
+        "disagreements": [],
+        "screen": {
+          "x": 574.416,
+          "y": 684.543
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 420,
+          "col": 310
+        },
+        "drawn_cell": {
+          "row": 421,
+          "col": 310
+        },
+        "drawn_minus_published_row": 1,
+        "rgba_of_the_cell_the_card_names": [
+          24,
+          119,
+          241,
+          150
+        ],
+        "rgba_under_the_pointer": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "the_picture_contradicts_the_card_here": true,
+        "hover": {
+          "cell_label": "(row 420, col 310)",
+          "card_text": "The model estimates this cell meets your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkPASS20 min \u00b7 your limit 20 minmeasured to Harris Teeter",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 574,
+            "y": 683.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.416,
+            "y": -0.73
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 420,
+            "col": 310
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "shared_destination_node",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 221.131,
+          "y": 166.373
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 94,
+          "col": 89
+        },
+        "drawn_cell": {
+          "row": 94,
+          "col": 89
+        },
+        "drawn_minus_published_row": 0,
+        "rgba_of_the_cell_the_card_names": [
+          24,
+          119,
+          241,
+          150
+        ],
+        "rgba_under_the_pointer": [
+          24,
+          119,
+          241,
+          150
+        ],
+        "the_picture_contradicts_the_card_here": false,
+        "hover": {
+          "cell_label": "(row 94, col 89)",
+          "card_text": "The model estimates this cell meets your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkPASS9 min \u00b7 your limit 20 minmeasured to one of 2 places at this junction: Food Lion, Food Lion Grocery Store of Food Lion Plaza",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 221,
+            "y": 166.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.131,
+            "y": 0.44
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 94,
+            "col": 89
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "inert_interior",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 277.081,
+          "y": 336.445
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": {
+          "row": 201,
+          "col": 124
+        },
+        "drawn_cell": {
+          "row": 201,
+          "col": 124
+        },
+        "drawn_minus_published_row": 0,
+        "rgba_of_the_cell_the_card_names": [
+          24,
+          119,
+          241,
+          150
+        ],
+        "rgba_under_the_pointer": [
+          24,
+          119,
+          241,
+          150
+        ],
+        "the_picture_contradicts_the_card_here": false,
+        "hover": {
+          "cell_label": "(row 201, col 124)",
+          "card_text": "The model estimates this cell meets your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkPASS12 min \u00b7 your limit 20 minmeasured to Harris Teeter",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 277,
+            "y": 336.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.081,
+            "y": 0.368
+          },
+          "cell_under_the_pixel_the_pointer_reached": {
+            "row": 201,
+            "col": 124
+          },
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "outside_west",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 76.46,
+          "y": 175.119
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": null,
+        "hover": {
+          "cell_label": "",
+          "card_text": "Outside the published area.",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 76,
+            "y": 174.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": -0.46,
+            "y": -0.307
+          },
+          "cell_under_the_pixel_the_pointer_reached": null,
+          "placed_on_the_probe_cell": true
+        }
+      },
+      {
+        "id": "outside_north",
+        "sensitive": false,
+        "disagreements": [],
+        "screen": {
+          "x": 237.916,
+          "y": 14.408
+        },
+        "round_trip_degrees": {
+          "lon": 0,
+          "lat": 0
+        },
+        "card_cell": null,
+        "hover": {
+          "cell_label": "",
+          "card_text": "Outside the published area.",
+          "timed_out": false,
+          "pointer_landed_at": {
+            "x": 238,
+            "y": 14.813
+          },
+          "pixels_from_the_probe_point": {
+            "x": 0.084,
+            "y": 0.405
+          },
+          "cell_under_the_pixel_the_pointer_reached": null,
+          "placed_on_the_probe_cell": true
+        }
+      }
+    ],
+    "disagreements_with_the_oracle": 0,
+    "sensitive_probes": 3,
+    "sensitive_probes_where_the_picture_contradicted_the_card": 3,
+    "what_zero_disagreements_would_mean": "that the page places the raster exactly as measure_drawn_pixel.py predicts, including the sub-row displacement, so the structure counts in that artifact describe the page a household actually gets",
+    "what_this_cannot_see": "an AFFINE placement error. The drawn row is recovered from where the quad's own corners project, so a constant offset or a uniform stretch of the texture cancels out and this probe reports agreement. Only the SHAPE of the placement is visible to it, which is the Mercator-against-latitude question it was built for. Closing the rest needs a rendered pixel: a screenshot at a colour edge, checked against the screen row predicted from corner_screen_y and drawn_rows_per_screen_pixel above."
+  },
+  "the_real_pointer_pass": {
+    "ran": true,
+    "probes": [
+      {
+        "id": "corner_nw",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 79,
+          "viewport_y": 74,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 0,
+          "col": 0
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 0, col 0)",
+        "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkUNKNOWNmore than 2 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "corner_ne",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 1105,
+          "viewport_y": 74,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 0,
+          "col": 642
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 0, col 642)",
+        "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkUNKNOWNmore than 3 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "corner_sw",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 79,
+          "viewport_y": 888,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 513,
+          "col": 0
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 513, col 0)",
+        "card_text": "We cannot say. At least one criterion does not know, and none has ruled this out.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkUNKNOWNmore than 2 min \u00b7 your limit 20 minWe cannot tell you: this spot is too far from any path we hold for us to measure from it.",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "corner_se",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 1105,
+          "viewport_y": 888,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 513,
+          "col": 642
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": false,
+        "covered_by": {
+          "element": "div.maplibregl-ctrl-attrib-inner",
+          "chain": [
+            "div.maplibregl-ctrl-attrib-inner",
+            "details.maplibregl-ctrl maplibregl-ctrl-attrib maplibregl-compact maplibregl-compact-show",
+            "div.maplibregl-ctrl-bottom-right ",
+            "div.maplibregl-control-container"
+          ],
+          "its_text": "MapLibre | \u00a9 OpenStreetMap contributors",
+          "what_this_means": "a household moving the pointer here hovers this element, not the map, and gets no card for the cell underneath"
+        },
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "",
+        "card_text": "Move the pointer over the map.",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": true
+      },
+      {
+        "id": "the_walked_cell_location",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 280,
+          "viewport_y": 522,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 282,
+          "col": 126
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 282, col 126)",
+        "card_text": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL21 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Harris Teeter",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "boundary_north",
+        "sensitive": true,
+        "pointer": {
+          "viewport_x": 244,
+          "viewport_y": 233,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 100,
+          "col": 103
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 100, col 103)",
+        "card_text": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL21 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Aldi",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "boundary_mid",
+        "sensitive": true,
+        "pointer": {
+          "viewport_x": 245,
+          "viewport_y": 483,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 257,
+          "col": 104
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 257, col 104)",
+        "card_text": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL24 min \u00b7 your limit 20 minmeasured to Food Lion",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "boundary_south",
+        "sensitive": true,
+        "pointer": {
+          "viewport_x": 574,
+          "viewport_y": 741,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 420,
+          "col": 310
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 420, col 310)",
+        "card_text": "The model estimates this cell meets your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkPASS20 min \u00b7 your limit 20 minmeasured to Harris Teeter",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "shared_destination_node",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 221,
+          "viewport_y": 224,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 94,
+          "col": 89
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 94, col 89)",
+        "card_text": "The model estimates this cell meets your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkPASS9 min \u00b7 your limit 20 minmeasured to one of 2 places at this junction: Food Lion, Food Lion Grocery Store of Food Lion Plaza",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "inert_interior",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 277,
+          "viewport_y": 394,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": {
+          "row": 201,
+          "col": 124
+        },
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "(row 201, col 124)",
+        "card_text": "The model estimates this cell meets your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkPASS12 min \u00b7 your limit 20 minmeasured to Harris Teeter",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "outside_west",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 76,
+          "viewport_y": 232,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": null,
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "",
+        "card_text": "Outside the published area.",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      },
+      {
+        "id": "outside_north",
+        "sensitive": false,
+        "pointer": {
+          "viewport_x": 238,
+          "viewport_y": 72,
+          "dispatched_by": "CDP Input.dispatchMouseEvent (a real browser input event, not a synthetic MouseEvent)"
+        },
+        "cell_under_the_pixel_the_pointer_reached": null,
+        "placed_on_the_probe_cell": true,
+        "the_pointer_reaches_the_map_here": true,
+        "covered_by": null,
+        "card_was_reset_before_this_probe": true,
+        "cell_label": "",
+        "card_text": "Outside the published area.",
+        "the_card_this_reading_replaced": "Move the pointer over the map.",
+        "timed_out": false
+      }
+    ],
+    "probes_where_the_pointer_never_reaches_the_map": [
+      "corner_se"
+    ],
+    "why_that_is_recorded_rather_than_hidden": "a synthetic MouseEvent dispatched at the canvas skips hit testing, so anything layered over the map is invisible to it. Both recorded sessions used one. These are the points where a real pointer lands on page furniture instead, and a card a household cannot reach is a defect whatever the geometry underneath says"
+  },
+  "do_the_two_kinds_of_pointer_agree": {
+    "compared": true,
+    "probes_compared": 11,
+    "probes_the_real_pass_did_not_cover": [],
+    "differences": [],
+    "probes_a_real_pointer_cannot_reach": [
+      {
+        "probe": "corner_se",
+        "the_real_pointer_landed_on": "div.maplibregl-ctrl-attrib-inner",
+        "the_synthetic_event_read": "Our model rules this cell out for at least one of your limits.Times are model estimates for a nearby grid point, not your address, and are rounded up to the whole minute.Supermarket, walkFAIL76 min \u00b7 your limit 20 minThis route uses a way that is not clearly public \u2014 a private drive, a track, or a path with restricted access. Your walk may be longer than the time above.measured to Food Lion",
+        "the_real_pointer_read": "Move the pointer over the map."
+      }
+    ],
+    "why_those_are_kept_apart": "a point where the map is covered is not two kinds of pointer disagreeing; it is one of them telling the truth. Counting it as a difference would read as an instrument fault and bury the finding",
+    "what_agreement_means": "that a synthetic MouseEvent reaches this page's hover handler the same way a real browser input event does, so the hover results in s3-11 and s3-12 -- both collected with synthetic events -- are about the card a household would see. This had never been checked; it was the open half of the real-pointer pass this project owed",
+    "what_a_difference_would_mean": "that every recorded hover was read from a pretend pointer the page treats differently, and the card text in those records would describe nothing a household gets"
+  },
+  "findings": [
+    {
+      "what": "part of the map pane is covered by its own furniture, and a household hovering there gets no card at all",
+      "probes_affected": [
+        "corner_se"
+      ],
+      "found_by": "the real-pointer pass. A synthetic MouseEvent dispatched at the canvas skips hit testing, so both recorded sessions read a card at these points and reported agreement",
+      "how_much_of_the_map_pane": {
+        "map_canvas": {
+          "left": 0,
+          "top": 57,
+          "width": 1184,
+          "height": 848
+        },
+        "sample_step_px": 4,
+        "points_sampled": 62752,
+        "points_a_pointer_cannot_reach_the_map_at": 382,
+        "share_of_the_map_pane_percent": 0.609,
+        "bounding_box_of_the_covered_points": {
+          "left": 918,
+          "top": 871,
+          "width": 256,
+          "height": 24
+        },
+        "what_a_pointer_lands_on_instead": [
+          {
+            "element": "div.maplibregl-ctrl-attrib-inner",
+            "points": 143,
+            "text": "MapLibre | \u00a9 OpenStreetMap contributors"
+          },
+          {
+            "element": "a",
+            "points": 132,
+            "text": "MapLibre"
+          },
+          {
+            "element": "details.maplibregl-ctrl maplibregl-ctrl-attrib maplibregl-compact maplibregl-compact-show",
+            "points": 77,
+            "text": "MapLibre | \u00a9 OpenStreetMap contributors"
+          },
+          {
+            "element": "summary.maplibregl-ctrl-attrib-button",
+            "points": 30,
+            "text": ""
+          }
+        ],
+        "how_this_was_measured": "elementFromPoint, which is the hit test the browser itself uses, on a 4-pixel grid over the map canvas. Bounding boxes were tried first and answered a different question: they overlap, and the element a pointer lands on can be a padded container no leaf-only filter lists",
+        "published_rows_and_columns_for_scale": {
+          "nrows": 514,
+          "ncols": 643,
+          "bounds": [
+            -79.2,
+            35.7,
+            -78.5,
+            36.15
+          ]
+        }
+      },
+      "why_it_is_not_just_a_corner": "0.609% of the map pane is unreachable, measured with the browser's own hit test on a 4-pixel grid. The published footprint's SE corner falls inside it, which is why a probe found it, but every cell under that area is unreadable",
+      "not_repaired_here": "the attribution has to stay visible and clickable, so making it ignore the pointer is not obviously right. Raised as an ask rather than decided"
+    }
+  ],
+  "the_furniture_over_the_map_pane": {
+    "map_canvas": {
+      "left": 0,
+      "top": 57,
+      "width": 1184,
+      "height": 848
+    },
+    "sample_step_px": 4,
+    "points_sampled": 62752,
+    "points_a_pointer_cannot_reach_the_map_at": 382,
+    "share_of_the_map_pane_percent": 0.609,
+    "bounding_box_of_the_covered_points": {
+      "left": 918,
+      "top": 871,
+      "width": 256,
+      "height": 24
+    },
+    "what_a_pointer_lands_on_instead": [
+      {
+        "element": "div.maplibregl-ctrl-attrib-inner",
+        "points": 143,
+        "text": "MapLibre | \u00a9 OpenStreetMap contributors"
+      },
+      {
+        "element": "a",
+        "points": 132,
+        "text": "MapLibre"
+      },
+      {
+        "element": "details.maplibregl-ctrl maplibregl-ctrl-attrib maplibregl-compact maplibregl-compact-show",
+        "points": 77,
+        "text": "MapLibre | \u00a9 OpenStreetMap contributors"
+      },
+      {
+        "element": "summary.maplibregl-ctrl-attrib-button",
+        "points": 30,
+        "text": ""
+      }
+    ],
+    "how_this_was_measured": "elementFromPoint, which is the hit test the browser itself uses, on a 4-pixel grid over the map canvas. Bounding boxes were tried first and answered a different question: they overlap, and the element a pointer lands on can be a padded container no leaf-only filter lists",
+    "published_rows_and_columns_for_scale": {
+      "nrows": 514,
+      "ncols": 643,
+      "bounds": [
+        -79.2,
+        35.7,
+        -78.5,
+        36.15
+      ]
+    }
+  },
+  "the_screenshot": "docs/experiments/s3-14/page-as-probed.png",
+  "what_this_establishes": "that the current bundle has been drawn by a browser, that the page places the raster as measure_drawn_pixel.py predicts including the sub-row displacement, and that a real pointer and a synthetic MouseEvent put the same words on the screen at every probe",
+  "what_this_does_not_establish": [
+    "anything about a phone. One desktop Chrome at devicePixelRatio 1, headless.",
+    "anything about the walked route: band15min_pass-03 was walked for the grocery layer and this oracle is about the supermarket layer, so the probe at that coordinate is a located cell centre and not a check against a walk.",
+    "an AFFINE placement error, which the probe declares it cannot see: the drawn row is recovered from where the quad's own corners project, so a constant offset or uniform stretch cancels out. s3-11 closed that with a picture; nothing here repeats it.",
+    "that the rest of the page works. THIS SPOT, Polygonize and Auto-bench are not touched by this run; the real-pointer pass covers hover cards only."
+  ]
+}

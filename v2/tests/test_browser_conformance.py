@@ -553,6 +553,84 @@ const cases = JSON.parse(process.env.CASES);
 console.log(JSON.stringify(cases.map((c) => globalThis.G3Card.layerOpensOn(c))));
 """
 
+#: The slider's opening minute, whose falsy cases diverge from the ON/OFF rule's. `0` is a finite
+#: number and is HONOURED; `false` is a boolean and falls back -- and `isinstance(False, int)` is
+#: True in Python, so a mirror that forgets to exclude bool honours it as the minute 0.
+#: Held as named objects so the two traps can be looked up by IDENTITY. `list.index` compares
+#: with `==`, and `0 == False` is True in Python, so looking them up by value read the `0` case
+#: twice and left the `false` case unasserted -- this test's own subject, in this test.
+THRESHOLD_ZERO = {"mode": "walk", "default_threshold_min": 0}
+THRESHOLD_FALSE = {"mode": "walk", "default_threshold_min": False}
+OPENING_THRESHOLD_CASES = [
+    {"mode": "walk"},
+    {"mode": "bike"},
+    {"mode": "drive"},
+    {"mode": "transit"},
+    {"mode": "walk", "default_threshold_min": 35},
+    {"mode": "drive", "default_threshold_min": 35},
+    THRESHOLD_ZERO,
+    {"mode": "walk", "default_threshold_min": None},
+    THRESHOLD_FALSE,
+    {"mode": "walk", "default_threshold_min": True},
+    {"mode": "walk", "default_threshold_min": "35"},
+    {"mode": "walk", "default_threshold_min": []},
+    {"default_threshold_min": 12},
+    {},
+]
+
+NODE_OPENING_THRESHOLD = """
+const vm = require('vm');
+const fs = require('fs');
+vm.runInThisContext(fs.readFileSync(process.env.CARD_JS, 'utf8'));
+const cases = JSON.parse(process.env.CASES);
+console.log(JSON.stringify(cases.map((c) => globalThis.G3Card.layerOpeningThreshold(c))));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
+def test_the_python_opening_threshold_is_the_pages_opening_threshold():
+    """Ask 26, the second constant. `measure_drawn_pixel.py` held the opening minute as a
+    literal 20 beside a comment naming `app.js` as the source of truth, which is exactly how the
+    layer stem drifted: a copy that agrees on the day it is written and is never compared again.
+
+    The falsy cases are the point, and they do not line up with `layerOpensOn`'s. `0` is a
+    finite number, so the page honours it and opens the slider at zero minutes. `false` is a
+    boolean, so the page falls back to the mode's default -- and `isinstance(False, int)` is
+    True in Python, so a mirror that checks only for a number reads `false` as the minute 0 and
+    disagrees with the page about a slider a household is looking at.
+    """
+    env = dict(os.environ, CARD_JS=str(SPIKE / "card.js"),
+               CASES=json.dumps(OPENING_THRESHOLD_CASES))
+    done = subprocess.run(["node", "-e", NODE_OPENING_THRESHOLD], capture_output=True, text=True,
+                          timeout=120, env=env)
+    assert done.returncode == 0, f"{done.stdout}\n{done.stderr}"
+    from_page = json.loads(done.stdout.strip())
+    from_python = [wire.opening_threshold_min(case) for case in OPENING_THRESHOLD_CASES]
+
+    assert len(from_page) == len(OPENING_THRESHOLD_CASES), "node answered a different number"
+    disagreements = [(case, page, py) for case, page, py
+                     in zip(OPENING_THRESHOLD_CASES, from_page, from_python) if page != py]
+    assert not disagreements, (
+        "the page and Python disagree about the minute the slider opens on: "
+        + "; ".join(f"{case} -> card.js {page}, wire {py}"
+                    for case, page, py in disagreements)
+    )
+    # A table every case answered 20 to would also show no disagreement.
+    assert len(set(from_page)) >= 4, (
+        f"the table no longer separates the answers it was written to separate: {from_page}"
+    )
+    # And the two traps are present rather than merely passing: `0` honoured, `false` not.
+    # By identity, for the reason given at the table.
+    at = {id(case): i for i, case in enumerate(OPENING_THRESHOLD_CASES)}
+    assert from_page[at[id(THRESHOLD_ZERO)]] == 0, (
+        "the page no longer honours a published 0, so the case this mirror was written around "
+        "is gone and `isinstance(False, int)` would stop mattering"
+    )
+    assert from_page[at[id(THRESHOLD_FALSE)]] == 20, (
+        "the page now honours `false` as a minute; a Python mirror reading it as 0 would then "
+        "be right, and this test's reason for existing has changed"
+    )
+
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
 def test_the_python_opening_rule_is_the_pages_opening_rule():

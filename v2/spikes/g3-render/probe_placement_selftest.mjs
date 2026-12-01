@@ -410,16 +410,59 @@ check('the hover half reads a real card at every probe, and waits for it', () =>
     assert(!/Reading this spot/.test(p.hover.card_text),
       `${p.id}: the interim text was accepted as the card: ${p.hover.card_text}`);
   }
-  // The card that matters: a PASS at exactly the default threshold, on a restricted route, to a
-  // junction carrying two places. One hover exercises all three disclosures.
-  const north = hoverRun.probes.find((p) => p.id === 'boundary_north');
-  assert(north, 'boundary_north is gone from the oracle');
-  assert(/Weaver Street Market/.test(north.hover.card_text), north.hover.card_text);
-  assert(/restricted|private/i.test(north.hover.card_text), north.hover.card_text);
-  assert(north.hover.cell_label.trim() === '(row 100, col 73)', north.hover.cell_label);
-  assert(north.hover.placed_on_the_probe_cell,
-    'the pointer could not be placed on the probe cell, so this card is about somewhere else');
-  for (const p of hoverRun.probes) {
+  // **The three disclosures, each read in SOME card.** This asserted a shop's name at
+  // `boundary_north` -- true of the grocery layer, false of the supermarket layer households
+  // actually open, where that probe names Aldi. A literal cannot survive the oracle being
+  // retargeted, and the thing worth asserting was never the name: it is that one run of the
+  // probe set reads every sentence the page can put in front of somebody. Named one by one, so
+  // a disclosure the probe set stops covering says which one it is.
+  const withCard = hoverRun.probes.filter((p) => p.hover && !/Outside the published/
+    .test(p.hover.card_text));
+  const bySentence = (re) => withCard.filter((p) => re.test(p.hover.card_text)).map((p) => p.id);
+
+  const restricted = bySentence(/not clearly public|restricted access|private/i);
+  assert(restricted.length, 'no probe reads a card disclosing a restricted route, so that '
+    + 'sentence has never been rendered in this run');
+
+  const shared = bySentence(/places at this junction/i);
+  assert(shared.length, 'no probe reads a card naming more than one place at a destination '
+    + "node, so `destinationText`'s shared-node sentence has never been rendered. 15 of this "
+    + "bundle's destination records carry more than one place; the probe set is missing them "
+    + '(see `shared_node_probe` in measure_drawn_pixel.py)');
+
+  const estimate = bySentence(/rounded up to the whole minute|model estimates/i);
+  assert(estimate.length, 'no probe reads the estimate note, which is on every card that names '
+    + 'a minute');
+
+  // A verdict at EXACTLY the opening threshold, which is the boundary a household meets first.
+  const atThreshold = withCard.filter((p) => {
+    const want = oracle.probes.find((x) => x.id === p.id);
+    return want && want.expected_card
+      && want.expected_card.value_byte === oracle.page_default_threshold_min;
+  }).map((p) => p.id);
+  assert(atThreshold.length, 'no probe sits at exactly the minute the slider opens on, so the '
+    + 'rounding boundary a household meets first is unexercised');
+
+  // And every card names the destination the ORACLE says is there, by name, so a card read one
+  // cell away cannot pass as this cell's card.
+  for (const p of withCard) {
+    const want = oracle.probes.find((x) => x.id === p.id);
+    const names = ((want && want.expected_card && want.expected_card.destination) || {})
+      .place_names || [];
+    for (const name of names) {
+      assert(p.hover.card_text.includes(name),
+        `${p.id}: the card does not name ${JSON.stringify(name)}, which the oracle says is the `
+        + `destination for its cell: ${p.hover.card_text}`);
+    }
+    assert(p.hover.placed_on_the_probe_cell,
+      `${p.id}: the pointer could not be placed on the probe cell, so this card is about `
+      + 'somewhere else');
+    const cell = p.hover.cell_under_the_pixel_the_pointer_reached;
+    if (cell) {
+      assert(p.hover.cell_label.trim() === `(row ${cell.row}, col ${cell.col})`,
+        `${p.id}: the card labels ${p.hover.cell_label} for a pointer on `
+        + `(row ${cell.row}, col ${cell.col})`);
+    }
     assert(Number.isInteger(p.hover.pointer_landed_at.x + rectLeft)
       && Number.isInteger(p.hover.pointer_landed_at.y + rectTop),
     `${p.id}: the pointer was placed on a fractional client pixel, which a browser truncates`);

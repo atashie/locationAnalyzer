@@ -1960,6 +1960,62 @@ half the time.
 The honest form of that sentence is the narrow one: *the thresholded blue-pixel counts in three
 sampled states were unchanged to within the one-pixel run-to-run variation.*
 
-Sixty-nine instances now.
+Sixty-nine instances at that point.
+
+## 70. A synthetic event is not a pointer, so it cannot see what is in the way
+
+2026-12-01, ask 26. `probe_placement.js` reads the hover card at each probe by constructing an
+event and handing it to the canvas:
+
+```js
+canvas.dispatchEvent(new MouseEvent('mousemove', { clientX: ix, clientY: iy, … }));
+```
+
+Two recorded sessions did it this way -- s3-11 on 2026-11-15 and s3-12 the next day -- and both
+reported that every probe read a card. Running the same probe set over the DevTools Protocol with
+`Input.dispatchMouseEvent`, which is a real browser input event, the cards agree at eleven of the
+twelve probes and **the twelfth reads nothing at all.** At the published footprint's south-east
+corner a real pointer lands on `MapLibre | © OpenStreetMap contributors`: the attribution control
+sits over the map there, and a household moving a pointer to that spot gets no card for the cell
+underneath.
+
+`dispatchEvent` on an element skips hit testing by construction. It does not ask what is at those
+coordinates; it delivers the event to the node you named. So anything drawn on top of the map is
+invisible to it, and an instrument built that way reports "the card is correct here" for a place
+nobody can reach.
+
+Measured afterwards with `elementFromPoint` on a four-pixel grid over the map canvas: **0.609% of
+the pane cannot be reached**, a 256 × 24 strip along the bottom edge. The first attempt measured
+it by adding up the controls' bounding boxes and got 0.245%, which was wrong twice over -- the
+boxes overlap, and the element a pointer actually lands on is a padded container that a
+leaf-only filter never listed. The browser's own hit test is the thing being measured, so the
+browser's own hit test is what must be called.
+
+### The rule
+
+**When the claim is about what a person can do, the instrument must do what a person does.**
+A synthesised event tests the handler, not the interface. The handler was right the whole time;
+what was wrong was reachable. The same shape as instance 68 -- `chrome --headless --screenshot`
+captured a frame the page never showed anybody -- and of the ask-24a repair, where a stylesheet
+read as text passed while Chrome drew a strikethrough. Three instances now of the same error
+made in three different places: **asking something cheaper than the question.**
+
+A corollary worth stating separately, because it is the part that nearly went unrecorded: the
+agreement at the other eleven probes is itself a result. It had never been checked that a
+synthetic `MouseEvent` reaches this page the way a real pointer does, so every hover card in
+every record rested on an unexamined assumption. It happens to hold. Had it not, the card text in
+both earlier sessions would have described nothing a household gets.
+
+### The same day, in my own test
+
+**`0 == False` in Python, and `list.index` compares with `==`.** Writing the mirror of
+`card.js::layerOpeningThreshold`, I added two assertions to prove the traps were live -- that a
+published `0` is honoured and a published `false` is not -- and looked both cases up with
+`OPENING_THRESHOLD_CASES.index({...})`. The two dicts compare equal, so both lookups returned the
+`0` case and the `false` case went unasserted. The test failed, which is the only reason I noticed:
+`assert 0 == 20`. The cases are held as named objects and looked up by `id()` now. A test written
+about a value-identity trap, defeated by that trap, inside the same function.
+
+Seventy instances now.
 
 

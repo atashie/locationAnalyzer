@@ -1,35 +1,35 @@
 """The browser run, pinned so it cannot quietly become a claim about nothing.
 
-**SUPERSEDED 2026-11-22 by the ask-7 republish, and the record says so itself.** Rebuilding the
-grocery-walk planes regenerated `s3-10-drawn-pixel.json`, which chooses its probes where the
-painted colour can contradict the card -- a plane-dependent choice -- so four probes now name a
-different published cell. The two tests that check the run against the oracle failed, exactly as
-the paragraph below promises they should. Nothing may re-run a session, so the artifact now carries
-a `superseded_by` block naming the event, and those two tests skip when it is present. The guard is
-tighter rather than looser: `test_a_mismatched_run_must_declare_what_superseded_it` fails if a run
-stops matching the oracle WITHOUT that declaration, and
-`test_the_supersession_declaration_is_complete` fails if the declaration is vague.
+**THESE ARE HISTORY. The current evidence is `s3-14-placement-rerun-headless.json`**, pinned by
+`tests/test_placement_rerun.py`.
 
-`docs/experiments/s3-11-browser-placement.json` is the only evidence in this project that a
-browser has ever drawn the publication. It is a record of a session, so nothing here can re-run
-it; what these tests can do is stop it drifting away from the oracle it was read against and stop
-its headline being repeated after the thing it describes has changed.
+`s3-11` (2026-11-15) and `s3-12` (2026-11-16) are the first two times a browser drew this
+publication. Both were read against an oracle for `own_triangle_grocery_walk`. Two things have
+happened since: the ask-7 republish of 2026-11-22 rebuilt the planes under them, and ask 26 on
+2026-12-01 retargeted the oracle onto `own_triangle_supermarket_walk` -- the layer the page
+actually opens with -- which renamed one probe and added another. So neither record is a run
+against the committed oracle, and checking them against it asks a question that has no answer.
 
-Three kinds of check:
+**What is still checkable without an oracle is most of what matters**, and it is what these tests
+do:
 
-**It must still be about the shipped oracle.** Every probe id, every expected cell and the grid in
-`s3-10-drawn-pixel.json` must match the run. If someone regenerates the oracle -- a different
-threshold, a different bundle, a repaired placement -- this run stops being evidence for it, and
-the mismatch should be loud rather than discovered in a quoted number.
+**Each record must be a complete, internally consistent run.** Every probe present, no
+disagreements inside its own probe list, the summary recomputed from the probes rather than read
+off it, the hover landed on the cell it claims to describe, and both harm directions seen.
+
+**Each must declare what superseded it, completely.** A record that quietly stops being current
+is how a stale figure gets quoted. `test_every_historical_record_declares_what_superseded_it`
+fails if either one lacks the declaration, and `test_the_supersession_declaration_is_complete`
+fails if a declaration is vague.
 
 **The two instrument defects must stay recorded.** They are the reason the first run reported
 fourteen disagreements and the second zero, and a reader who sees only the zero would think the
 expectation had been relaxed to meet the page. The repairs are in `probe_placement.js`, so the
 record of why they are there has to survive beside them.
 
-**The claim must stay inside its evidence.** The run is one desktop Chrome at
-devicePixelRatio 1 at one view, and the affine check is read off an image. Those limits are
-asserted here because they are exactly what a later summary would drop.
+**The claim must stay inside its evidence.** Each run is one desktop Chrome at devicePixelRatio 1
+at one view, and the affine check is read off an image. Those limits are asserted here because
+they are exactly what a later summary would drop.
 """
 from __future__ import annotations
 
@@ -58,21 +58,25 @@ def oracle() -> dict:
 
 
 RERUN = DOCS / "experiments" / "s3-12-what-the-page-says-at-the-walked-cell.json"
+CURRENT = DOCS / "experiments" / "s3-14-placement-rerun-headless.json"
 
 
 @pytest.fixture(scope="module")
-def current_run() -> dict:
-    """The newest run of the probe, which is the only one the oracle can be checked against.
-
-    **This moved on 2026-11-16 and the move is the point.** The oracle's `the_walked_cell` probe
-    was found to be 400 m from the walked cell -- it read the audit sheet's UTM index as a
-    published one -- and was re-pointed. That made the 2026-11-15 run a run against a *different*
-    oracle, and this test failed, which is what it is for. The probe was re-run against the
-    corrected file and the current run lives beside the reading that found the defect.
-    """
+def rerun_doc() -> dict:
     if not RERUN.exists():
         pytest.skip(f"{RERUN.name} has not been written")
-    return json.loads(RERUN.read_text(encoding="utf-8"))["the_rerun_against_the_corrected_oracle"]
+    return json.loads(RERUN.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def current_run(rerun_doc) -> dict:
+    """The 2026-11-16 re-run, which was the current one for a fortnight and is now history too.
+
+    **This name is kept rather than corrected on purpose.** It was the newest run from
+    2026-11-16 until 2026-12-01, when the headless re-run replaced it; renaming it would make
+    the diff harder to follow than the one sentence it takes to say so. `s3-14` is current.
+    """
+    return rerun_doc["the_rerun_against_the_corrected_oracle"]
 
 
 def superseded(doc) -> dict | None:
@@ -80,97 +84,68 @@ def superseded(doc) -> dict | None:
     return doc.get("superseded_by")
 
 
-def probes_that_moved(run, oracle) -> list[str]:
-    """Probe ids whose published cell no longer matches the oracle's."""
-    return [seen["id"] for seen, want in zip(run["probes"], oracle["probes"])
-            if seen.get("card_cell") != want.get("expected_published_cell")]
+def test_every_historical_record_declares_what_superseded_it(doc, rerun_doc, oracle):
+    """**The guard that replaces the oracle comparison, and it is the stricter one.**
 
-
-def test_a_mismatched_run_must_declare_what_superseded_it(doc, current_run, oracle):
-    """**The guard that replaces the two the republish broke, and it is the stricter one.**
-
-    A run may stop matching the oracle -- that is what regenerating a bundle does. What it may not
-    do is stop matching it SILENTLY, because then a reader finds the drift in a quoted number.
-    Either the probes still agree, or the artifact says what moved and when.
+    A run may stop being current -- that is what regenerating a bundle and retargeting a layer
+    do. What it may not do is stop being current SILENTLY, because then a reader finds the drift
+    in a quoted number. The evidence that each of these needs the declaration is asserted here
+    too: the committed oracle is about a different layer and a different probe set from the one
+    either record was read against.
     """
-    for label, run in (("the_run", doc["the_run"]), ("current_run", current_run["run"])):
-        moved = probes_that_moved(run, oracle)
-        if not moved or moved == ["the_walked_cell"]:
-            continue
-        assert superseded(doc), (
-            f"{label} no longer matches the oracle at {moved} and the artifact declares no "
-            "`superseded_by`. Either re-run the session or record what superseded it; do not "
-            "edit the record to agree with a file written after it.")
+    assert oracle["published"]["layer"] == "own_triangle_supermarket_walk", (
+        "the committed oracle has moved again; re-check what these two records are evidence for "
+        "before trusting the reasoning below")
+    for name, record in (("s3-11", doc), ("s3-12", rerun_doc)):
+        assert superseded(record), (
+            f"{name} declares no `superseded_by`, and it was read against an oracle for "
+            f"own_triangle_grocery_walk while the committed one is for "
+            f"{oracle['published']['layer']}. Either re-run the session or record what "
+            "superseded it; do not edit the record to agree with a file written after it.")
 
 
-def test_the_supersession_declaration_is_complete(doc):
+def test_the_supersession_declaration_is_complete(doc, rerun_doc):
     """A vague supersession is the same problem one level up.
 
     "superseded" on its own lets the next reader assume somebody checked. The declaration has to
     name the event, when, what is no longer established, and what would restore it.
     """
-    s = superseded(doc)
-    if s is None:
-        return
-    for field in ("event", "when", "why", "what_is_no_longer_established",
-                  "what_would_restore_it", "the_oracle_it_was_read_against"):
-        assert field in s, f"the supersession does not say `{field}`"
-    # `when` is a date, so the length floor the prose fields get would reject a correct value --
-    # it is checked for shape instead. The first version of this test asserted `len > 12` on every
-    # field and failed on '2026-11-22', which is ten characters and exactly right.
-    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(s["when"])), s["when"]
-    for field in ("event", "why", "what_is_no_longer_established",
-                  "what_would_restore_it", "the_oracle_it_was_read_against"):
-        assert len(str(s[field])) > 12, f"`{field}` says nothing: {s[field]!r}"
-    assert "republish" in s["event"].lower() or "rebuild" in s["event"].lower(), s["event"]
-    assert "nothing has rendered" in s["what_is_no_longer_established"].lower(), (
-        "the declaration must say plainly that the current bundle is unrendered")
+    for name, record in (("s3-11", doc), ("s3-12", rerun_doc)):
+        s = superseded(record)
+        assert s is not None, name
+        for field in ("event", "when", "why", "what_is_no_longer_established",
+                      "what_would_restore_it", "the_oracle_it_was_read_against"):
+            assert field in s, f"{name}: the supersession does not say `{field}`"
+        # `when` is a date, so the length floor the prose fields get would reject a correct value
+        # -- it is checked for shape instead. The first version of this test asserted `len > 12`
+        # on every field and failed on '2026-11-22', which is ten characters and exactly right.
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(s["when"])), (name, s["when"])
+        for field in ("event", "why", "what_is_no_longer_established",
+                      "what_would_restore_it", "the_oracle_it_was_read_against"):
+            assert len(str(s[field])) > 12, f"{name}: `{field}` says nothing: {s[field]!r}"
+        assert any(word in s["event"].lower()
+                   for word in ("republish", "rebuild", "retarget")), (name, s["event"])
+        assert "what_is_current_instead" in s, (
+            f"{name}: the declaration does not say where the current evidence is, which is the "
+            "one thing a reader who has just been told to stop quoting this needs")
+        assert "s3-14" in s["what_is_current_instead"], (name, s["what_is_current_instead"])
 
 
-def test_the_run_is_against_the_oracle_that_is_committed(doc, current_run, oracle):
-    """A run against a different oracle is not evidence for this one."""
-    if superseded(doc):
-        pytest.skip("the run declares itself superseded: see `superseded_by`")
-    run = current_run["run"]
-    assert run["ran"] is True
-    assert run["oracle"]["max_offset_rows"] == oracle["displacement"]["max_offset_rows"]
-    assert run["oracle"]["max_offset_metres"] == oracle["displacement"]["max_offset_metres"]
-    assert [p["id"] for p in run["probes"]] == [p["id"] for p in oracle["probes"]]
-    for seen, want in zip(run["probes"], oracle["probes"]):
-        assert seen["sensitive"] == bool(want.get("sensitive")), seen["id"]
-        assert seen.get("card_cell") == want.get("expected_published_cell"), seen["id"]
-    # **Recomputed from the probes, never read from the summary** -- pass 55 F7. This asserted
-    # `current_run["disagreements"] == 0`, which is a number written beside the run at collection
-    # time. A run doctored to contain eleven timed-out hovers, wrong card text and explicit
-    # per-probe disagreements passed this test, because nothing read the probes. The summary is
-    # still checked -- against what the probes say, so a summary that disagrees with its own run
-    # is now a failure rather than the thing being trusted.
-    counted = sum(len(p.get("disagreements") or []) for p in run["probes"])
-    assert counted == 0, f"{counted} disagreements recorded in the probes"
-    assert current_run["disagreements"] == counted, (
-        f"the summary says {current_run['disagreements']} and the probes say {counted}")
-    contradicting = sum(1 for p in run["probes"]
-                        if p.get("sensitive") and p.get("the_picture_contradicts_the_card_here"))
-    assert contradicting == 3, contradicting
-    assert current_run["sensitive_probes_contradicting_the_card"] == contradicting
-
-
-def test_the_first_run_is_kept_as_what_it_was(doc, oracle):
+def test_the_first_run_is_kept_as_what_it_was(doc):
     """The 2026-11-15 record is not edited to agree with a file written after it.
 
-    It is still a complete run of the same eleven probes with no disagreements. Exactly one of
-    them may now name a different cell from the current oracle -- the probe that was re-pointed
-    -- and if any other one drifts, something has edited a record rather than added to it.
+    It is still a complete run of eleven probes with no disagreements against the oracle IT was
+    read against. The probe ids are pinned to what that oracle carried, NOT to the committed one:
+    comparing them to the current oracle is what broke when ask 26 renamed a probe, and the fix
+    is to stop asking a historical record about a file written later.
     """
     run = doc["the_run"]
     assert run["ran"] is True
-    assert [p["id"] for p in run["probes"]] == [p["id"] for p in oracle["probes"]]
-    if superseded(doc):
-        # The oracle moved under the record. `probes_that_moved` is still checked,
-        # by `test_a_mismatched_run_must_declare_what_superseded_it`.
-        pytest.skip("the run declares itself superseded: see `superseded_by`")
-    moved = probes_that_moved(run, oracle)
-    assert moved == ["the_walked_cell"], moved
+    assert [p["id"] for p in run["probes"]] == [
+        "corner_nw", "corner_ne", "corner_sw", "corner_se", "the_walked_cell",
+        "boundary_north", "boundary_mid", "boundary_south", "inert_interior",
+        "outside_west", "outside_north"], [p["id"] for p in run["probes"]]
+    assert doc["oracle"].startswith("docs/experiments/s3-10-drawn-pixel.json"), doc["oracle"]
 
 
 @pytest.fixture(scope="module")
@@ -181,8 +156,16 @@ def runs(doc, current_run) -> list:
     2026-11-15 run. The 2026-11-16 re-run is the one the oracle is now checked against -- the
     current confirmation -- and it was getting none of them.
     """
-    return [("2026-11-15 (s3-11)", doc["the_run"]),
+    runs = [("2026-11-15 (s3-11)", doc["the_run"]),
             ("2026-11-16 re-run (s3-12)", current_run["run"])]
+    # **And the current one.** Pass 55 F7 was that these checks only ever examined the first
+    # run; the same mistake one layer up is to leave the NEWEST run out of them, which is the
+    # one a reader will quote. s3-14's `the_run` is the probe's own return value, the same
+    # shape as the other two.
+    if CURRENT.exists():
+        runs.append(("2026-12-01 headless (s3-14)",
+                     json.loads(CURRENT.read_text(encoding="utf-8"))["the_run"]))
+    return runs
 
 
 def test_every_probe_agreed_and_the_sensitive_ones_showed_the_contradiction(runs):

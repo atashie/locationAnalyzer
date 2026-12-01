@@ -186,23 +186,39 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    that produced that claim came from one-shot `chrome --headless --screenshot`, which captures on
    a virtual-time budget that does not wait for a Web Worker -- a frame the page never showed
    anybody. Do not measure this page that way; ledger instance 68.
-2. **Still nobody human has read the page.** The render above is machine-driven, and no
-   real-pointer pass has exercised hover cards, `THIS SPOT`, Polygonize or Auto-bench -- the
-   timings panel is empty in every capture because nothing has moved a slider. The reading test
-   with a non-technical person is still owed, and finding 1 is precisely what it would catch.
-3. **`measure_drawn_pixel.py` and the walked-cell record still read `own_triangle_grocery_walk`**,
-   which is not the layer a household opens with.
-4. **24 `symmetrise` call sites outside the tests** are on the old pattern. All walk-mode and
+2. **Still nobody human has read the page**, and the reading test with a non-technical
+   person is still owed -- it is what would catch finding 1. A REAL POINTER has now been over the
+   hover cards: `run_placement_probe_headless.py` moves one with `Input.dispatchMouseEvent` at
+   every probe and compares the card against the synthetic-event pass
+   ([[project-phase1-s3-the-measurement-was-of-the-wrong-layer]]). `THIS SPOT`, Polygonize and
+   Auto-bench are still untouched by a pointer, and the timings panel is still empty in every
+   capture because nothing has moved a slider.
+3. **Part of the map pane cannot be reached by a pointer at all.** The MapLibre attribution
+   control covers a 256 x 24 strip along the bottom edge -- 0.609% of the pane, measured with
+   `elementFromPoint` on a four-pixel grid -- so a household hovering there gets no card for the
+   cell underneath. Found 2026-12-01 by the real-pointer pass; invisible to a synthesised event,
+   which skips hit testing. Recorded in `s3-14-placement-rerun-headless.json` and pinned by
+   `tests/test_placement_rerun.py`. **Not repaired: raised as an ask**, because the attribution
+   has to stay visible and clickable.
+4. ~~**`measure_drawn_pixel.py` and the walked-cell record still read
+   `own_triangle_grocery_walk`**~~ **DONE 2026-12-01, ask 26.** The layer comes from
+   `wire.opening_layer` and the opening minute from `wire.opening_threshold_min`, both compared
+   against `card.js` under node; `--layer` keeps the old figures recomputable. The headline moved
+   with the subject: at the opening 20 minutes it is **6,274** structures seeing a colour their
+   own card contradicts, not the published 5,801, and 3,014 painted out while included rather
+   than 2,771. The current bundle has also now been drawn by a browser -- 12 probes, 0
+   disagreements, `s3-14-placement-rerun-headless.json`.
+5. **24 `symmetrise` call sites outside the tests** are on the old pattern. All walk-mode and
    correct today; the product builder `s2_building_weighted_coverage.py` guards correctly with
    `if args.mode == "walk"`, so the published drive layers are sound.
-5. **The destination writer reloads its arrays between checking and stamping** (lines 343 and 402),
+6. **The destination writer reloads its arrays between checking and stamping** (lines 343 and 402),
    so a concurrent surface replacement would let it check one surface and stamp another. Found by
    inspection on 2026-11-30, no race reproduced, not repaired.
-6. **`--emit` prints the raw derivation**, so the hand-added DOUBT note on the ALDI entry is absent
+7. **`--emit` prints the raw derivation**, so the hand-added DOUBT note on the ALDI entry is absent
    from it and the documented paste workflow deletes a judgement. Pinned by
    `test_the_hand_added_doubt_on_the_aldi_entry_survives`; the real repair is for `--emit` to merge
    rather than replace.
-7. Carried: the 43 WEAK rows, three held bays, the pharmacy shortlist, FSQ promotion to the
+8. Carried: the 43 WEAK rows, three held bays, the pharmacy shortlist, FSQ promotion to the
    identity pass, a reading test with a non-technical person, one click of Auto-bench, one repeat
    walk of `band15min_pass-03`, the Apache §4(b) publication question, the band choice for §12
    item 6, E1c's interval method and the exact-distance cap, the 30-second-unit encoding decision,
@@ -326,8 +342,10 @@ Table sizes, which have been wrong in prose before: `EXCLUDED_PLACE_IDS` **27**,
    parquet is gitignored. A green suite on a fresh clone does not establish that it ran.
 4. **Nothing has rendered either 2026-11-23 bundle in a browser.** Two republishes with no human
    looking at the map. The overlay still needs a panel-scrollbar drag to first paint. **[Retracted 2026-12-01: it does not. Measured from `about:blank` with nothing touched, the overlay is complete 0.5 s after navigate. See [[project-phase1-s3-the-bundle-rendered-at-last]] and ledger 68.]**
-5. **`measure_drawn_pixel.py` and the walked-cell record still read `own_triangle_grocery_walk`**,
-   which is no longer the layer a household opens with.
+5. ~~**`measure_drawn_pixel.py` and the walked-cell record still read
+   `own_triangle_grocery_walk`**~~ **Resolved 2026-12-01, ask 26** --
+   [[project-phase1-s3-the-measurement-was-of-the-wrong-layer]]. The retarget changed the
+   published figure: 6,274 structures at the opening threshold, not 5,801.
 6. Carried from before: the 43 WEAK rows, the three remaining held bays, the pharmacy shortlist,
    FSQ promotion to the identity pass, a reading test with a non-technical person, one click of
    Auto-bench, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question, the
