@@ -166,8 +166,8 @@ problem in the published layer.
 ## Not done
 
 * **The bundle has not been opened in a browser.** The export validated and the planes are
-  internally consistent, but nothing has rendered them. The known defect that the overlay needs a
-  panel-scrollbar drag to first paint is unaddressed and unrelated.
+  internally consistent, but nothing has rendered them. The supposed defect that the overlay needs a
+  panel-scrollbar drag to first paint is unaddressed and unrelated. **[Retracted 2026-12-01: it does not. Measured from `about:blank` with nothing touched, the overlay is complete 0.5 s after navigate. See [[project-phase1-s3-the-bundle-rendered-at-last]] and ledger 68.]**
 * **Only `grocery_walk` was rebuilt.** `grocery_drive`, `coffee_bike`, `park_walk`, `school_walk`,
   `duke-hospital_drive` and `rdu-airport_drive` were re-exported from **their existing surfaces**.
   `grocery_drive` matters most, because it is built from the same `grocery` category: its surface

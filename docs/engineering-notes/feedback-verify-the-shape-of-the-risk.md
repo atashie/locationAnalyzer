@@ -1825,4 +1825,74 @@ first, record the start time, refuse to read a file that is not newer than it, c
 exit code against the contents, and call `.venv/Scripts/python.exe -m pytest` directly so an
 interpreter without pytest becomes impossible rather than unlikely.
 
-Sixty-seven instances now.
+Sixty-seven instances at that point.
+
+## 68. A screenshot taken on a virtual-time budget, read as the frame a user sees
+
+2026-12-01. The browser render had been blocked on a Chrome extension for five republishes. With
+the extension still unreachable I took the other route available -- local Chrome in one-shot mode:
+
+```
+chrome --headless=new --virtual-time-budget=20000 --screenshot=out.png http://127.0.0.1:8099/
+```
+
+The PNG came back showing the basemap and **no overlay at all**, with the default layer checked.
+I reported it to the owner in those words: the first look at the map "immediately shows a defect".
+
+It shows nothing of the kind. One-shot `--screenshot` captures when its **virtual** time budget
+expires, and virtual time does not wait on a Web Worker's first fold or on the `fetch` of six
+value planes. The frame it handed me was real, and the page never showed it to anybody. Driven
+instead through the DevTools Protocol in a browser with an ordinary event loop, the overlay is
+fully painted **0.5 s after navigate, with nothing touched** -- 134,311 blue pixels, unchanged
+through twelve seconds of sampling, from a run that began at `about:blank` so no previous frame
+could be mistaken for the new one.
+
+The harness was the defect. I attributed it to the product.
+
+### The same mistake, twice in ten minutes, in opposite directions
+
+Reading the panel in that same bad screenshot, I saw every unchecked label struck through and
+asked whether all ten criteria were being disabled. I queried `text-decoration-line` on the row
+element, got `none`, and told the owner the strikethrough was an artifact of a downscaled image.
+
+Wrong again, and this time the correction was the error. The rule is
+`.layer.disabled .name, .layer.disabled .val { text-decoration: line-through }` -- it lands on
+`label.name` and `span.val`, **children** of the row I measured. Nine of ten rows really are
+struck through. I had asked exactly one element out of a subtree and let a negative answer stand
+for the subtree.
+
+So within one investigation: a product defect invented out of a harness artifact, then a real
+visual behaviour explained away as an artifact. Both came from a single reading taken at a single
+point and not pushed on.
+
+### What actually caught both
+
+A positive control, and it fired in a direction I had not predicted. To check the pixel counter
+was not stale I unchecked the only enabled layer, expecting blue to collapse. Blue **rose**, from
+13.02% to 81.15%. The counter was perfect: criteria are intersected, so with zero criteria enabled
+nothing can fail and the entire region is vacuously in-region. My pass condition was wrong, the
+instrument was right, and the "failure" taught me more than a pass would have.
+
+Note what the control did NOT depend on: my belief about which way the number should move. It
+depended on the number moving at all, and on the PNG byte count changing with it (1,374,833 vs
+1,138,797). Had I written the control as "blue must fall", I would have concluded the counter was
+broken and thrown away a working instrument.
+
+### The rule
+
+**A screenshot is a measurement, and it needs its own control like any other.** Before a frame is
+allowed to carry a claim about what a user sees, something in the run must prove the capture
+tracks the page: a state change that moves the pixels, or a byte count that moves with it. A
+capture mode that decides for itself when the page is finished -- virtual time, a fixed budget, a
+sleep -- is not evidence about a page driven by real events.
+
+And the narrower one, which cost the second error: **computed style belongs to an element, not to
+a subtree.** Asking the row answers for the row. Nine rows disagreed with the answer I published.
+
+`v2/scripts/render_bundle_headless.py` is the method that replaced the bad one. Its docstring
+carries the warning against `--headless --screenshot` for this page, it refuses to pass unless the
+cold frame is actually painted, and it selects layers by label rather than index, because
+publishing `Specialty grocer, walk` into position 2 had just shifted every later index by one.
+
+Sixty-eight instances now.
+

@@ -147,14 +147,32 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
 
 **STILL OPEN.**
 
-1. **Nothing has rendered any bundle in a browser. FIVE republishes now**, no human looking at
-   the map, and it is the largest gap by a distance. Attempted 2026-11-30 and **blocked**: the
-   Claude-in-Chrome extension reported no connected browser and
-   `list_connected_browsers` returned an empty list, so this needs the extension connected or a
-   person with a browser. What WAS verified from the server side: every file 200s over loopback,
-   and the specialty value plane is exactly 330,502 bytes, one byte per cell. Serve with
-   `cd v2/spikes/g3-render && ../../.venv/Scripts/python.exe -m http.server 8099 --bind 127.0.0.1`
-   and open `http://127.0.0.1:8099/`. The overlay needs a panel-scrollbar drag to first paint.
+1. **The bundle RENDERED on 2026-12-01, and the extension was never needed.** This item was
+   filed as blocked for five republishes; it was blocked on one route, not on the goal. Local
+   Chrome speaks the DevTools Protocol, so
+   `.venv/Scripts/python.exe scripts/render_bundle_headless.py --out files/renders` now serves the
+   spike on loopback, drives Chrome headlessly and writes a PNG per state, with no extension and no
+   third-party package. It asserts what it renders: cold-load paint, scope-group exclusivity, and
+   that a second criterion NARROWS the area. Write-up and both findings:
+   [[project-phase1-s3-the-bundle-rendered-at-last]]. The Claude-in-Chrome extension does remain
+   unreachable (installed and enabled, same account, empty `list_connected_browsers`), which is now
+   a convenience problem rather than a blocker.
+   **Two things the picture showed, open as ask 24 and deliberately not repaired yet:** every
+   UNCHECKED criterion is styled `.layer.disabled` -- struck through and greyed -- while staying
+   fully clickable (`app.js:581`, `styles.css:107`), which to a non-technical reader says
+   "unavailable" rather than "off"; and with nothing ticked the whole region shades "in region"
+   (81.15% of the pane), the empty intersection behaving as specified and reading as the opposite
+   of what a newcomer expects.
+   **The claim that the overlay "needs a panel-scrollbar drag to first paint" is RETRACTED.** It
+   does not reproduce: from `about:blank`, with nothing clicked, scrolled or resized, the overlay
+   is complete 0.5 s after navigate and identical through twelve seconds. The bare-basemap frame
+   that produced that claim came from one-shot `chrome --headless --screenshot`, which captures on
+   a virtual-time budget that does not wait for a Web Worker -- a frame the page never showed
+   anybody. Do not measure this page that way; ledger instance 68.
+2. **Still nobody human has read the page.** The render above is machine-driven, and no
+   real-pointer pass has exercised hover cards, `THIS SPOT`, Polygonize or Auto-bench -- the
+   timings panel is empty in every capture because nothing has moved a slider. The reading test
+   with a non-technical person is still owed, and finding 1 is precisely what it would catch.
 3. **`measure_drawn_pixel.py` and the walked-cell record still read `own_triangle_grocery_walk`**,
    which is not the layer a household opens with.
 4. **24 `symmetrise` call sites outside the tests** are on the old pattern. All walk-mode and
@@ -290,7 +308,7 @@ Table sizes, which have been wrong in prose before: `EXCLUDED_PLACE_IDS` **27**,
 3. **The ask-14 contradiction guard skips on a clean checkout**, because the accepted-places
    parquet is gitignored. A green suite on a fresh clone does not establish that it ran.
 4. **Nothing has rendered either 2026-11-23 bundle in a browser.** Two republishes with no human
-   looking at the map. The overlay still needs a panel-scrollbar drag to first paint.
+   looking at the map. The overlay still needs a panel-scrollbar drag to first paint. **[Retracted 2026-12-01: it does not. Measured from `about:blank` with nothing touched, the overlay is complete 0.5 s after navigate. See [[project-phase1-s3-the-bundle-rendered-at-last]] and ledger 68.]**
 5. **`measure_drawn_pixel.py` and the walked-cell record still read `own_triangle_grocery_walk`**,
    which is no longer the layer a household opens with.
 6. Carried from before: the 43 WEAK rows, the three remaining held bays, the pharmacy shortlist,
