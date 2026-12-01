@@ -290,53 +290,159 @@ def test_the_vectors_carry_two_naming_layers_and_a_byte_swap_survivor():
 
 
 # ---- ask 24a: a criterion you are not using must not look like one you cannot have ----------
+#
+# THIS IS A TRIPWIRE, NOT THE GUARD. It reads `styles.css` and `app.js` as text, and the review
+# of the first repair (docs/reviews/2026-12-01-criterion-off-state-review-findings.md) found
+# seven ways to reintroduce the defect that no text search can see: `opacity`, a named colour, a
+# three-digit hex, an uppercase keyword, a second `:root`, and a brace hidden inside a comment or
+# a string. What a browser computes is the only answer about what a browser shows, so the
+# assertions that matter live in `scripts/render_bundle_headless.py::check_panel`. These catch
+# the naive reintroduction cheaply, on every suite run, with no browser.
 
 STYLES = SPIKE / "styles.css"
 APP = SPIKE / "app.js"
+
+#: Colour keywords this tripwire can evaluate. Deliberately tiny: anything else makes it say so
+#: rather than skip the declaration, because a silent skip is how `color: white` got through.
+NAMED_COLOURS = {"white": "#ffffff", "black": "#000000"}
+
+
+def _strip_css_noise(css: str) -> str:
+    """Comments and quoted strings replaced by spaces, so counting braces means something.
+
+    Every false pass the review found in the walker below came from a brace that was not
+    structural: `/* } */`, `content: "}"`, `[data-x="{"]`. Each one ended a rule early and
+    shifted every rule after it, and the strikethrough then sat in a block whose selector came
+    out empty. Spaces of the same length keep offsets intact.
+    """
+    out: list[str] = []
+    i, n = 0, len(css)
+    while i < n:
+        if css.startswith("/*", i):
+            end = css.find("*/", i + 2)
+            end = n if end == -1 else end + 2
+            out.append(" " * (end - i))
+            i = end
+        elif css[i] in "\"'":
+            quote = css[i]
+            j = i + 1
+            while j < n and css[j] != quote:
+                j += 2 if css[j] == "\\" else 1
+            j = min(j + 1, n)
+            out.append(" " * (j - i))
+            i = j
+        else:
+            out.append(css[i])
+            i += 1
+    return "".join(out)
 
 
 def _css_rules(css: str) -> list[tuple[str, str]]:
     """(selector, declarations) for every rule, including rules inside `@media`.
 
-    Depth-aware rather than a regex, so a `.layer` rule that moves inside a media query is
-    still checked. A regex over braces reads the at-rule's own body as a declaration block and
-    quietly stops looking.
+    Depth-aware rather than a regex, so a `.layer` rule that moves inside a media query is still
+    checked, and over comment-stripped text, so a brace inside a comment cannot end a rule.
+    Refuses a stylesheet whose braces do not balance: a file this cannot parse must not be a
+    file this passes.
     """
+    text = _strip_css_noise(css)
     out: list[tuple[str, str]] = []
     buffer = ""
     stack: list[str] = []
-    for char in css:
+    for char in text:
         if char == "{":
             stack.append(buffer.strip())
             buffer = ""
         elif char == "}":
-            selector = stack.pop() if stack else ""
+            assert stack, "styles.css has a closing brace with nothing open; cannot be read"
+            selector = stack.pop()
             if not selector.startswith("@"):
                 out.append((selector, buffer))
             buffer = ""
         else:
             buffer += char
+    assert not stack, f"styles.css leaves {len(stack)} block(s) unclosed; cannot be read"
     return out
 
 
+def _selector_targets(selector: str, *, inside: set[str], target: str) -> bool:
+    """Whether this selector styles `.target` within an element carrying every class in `inside`.
+
+    Class sets, not substrings. `".layer.off" in selector` calls `.layer.offstage` an off rule,
+    which the review reproduced as a false failure, and the same sloppiness would accept a rule
+    that never matches an off row.
+    """
+    compounds = [part for part in re.split(r"[\s>+~]+", selector.strip()) if part]
+    if not compounds:
+        return False
+    classes = [set(re.findall(r"\.(-?[_a-zA-Z][\w-]*)", part)) for part in compounds]
+    if target not in classes[-1]:
+        return False
+    return any(inside <= found for found in classes[:-1])
+
+
+def _mentions_layer(selector: str) -> bool:
+    """Whether any compound in this selector carries the `layer` class."""
+    return any("layer" in set(re.findall(r"\.(-?[_a-zA-Z][\w-]*)", part))
+               for part in re.split(r"[\s>+~]+", selector.strip()) if part)
+
+
 def _css_variables(css: str) -> dict[str, str]:
-    """The `:root` custom properties that hold a hex colour."""
+    """The `:root` custom properties that hold a hex colour, LAST declaration winning.
+
+    The first version returned on the first `:root` block it found. Appending
+    `:root { --muted: #ffffff; }` therefore left the test reading the original value while the
+    browser painted white, which the review reproduced.
+    """
+    found: dict[str, str] = {}
     for selector, body in _css_rules(css):
         if selector == ":root":
-            return dict(re.findall(r"--([a-z-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;", body))
-    raise AssertionError("styles.css has no :root block")
+            found.update(re.findall(r"--([a-z-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;", body))
+    assert found, "styles.css has no :root colour variables"
+    return found
+
+
+def _resolve_colour(raw: str, variables: dict[str, str]) -> str:
+    """A declared colour as `#rrggbb`, or an assertion naming what this cannot evaluate."""
+    value = raw.strip().rstrip(";").strip()
+    reference = re.fullmatch(r"var\(\s*--([a-z-]+)\s*\)", value)
+    if reference:
+        assert reference.group(1) in variables, f"--{reference.group(1)} is not defined in :root"
+        value = variables[reference.group(1)]
+    value = NAMED_COLOURS.get(value.lower(), value)
+    if re.fullmatch(r"#[0-9a-fA-F]{3}", value):
+        value = "#" + "".join(ch * 2 for ch in value[1:])
+    assert re.fullmatch(r"#[0-9a-fA-F]{6}", value), (
+        f"this tripwire cannot evaluate the colour {raw.strip()!r}. Add it to NAMED_COLOURS or "
+        "rely on `render_bundle_headless.py::check_panel`, which reads what the browser "
+        "computed -- but do not let it pass unread, which is how `color: white` got through"
+    )
+    return value.lower()
 
 
 def _off_class(app_js: str) -> str:
-    """The one class the panel puts on a row whose criterion is not in use."""
-    toggled = set(re.findall(r"classList\.toggle\(\s*'([A-Za-z-]+)'", app_js))
-    assert toggled, "no row class is toggled in app.js -- has the panel been rewritten?"
-    assert len(toggled) == 1, (
-        f"the row's off state is written two ways: {sorted(toggled)}. Both call sites (the "
-        "checkbox sync and `resetAll`) must name the same class, or reset leaves rows styled "
-        "by a selector nothing else sets."
+    """The one class the panel puts on a row whose criterion is not in use.
+
+    A tripwire, and a weak one: it matches source spellings of `classList.toggle('…')`, so a
+    call site rewritten with double quotes, a template literal, `classList.add`, or deleted
+    outright is simply not seen. The review reproduced all of those. Requiring at least two
+    occurrences that agree closes the case it was written for -- one of the two call sites
+    reverted while the other is left alone -- and `check_panel` covers the rest by reading the
+    panel after `Reset` as well as on load.
+    """
+    toggled = re.findall(r"classList\.toggle\(\s*'([A-Za-z-]+)'", app_js)
+    assert len(toggled) >= 2, (
+        f"found {len(toggled)} recognised row-class toggle(s) in app.js, expected at least two: "
+        "the checkbox sync and `resetAll` both set it. A call site that stopped matching this "
+        "pattern is unchecked by this test -- see `check_panel` for the guard that reads the "
+        "rendered panel instead"
     )
-    return toggled.pop()
+    names = set(toggled)
+    assert len(names) == 1, (
+        f"the row's off state is written {len(names)} ways: {sorted(names)}. Every call site "
+        "must name the same class, or `Reset` leaves rows styled by a selector nothing else sets"
+    )
+    return names.pop()
 
 
 def _contrast(foreground: str, background: str) -> float:
@@ -371,16 +477,18 @@ def test_a_criterion_you_are_not_using_is_styled_off_not_unavailable():
         "panel must not borrow that word for a control that is merely unticked."
     )
 
-    styled = [selector for selector, _ in _css_rules(css) if f".layer.{off}" in selector]
+    styled = [selector for selector, _ in _css_rules(css)
+              if _selector_targets(selector, inside={"layer", off}, target="name")]
     assert styled, (
-        f"app.js puts `.{off}` on the row and styles.css styles no `.layer.{off}`. A rename "
-        "finished in one file leaves the off state with no appearance at all, which is harder "
-        "to notice than the bug it replaced."
+        f"app.js puts `.{off}` on the row and styles.css styles no `.layer.{off} .name`. A "
+        "rename finished in one file leaves the off state with no appearance at all, which is "
+        "harder to notice than the bug it replaced."
     )
 
     for selector, body in _css_rules(css):
-        if ".layer" in selector:
-            assert "line-through" not in body, (
+        if _mentions_layer(selector):
+            # Case-insensitively: CSS keywords are, and `LINE-THROUGH` passed the first version.
+            assert "line-through" not in body.lower(), (
                 f"`{selector}` strikes a criterion out. Struck-through text reads as "
                 "unavailable, not as off (ask 24a)."
             )
@@ -391,8 +499,10 @@ def test_an_unused_criterions_label_stays_readable():
 
     A label nobody can read is the same defect in a quieter form: this is the control a
     household has to find in order to switch the criterion ON. WCAG AA for body text is 4.5:1,
-    and the panel sits on `--panel` while the page behind it is `--bg`, so both have to clear
-    it.
+    and the rows sit on `--panel` while the page behind them is `--bg`, so both have to clear it.
+
+    `check_panel` measures the rendered colour, which is the authority. This reads the
+    declaration, so it cannot see `opacity`, specificity, `!important` or a runtime style.
     """
     css = STYLES.read_text(encoding="utf-8")
     variables = _css_variables(css)
@@ -400,10 +510,12 @@ def test_an_unused_criterions_label_stays_readable():
 
     colours: list[str] = []
     for selector, body in _css_rules(css):
-        if f".layer.{off}" in selector and ".name" in selector:
-            colours += [variables[name]
-                        for name in re.findall(r"color\s*:\s*var\(--([a-z-]+)\)", body)]
-            colours += re.findall(r"color\s*:\s*(#[0-9a-fA-F]{6})", body)
+        if not _selector_targets(selector, inside={"layer", off}, target="name"):
+            continue
+        # `(?<![\w-])` so `background-color` stops matching, which the review reproduced as a
+        # false failure.
+        for raw in re.findall(r"(?<![\w-])color\s*:\s*([^;}]+)", body):
+            colours.append(_resolve_colour(raw, variables))
     assert colours, f"no text colour is set for `.layer.{off} .name`"
 
     for foreground in colours:

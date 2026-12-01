@@ -50,6 +50,7 @@ import base64
 import functools
 import http.server
 import json
+import re
 import os
 import pathlib
 import shutil
@@ -220,44 +221,76 @@ COUNT_JS = r"""
   })(%s)
 """
 
-DECO_JS = r"""
+PANEL_JS = r"""
   (() => {
-    const rows = [...document.querySelectorAll('#layers .layer')];
-    const struck = [];
-    for (const row of rows) {
+    // Every property that could carry an off state, read off the ELEMENTS rather than the
+    // stylesheet. The pytest guard beside this one reads `styles.css` as text, and a brace
+    // inside a comment hid a strikethrough from it while Chrome applied it; what a browser
+    // computed is the only answer about what a browser shows.
+    const WATCHED = [
+      'color', 'textDecorationLine', 'textDecorationStyle', 'textDecorationColor',
+      'opacity', 'filter', 'backgroundColor', 'backgroundImage', 'textShadow',
+      'borderBottomStyle', 'borderBottomWidth', 'visibility', 'display',
+      'fontStyle', 'fontWeight', 'webkitTextStrokeWidth',
+    ];
+    const snap = (node) => {
+      const s = window.getComputedStyle(node);
+      const out = {};
+      for (const k of WATCHED) out[k] = s[k];
+      return out;
+    };
+    // The key has to name the same part in every row, and it must separate the two `input`
+    // elements -- the checkbox and the threshold slider -- which share a tag and carry no class.
+    const describe = (node) =>
+      node.tagName.toLowerCase()
+      + (node.className ? '.' + String(node.className) : '')
+      + (node.type ? '[' + node.type + ']' : '');
+
+    const rows = [...document.querySelectorAll('#layers .layer')].map((row) => {
       const box = row.querySelector('input[type=checkbox]');
-      const label = ((row.querySelector('.name') || {}).textContent || '').trim();
+      // Keyed 'row' rather than by class, because the class is exactly what differs between an
+      // on row and an off one, and these snapshots get compared part by part.
+      const parts = { row: snap(row) };
       // Every DESCENDANT, never the row alone. The rule this guards sat on `label.name` and
       // `span.val`, children of the row, and the row answered `none` for a subtree that was
       // struck through: a computed style belongs to an element, not to a subtree.
-      for (const node of [row, ...row.querySelectorAll('*')]) {
-        const line = window.getComputedStyle(node).textDecorationLine;
-        if (line && line !== 'none') {
-          struck.push({
-            label,
-            checked: !!(box && box.checked),
-            node: node.tagName.toLowerCase() + (node.className ? '.' + node.className : ''),
-            line,
-          });
-        }
+      for (const node of row.querySelectorAll('*')) parts[describe(node)] = snap(node);
+
+      // Opacity multiplies down the tree, so a faded ancestor is a faded label.
+      // `getComputedStyle(label).opacity` is 1 under a parent at 0.1.
+      let effectiveOpacity = 1;
+      for (let n = row; n && n !== document.body; n = n.parentElement) {
+        effectiveOpacity *= parseFloat(window.getComputedStyle(n).opacity || '1');
       }
-    }
-    // The control. "Nothing is struck through" is worthless from a probe that cannot see a
-    // strikethrough at all, so make one and read it back on a throwaway node.
+      return {
+        label: ((row.querySelector('.name') || {}).textContent || '').trim(),
+        checked: !!(box && box.checked),
+        rowClass: String(row.className),
+        // `:disabled`, not the property: a checkbox inside a disabled fieldset reports
+        // `disabled === false` while being inoperable, and the matcher knows the difference.
+        reallyDisabled: !box || box.matches(':disabled'),
+        rendered: !!box && box.getClientRects().length > 0,
+        effectiveOpacity,
+        parts,
+      };
+    });
+
+    // The control carries BOTH readings this guard depends on -- a decoration and a colour --
+    // because silence from a blind probe looks exactly like a clean page.
     const probe = document.createElement('span');
     probe.style.textDecoration = 'line-through';
+    probe.style.color = '#ffffff';
     probe.textContent = 'control';
     document.body.appendChild(probe);
-    const control = window.getComputedStyle(probe).textDecorationLine;
+    const control = snap(probe);
     probe.remove();
+
     return {
-      rows: rows.length,
-      struck,
+      rows,
       control,
-      allClickable: rows.every((r) => {
-        const b = r.querySelector('input[type=checkbox]');
-        return !!b && !b.disabled;
-      }),
+      panelBackground: window.getComputedStyle(
+        document.querySelector('.panel') || document.body).backgroundColor,
+      watched: WATCHED,
     };
   })()
 """
@@ -346,6 +379,145 @@ def serve(directory: pathlib.Path, port: int) -> socketserver.TCPServer:
     return httpd
 
 
+def contrast(rgb: str, background: str) -> float:
+    """WCAG 2.x contrast ratio between two computed `rgb(...)` strings."""
+    def channels(text: str) -> list[float]:
+        nums = re.findall(r"[\d.]+", text)[:3]
+        return [float(n) / 255 for n in nums]
+
+    def luminance(text: str) -> float:
+        linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+                  for c in channels(text)]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+    lighter, darker = sorted((luminance(rgb), luminance(background)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def check_panel(ws: WS, expected_rows: int, *, when: str) -> list[str]:
+    """What the criteria panel actually looks like, per element, in this browser.
+
+    Ask 24a is a claim about appearance, and the review of the first repair found seven ways to
+    reintroduce the defect that a text search of `styles.css` cannot see -- a brace inside a
+    comment, a second `:root`, `opacity`, `#fff`, `white`, an uppercase keyword. None of them
+    survive asking the browser. This is the guard that counts; the pytest one beside it is a
+    tripwire for the naive case.
+
+    Returns the failures rather than raising, so one run reports every one of them.
+    """
+    got = js(ws, PANEL_JS)
+    rows, control = got["rows"], got["control"]
+    background = got["panelBackground"]
+    failures: list[str] = []
+
+    # ---- the instrument first ------------------------------------------------------------
+    if control["textDecorationLine"] != "line-through":
+        failures.append(
+            f"[{when}] the probe cannot see a strikethrough (control decoration "
+            f"{control['textDecorationLine']!r}), so its silence about the rows means nothing"
+        )
+        return failures
+    if contrast(control["color"], background) > 1.5:
+        failures.append(
+            f"[{when}] the probe cannot see a colour (control reads {control['color']!r} where "
+            f"white was set), so the contrast checks below mean nothing"
+        )
+        return failures
+
+    # ---- the panel is all there ----------------------------------------------------------
+    if len(rows) != expected_rows:
+        failures.append(
+            f"[{when}] {len(rows)} criterion rows on screen, {expected_rows} in the manifest; "
+            "a panel missing rows has fewer places to carry a defect"
+        )
+    for row in rows:
+        if row["reallyDisabled"]:
+            failures.append(
+                f"[{when}] {row['label']!r} matches :disabled -- every criterion is meant to "
+                "stay operable, because clicking it is how a household chooses"
+            )
+        if not row["rendered"]:
+            failures.append(f"[{when}] {row['label']!r} has no box on screen to click")
+        if abs(row["effectiveOpacity"] - 1.0) > 1e-6:
+            failures.append(
+                f"[{when}] {row['label']!r} renders at effective opacity "
+                f"{row['effectiveOpacity']:.3f}; fading a criterion is the strikethrough "
+                "problem in another property"
+            )
+
+    # ---- nothing is struck through, and say what it really is ----------------------------
+    struck: dict[str, list[str]] = {}
+    for row in rows:
+        for part, style in row["parts"].items():
+            line = style["textDecorationLine"]
+            if line and line != "none":
+                struck.setdefault(line, []).append(f"{row['label']}/{part}")
+    for line, where in sorted(struck.items()):
+        labels = sorted({w.split("/")[0] for w in where})
+        failures.append(
+            f"[{when}] text-decoration-line {line!r} on {len(where)} elements across "
+            f"{len(labels)} rows ({', '.join(where[:3])}"
+            f"{', ...' if len(where) > 3 else ''}); a line through a criterion reads as "
+            "unavailable rather than off"
+        )
+
+    # ---- an off criterion's label is still readable --------------------------------------
+    for row in rows:
+        if row["checked"]:
+            continue
+        name = row["parts"].get("label.name")
+        if not name:
+            failures.append(f"[{when}] {row['label']!r} has no label.name to read")
+            continue
+        ratio = contrast(name["color"], background)
+        if ratio < 4.5:
+            failures.append(
+                f"[{when}] {row['label']!r} is {name['color']} on {background}, {ratio:.2f}:1. "
+                "An off criterion's label is what a household clicks to switch it ON, so "
+                "dimming it below WCAG AA is the same defect in a quieter form"
+            )
+
+    # ---- off differs from on in the label colour and in nothing else ---------------------
+    on = next((r for r in rows if r["checked"]), None)
+    off = next((r for r in rows if not r["checked"]), None)
+    if on and off:
+        differences: list[str] = []
+        # `text-decoration-color` initialises to `currentColor`, so it tracks the label
+        # colour by definition and paints nothing while `text-decoration-line` is `none`.
+        # The LINE is not allowed to differ and is checked above, which is the property
+        # that would show a strikethrough.
+        allowed = {("label.name", "color"), ("label.name", "textDecorationColor")}
+        for part, style in off["parts"].items():
+            twin = on["parts"].get(part)
+            if twin is None:
+                failures.append(f"[{when}] an off row has a part no on row has: {part}")
+                continue
+            for prop, value in style.items():
+                if value != twin[prop]:
+                    differences.append(f"{part}.{prop}")
+                    if (part, prop) not in allowed:
+                        failures.append(
+                            f"[{when}] off rows differ from on rows in {part}.{prop}: "
+                            f"{value!r} against {twin[prop]!r}. The off state is meant to be "
+                            "the label colour and the unticked box, nothing else"
+                        )
+        # And it must differ SOMEWHERE. A rename finished in one file, or a deleted toggle,
+        # leaves the off state with no appearance at all: every row then looks in use, which is
+        # harder to notice than a strikethrough and just as wrong about what a household chose.
+        if not differences:
+            failures.append(
+                f"[{when}] an off row renders identically to an on row in all "
+                f"{len(got['watched'])} watched properties, so nothing but the checkbox says "
+                "which criteria are in use"
+            )
+    else:
+        failures.append(
+            f"[{when}] no on/off pair on screen (on={on is not None}, off={off is not None}), "
+            "so the two states were never compared"
+        )
+    return failures
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=str(HERE.parent / "files" / "renders"))
@@ -405,33 +577,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  layers on by default: {on}")
 
         # ---- ask 24a: an unused criterion must not be dressed as an unavailable one ----
-        deco = js(ws, DECO_JS)
-        print(
-            f"  {deco['rows']} criteria on screen, {len(deco['struck'])} struck through; "
-            f"probe control reads {deco['control']!r}"
-        )
-        if deco["control"] != "line-through":
-            failures.append(
-                f"the strikethrough probe cannot see a strikethrough (control read "
-                f"{deco['control']!r}), so it cannot report one either"
-            )
-        elif deco["rows"] < 2:
-            failures.append(
-                f"only {deco['rows']} criterion rows on screen; a panel that never rendered "
-                "has nothing struck through for trivial reasons"
-            )
-        elif deco["struck"]:
-            worst = deco["struck"][0]
-            failures.append(
-                f"{len(deco['struck'])} elements are struck through, e.g. {worst['node']} in "
-                f"{worst['label']!r} (checked={worst['checked']}): struck-through text reads "
-                "as unavailable rather than off"
-            )
-        if not deco["allClickable"]:
-            failures.append(
-                "a criterion's checkbox is genuinely disabled; every one is meant to stay "
-                "clickable, because clicking it is how a household chooses"
-            )
+        expected_rows = len(json.loads(
+            (SPIKE / "fixtures" / "published" / "manifest.json").read_text("utf-8"))["layers"])
+        panel = check_panel(ws, expected_rows, when="cold load")
+        failures.extend(panel)
+        print(f"  criteria panel on cold load: "
+              f"{'as specified' if not panel else str(len(panel)) + ' problems'}")
 
 
         # ---- scope group: specialty must switch supermarket off ------------------------
@@ -469,6 +620,17 @@ def main(argv: list[str] | None = None) -> int:
                 f"({base['blue']:,} -> {both['blue']:,}); the anyFail fold is suspect"
             )
         (out / "_base.png").unlink(missing_ok=True)
+
+        # ---- the same panel after Reset, which is the SECOND place the class is set ---------
+        # `resetAll` carries its own copy of the toggle, and the cold-load check never reaches
+        # it. A guard that only ever looks at the opening state leaves half the call sites
+        # unexamined.
+        js(ws, "document.getElementById('btn-reset').click(); true")
+        time.sleep(2.0)
+        after_reset = check_panel(ws, expected_rows, when="after Reset")
+        failures.extend(after_reset)
+        print(f"  criteria panel after Reset: "
+              f"{'as specified' if not after_reset else str(len(after_reset)) + ' problems'}")
 
         print()
         if failures:

@@ -1894,5 +1894,72 @@ carries the warning against `--headless --screenshot` for this page, it refuses 
 cold frame is actually painted, and it selects layers by label rather than index, because
 publishing `Specialty grocer, walk` into position 2 had just shifted every later index by one.
 
-Sixty-eight instances now.
+Sixty-eight instances at that point.
+
+## 69. A grep for a literal, read as a search for a name that is built
+
+2026-12-01, and the second entry in two days from the same investigation. Having repaired the
+strikethrough on unused criteria, I grepped the repository for anywhere else carrying the same
+idea and found `spikes/g5a-protos/shared.css:234`:
+
+```css
+.card.state-off .card-title { text-decoration: line-through; }
+```
+
+I then grepped for `state-off` to see what applies it, got only that one line, and wrote in the
+commit message and in the note that **nothing in that spike ever adds `state-off`, so it is a
+dead rule rather than a live defect.** I raised it to the owner on that basis.
+
+It is live. Codex traced it and I read the chain myself afterwards:
+
+* `shared.js:293` -- `cardStatus` returns `'off'` when `c.off` is set;
+* `shared.js:703` -- `var cls = 'card state-' + st + …`;
+* `shared.js:1036` -- the `toggle` action sets `c.off = !c.off` and re-renders.
+
+**The class name never appears in the source.** It is assembled from a prefix and a status, so no
+search for the whole name could ever have found it, and a result of one hit was not evidence of
+absence: it was evidence that I had searched for the wrong string.
+
+What makes this worth an entry rather than a correction is that the prompt I wrote for that same
+review already contained the question. Attack item 2 asked Codex whether `_off_class` could be
+fooled by "a class name built from a variable". I wrote that sentence about my own test and then
+made the identical mistake about somebody else's stylesheet, four paragraphs later, in the same
+document.
+
+### The rule
+
+**A grep for a literal name only rules out a literal name.** Before concluding that a class, an
+id, an event or a key is unused, search for the ways it could be ASSEMBLED: the prefix, the
+suffix, the enumeration of statuses, the template. For a CSS class the cheap version is to search
+the prefix (`state-`) and the concatenation operators near `class`, and the certain version is to
+run the thing and look at the DOM -- which is what settled it here.
+
+### The same day, the same shape, twice more
+
+**A stylesheet is not text.** The pytest guard I wrote for ask 24a counted braces to find rules.
+Braces live inside comments, strings and attribute selectors, so
+`.layer.off .name { color: var(--muted); /* } */ text-decoration: line-through; }` ended the rule
+early for my walker, put the strikethrough in a block whose selector came out empty, and passed
+both assertions while Chrome drew the line. Six more constructions got through for simpler
+reasons: `opacity`, `white`, `#fff`, an uppercase `LINE-THROUGH`, and a second `:root` that the
+browser honours and my parser did not reach. The repair closes six of the seven in the text
+check and moves the assertions that matter into `check_panel`, which asks the browser what it
+computed. **When the claim is about what a browser renders, the browser is the only authority
+that cannot be spoofed by spelling.**
+
+**And a pixel count is not bit-stable.** I had written that three blue-pixel counts were
+unchanged -- 134,311 / 21,071 / 65,629 -- and offered that as evidence the stylesheet edit
+disturbed nothing the map does. Running the unchanged script twice back to back gives
+134,310 / 21,070 / 65,628 and then 134,311 / 21,071 / 65,629. One pixel, in every state, between
+two runs of identical code. So the equality I cited was not even reproducible, let alone
+sufficient: Codex's point stands on its own -- a thresholded count over a fixed crop permits a
+translated mask or compensating changes -- and underneath it the measurement has a noise floor I
+had not established. An assertion written as exact equality on these numbers would fail roughly
+half the time.
+
+The honest form of that sentence is the narrow one: *the thresholded blue-pixel counts in three
+sampled states were unchanged to within the one-pixel run-to-run variation.*
+
+Sixty-nine instances now.
+
 

@@ -162,9 +162,21 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    clickable, which to a non-technical reader says "unavailable" rather than "off". The class is
    now `off`, the rule is `.layer.off .name { color: var(--muted); }`, and the label measures
    5.30:1 against the panel where a row in use measures 16.83:1 -- dimmed, readable, not struck.
-   Guarded in two places: four file assertions in `tests/test_browser_conformance.py`, each one
-   verified by mutation, and a computed-style walk over every descendant of every row in
-   `scripts/render_bundle_headless.py` that carries its own line-through control. **24b, left
+   The guards were then reviewed and REBUILT, because they were weaker than the fix:
+   seven constructions reintroduce the strikethrough, or something as bad, while both file
+   assertions pass -- a brace inside a comment or a string, `opacity`, `white`, `#fff`, an
+   uppercase keyword, a second `:root`
+   ([[2026-12-01-criterion-off-state-review-findings]]). What the browser computed caught the
+   sharpest of them, so that is where the assertions live now:
+   `render_bundle_headless.py::check_panel` reads colour and contrast per row element, the
+   decoration by its actual value and the rows it lands on, effective opacity down the ancestor
+   chain, `:disabled` rather than the DOM property, the row count against the manifest, and that
+   an off row differs from an on row in the label colour and in nothing else -- and differs
+   somewhere, since a half-finished rename leaves every row looking in use. It runs on cold load
+   AND after `Reset`, the second place the class is set. The file check stays as a tripwire with
+   six of the seven holes closed. `scripts/control_off_state_guards.py` holds the controls in the
+   repository: fourteen mutations, each naming which guard must object, both columns asserted,
+   every file restored and the restoration verified. **24b, left
    alone by decision:** with nothing ticked the whole region shades "in region" (81.15% of the
    pane), the empty intersection behaving as specified; changing it needs a special case in the
    fold.

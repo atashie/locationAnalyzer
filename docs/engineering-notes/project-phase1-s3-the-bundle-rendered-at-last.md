@@ -151,10 +151,66 @@ element, not to a subtree**.
   finding 1 is exactly the kind of thing only that test settles.
 * `measure_drawn_pixel.py` still probes `own_triangle_grocery_walk` rather than the default layer.
 * `spikes/g5a-protos/shared.css:234` carries the same idea that finding 1 was about --
-  `.card.state-off .card-title { text-decoration: line-through; }` -- and nothing in that spike
-  ever adds `state-off`, so it is a dead rule rather than a live defect. Left alone: it is a
-  different spike and the decision was about the criteria panel. It is the form a later reader
-  copies forward, though, which is the argument for deleting it.
+  `.card.state-off .card-title { text-decoration: line-through; }` -- and **it is live.** I first
+  wrote here that nothing in that spike adds `state-off`, on the strength of a grep for that
+  literal string. The class is assembled, never written: `shared.js:293` returns `'off'`,
+  `shared.js:703` builds `'card state-' + st`, and `shared.js:1036` flips it from a control
+  labelled *Mute (removes from region)*. So a card a household switches off has its title struck
+  through, in a second place, reached by a different action. Left alone deliberately -- a
+  different spike, and "removes from region" is different enough from "not one of my criteria"
+  that it is a decision rather than a consequence -- and raised as an ask. Ledger instance 69.
 * The three PNGs are the headless Chrome's rendering. No real-browser, real-GPU, real-pointer pass
   has happened, so hover cards, the `THIS SPOT` readout, Polygonize and Auto-bench are all still
   unexercised -- the timings panel in every capture is empty because nothing has moved a slider.
+
+## What the review did to the guards above
+
+[[2026-12-01-criterion-off-state-review-findings]], the same day. The four-line presentation
+change survived; **the machinery I built to assert it did not.**
+
+Seven constructions reintroduce the defect, or something as bad, while both pytest assertions
+pass. The sharpest is a brace inside a comment:
+
+```css
+.layer.off .name { color: var(--muted); /* } */ text-decoration: line-through; }
+```
+
+The readable colour before the fake brace satisfies the contrast check, the brace ends the rule
+for a walker that counts braces, and the strikethrough lands in a block whose selector comes out
+empty, which the `.layer` filter never inspects. Chrome ignores the comment and draws the line.
+The other six are `opacity`, `white`, `#fff`, an uppercase `LINE-THROUGH`, a brace inside a
+string, and a second `:root` that the browser honours and the parser never reached.
+
+**The rendered check caught it.** That is what decided the repair: the assertions that mean
+anything now live in `render_bundle_headless.py::check_panel`, which reads what the browser
+computed -- the colour and contrast of every row's label against the panel it sits on, the
+decoration by its actual value with the rows it appears on, the effective opacity down the
+ancestor chain, `:disabled` rather than the DOM property, and the row count against the manifest.
+It also asserts that an off row differs from an on row **in the label colour and in nothing
+else**, and that it differs *somewhere*, because a rename finished in one file leaves every row
+looking in use. It runs twice: on cold load and after `Reset`, which is the second place the
+class is set and was never examined before.
+
+The file check stays as a tripwire, with six of the seven holes closed anyway -- comments and
+strings stripped before counting, unbalanced braces refused outright, the keyword matched
+case-insensitively, the last `:root` winning, `#rgb` expanded, a colour it cannot evaluate
+refused rather than skipped, and selectors compared as class sets so `.layer.offstage` stops
+counting as `.layer.off`. Opacity stays outside its reach on purpose: it is not a colour, and
+only a rendered comparison can judge it.
+
+`scripts/control_off_state_guards.py` is the controls, in the repository rather than in a session
+scratchpad. Fourteen mutations, each recording **which** guard must object, both columns
+asserted, every file restored and the restoration verified. A guard that stops catching what it
+caught fails the script, and so does one that starts objecting to something harmless. Writing
+that table is what exposed the identical-off-row gap, because I had to state what the browser
+check would do and found it would do nothing.
+
+Two claims from earlier in this note are withdrawn:
+
+* **"the stylesheet edit disturbed nothing the map does"** is not what was measured. `COUNT_JS`
+  thresholds a fixed crop, 72% of the screenshot width rather than the measured map rectangle,
+  and reduces it to one integer; equal counts permit a translated mask or compensating changes.
+* **the three figures are not even stable.** Two back-to-back runs of unchanged code give
+  134,310 / 21,070 / 65,628 and 134,311 / 21,071 / 65,629. One pixel in every state. The
+  defensible sentence is that the counts in three sampled states were unchanged to within a
+  one-pixel run-to-run variation, and no assertion may demand exact equality.
