@@ -1179,5 +1179,13 @@
     "anything about the walked route: band15min_pass-03 was walked for the grocery layer and this oracle is about the supermarket layer, so the probe at that coordinate is a located cell centre and not a check against a walk.",
     "an AFFINE placement error, which the probe declares it cannot see: the drawn row is recovered from where the quad's own corners project, so a constant offset or uniform stretch cancels out. s3-11 closed that with a picture; nothing here repeats it.",
     "that the rest of the page works. THIS SPOT, Polygonize and Auto-bench are not touched by this run; the real-pointer pass covers hover cards only."
-  ]
+  ],
+  "repaired_by": {
+    "what_was_repaired": "the OpenStreetMap credit covering part of the map pane",
+    "when": "2026-12-01",
+    "how": "Owner decision, ask 27: \"render the credit in teh strip below the map\". `spikes/g3-render/app.js` now constructs the map with `attributionControl: false` and mounts MapLibre's own `AttributionControl({compact: false})` into a `#map-credit` strip directly below the map pane, so the credit still comes from the map's sources and still answers for the tile licence. The same change went into both G5a prototypes, which is where later work copies from.",
+    "what_the_measurement_reads_now": "0 of 60,976 sampled points over the map pane cannot reach the map, against 382 of 62,752 here -- the pane is 23px shorter because the strip takes that height, and nothing is drawn over it. The corner_se probe, the one that found this, reads `(row 513, col 642)` with a real pointer. docs/experiments/s3-15-placement-after-the-credit-moved.json.",
+    "what_this_record_is_still_for": "that the defect was real and how large it was. A fixed defect with no record of its measurement is indistinguishable from one that was never there, and this is the only file that holds the before: the covering elements, the 256x24 strip at (916, 869), and the two earlier sessions that probed the same corner with a synthetic MouseEvent and read a card there.",
+    "what_was_NOT_repaired_here": "the narrow case was measured during the repair rather than in this run: the same control took 1.883% of the pane at a 700px window, three times the share recorded here, because the control's size barely changes with the window. Both are gone now, and the guard runs at both viewports for that reason."
+  }
 }

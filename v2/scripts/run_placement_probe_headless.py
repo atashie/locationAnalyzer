@@ -59,7 +59,12 @@ V2 = HERE.parent
 SPIKE = V2 / "spikes" / "g3-render"
 DOCS = V2.parent / "docs"
 ORACLE = DOCS / "experiments" / "s3-10-drawn-pixel.json"
-ARTIFACT = DOCS / "experiments" / "s3-14-placement-rerun-headless.json"
+#: **s3-15, not s3-14.** The 2026-12-01 run wrote s3-14 and its one finding was that the
+#: OpenStreetMap credit covered the footprint's SE corner. Ask 27 was answered `render the credit
+#: in teh strip below the map`, so this script now runs against a page where that is repaired, and
+#: writing over s3-14 would destroy the only record of the defect being real. s3-14 keeps the
+#: before; this writes the after.
+ARTIFACT = DOCS / "experiments" / "s3-15-placement-after-the-credit-moved.json"
 IDLE_CARD = "Move the pointer over the map."
 
 LOAD_PROBE_JS = r"""
@@ -376,7 +381,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--oracle", type=pathlib.Path, default=ORACLE)
     ap.add_argument("--out", type=pathlib.Path, default=ARTIFACT)
     ap.add_argument("--png", type=pathlib.Path,
-                    default=DOCS / "experiments" / "s3-14" / "page-as-probed.png")
+                    default=DOCS / "experiments" / "s3-15" / "page-as-probed.png")
     ap.add_argument("--port", type=int, default=8103)
     ap.add_argument("--debug-port", type=int, default=9226)
     ap.add_argument("--chrome", default=None)

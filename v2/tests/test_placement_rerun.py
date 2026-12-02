@@ -1,8 +1,9 @@
-"""The current browser evidence, pinned to the oracle it was actually read against. Ask 26.
+"""The current browser evidence, pinned to the oracle it was actually read against. Asks 26, 27.
 
-`docs/experiments/s3-14-placement-rerun-headless.json` is the run that answers the question
-`s3-11` and `s3-12` used to: does the page draw the published raster where the publication says
-it is? It replaces them for two reasons, and both are why it needs its own tests.
+`docs/experiments/s3-15-placement-after-the-credit-moved.json` is the run that answers the
+question `s3-11` and `s3-12` used to: does the page draw the published raster where the
+publication says it is? It replaces them for two reasons, and both are why it needs its own
+tests.
 
 **It is about the layer a household opens.** Both earlier runs were read against an oracle for
 `own_triangle_grocery_walk`. The page has opened with `own_triangle_supermarket_walk` since the
@@ -14,12 +15,17 @@ touch no control at all.
 **It moved a real pointer.** Both earlier runs dispatched a synthetic `MouseEvent` at the canvas,
 which skips hit testing: whatever is layered over the map is invisible to it. This run does the
 same pass and then repeats it with `Input.dispatchMouseEvent` over the same screen pixels. The two
-agree everywhere a pointer can reach the map -- which retires the question -- and at the one place
-it cannot they disagree, because the attribution control covers the footprint's SE corner. That is
-a finding about the page, recorded rather than smoothed over, and pinned here so it cannot drift.
+agree at every probe, which retires the question.
 
-What these tests do NOT do is re-run anything. This is a record of a session like the other two.
-What they can do is stop it being quoted after the thing it describes has changed.
+**And s3-14 is kept here as the before.** The first real-pointer run, on the same day, found the
+OpenStreetMap credit covering the footprint's SE corner: a household hovering there got no card.
+Ask 27 was answered `render the credit in teh strip below the map`, the credit moved, and s3-15 is
+the run against the repaired page. The measurement of the defect is pinned below exactly as it
+was, because a fixed defect with no record of its size is indistinguishable from one that was
+never there.
+
+What these tests do NOT do is re-run anything. These are records of sessions like the other two.
+What they can do is stop one being quoted after the thing it describes has changed.
 """
 from __future__ import annotations
 
@@ -36,9 +42,12 @@ sys.path.insert(0, str(V2 / "scripts"))
 import run_placement_probe_headless as runner  # noqa: E402
 sys.path.insert(0, str(V2))
 from locfinder import wire  # noqa: E402
-ARTIFACT = DOCS / "experiments" / "s3-14-placement-rerun-headless.json"
+ARTIFACT = DOCS / "experiments" / "s3-15-placement-after-the-credit-moved.json"
+#: The run that found the credit over the map, kept as the before. Ask 27 repaired it.
+BEFORE = DOCS / "experiments" / "s3-14-placement-rerun-headless.json"
 ORACLE = DOCS / "experiments" / "s3-10-drawn-pixel.json"
 RUNNER = V2 / "scripts" / "run_placement_probe_headless.py"
+CREDIT_GUARD = V2 / "scripts" / "check_credit_outside_the_map.py"
 
 
 @pytest.fixture(scope="module")
@@ -46,6 +55,14 @@ def doc() -> dict:
     if not ARTIFACT.exists():
         pytest.skip(f"{ARTIFACT.name} has not been written")
     return json.loads(ARTIFACT.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def before() -> dict:
+    """s3-14: the same probe set against the page BEFORE the credit moved."""
+    if not BEFORE.exists():
+        pytest.skip(f"{BEFORE.name} has not been written")
+    return json.loads(BEFORE.read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -209,9 +226,13 @@ def test_a_real_pointer_and_a_synthetic_event_read_the_same_card(doc):
     assert recomputed["probes_compared"] == len(reachable), (
         f"{recomputed['probes_compared']} probes compared against {len(reachable)} where the "
         "pointer reached the map")
-    assert len(reachable) >= len(synthetic_ids) - 1, (
-        f"only {len(reachable)} of {len(synthetic_ids)} probes could be compared; the rest are "
-        "unreachable, and a run that compares almost nothing establishes almost nothing")
+    # **All of them, not all but one.** s3-14 could only manage eleven, because the credit
+    # covered the twelfth; after ask 27 a pointer reaches the map at every probe, and anything
+    # less means something is over the map again.
+    assert len(reachable) == len(synthetic_ids), (
+        f"only {len(reachable)} of {len(synthetic_ids)} probes could be compared: "
+        f"{[p['id'] for p in real['probes'] if not p['the_pointer_reaches_the_map_here']]} "
+        "cannot be reached by a pointer")
 
     for probe in real["probes"]:
         assert probe["card_was_reset_before_this_probe"] is True, (
@@ -222,22 +243,28 @@ def test_a_real_pointer_and_a_synthetic_event_read_the_same_card(doc):
             assert probe["card_text"] != probe["the_card_this_reading_replaced"], probe["id"]
 
 
-def test_the_attribution_covering_the_map_stays_recorded_and_measured(doc):
-    """The finding the real pointer turned up, pinned so it cannot quietly change size.
+def test_the_attribution_that_covered_the_map_stays_measured_in_the_before(before):
+    """The finding the real pointer turned up, pinned so the repair cannot erase its size.
 
     A synthetic event dispatched at the canvas reaches the hover handler whatever is drawn on
     top, so two recorded sessions read a card at the footprint's SE corner and reported
     agreement. A household moving a pointer there lands on `MapLibre | © OpenStreetMap
     contributors` and gets no card for the cell underneath.
 
-    This is NOT repaired: the attribution has to stay visible and clickable, so making it ignore
-    the pointer is a decision rather than a refactor. What is asserted is that the record keeps
-    saying so, with the measurement rather than an impression.
+    **Repaired on 2026-12-01**, by moving the credit into a strip below the map rather than by
+    making it ignore the pointer -- it has to stay visible and clickable. s3-15 is the run against
+    the repaired page and the rest of this module is about it. What is asserted here is that the
+    before keeps its measurement, because that is the only evidence the defect was real.
     """
-    findings = doc["findings"]
+    findings = before["findings"]
     assert findings, (
-        "the record carries no findings. If the attribution no longer covers the map, delete "
-        "this test and say so in the note; do not let a finding disappear from a record")
+        "s3-14 carries no findings any more. It is the record of a defect that was real; a "
+        "repair belongs in a new record, never in this one")
+    repaired = before["repaired_by"]
+    assert repaired["when"] == "2026-12-01", repaired
+    assert "s3-15" in repaired["what_the_measurement_reads_now"], (
+        "the before does not say where the after is, so a reader meeting this finding has no way "
+        "to tell it has been repaired")
     covering = next((f for f in findings if "covered" in f["what"]), None)
     assert covering is not None, [f["what"] for f in findings]
     assert covering["probes_affected"] == ["corner_se"], covering["probes_affected"]
@@ -251,7 +278,7 @@ def test_the_attribution_covering_the_map_stays_recorded_and_measured(doc):
     # much larger share of a narrow pane; a band wide enough to survive any viewport is a band
     # that cannot fail. The configuration is pinned and the band is tight around what was
     # measured.
-    assert "1600,1000" in doc["where"]["browser"], doc["where"]["browser"]
+    assert "1600,1000" in before["where"]["browser"], before["where"]["browser"]
     canvas = measured["map_canvas"]
     assert (canvas["width"], canvas["height"]) == (1184, 848), canvas
     assert 0.50 < measured["share_of_the_map_pane_percent"] < 0.75, (
@@ -288,7 +315,7 @@ def test_the_attribution_covering_the_map_stays_recorded_and_measured(doc):
 
     landed_on = " ".join(e["element"] for e in measured["what_a_pointer_lands_on_instead"])
     assert "attrib" in landed_on, (
-        f"something other than the attribution is now covering the map: {landed_on}")
+        f"something other than the attribution was covering the map: {landed_on}")
     assert "hit test the browser itself uses" in measured["how_this_was_measured"], (
         "the measurement no longer says it used the browser's own hit test; bounding boxes "
         "answered a different question and the record has to say which was used")
@@ -315,9 +342,9 @@ def test_the_record_carries_its_own_verdict(doc):
     assert f"{compared} of {total} probes" in establishes, (
         f"the record does not say how many of the {total} probes were actually compared, so it "
         f"reads as a universal: {establishes}")
-    assert compared < total, (
-        "every probe is now comparable, so the qualified sentence is no longer needed and this "
-        "test is asserting a caveat that has stopped being true")
+    assert compared == total, (
+        f"only {compared} of {total} probes were comparable. In s3-14 that number was 11, "
+        "because the credit covered the twelfth; after ask 27 it is all of them")
 
 
 def test_the_claim_stays_inside_the_evidence(doc):
@@ -353,3 +380,66 @@ def test_the_runner_is_committed_beside_the_record():
         "found the attribution covering the map")
     assert "wire.opening_layer" in source, (
         "the runner no longer refuses an oracle for a layer the page does not open with")
+def test_the_credit_no_longer_stands_between_a_pointer_and_the_map(doc, before):
+    """Ask 27, measured on both sides of the repair with the same instrument.
+
+    The claim is not "the credit was moved" -- that is visible in a diff and says nothing about
+    what a household can reach. It is that the browser's own hit test, over the whole map pane,
+    now reaches the map at every sampled point, where it previously did not at 382 of them.
+
+    `scripts/check_credit_outside_the_map.py` is the guard that runs this continuously, at two
+    viewports and over all three pages with a map. This pins the one run that is also a placement
+    record, so the before and the after are the same probe set read the same way.
+    """
+    after = doc["the_furniture_over_the_map_pane"]
+    was = before["the_furniture_over_the_map_pane"]
+    assert after["sample_step_px"] == was["sample_step_px"] == 4, "different lattices"
+    assert after["points_sampled"] > 50_000, after["points_sampled"]
+    assert after["points_a_pointer_cannot_reach_the_map_at"] == 0, (
+        f"{after['points_a_pointer_cannot_reach_the_map_at']} sampled points over the map pane "
+        f"still do not reach the map: {after['what_a_pointer_lands_on_instead']}")
+    assert after["share_of_the_map_pane_percent"] == 0
+    assert after["what_a_pointer_lands_on_instead"] == []
+    assert after["bounding_box_of_the_covered_sample_cells"] is None
+
+    # The two runs are the same question: same window, same pane width. The pane is SHORTER by
+    # the height of the strip, which is the cost of the repair and is recorded rather than
+    # smoothed over.
+    assert doc["where"]["browser"] == before["where"]["browser"], (
+        "the two runs were not made in the same browser configuration, so the before and after "
+        "are not comparable")
+    assert after["map_canvas"]["width"] == was["map_canvas"]["width"]
+    lost = was["map_canvas"]["height"] - after["map_canvas"]["height"]
+    assert 15 <= lost <= 40, (
+        f"the map pane lost {lost}px of height to the credit strip. Much more than the strip's "
+        "own height means something else changed with it")
+
+    # And the probe that found the defect reads a card now.
+    corner = next(p for p in doc["the_real_pointer_pass"]["probes"] if p["id"] == "corner_se")
+    assert corner["the_pointer_reaches_the_map_here"] is True
+    assert corner["covered_by"] is None
+    assert corner["card_text"], "corner_se reaches the map and still has no card"
+    was_corner = next(p for p in before["the_real_pointer_pass"]["probes"]
+                      if p["id"] == "corner_se")
+    assert was_corner["the_pointer_reaches_the_map_here"] is False, (
+        "s3-14 no longer records corner_se as unreachable, so there is nothing to have repaired")
+
+
+def test_the_credit_guard_is_committed_beside_the_record():
+    """The browser check that keeps the credit out of the map, named and present.
+
+    `CLAUDE.md`: anything needed to rebuild a published artifact is committed alongside it. The
+    record above is a single run; what keeps the page from drifting back is the guard, and a
+    guard that is only described is not a guard.
+    """
+    assert CREDIT_GUARD.exists(), f"{CREDIT_GUARD.name} is gone"
+    source = CREDIT_GUARD.read_text(encoding="utf-8")
+    assert "elementFromPoint" in source, (
+        "the guard no longer asks the browser's own hit test what a pointer lands on, which is "
+        "the measurement the whole of ask 27 rests on")
+    assert "credit-check-decoy" in source, (
+        "the guard no longer draws a decoy over the map, so nothing establishes that it could "
+        "see a cover at all -- and a clean reading from a blind instrument is not a result")
+    assert "openstreetmap.org/copyright" in source, (
+        "the guard no longer checks that the licence link is there and reachable; a credit that "
+        "cannot be followed does not answer for the tile licence")

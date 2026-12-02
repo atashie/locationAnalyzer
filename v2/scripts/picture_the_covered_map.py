@@ -54,7 +54,10 @@ OUTLINE_JS = r"""
     if (corner) {
       mark(`left:${corner.x - 9}px;top:${corner.y - 9}px;width:18px;height:18px;`
            + 'border:2px solid #0b5fff;border-radius:50%;');
-      mark(`left:${corner.x - 150}px;top:${corner.y + 12}px;`
+      // Clear of both the strip and the region label: 12px below the marker lands on the credit
+      // strip, which is the other half of what this picture is now for, and above it collides
+      // with the region label.
+      mark(`left:${corner.x - 150}px;top:${corner.y + 34}px;`
            + 'font:600 13px system-ui;color:#0b5fff;background:#fff;padding:1px 5px;'
            + 'border:1px solid #0b5fff;border-radius:3px;',
            'corner_se: the SE corner of the published area');
@@ -93,6 +96,11 @@ def main(argv: list[str] | None = None) -> int:
 
     doc = json.loads(args.record.read_text(encoding="utf-8"))
     covering = next(f for f in doc["findings"] if "covered" in f["what"])
+    # **The same box, on whatever page is served now.** Once the record says the defect is
+    # repaired, this draws where the credit USED to stand, over a page where it no longer does --
+    # which is the before-and-after picture and needs the label to stop claiming the present
+    # tense. Ask 27. The box and the share still come from the record; nothing here re-measures.
+    repaired = doc.get("repaired_by")
     measured = covering["how_much_of_the_map_pane"]
     box = measured["bounding_box_of_the_covered_sample_cells"]
     share = measured["share_of_the_map_pane_percent"]
@@ -118,12 +126,15 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("the page never reported G3Probe.ready()")
         time.sleep(1.0)
 
-        label = f"a pointer cannot reach the map here: {share}% of the pane"
+        label = (f"the credit used to stand here, over {share}% of the pane "
+                 f"(repaired {repaired['when']})" if repaired else
+                 f"a pointer cannot reach the map here: {share}% of the pane")
         js(ws, OUTLINE_JS.replace("__BOX__", json.dumps(box))
                .replace("__CORNER__", json.dumps(corner_xy))
                .replace("__LABEL__", json.dumps(label)))
         args.out.mkdir(parents=True, exist_ok=True)
-        whole = args.out / "the-attribution-covers-the-map.png"
+        stem = "where-the-credit-used-to-stand" if repaired else "the-attribution-covers-the-map"
+        whole = args.out / (stem + ".png")
         screenshot(ws, whole)
         print(f"wrote {whole.name} ({whole.stat().st_size:,} bytes)")
 
@@ -131,8 +142,8 @@ def main(argv: list[str] | None = None) -> int:
         crop = js(ws, CROP_JS
                       .replace("__URL__", json.dumps("data:image/png;base64," + b64))
                       .replace("__BOX__", json.dumps(box))
-                      .replace("__SCALE__", "3").replace("__PAD__", "90"))
-        close = args.out / "the-attribution-covers-the-map-magnified.png"
+                      .replace("__SCALE__", "3").replace("__PAD__", "110"))
+        close = args.out / (stem + "-magnified.png")
         close.write_bytes(base64.b64decode(crop.split(",", 1)[1]))
         print(f"wrote {close.name} ({close.stat().st_size:,} bytes)")
         print(f"  the region is {box['width']}x{box['height']} px at ({box['left']}, "
