@@ -190,9 +190,16 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    person is still owed -- it is what would catch finding 1. A REAL POINTER has now been over the
    hover cards: `run_placement_probe_headless.py` moves one with `Input.dispatchMouseEvent` at
    every probe and compares the card against the synthetic-event pass
-   ([[project-phase1-s3-the-measurement-was-of-the-wrong-layer]]). `THIS SPOT`, Polygonize and
-   Auto-bench are still untouched by a pointer, and the timings panel is still empty in every
-   capture because nothing has moved a slider.
+   ([[project-phase1-s3-the-measurement-was-of-the-wrong-layer]]). **DONE 2026-12-02 for the rest
+   of the page:** `press_the_controls_with_a_real_pointer.py` presses Polygonize, Clear polygon,
+   Auto-bench and Reset, ticks a criterion and DRAGS a slider, all with
+   `Input.dispatchMouseEvent`, asking the browser's own hit test what is at each control first and
+   reading the page's surface afterwards. All six did what they are for, so the timings panel is
+   no longer empty either -- Auto-bench filled the samples window from 6 of 20 to 20 of 20 under a
+   real pointer. `docs/experiments/s3-16-the-controls-under-a-real-pointer.json`,
+   [[project-phase1-s3-the-controls-under-a-real-pointer]], six mutation rows in
+   `scripts/control_real_pointer_presses.py`, four of them caught by the browser alone. What is
+   still owed on this item is the human reader, and the keyboard, which nothing has tried.
 3. ~~**Part of the map pane cannot be reached by a pointer at all.**~~ **DONE 2026-12-01, ask
    27.** The MapLibre attribution control covered a 256 x 24 strip along the bottom edge -- 0.609%
    of the pane wide, 1.883% narrow, measured with `elementFromPoint` on a four-pixel grid -- so a

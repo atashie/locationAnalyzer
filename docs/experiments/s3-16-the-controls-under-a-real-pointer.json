@@ -1,0 +1,566 @@
+{
+  "what_this_is": "every control on the G3 render spike pressed with REAL browser input events over the DevTools Protocol, with the browser's own hit test asked first what is at each control, and the page's own surface read afterwards to see whether the control did the thing it is for",
+  "when": "2026-12-02",
+  "where": {
+    "browser": "Chrome/158.0.8127.89, headless=new, window 1600,1000, devicePixelRatio 1",
+    "driven_by": "scripts/press_the_controls_with_a_real_pointer.py over the DevTools Protocol; the page is served from loopback by the same script"
+  },
+  "why_this_run_exists": "every state change this project had recorded was made by script. `render_bundle_headless.py` ticks criteria with `checkbox.click()` and assigns `slider.value`; the placement runs moved a real pointer but only to hover. Both records say `THIS SPOT, Polygonize and Auto-bench are not touched by this run`. The ask-25 review found an Unmute button that `btn.click()` pressed happily while `pointer-events: none` stopped a household pressing it at all, and the ask-27 review found a licence link whose click was cancelled while every measurement said it was reachable. A control that answers to a script and not to a person is a control nobody has tested",
+  "the_controls": [
+    {
+      "control": "Polygonize",
+      "label": "Polygonize",
+      "its_box": {
+        "left": 1197,
+        "top": 700.4,
+        "width": 93.1,
+        "height": 37.6
+      },
+      "the_pointer_reaches_it": true,
+      "what_the_pointer_lands_on_instead": null,
+      "pointer_events": "auto",
+      "disabled_before": false,
+      "what_was_expected": "the polygon's area and total time appear in the panel",
+      "did_it_happen": true,
+      "before": {
+        "mask": "\u2013",
+        "contour": "\u2013",
+        "transform": "\u2013",
+        "render": "\u2013",
+        "total": "\u2013",
+        "topology": "\u2013",
+        "area": "\u2013",
+        "valid": "\u2013"
+      },
+      "after": {
+        "mask": "16.9 ms",
+        "contour": "16.8 ms",
+        "transform": "1.6 ms",
+        "render": "7.3 ms",
+        "total": "42.6 ms",
+        "topology": "97 / 178 / 17391",
+        "area": "499.68 / 499.29 km^2",
+        "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
+      }
+    },
+    {
+      "control": "Clear polygon",
+      "label": "Clear polygon",
+      "its_box": {
+        "left": 1296.1,
+        "top": 700.4,
+        "width": 112.2,
+        "height": 37.6
+      },
+      "the_pointer_reaches_it": true,
+      "what_the_pointer_lands_on_instead": null,
+      "pointer_events": "auto",
+      "disabled_before": false,
+      "what_was_expected": "the polygon's figures go back to their dash",
+      "did_it_happen": true,
+      "before": {
+        "mask": "16.9 ms",
+        "contour": "16.8 ms",
+        "transform": "1.6 ms",
+        "render": "7.3 ms",
+        "total": "42.6 ms",
+        "topology": "97 / 178 / 17391",
+        "area": "499.68 / 499.29 km^2",
+        "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
+      },
+      "after": {
+        "mask": "\u2013",
+        "contour": "\u2013",
+        "transform": "\u2013",
+        "render": "\u2013",
+        "total": "\u2013",
+        "topology": "\u2013",
+        "area": "\u2013",
+        "valid": "\u2013"
+      }
+    },
+    {
+      "control": "criterion 'Specialty grocer, walk'",
+      "label": "Specialty grocer, walk",
+      "its_box": {
+        "left": 1201,
+        "top": 146.9,
+        "width": 13,
+        "height": 13
+      },
+      "the_pointer_reaches_it": true,
+      "what_the_pointer_lands_on_instead": null,
+      "pointer_events": "auto",
+      "disabled_before": false,
+      "what_was_expected": "the criterion is ticked",
+      "did_it_happen": true,
+      "before": {
+        "checked": false,
+        "off_class": true
+      },
+      "after": {
+        "checked": true,
+        "off_class": false
+      }
+    },
+    {
+      "control": "the 'Specialty grocer, walk' slider",
+      "label": "Specialty grocer, walk slider",
+      "its_box": {
+        "left": 1197,
+        "top": 167.2,
+        "width": 360,
+        "height": 16
+      },
+      "the_pointer_reaches_it": true,
+      "what_the_pointer_lands_on_instead": null,
+      "pointer_events": "auto",
+      "disabled_before": false,
+      "what_was_expected": "the minute changes",
+      "did_it_happen": true,
+      "before": {
+        "value": 20,
+        "shown": "<= 20 min"
+      },
+      "after": {
+        "value": 55,
+        "shown": "<= 55 min"
+      }
+    },
+    {
+      "control": "Auto-bench",
+      "label": "Auto-bench (20 changes)",
+      "its_box": {
+        "left": 1197,
+        "top": 744,
+        "width": 181.5,
+        "height": 37.6
+      },
+      "the_pointer_reaches_it": true,
+      "what_the_pointer_lands_on_instead": null,
+      "pointer_events": "auto",
+      "disabled_before": false,
+      "what_was_expected": "the samples window fills to twenty, from 6, and the median slider-to-repaint and worker-compute timings are shown",
+      "did_it_happen": true,
+      "before": {
+        "total": "49.5 / 46.5 ms",
+        "compute": "6.5 / 4.6 ms",
+        "transfer": "41.7 / 33.8 ms",
+        "samples": "6 / 20"
+      },
+      "after": {
+        "total": "16.3 / 16.2 ms",
+        "compute": "7.2 / 6.6 ms",
+        "transfer": "8.8 / 8.9 ms",
+        "samples": "20 / 20"
+      }
+    },
+    {
+      "control": "Reset",
+      "label": "Reset",
+      "its_box": {
+        "left": 1384.5,
+        "top": 744,
+        "width": 59.3,
+        "height": 37.6
+      },
+      "the_pointer_reaches_it": true,
+      "what_the_pointer_lands_on_instead": null,
+      "pointer_events": "auto",
+      "disabled_before": false,
+      "what_was_expected": "the criteria go back to how the page opened",
+      "did_it_happen": true,
+      "before": {
+        "checked": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "values": [
+          31,
+          38,
+          45,
+          47,
+          59,
+          56,
+          3,
+          15,
+          37,
+          54
+        ]
+      },
+      "after": {
+        "checked": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "values": [
+          20,
+          20,
+          20,
+          15,
+          20,
+          10,
+          10,
+          15,
+          30,
+          40
+        ]
+      }
+    }
+  ],
+  "the_state_it_ended_in": {
+    "buttons": {
+      "polygonize": {
+        "label": "Polygonize",
+        "disabled": false,
+        "box": {
+          "left": 1197,
+          "top": 700.4,
+          "width": 93.1,
+          "height": 37.6
+        },
+        "pointerEvents": "auto",
+        "the_pointer_reaches_it": true,
+        "what_the_pointer_lands_on_instead": null
+      },
+      "clear": {
+        "label": "Clear polygon",
+        "disabled": true,
+        "box": {
+          "left": 1296.1,
+          "top": 700.4,
+          "width": 112.2,
+          "height": 37.6
+        },
+        "pointerEvents": "auto",
+        "the_pointer_reaches_it": true,
+        "what_the_pointer_lands_on_instead": null
+      },
+      "bench": {
+        "label": "Auto-bench (20 changes)",
+        "disabled": false,
+        "box": {
+          "left": 1197,
+          "top": 744,
+          "width": 181.5,
+          "height": 37.6
+        },
+        "pointerEvents": "auto",
+        "the_pointer_reaches_it": true,
+        "what_the_pointer_lands_on_instead": null
+      },
+      "reset": {
+        "label": "Reset",
+        "disabled": false,
+        "box": {
+          "left": 1384.5,
+          "top": 744,
+          "width": 59.3,
+          "height": 37.6
+        },
+        "pointerEvents": "auto",
+        "the_pointer_reaches_it": true,
+        "what_the_pointer_lands_on_instead": null
+      }
+    },
+    "rows": [
+      {
+        "index": 0,
+        "label": "Supermarket, walk",
+        "checked": true,
+        "off_class": false,
+        "value": 20,
+        "shown": "<= 20 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 94.7,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 115,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 1,
+        "label": "Specialty grocer, walk",
+        "checked": false,
+        "off_class": true,
+        "value": 20,
+        "shown": "<= 20 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 146.9,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 167.2,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 2,
+        "label": "Any grocery shop, walk",
+        "checked": false,
+        "off_class": true,
+        "value": 20,
+        "shown": "<= 20 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 199,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 219.3,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 3,
+        "label": "Park, walk",
+        "checked": false,
+        "off_class": true,
+        "value": 15,
+        "shown": "<= 15 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 251.2,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 271.5,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 4,
+        "label": "School, walk",
+        "checked": false,
+        "off_class": true,
+        "value": 20,
+        "shown": "<= 20 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 303.4,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 323.7,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 5,
+        "label": "Supermarket, drive",
+        "checked": false,
+        "off_class": true,
+        "value": 10,
+        "shown": "<= 10 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 355.6,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 375.9,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 6,
+        "label": "Any grocery shop, drive",
+        "checked": false,
+        "off_class": true,
+        "value": 10,
+        "shown": "<= 10 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 407.8,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 428.1,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 7,
+        "label": "Coffee shop, bike",
+        "checked": false,
+        "off_class": true,
+        "value": 15,
+        "shown": "<= 15 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 460,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 480.3,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 8,
+        "label": "Duke University Hospital, drive",
+        "checked": false,
+        "off_class": true,
+        "value": 30,
+        "shown": "<= 30 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 512.2,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 532.5,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      },
+      {
+        "index": 9,
+        "label": "RDU airport, drive",
+        "checked": false,
+        "off_class": true,
+        "value": 40,
+        "shown": "<= 40 min",
+        "checkbox_box": {
+          "left": 1201,
+          "top": 564.4,
+          "width": 13,
+          "height": 13
+        },
+        "slider_box": {
+          "left": 1197,
+          "top": 584.7,
+          "width": 360,
+          "height": 16
+        },
+        "slider_bounds": {
+          "lo": 1,
+          "hi": 60,
+          "step": 1
+        }
+      }
+    ],
+    "card": "Move the pointer over the map.",
+    "card_cell": "",
+    "polygon": {
+      "mask": "\u2013",
+      "contour": "\u2013",
+      "transform": "\u2013",
+      "render": "\u2013",
+      "total": "\u2013",
+      "topology": "\u2013",
+      "area": "\u2013",
+      "valid": "\u2013"
+    },
+    "timings": {
+      "total": "16.3 / 16.2 ms",
+      "compute": "7.2 / 6.6 ms",
+      "transfer": "8.8 / 8.9 ms",
+      "samples": "20 / 20"
+    },
+    "error_banner": null
+  },
+  "the_screenshot": "docs/experiments/s3-16/after-the-controls-were-pressed.png",
+  "the_runs_own_verdict": {
+    "clean": true,
+    "problems": []
+  },
+  "what_this_establishes": "that 6 controls on this page respond to a real pointer, and that each one did what it is for, read from the page's own surface rather than from its internals",
+  "what_this_does_not_establish": [
+    "anything about how long any of it takes. Whether Polygonize costs 40ms or 400ms is the question docs/experiments/g3-rendering.md answers; this one asks whether pressing it does anything at all.",
+    "anything about a phone, or about touch. One desktop Chrome, mouse events, devicePixelRatio 1.",
+    "that the polygon is CORRECT. The area and the validity flag are read as evidence that polygonizing ran, not checked against the mask.",
+    "anything about keyboard operation, which is a separate question with its own answer and has not been asked here."
+  ]
+}

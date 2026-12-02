@@ -2125,6 +2125,42 @@ A control table is a record of measurements. When a row disagrees with it, the n
 find out which of the three is wrong -- the guard, the page, or the prediction -- and never to
 edit the table until that is known.
 
-Seventy-two instances now.
+## 73. Check the before, or the after proves nothing
+
+2026-12-02, pressing the render spike's controls with real input events for the first time. The
+same mistake twice in twenty minutes, in both directions.
+
+**The field I was watching did not exist.** The run reported `Auto-bench DID NOTHING`. The page
+writes its median timings into `st-total` and `st-compute`; I was reading `st-repaint` and
+`st-worker`. `getElementById` returned null, my reader turned null into an empty string, and empty
+read as "the control changed nothing". An absent field and a blank field are not the same reading,
+and only one of them is about the control. **A guard that reports a working control as inert is
+worse than no guard**, because the next person spends an afternoon on the page instead of on the
+guard.
+
+**Then the condition I waited for was already true.** With the ids corrected the pass went green,
+and it should not have: it waited for the medians to stop being blank, and they had stopped being
+blank three steps earlier, when ticking a criterion and dragging a slider each caused a recompute.
+The wait was satisfied **before the button was pressed**. Auto-bench was recorded as working
+without having done anything, and nothing in the output hinted at it -- a green row is a green
+row.
+
+### The rule
+
+**Read the before-state, assert that it is the state the action is supposed to change, and only
+then act.** Three questions, each of which failed here once:
+
+1. Does the field I am reading exist? Check the names against the page, not against memory.
+2. Is it in the state the action changes it OUT of? If the condition already holds, the run
+   measures nothing.
+3. Does the after-state differ from the before-state I recorded? Not from the one I assumed.
+
+The repair is a list of every id the script depends on, checked against the page before a single
+control is pressed, and a wait condition about what the button is FOR -- the samples window going
+from 6 of 20 to 20 of 20 -- rather than about a side effect that something else had already
+produced. The record carries both readings per control, and the test recomputes the verdict from
+them instead of reading the conclusion beside them.
+
+Seventy-three instances now.
 
 

@@ -962,3 +962,49 @@ def test_every_map_page_mounts_the_credit_into_a_strip_of_its_own():
             f"{styles.name} gives `#map-credit` no background, so the credit sits on whatever is "
             "behind it and the contrast it was measured at is not the contrast it has"
         )
+# ---- the controls, and whether anything is wired to them ------------------------------------
+#
+# THIS IS THE TRIPWIRE, NOT THE GUARD. Whether a household can press these is a question about hit
+# testing, `pointer-events`, and whatever is drawn over them, and it is answered by
+# `scripts/press_the_controls_with_a_real_pointer.py`, which presses each control with a real
+# browser input event and then reads the page's own surface. Ledger 71: `btn.click()` reaches the
+# node directly and keeps passing while a household cannot press the button at all.
+
+#: Each control and the function the page must attach to it, read as a pair so a handler that is
+#: renamed in one place and not the other shows up here rather than in a browser run.
+WIRED_CONTROLS = [
+    ("btn-polygonize", "polygonize"),
+    ("btn-clear", "clearPolygon"),
+    ("btn-bench", "autoBench"),
+    ("btn-reset", "resetAll"),
+]
+
+
+def test_every_control_on_the_render_spike_is_wired_to_a_handler():
+    """A button in the markup with nothing listening is a control that does nothing.
+
+    The browser pass catches it too, by pressing the button and watching the page not change.
+    This catches it in the suite, in a second, which is where a half-finished rename should be
+    caught.
+    """
+    markup = SPIKE.joinpath("index.html").read_text(encoding="utf-8")
+    source = _js_code_lines(APP.read_text(encoding="utf-8"))
+    for control, handler in WIRED_CONTROLS:
+        assert f'id="{control}"' in markup, f"{control} is gone from index.html"
+        assert f"addEventListener('click', {handler})" in source, (
+            f"nothing listens for a click on {control}: `app.js` has no "
+            f"`addEventListener('click', {handler})`. A button with no handler is a control that "
+            "does nothing, and the markup still shows it as something to press"
+        )
+        assert f"function {handler}" in source, (
+            f"{control} is wired to `{handler}`, which `app.js` does not define"
+        )
+
+
+def test_the_real_pointer_pass_over_the_controls_is_committed():
+    """`CLAUDE.md`: what is needed to rebuild an artifact is committed beside it."""
+    runner = SPIKE.parents[1] / "scripts" / "press_the_controls_with_a_real_pointer.py"
+    assert runner.exists(), f"{runner.name} is gone and the controls have no browser pass"
+    source = runner.read_text(encoding="utf-8")
+    assert "Input.dispatchMouseEvent" in source
+    assert "elementFromPoint" in source
