@@ -250,9 +250,20 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    recomputes to 5,923 / 2,850 and three republishes account for the rest. The first version of
    this line said otherwise; review finding C1. The current bundle has also now been drawn by a
    browser -- 12 probes, 0 disagreements, `s3-14-placement-rerun-headless.json`.
-5. **24 `symmetrise` call sites outside the tests** are on the old pattern. All walk-mode and
-   correct today; the product builder `s2_building_weighted_coverage.py` guards correctly with
-   `if args.mode == "walk"`, so the published drive layers are sound.
+5. ~~**24 `symmetrise` call sites outside the tests** are on the old pattern.~~ **DONE
+   2026-12-02.** Fourteen real call sites, all migrated to `symmetrise_for_mode(G, mode)` with
+   the `if ... == "walk"` guard removed, since that condition IS the rule the function holds.
+   Measured first: all eight `MODE` constants involved read `"walk"`, so it is behaviour
+   preserving today; what it changes is the day one of them takes `--mode drive`. Three scripts
+   took `--mode` with no `choices` and now name the three modes at the command line.
+   `tests/test_mode_symmetry.py` carries the tripwire that keeps it done, read by AST rather than
+   by searching the text.
+   **And that tripwire, parsing the scripts directory, found that
+   `scripts/shortlist_brandless_grocery.py` had not parsed since 2026-11-18** -- `0eaa8a5`
+   dedented a statement while inserting a comment above it, and nothing in 1,900 tests noticed,
+   because nothing imports a script. Repaired, and
+   `tests/test_every_python_file_parses.py` now parses all 180 hand-written Python files in under
+   a second, with its own control against an empty search.
 6. **The destination writer reloads its arrays between checking and stamping** (lines 343 and 402),
    so a concurrent surface replacement would let it check one surface and stamp another. Found by
    inspection on 2026-11-30, no race reproduced, not repaired.
