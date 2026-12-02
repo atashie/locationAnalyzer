@@ -46,7 +46,8 @@ from locfinder.traveltime.csr import graph_to_cost_time_csr  # noqa: E402
 from locfinder.traveltime.snap import (EdgeIndex, _canonical_geometry_key,  # noqa: E402
                                        _edge_geometry, _snap_network)
 from locfinder.traveltime.access import access_penalty_s, classify_access
-from locfinder.traveltime.speeds import access_speed_mps, add_travel_times, symmetrise  # noqa: E402
+from locfinder.traveltime.speeds import (access_speed_mps,  # noqa: E402
+                                         add_travel_times, symmetrise_for_mode)
 
 POI_SNAP_MAX_M = 300.0
 MAX_ACCESS_M = 200.0
@@ -141,8 +142,7 @@ def main() -> int:
         G.remove_edges_from(doomed)
         print(f"removed {len(doomed):,} edges of class {sorted(drop)}")
     G = add_travel_times(G, mode=MODE)
-    if MODE == "walk":
-        G = symmetrise(G)
+    G = symmetrise_for_mode(G, MODE)
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, _comp = largest_component(G)
     print(f"\ngraph prepared in {time.perf_counter() - t:.1f}s", flush=True)

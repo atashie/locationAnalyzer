@@ -65,7 +65,8 @@ from locfinder.traveltime.arrival import (arrival_seconds,      # noqa: E402
                                           arrival_seconds_two_weight)
 from locfinder.traveltime.snap import (EdgeIndex,               # noqa: E402
                                        cell_arrival_with_provenance)
-from locfinder.traveltime.speeds import add_travel_times, symmetrise  # noqa: E402
+from locfinder.traveltime.speeds import (add_travel_times,  # noqa: E402
+                                         symmetrise_for_mode)
 
 MODE = "walk"
 CATEGORY = "grocery"
@@ -90,8 +91,7 @@ def prepare():
     G = load_roads_graph()
     G = ox.project_graph(G, to_crs=METRO.crs)
     G = add_travel_times(G, mode=MODE)
-    if MODE == "walk":
-        G = symmetrise(G)
+    G = symmetrise_for_mode(G, MODE)
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, comp = largest_component(G)
     cost_csr, time_csr, index = graph_to_cost_time_csr(G)

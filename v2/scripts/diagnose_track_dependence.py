@@ -41,7 +41,8 @@ from locfinder.traveltime.arrival import arrival_seconds, arrival_with_selected_
 from locfinder.traveltime.components import largest_component  # noqa: E402
 from locfinder.traveltime.csr import graph_to_cost_time_csr  # noqa: E402
 from locfinder.traveltime.snap import EdgeIndex, cell_seconds_from_arrival  # noqa: E402
-from locfinder.traveltime.speeds import add_travel_times, symmetrise  # noqa: E402
+from locfinder.traveltime.speeds import (add_travel_times,  # noqa: E402
+                                         symmetrise_for_mode)
 
 POI_SNAP_MAX_M = 300.0
 MAX_ACCESS_M = 200.0
@@ -71,8 +72,7 @@ def prepare(drop: set):
                   if classes(d) & drop]
         G.remove_edges_from(doomed)
     G = add_travel_times(G, mode=MODE)
-    if MODE == "walk":
-        G = symmetrise(G)
+    G = symmetrise_for_mode(G, MODE)
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, _c = largest_component(G)
     cost_csr, time_csr, index = graph_to_cost_time_csr(G)

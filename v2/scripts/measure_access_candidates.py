@@ -35,7 +35,8 @@ from locfinder.traveltime.arrival import arrival_seconds  # noqa: E402
 from locfinder.traveltime.components import largest_component  # noqa: E402
 from locfinder.traveltime.csr import graph_to_cost_time_csr  # noqa: E402
 from locfinder.traveltime.snap import EdgeIndex, _snap_network  # noqa: E402
-from locfinder.traveltime.speeds import access_speed_mps, add_travel_times, symmetrise  # noqa: E402
+from locfinder.traveltime.speeds import (access_speed_mps,  # noqa: E402
+                                         add_travel_times, symmetrise_for_mode)
 
 OK = 0
 POI_SNAP_MAX_M = 300.0
@@ -45,7 +46,7 @@ MAX_ACCESS_M = 200.0
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", default="park")
-    ap.add_argument("--mode", default="walk")
+    ap.add_argument("--mode", default="walk", choices=["walk", "bike", "drive"])
     ap.add_argument("--thresholds", default="10,15,20,30")
     args = ap.parse_args()
     stem = f"own_triangle_{args.target}_{args.mode}"
@@ -55,8 +56,7 @@ def main() -> None:
     G = load_roads_graph()
     G = ox.project_graph(G, to_crs=GRID.crs)
     G = add_travel_times(G, mode=args.mode)
-    if args.mode == "walk":
-        G = symmetrise(G)
+    G = symmetrise_for_mode(G, args.mode)
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, _ = largest_component(G)
     cost_csr, time_csr, index = graph_to_cost_time_csr(G)

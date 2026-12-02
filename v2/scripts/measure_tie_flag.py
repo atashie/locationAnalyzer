@@ -142,14 +142,14 @@ def real_graph() -> dict:
     from locfinder.places.categories import select_overture
     from locfinder.traveltime.components import largest_component
     from locfinder.traveltime.csr import graph_to_cost_time_flag_csr
-    from locfinder.traveltime.speeds import add_travel_times, symmetrise
+    from locfinder.traveltime.speeds import add_travel_times, symmetrise_for_mode
 
     t0 = time.perf_counter()
     grid = METRO.grid()
     G = load_roads_graph()
     G = ox.project_graph(G, to_crs=grid.crs)
     G = add_travel_times(G, mode=MODE)
-    G = symmetrise(G)
+    G = symmetrise_for_mode(G, MODE)
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, _comp = largest_component(G)
     cost_csr, time_csr, flag_csr, index = graph_to_cost_time_flag_csr(G)

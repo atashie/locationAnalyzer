@@ -93,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     G = t0.load_roads_graph()
     G = t0.ox.project_graph(G, to_crs=t0.GRID.crs)
     G = t0.add_travel_times(G, mode="walk")
-    G = t0.symmetrise(G)
+    G = t0.symmetrise_for_mode(G, "walk")
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, _comp = t0.largest_component(G)
     index = {n: i for i, n in enumerate(G.nodes())}

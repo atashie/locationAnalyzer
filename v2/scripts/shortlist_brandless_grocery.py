@@ -225,11 +225,11 @@ def main() -> None:
         area = float(bld["footprint_m2"].iloc[b]) if b is not None else None
         n = tenants.get(b, 0) if b is not None else 0
         # NOTE 2026-11-18: this selection is the same one the third adversarial review broke in
-    # `recover_brandless_by_name.py` -- a building found at this range may be a NEIGHBOUR'S. Here
-    # the nearby area is only ever reported as a DOUBT ("the point may be on the wrong
-    # structure"), never as a positive, which is why this script survived the finding. The
-    # three-valued rule now lives in `locfinder.places.footprint`; see `corroboration`.
-    near = list(bidx.query(rec.geometry.buffer(NEAR_LOOK_M), predicate="intersects"))
+        # `recover_brandless_by_name.py` -- a building found at this range may be a NEIGHBOUR'S.
+        # Here the nearby area is only ever reported as a DOUBT ("the point may be on the wrong
+        # structure"), never as a positive, which is why this script survived the finding. The
+        # three-valued rule now lives in `locfinder.places.footprint`; see `corroboration`.
+        near = list(bidx.query(rec.geometry.buffer(NEAR_LOOK_M), predicate="intersects"))
         biggest_near = max((float(bld["footprint_m2"].iloc[h]) for h in near), default=0.0)
         proposal, why = decide(area, n, biggest_near)
         counts[proposal or "undecided"] += 1

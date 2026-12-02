@@ -486,11 +486,11 @@ def main(argv: list[str] | None = None) -> int:
         t0 = time.perf_counter()
         from locfinder.traveltime.components import largest_component
         from locfinder.traveltime.csr import graph_to_cost_time_csr
-        from locfinder.traveltime.speeds import add_travel_times, symmetrise
+        from locfinder.traveltime.speeds import add_travel_times, symmetrise_for_mode
         G = load_roads_graph()
         G = ox.project_graph(G, to_crs=grid.crs)
         G = add_travel_times(G, mode=MODE)
-        G = symmetrise(G)
+        G = symmetrise_for_mode(G, MODE)
         G.remove_nodes_from([n for n, d in G.degree() if d == 0])
         G, _comp = largest_component(G)
         cost_csr, time_csr, index = graph_to_cost_time_csr(G)

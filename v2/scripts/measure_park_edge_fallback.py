@@ -44,7 +44,8 @@ from locfinder.places.categories import select_target  # noqa: E402
 from locfinder.traveltime.components import largest_component  # noqa: E402
 from locfinder.traveltime.csr import graph_to_cost_time_csr  # noqa: E402
 from locfinder.traveltime.snap import EdgeIndex  # noqa: E402
-from locfinder.traveltime.speeds import add_travel_times, symmetrise  # noqa: E402
+from locfinder.traveltime.speeds import (add_travel_times,  # noqa: E402
+                                         symmetrise_for_mode)
 
 #: Below this, the projection is "at" the endpoint for practical purposes and the fallback can use
 #: that node directly rather than splitting the edge. One metre is far inside the 100 m cell.
@@ -57,8 +58,7 @@ def prepare(mode: str):
     G = load_graph(timings)
     G = ox.project_graph(G, to_crs=GRID.crs)
     G = add_travel_times(G, mode=mode)
-    if mode == "walk":
-        G = symmetrise(G)
+    G = symmetrise_for_mode(G, mode)
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, comp = largest_component(G)
     return G, comp

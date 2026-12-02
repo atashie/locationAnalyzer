@@ -43,7 +43,8 @@ from locfinder.traveltime import access as access_mod  # noqa: E402
 from locfinder.traveltime.components import largest_component  # noqa: E402
 from locfinder.traveltime.csr import graph_to_cost_time_csr  # noqa: E402
 from locfinder.traveltime.layer import build_layer_surface  # noqa: E402
-from locfinder.traveltime.speeds import add_travel_times, symmetrise  # noqa: E402
+from locfinder.traveltime.speeds import (add_travel_times,  # noqa: E402
+                                         symmetrise_for_mode)
 
 POI_SNAP_MAX_M = 300.0
 MAX_ACCESS_M = 200.0
@@ -77,8 +78,7 @@ def surface(penalty_s: float, drop_restricted: bool) -> tuple[np.ndarray, dict]:
         if drop_restricted:
             G.remove_edges_from([(u, v, k) for u, v, k, d in G.edges(keys=True, data=True)
                                  if d.get("access_restricted")])
-        if MODE == "walk":
-            G = symmetrise(G)
+        G = symmetrise_for_mode(G, MODE)
         G.remove_nodes_from([n for n, d in G.degree() if d == 0])
         G, comp = largest_component(G)
         cost_csr, time_csr, index = graph_to_cost_time_csr(G)

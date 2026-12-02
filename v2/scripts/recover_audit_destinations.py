@@ -52,7 +52,8 @@ from locfinder.traveltime.snap import (  # noqa: E402
     cell_selected_destination,
     cell_seconds_from_arrival,
 )
-from locfinder.traveltime.speeds import add_travel_times, symmetrise  # noqa: E402
+from locfinder.traveltime.speeds import (add_travel_times,  # noqa: E402
+                                         symmetrise_for_mode)
 
 # These must match the published layer. They are duplicated from spikes/s0_status_on_real_layer.py
 # deliberately and asserted against that run's recorded provenance below, so a drift shows up as a
@@ -129,8 +130,7 @@ def main() -> int:
     t = time.perf_counter()
     G = ox.project_graph(G, to_crs=GRID.crs)
     G = add_travel_times(G, mode=MODE)
-    if MODE == "walk":
-        G = symmetrise(G)
+    G = symmetrise_for_mode(G, MODE)
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, comp = largest_component(G)
     print(f"prepared in {time.perf_counter() - t:.1f}s: {comp.summary}", flush=True)

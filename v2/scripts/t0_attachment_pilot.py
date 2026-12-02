@@ -81,7 +81,7 @@ from locfinder.measure.toy import ATTACH_TIE_M, MIN_SEGMENT_M, _segment_nearest 
 from locfinder.places.categories import select_overture  # noqa: E402
 from locfinder.traveltime.components import largest_component  # noqa: E402
 from locfinder.traveltime.speeds import (access_speed_mps, add_travel_times,  # noqa: E402
-                                         symmetrise)
+                                         symmetrise_for_mode)
 
 MAX_ACCESS_M = 200.0        # origin cap, design §2.2
 POI_SNAP_MAX_M = 300.0      # destination cap, design §2.2
@@ -1105,7 +1105,7 @@ def main() -> int:
     G = load_roads_graph()
     G = ox.project_graph(G, to_crs=GRID.crs)
     G = add_travel_times(G, mode="walk")
-    G = symmetrise(G)
+    G = symmetrise_for_mode(G, "walk")
     G.remove_nodes_from([n for n, d in G.degree() if d == 0])
     G, comp = largest_component(G)
     index = {n: i for i, n in enumerate(G.nodes())}
