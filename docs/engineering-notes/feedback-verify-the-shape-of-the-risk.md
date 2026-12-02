@@ -2259,11 +2259,25 @@ reader can look for without running anything: **an `if` inside an `if` that cann
 Both were written as "require the marker, then check its parts", which reads as thorough and is
 the exact shape that makes the parts unreachable.
 
-A third one appeared the same day in `run_the_exclusions_without_the_frame.py`, and that one is
-instance 72 rather than this: a count of `skipif(not ACCEPTED_PLACES_PARQUET.exists()` anywhere
-in the test file found seven, because the comment above those tests quotes the decorator while
-explaining it. Three instances of 72 in one day, the third inside a check written that hour to
-make a measurement falsifiable.
+### Instance 72 four times in one day, and once in reverse
+
+Not this instance, but worth keeping together, because every one of them was in a guard written
+to answer for the work of the same afternoon.
+
+1. `assert "Input.dispatchMouseEvent" in source` over a runner whose docstring explains that it
+   dispatches `Input.dispatchMouseEvent`. Delete every call, keep the docstring: green.
+2. The same assertion repeated in the record test beside it.
+3. Counting `skipif(not ACCEPTED_PLACES_PARQUET.exists()` anywhere in the test file returned
+   seven where six tests skip, because the comment above those tests quotes the decorator while
+   explaining it. The new self-check then reported a shortfall against a comment.
+4. **And in reverse**: `assert "el.focus()" not in source`, written to hold the keyboard runner to
+   arriving by Tab, failed on the runner's own docstring -- the sentence promising that nothing is
+   focused from script. A negative text assertion is as easy to trip with documentation as a
+   positive one is to satisfy.
+
+The repair for all four is the same and is now a module: `tests/reading_source.py` reads a source
+file for what it DOES -- the strings it passes as a first argument, the bodies of its injected-JS
+constants -- and the keyboard claim is read from the record's own count of Tab presses instead.
 
 Seventy-five instances now.
 

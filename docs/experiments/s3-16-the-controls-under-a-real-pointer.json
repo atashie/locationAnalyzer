@@ -5,8 +5,8 @@
     "browser": "Chrome/158.0.8127.89, headless=new, window 1600,1000, devicePixelRatio 1",
     "driven_by": "scripts/press_the_controls_with_a_real_pointer.py over the DevTools Protocol; the page is served from loopback by the same script",
     "the_page_as_it_was": {
-      "index.html": "43c78c8d530b",
-      "app.js": "62702c09c2f3",
+      "index.html": "6ebb0ae3c1d8",
+      "app.js": "06c64084e6f3",
       "styles.css": "98dc94dd4913",
       "card.js": "886751292ad4",
       "worker.js": "c1319550a83f"
@@ -40,11 +40,11 @@
         "valid": "\u2013"
       },
       "after": {
-        "mask": "1.4 ms",
-        "contour": "17.2 ms",
+        "mask": "5.3 ms",
+        "contour": "16.8 ms",
         "transform": "1.7 ms",
-        "render": "6.9 ms",
-        "total": "27.4 ms",
+        "render": "6.8 ms",
+        "total": "30.6 ms",
         "topology": "97 / 178 / 17391",
         "area": "499.68 / 499.29 km^2",
         "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
@@ -66,11 +66,11 @@
       "what_was_expected": "the polygon's figures go back to their dash",
       "did_it_happen": true,
       "before": {
-        "mask": "1.4 ms",
-        "contour": "17.2 ms",
+        "mask": "5.3 ms",
+        "contour": "16.8 ms",
         "transform": "1.7 ms",
-        "render": "6.9 ms",
-        "total": "27.4 ms",
+        "render": "6.8 ms",
+        "total": "30.6 ms",
         "topology": "97 / 178 / 17391",
         "area": "499.68 / 499.29 km^2",
         "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
@@ -152,17 +152,17 @@
       "what_was_expected": "the button goes disabled while it runs, comes back enabled, and the samples window is full at the end -- from 6 of 20",
       "did_it_happen": true,
       "before": {
-        "total": "50.6 / 46.3 ms",
-        "compute": "5.3 / 4.9 ms",
-        "transfer": "43.0 / 34.4 ms",
+        "total": "48.2 / 47.2 ms",
+        "compute": "3.9 / 3.9 ms",
+        "transfer": "39.7 / 25.8 ms",
         "samples": "6 / 20",
         "samples_in_window": 6,
         "button_disabled": false
       },
       "after": {
-        "total": "16.0 / 16.2 ms",
-        "compute": "6.2 / 6.1 ms",
-        "transfer": "8.9 / 8.9 ms",
+        "total": "17.0 / 16.3 ms",
+        "compute": "5.3 / 4.6 ms",
+        "transfer": "9.9 / 9.4 ms",
         "samples": "20 / 20",
         "samples_in_window": 20,
         "button_disabled": false,
@@ -857,9 +857,9 @@
       "valid": "\u2013"
     },
     "timings": {
-      "total": "16.0 / 16.2 ms",
-      "compute": "6.2 / 6.1 ms",
-      "transfer": "8.9 / 8.9 ms",
+      "total": "17.0 / 16.3 ms",
+      "compute": "5.3 / 4.6 ms",
+      "transfer": "9.9 / 9.4 ms",
       "samples": "20 / 20"
     },
     "error_banner": null

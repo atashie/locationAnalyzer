@@ -1,10 +1,10 @@
 {
   "record": "s3-17-the-controls-under-a-keyboard",
-  "written": "2026-12-02T12:25:28-05:00",
+  "written": "2026-12-02T12:29:32-05:00",
   "page": "v2/spikes/g3-render/index.html",
   "the_page_as_it_was": {
-    "index.html": "43c78c8d530b",
-    "app.js": "62702c09c2f3",
+    "index.html": "6ebb0ae3c1d8",
+    "app.js": "06c64084e6f3",
     "styles.css": "98dc94dd4913",
     "card.js": "886751292ad4",
     "worker.js": "c1319550a83f"
@@ -124,9 +124,9 @@
       "tag": "input",
       "id": "th-0",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Supermarket, walk",
+      "has_a_name": true,
+      "aria_valuetext": "20 minutes or less",
       "value": "20",
       "row_index": 0,
       "in_the_map": false,
@@ -188,9 +188,9 @@
       "tag": "input",
       "id": "th-1",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Specialty grocer, walk",
+      "has_a_name": true,
+      "aria_valuetext": "20 minutes or less",
       "value": "20",
       "row_index": 1,
       "in_the_map": false,
@@ -252,9 +252,9 @@
       "tag": "input",
       "id": "th-2",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Any grocery shop, walk",
+      "has_a_name": true,
+      "aria_valuetext": "20 minutes or less",
       "value": "20",
       "row_index": 2,
       "in_the_map": false,
@@ -316,9 +316,9 @@
       "tag": "input",
       "id": "th-3",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Park, walk",
+      "has_a_name": true,
+      "aria_valuetext": "15 minutes or less",
       "value": "15",
       "row_index": 3,
       "in_the_map": false,
@@ -380,9 +380,9 @@
       "tag": "input",
       "id": "th-4",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "School, walk",
+      "has_a_name": true,
+      "aria_valuetext": "20 minutes or less",
       "value": "20",
       "row_index": 4,
       "in_the_map": false,
@@ -444,9 +444,9 @@
       "tag": "input",
       "id": "th-5",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Supermarket, drive",
+      "has_a_name": true,
+      "aria_valuetext": "10 minutes or less",
       "value": "10",
       "row_index": 5,
       "in_the_map": false,
@@ -508,9 +508,9 @@
       "tag": "input",
       "id": "th-6",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Any grocery shop, drive",
+      "has_a_name": true,
+      "aria_valuetext": "10 minutes or less",
       "value": "10",
       "row_index": 6,
       "in_the_map": false,
@@ -572,9 +572,9 @@
       "tag": "input",
       "id": "th-7",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Coffee shop, bike",
+      "has_a_name": true,
+      "aria_valuetext": "15 minutes or less",
       "value": "15",
       "row_index": 7,
       "in_the_map": false,
@@ -636,9 +636,9 @@
       "tag": "input",
       "id": "th-8",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "Duke University Hospital, drive",
+      "has_a_name": true,
+      "aria_valuetext": "30 minutes or less",
       "value": "30",
       "row_index": 8,
       "in_the_map": false,
@@ -700,9 +700,9 @@
       "tag": "input",
       "id": "th-9",
       "type": "range",
-      "accessible_name": null,
-      "has_a_name": false,
-      "aria_valuetext": null,
+      "accessible_name": "RDU airport, drive",
+      "has_a_name": true,
+      "aria_valuetext": "40 minutes or less",
       "value": "40",
       "row_index": 9,
       "in_the_map": false,
@@ -828,10 +828,10 @@
       "tag": "textarea",
       "id": "results",
       "type": "textarea",
-      "accessible_name": null,
-      "has_a_name": false,
+      "accessible_name": "Measurements from this page, as JSON",
+      "has_a_name": true,
       "aria_valuetext": null,
-      "value": "| <environment> | 7.7 | 8.7 | 17.0 | - | 8.6 MB | - | - | - |",
+      "value": "| <environment> | 9.2 | 6.3 | 15.9 | - | 8.7 MB | - | - | - |",
       "row_index": null,
       "in_the_map": false,
       "in_the_credit": false,
@@ -956,7 +956,7 @@
       "tag": "pre",
       "id": "log",
       "type": null,
-      "accessible_name": "[+0.215s] boot: fetching versions.json + fixtures in parallel\n[+0.258s] fixtures",
+      "accessible_name": "[+0.192s] boot: fetching versions.json + fixtures in parallel\n[+0.237s] fixtures",
       "has_a_name": true,
       "aria_valuetext": null,
       "value": null,
@@ -1042,19 +1042,8 @@
     }
   ],
   "stop_count": 32,
-  "stops_without_a_name": [
-    "input#th-0",
-    "input#th-1",
-    "input#th-2",
-    "input#th-3",
-    "input#th-4",
-    "input#th-5",
-    "input#th-6",
-    "input#th-7",
-    "input#th-8",
-    "input#th-9",
-    "textarea#results"
-  ],
+  "stops_without_a_name": [],
+  "sliders_without_a_spoken_value": [],
   "stops_without_visible_focus": [],
   "stops_with_a_withheld_verdict": [],
   "operated": [
@@ -1647,9 +1636,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "17.0 / 17.0 ms",
-          "compute": "7.7 / 7.7 ms",
-          "transfer": "8.7 / 8.7 ms",
+          "total": "15.9 / 15.9 ms",
+          "compute": "9.2 / 9.2 ms",
+          "transfer": "6.3 / 6.3 ms",
           "samples": "1 / 20"
         },
         "error_banner": null
@@ -2234,9 +2223,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "29.3 / 23.1 ms",
-          "compute": "3.3 / 5.5 ms",
-          "transfer": "16.8 / 12.7 ms",
+          "total": "28.9 / 22.4 ms",
+          "compute": "3.4 / 6.3 ms",
+          "transfer": "17.2 / 11.8 ms",
           "samples": "2 / 20"
         },
         "error_banner": null
@@ -2247,7 +2236,7 @@
       "id": "th-1",
       "reached_by_tab": true,
       "taps": 1,
-      "accessible_name": null,
+      "accessible_name": "Specialty grocer, walk",
       "key": "ArrowRight",
       "what_was_expected": "the threshold moves by one minute and the figure beside it follows",
       "did_it_happen": true,
@@ -2831,9 +2820,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "29.3 / 23.1 ms",
-          "compute": "3.3 / 5.5 ms",
-          "transfer": "16.8 / 12.7 ms",
+          "total": "28.9 / 22.4 ms",
+          "compute": "3.4 / 6.3 ms",
+          "transfer": "17.2 / 11.8 ms",
           "samples": "2 / 20"
         },
         "error_banner": null
@@ -3418,9 +3407,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "16.9 / 17.0 ms",
-          "compute": "3.4 / 3.4 ms",
-          "transfer": "13.3 / 13.3 ms",
+          "total": "14.9 / 15.9 ms",
+          "compute": "3.8 / 3.8 ms",
+          "transfer": "10.9 / 10.9 ms",
           "samples": "3 / 20"
         },
         "error_banner": null
@@ -4015,9 +4004,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "16.9 / 17.0 ms",
-          "compute": "3.4 / 3.4 ms",
-          "transfer": "13.3 / 13.3 ms",
+          "total": "14.9 / 15.9 ms",
+          "compute": "3.8 / 3.8 ms",
+          "transfer": "10.9 / 10.9 ms",
           "samples": "3 / 20"
         },
         "error_banner": null
@@ -4592,19 +4581,19 @@
         "card": "Move the pointer over the map.",
         "card_cell": "",
         "polygon": {
-          "mask": "1.9 ms",
-          "contour": "8.0 ms",
-          "transform": "1.0 ms",
-          "render": "3.6 ms",
-          "total": "14.6 ms",
+          "mask": "0.8 ms",
+          "contour": "5.0 ms",
+          "transform": "1.1 ms",
+          "render": "13.5 ms",
+          "total": "20.5 ms",
           "topology": "25 / 23 / 2798",
           "area": "77.29 / 77.30 km^2",
           "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
         },
         "timings": {
-          "total": "16.9 / 17.0 ms",
-          "compute": "3.4 / 3.4 ms",
-          "transfer": "13.3 / 13.3 ms",
+          "total": "14.9 / 15.9 ms",
+          "compute": "3.8 / 3.8 ms",
+          "transfer": "10.9 / 10.9 ms",
           "samples": "3 / 20"
         },
         "error_banner": null
@@ -5189,19 +5178,19 @@
         "card": "Move the pointer over the map.",
         "card_cell": "",
         "polygon": {
-          "mask": "1.9 ms",
-          "contour": "8.0 ms",
-          "transform": "1.0 ms",
-          "render": "3.6 ms",
-          "total": "14.6 ms",
+          "mask": "0.8 ms",
+          "contour": "5.0 ms",
+          "transform": "1.1 ms",
+          "render": "13.5 ms",
+          "total": "20.5 ms",
           "topology": "25 / 23 / 2798",
           "area": "77.29 / 77.30 km^2",
           "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
         },
         "timings": {
-          "total": "16.9 / 17.0 ms",
-          "compute": "3.4 / 3.4 ms",
-          "transfer": "13.3 / 13.3 ms",
+          "total": "14.9 / 15.9 ms",
+          "compute": "3.8 / 3.8 ms",
+          "transfer": "10.9 / 10.9 ms",
           "samples": "3 / 20"
         },
         "error_banner": null
@@ -5786,9 +5775,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "16.9 / 17.0 ms",
-          "compute": "3.4 / 3.4 ms",
-          "transfer": "13.3 / 13.3 ms",
+          "total": "14.9 / 15.9 ms",
+          "compute": "3.8 / 3.8 ms",
+          "transfer": "10.9 / 10.9 ms",
           "samples": "3 / 20"
         },
         "error_banner": null
@@ -6383,9 +6372,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "16.9 / 17.0 ms",
-          "compute": "3.4 / 3.4 ms",
-          "transfer": "13.3 / 13.3 ms",
+          "total": "14.9 / 15.9 ms",
+          "compute": "3.8 / 3.8 ms",
+          "transfer": "10.9 / 10.9 ms",
           "samples": "3 / 20"
         },
         "error_banner": null
@@ -6970,9 +6959,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "15.1 / 16.3 ms",
-          "compute": "4.5 / 4.7 ms",
-          "transfer": "7.6 / 9.3 ms",
+          "total": "14.5 / 16.2 ms",
+          "compute": "4.1 / 4.4 ms",
+          "transfer": "6.8 / 9.2 ms",
           "samples": "20 / 20"
         },
         "error_banner": null
@@ -7567,9 +7556,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "15.1 / 16.3 ms",
-          "compute": "4.5 / 4.7 ms",
-          "transfer": "7.6 / 9.3 ms",
+          "total": "14.5 / 16.2 ms",
+          "compute": "4.1 / 4.4 ms",
+          "transfer": "6.8 / 9.2 ms",
           "samples": "20 / 20"
         },
         "error_banner": null
@@ -8154,9 +8143,9 @@
           "valid": "\u2013"
         },
         "timings": {
-          "total": "17.5 / 17.5 ms",
-          "compute": "3.8 / 3.8 ms",
-          "transfer": "8.5 / 8.5 ms",
+          "total": "25.6 / 25.6 ms",
+          "compute": "3.5 / 3.5 ms",
+          "transfer": "8.8 / 8.8 ms",
           "samples": "1 / 20"
         },
         "error_banner": null
@@ -8177,7 +8166,7 @@
         "height": 825
       },
       "after": {
-        "lon": -78.700748,
+        "lon": -78.699847,
         "lat": 35.92532,
         "width": 1184,
         "height": 825
@@ -8191,13 +8180,13 @@
       "what_was_expected": "nothing moves",
       "did_it_happen": true,
       "before": {
-        "lon": -78.700748,
+        "lon": -78.699847,
         "lat": 35.92532,
         "width": 1184,
         "height": 825
       },
       "after": {
-        "lon": -78.700748,
+        "lon": -78.699847,
         "lat": 35.92532,
         "width": 1184,
         "height": 825
@@ -8234,8 +8223,6 @@
       ]
     }
   ],
-  "findings": [
-    "11 of the 31 tab stops have no accessible name: input#th-0, input#th-1, input#th-2, input#th-3, input#th-4, input#th-5, input#th-6, input#th-7, input#th-8, input#th-9, textarea#results. A keyboard user lands on each of these and the browser has nothing to announce but the element's type and value"
-  ],
-  "verdict": "see findings"
+  "findings": [],
+  "verdict": "every control answers to a keyboard"
 }

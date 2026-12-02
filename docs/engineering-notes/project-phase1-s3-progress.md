@@ -205,8 +205,19 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    no longer empty either -- Auto-bench filled the samples window from 6 of 20 to 20 of 20 under a
    real pointer. `docs/experiments/s3-16-the-controls-under-a-real-pointer.json`,
    [[project-phase1-s3-the-controls-under-a-real-pointer]], six mutation rows in
-   `scripts/control_real_pointer_presses.py`, four of them caught by the browser alone. What is
-   still owed on this item is the human reader, and the keyboard, which nothing has tried.
+   `scripts/control_real_pointer_presses.py`, four of them caught by the browser alone.
+   **AND BY KEYBOARD, the same day:** `reach_the_controls_with_a_keyboard.py` walks the whole tab
+   order, names every stop, measures the focus ring in pixels and operates each control with the
+   key its role implies, arriving at every one by tabbing rather than by `el.focus()`. Every
+   control is reachable and works, `Clear polygon` correctly joins the order only once there is a
+   polygon, and the map pans with the arrow keys. **Eleven of thirty-one stops had no accessible
+   name** -- ten of them the threshold sliders, announcing `slider, 20` with no criterion and no
+   unit. Repaired in three lines and re-measured green: nothing unnamed, nothing without visible
+   focus, nothing withheld. `docs/experiments/s3-17-the-controls-under-a-keyboard.json`,
+   [[project-phase1-s3-nobody-had-pressed-tab]], seven mutation rows in
+   `scripts/control_keyboard_reach.py`, which include the pair that separates the two passes:
+   `pointer-events: none` is invisible to a keyboard and `tabindex="-1"` is invisible to a
+   pointer. Both owed items on this line are now done.
 3. ~~**Part of the map pane cannot be reached by a pointer at all.**~~ **DONE 2026-12-01, ask
    27.** The MapLibre attribution control covered a 256 x 24 strip along the bottom edge -- 0.609%
    of the pane wide, 1.883% narrow, measured with `elementFromPoint` on a four-pixel grid -- so a

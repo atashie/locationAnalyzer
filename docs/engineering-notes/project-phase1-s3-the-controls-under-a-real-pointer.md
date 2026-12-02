@@ -116,6 +116,8 @@ All five are repaired and the run was taken again; the table above is the repair
 * Anything about how long any of it takes. `docs/experiments/g3-rendering.md` answers that; this
   asks whether pressing a control does anything at all.
 * Anything about touch, or about a phone. One desktop Chrome, mouse events, devicePixelRatio 1.
-* Anything about the keyboard, which is a separate question and has not been asked.
+* ~~Anything about the keyboard, which is a separate question and has not been asked.~~ **Asked
+  the same day:** [[project-phase1-s3-nobody-had-pressed-tab]]. Every control is reachable by Tab
+  and operable by key, and ten sliders were announcing nothing.
 * That the polygon is correct. Its area and validity flag are read as evidence that polygonizing
   ran, not checked against the mask.

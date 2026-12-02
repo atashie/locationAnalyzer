@@ -463,6 +463,16 @@ def main(argv: list[str] | None = None) -> int:
                 + ", ".join(f"{s['key']}" for s in unnamed)
                 + ". A keyboard user lands on each of these and the browser has nothing to "
                   "announce but the element's type and value")
+        # **A slider's value needs its unit.** `20` is not `20 minutes`, and the only place the
+        # unit appears is a `<span>` beside the input. `aria-valuetext` is what a reader speaks
+        # instead of the raw number, so a slider without one announces a bare figure even when
+        # it has a perfectly good name.
+        mute = [s for s in reached if s["type"] == "range" and not s["aria_valuetext"]]
+        if mute:
+            failures.append(
+                f"{len(mute)} slider(s) carry no `aria-valuetext`, so the value is announced as "
+                "a bare number with no unit: "
+                + ", ".join(f"{s['key']} (value {s['value']})" for s in mute))
         for s in invisible:
             failures.append(
                 f"stop {s['stop']}, {s['key']}: focus paints {s['focus_pixels_changed']} pixels, "
@@ -619,6 +629,7 @@ def main(argv: list[str] | None = None) -> int:
             "stops": stops,
             "stop_count": len(stops),
             "stops_without_a_name": [s["key"] for s in unnamed],
+            "sliders_without_a_spoken_value": [s["key"] for s in mute],
             "stops_without_visible_focus": [s["key"] for s in invisible],
             "stops_with_a_withheld_verdict": [
                 {"key": s["key"], "why": s["focus_visible_withheld"]} for s in withheld

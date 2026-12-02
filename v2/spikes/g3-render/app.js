@@ -583,10 +583,11 @@
       row.innerHTML = `
         <div class="layer-head">
           <input type="checkbox" id="en-${i}"${startsOn ? ' checked' : ''}>
-          <label class="name" for="en-${i}">${layer.label}</label>
+          <label class="name" id="name-${i}" for="en-${i}">${layer.label}</label>
           <span class="val" id="val-${i}"></span>
         </div>
-        <input type="range" id="th-${i}" min="1" max="60" step="1">
+        <input type="range" id="th-${i}" min="1" max="60" step="1"
+               aria-labelledby="name-${i}" aria-describedby="val-${i}">
       `;
       el.layers.appendChild(row);
 
@@ -597,6 +598,12 @@
 
       const sync = () => {
         valSpan.textContent = `<= ${slider.value} min`;
+        // **The slider's value needs its unit.** `aria-labelledby` gives it the criterion's
+        // name; without `aria-valuetext` a reader announces the bare number, and "20" does not
+        // say minutes. The visible text is `<= 20 min` and this is the same thing in words.
+        // Nothing had ever pressed Tab on this page until 2026-12-02, which is why the ten
+        // sliders had no name at all -- [[project-phase1-s3-nobody-had-pressed-tab]].
+        slider.setAttribute('aria-valuetext', `${slider.value} minutes or less`);
         row.classList.toggle('off', !checkbox.checked);
       };
       syncs.push(sync);

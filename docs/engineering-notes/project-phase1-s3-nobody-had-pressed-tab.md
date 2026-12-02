@@ -1,6 +1,6 @@
 ---
 name: project-phase1-s3-nobody-had-pressed-tab
-description: "2026-12-02: the render spike driven by keyboard alone for the first time -- every control reachable and operable, focus visible everywhere, and eleven of thirty-one tab stops with no accessible name"
+description: "2026-12-02: the render spike driven by keyboard alone for the first time -- every control reachable and operable, focus visible everywhere, and eleven of thirty-one tab stops with no accessible name, since repaired in three lines"
 metadata:
   type: project
 ---
@@ -80,8 +80,42 @@ visible text says `<= 20 min`; the accessible name says nothing at all.
 **Half the controls a household actually adjusts are the sliders.** Ten of the thirty stops are
 these, and `textarea#results` makes eleven unnamed.
 
-It is recorded here before it is repaired, which is why this note exists at a point where the
-record is RED.
+### Repaired, and the record is green
+
+Three lines. The row's label takes an id, the slider points at it with `aria-labelledby`, and
+`sync()` -- which already writes `<= 20 min` into the span whenever the value moves -- also sets
+`aria-valuetext` to `20 minutes or less`, because a name without a unit still announces a bare
+number. The `<span>` holding the visible figure is wired up as `aria-describedby`. The diagnostic
+textarea takes an `aria-label`.
+
+Re-measured: **thirty-one stops, none without a name, none without visible focus, and nothing
+withheld.** A reader now announces `Park, walk, slider, 20 minutes or less`.
+
+The guard asks for the spoken value too, not just the name, and `tests/test_browser_conformance.py
+-k slider_is_named` catches a half-finished edit in a second without a browser.
+`scripts/control_keyboard_reach.py` breaks the page on purpose, and **all seven rows behaved as
+recorded**:
+
+| mutation | tripwire | browser |
+|---|---|---|
+| Polygonize given `tabindex="-1"` | missed | **caught** |
+| the focus ring hidden with `outline: none` | missed | **caught** |
+| MapLibre's `keyboard` handler turned off | missed | **caught** |
+| the sliders' `aria-labelledby` removed | caught | caught |
+| the sliders' `aria-valuetext` removed | caught | caught |
+| the label's id removed, so the name points at nothing | caught | caught |
+| a criterion's label reworded | missed | missed |
+
+The first three are why the browser pass exists, and the last is why the table is worth anything:
+what a control is **called** is a product decision, and a table where every row is caught cannot
+tell a guard from an alarm.
+
+**The pair that separates this pass from the pointer pass:** `pointer-events: none` is invisible
+to a keyboard, and `tabindex="-1"` is invisible to a pointer. Each pass has a row the other
+cannot see, which is the argument for keeping both.
+
+The prototypes under `v2/spikes/g5a-protos/` have no range inputs and already carry `aria-label`
+on their map and their controls, so the defect was this page's alone.
 
 ## Two instrument errors, both found by its own first runs
 

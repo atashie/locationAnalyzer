@@ -94,7 +94,11 @@
 
       <section>
         <h2>Results row (paste into docs/experiments/g3-rendering.md)</h2>
-        <textarea id="results" readonly spellcheck="false"></textarea>
+        <!-- Named, because it is a tab stop: a keyboard user lands here and the browser has
+             nothing to announce without it. Found by scripts/reach_the_controls_with_a_keyboard.py
+             on 2026-12-02, the first time anything pressed Tab on this page. -->
+        <textarea id="results" readonly spellcheck="false"
+                  aria-label="Measurements from this page, as JSON"></textarea>
       </section>
 
       <details>

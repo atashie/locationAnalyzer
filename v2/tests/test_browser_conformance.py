@@ -1013,6 +1013,35 @@ def test_every_control_on_the_render_spike_is_wired_to_a_handler():
         )
 
 
+def test_every_criterion_slider_is_named_and_says_its_unit():
+    """A tab stop that announces nothing is not a control for somebody using a screen reader.
+
+    Nothing on this project pressed Tab until 2026-12-02, and the ten threshold sliders had no
+    accessible name at all: the `<label>` beside each one belongs to the checkbox, and the slider
+    had no label, no `aria-label`, no `aria-labelledby` and no `aria-valuetext`. A reader
+    announced "slider, 20" -- no criterion, no unit, and a number whose meaning lives in a
+    `<span>` nothing connected to it. `scripts/reach_the_controls_with_a_keyboard.py` measures it
+    in a browser; this catches a half-finished edit in a second.
+    """
+    source = _js_code_lines(APP.read_text(encoding="utf-8"))
+    assert 'type="range"' in source, "app.js no longer builds the criterion sliders"
+    assert 'aria-labelledby="name-${i}"' in source, (
+        "the criterion slider has no `aria-labelledby`, so its accessible name is empty and a "
+        "keyboard user is told only that it is a slider"
+    )
+    assert 'id="name-${i}"' in source, (
+        "the row's label has lost the id the slider's `aria-labelledby` points at, so the slider "
+        "names an element that does not exist -- which is the same as having no name"
+    )
+    assert "aria-valuetext" in source, (
+        "nothing sets `aria-valuetext` on the slider, so its value is announced as a bare number "
+        "with no unit: `20`, not `20 minutes or less`"
+    )
+    assert "setAttribute('aria-valuetext'" in source, (
+        "`aria-valuetext` is mentioned but never set, so it does not follow the slider"
+    )
+
+
 def _cdp_methods(source: str) -> set[str]:
     """Every DevTools method this file actually calls, read from the call sites.
 
