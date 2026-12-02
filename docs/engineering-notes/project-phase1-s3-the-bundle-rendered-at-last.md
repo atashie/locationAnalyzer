@@ -75,6 +75,12 @@ the page are dressed as the ones you cannot have. Nobody has run the reading tes
 non-technical person that has been carried on the open list for weeks, and this is the first thing
 that test would hit.
 
+*(Update 2026-12-02: the reading test ran and the owner reported it **passed** -- none of the five
+failure criteria fired. That is weak evidence against this worry rather than none: one reader got
+through the page without being misled in any way we could name in advance. It is not evidence that
+the strikethrough reads as "off", because no observations were recorded and nobody asked. See
+`docs/experiments/s3-13-reading-test.md`.)*
+
 The class name is carrying the confusion: in `worker.js` a "disabled layer" correctly means one
 contributing nothing to the fold, and the stylesheet has borrowed that word for a control that is
 merely unticked.

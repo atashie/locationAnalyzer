@@ -186,9 +186,16 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    that produced that claim came from one-shot `chrome --headless --screenshot`, which captures on
    a virtual-time budget that does not wait for a Web Worker -- a frame the page never showed
    anybody. Do not measure this page that way; ledger instance 68.
-2. **Still nobody human has read the page**, and the reading test with a non-technical
-   person is still owed -- it is what would catch finding 1. A REAL POINTER has now been over the
-   hover cards: `run_placement_probe_headless.py` moves one with `Input.dispatchMouseEvent` at
+2. ~~**Still nobody human has read the page**, and the reading test with a non-technical
+   person is still owed -- it is what would catch finding 1.~~ **A HUMAN HAS NOW READ IT.** The
+   owner ran the reading test and reported it **passed**, 2026-12-02: none of the five failure
+   criteria written down in advance fired. Their report was one sentence and **no observations
+   were recorded**, so the sheet at `docs/experiments/audit/reading-test-01.csv` is still empty
+   and the findings the protocol was built to harvest -- which wording worked, whether the grey
+   tint reads as "we cannot say", whether a local caught anything we have wrong -- were not
+   captured. Ask 29 asks for any of the reader's words that can still be recalled.
+   `docs/experiments/s3-13-reading-test.md` carries what it does and does not establish. A REAL
+   POINTER has now been over the hover cards: `run_placement_probe_headless.py` moves one with `Input.dispatchMouseEvent` at
    every probe and compares the card against the synthetic-event pass
    ([[project-phase1-s3-the-measurement-was-of-the-wrong-layer]]). **DONE 2026-12-02 for the rest
    of the page:** `press_the_controls_with_a_real_pointer.py` presses Polygonize, Clear polygon,
@@ -243,10 +250,12 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    `test_the_hand_added_doubt_on_the_aldi_entry_survives`; the real repair is for `--emit` to merge
    rather than replace.
 8. Carried: the 43 WEAK rows, three held bays, the pharmacy shortlist, FSQ promotion to the
-   identity pass, a reading test with a non-technical person, one click of Auto-bench, one repeat
-   walk of `band15min_pass-03`, the Apache §4(b) publication question, the band choice for §12
-   item 6, E1c's interval method and the exact-distance cap, the 30-second-unit encoding decision,
-   28 candidate destinations and 4 masked identities.
+   identity pass, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question,
+   the band choice for §12 item 6, E1c's interval method and the exact-distance cap, the
+   30-second-unit encoding decision, 28 candidate destinations and 4 masked identities.
+   **Two items came off this list on 2026-12-02:** the reading test was run and reported passed
+   (no observations recorded -- ask 29), and Auto-bench was pressed by a real pointer, which
+   filled the samples window from 6 of 20 to 20 of 20.
 
 **Reviews.** The 2026-11-30 Codex pass is in `docs/reviews/2026-11-30-specialty-layer-and-flag-
 binding-*` -- prompt committed before the run, raw reply, and findings recorded before any repair.
@@ -372,10 +381,11 @@ Table sizes, which have been wrong in prose before: `EXCLUDED_PLACE_IDS` **27**,
    published figure: 6,274 structures at the opening threshold against the published 5,801, of
    which 351 is the layer and the rest three republishes.
 6. Carried from before: the 43 WEAK rows, the three remaining held bays, the pharmacy shortlist,
-   FSQ promotion to the identity pass, a reading test with a non-technical person, one click of
-   Auto-bench, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question, the
-   band choice for §12 item 6, E1c's interval method and the exact-distance cap, the 30-second-unit
-   encoding decision, 28 candidate destinations and 4 masked identities.
+   FSQ promotion to the identity pass, one repeat walk of `band15min_pass-03`, the Apache §4(b)
+   publication question, the band choice for §12 item 6, E1c's interval method and the
+   exact-distance cap, the 30-second-unit encoding decision, 28 candidate destinations and 4
+   masked identities. The reading test and the click of Auto-bench were both done on 2026-12-02;
+   see item 8 above.
 
 **Reviews.** The 2026-11-23 Codex pass is in `docs/reviews/2026-11-23-supermarket-default-layer-*`
 -- prompt, raw reply and findings, with the findings recorded before any repair. Every checkable

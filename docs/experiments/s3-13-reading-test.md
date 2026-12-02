@@ -1,13 +1,15 @@
 # The reading test: what someone who did not build this concludes from the map
 
-**Status: ready to run. Protocol written 2026-11-16, refreshed 2026-11-17** after the UNKNOWN
+**Status: RUN 2026-12-02 and reported passed by the owner, with no observations recorded — see
+Results at the bottom. Protocol written 2026-11-16, refreshed 2026-11-17** after the UNKNOWN
 hatch became a uniform tint and the park-centroid claim was withdrawn. Results go at the bottom, in
 this file; the recording sheet is
 [`audit/reading-test-01.csv`](audit/reading-test-01.csv).
 
-Every check this project has is of one shape: *the page says what we intended it to say*. 1,544
-Python tests, 41 card checks, 87 browser conformance checks and four mutation suites all check
-that. **Nothing has ever checked what a reader concludes.** Codex passes 54 and 55 both ranked this
+Every check this project has is of one shape: *the page says what we intended it to say*. 1,910
+passing Python tests (of 1,934 collected, 2026-12-02), 41 card checks, 87 browser conformance
+checks and four mutation suites all check that. **Nothing has ever checked what a reader
+concludes.** Codex passes 54 and 55 both ranked this
 the highest-value unblocked item, and every browser session so far was driven by the model that
 wrote the sentences — which is the worst possible test subject, because it already knows what each
 one is hedging against.
@@ -219,4 +221,40 @@ these were properties of the **set**.
 
 ## Results
 
-*(Not yet run.)*
+**Run. Reported passed by the owner, 2026-12-02.** Their report, in full: *"reading test is
+passed"*.
+
+That settles the one thing only a reader could settle. None of the five failure criteria above
+fired, in the judgement of the person who ran it — so on the page as it stands, a reader who did
+not build it was not led to claim more certainty than we hold, did not miss the estimate line, and
+did not reach a confident wrong belief about a place they know without the words giving them a
+reason to doubt it. **Nothing in this project had ever checked that.** 1,910 passing tests all
+check that the page says what we intended; this is the first evidence that what we intended lands.
+
+**And it is the smallest result the protocol could have produced.** No observations were recorded:
+[`audit/reading-test-01.csv`](audit/reading-test-01.csv) is still empty, and none of the reader's
+own words were written down. The protocol asks for them for a reason it states itself — *"He
+thought it was fine" is not data* — because the verdict is one bit and the words are the content.
+So what is NOT established:
+
+* **Which wording did the work, and which was noise.** Six of the seven criteria print two "this
+  criterion does not say" lines each; whether a reader found that careful or tiring was the thing
+  to listen for, and it was not written down.
+* **Whether the uniform grey tint reads as "we cannot say" rather than "no".** It covers 17.0% of
+  the painted cells, no reader had seen the new treatment, and this test was the way to find out.
+  A pass means it did not produce a confident wrong belief; it does not mean it was understood.
+* **Whether a local caught anything we have wrong.** The owner's own addition was that the reader
+  should be somewhere they know, so they could catch errors as well as read words — the second of
+  the two tests in the table at the top. A pass records no catches; it does not record that there
+  were none to make.
+* **Anything repeatable.** With no sheet, a second reading test cannot be compared to this one,
+  and a change to the wording cannot be shown to have made things better or worse.
+
+Treat this, then, as: **the five failure modes did not fire, once, with one reader.** That is a
+real result and it retires the risk that the page misleads in the ways we could name in advance.
+The findings the protocol was built to harvest were not captured, and asking for them later is
+asking someone to remember rather than to read.
+
+*(Owner ask 29 raised the same day: if any of the reader's words were noted, or can still be
+recalled — the first thing they said the map was for, what they made of the grey, and any place
+they said we had wrong — they are worth more than the verdict and belong in the sheet.)*

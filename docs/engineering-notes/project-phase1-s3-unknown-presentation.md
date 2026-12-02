@@ -177,7 +177,10 @@ the geodesic figure is **535.0 km²**. Ledger instance 50, third time.
 
 - **That any replacement reads better.** Both reviewers were explicit: the 166 large regions each
   containing some ink does not establish that their presentation *works*, and no option here has
-  been put in front of a reader. This needs the reading test, not another measurement.
+  been put in front of a reader. This needs the reading test, not another measurement. *(The
+  reading test ran on 2026-12-02 and the owner reported it passed, but no observations were
+  recorded, so this question is exactly as open as it was: a pass means the grey did not produce a
+  confident wrong belief, not that it was understood.)*
 - **That the three classes are distinguishable at useful zooms.** The check to run is whether a
   reader can tell UNKNOWN from EXCLUDED from outside-coverage at the opening view and at
   neighbourhood zoom. Nothing has tested that.
@@ -196,7 +199,7 @@ recommendation while a 17% map-area share is not itself evidence of retired reco
 Both put it above the donut holes, and both note it is the cheapest **clear** product improvement
 available.
 
-The owner ranked this **first** on 2026-11-16 and it is done, in the narrow form above: a uniform tint, not the screen-space texture. The remaining question is whether a reader can tell the three classes apart, and that is a reading test, not a measurement.
+The owner ranked this **first** on 2026-11-16 and it is done, in the narrow form above: a uniform tint, not the screen-space texture. The remaining question is whether a reader can tell the three classes apart, and that is a reading test, not a measurement. *(That test ran on 2026-12-02 and passed, with no observations recorded, so the question stands.)*
 
 Related: [[project-phase1-s3-donut-holes]], [[project-phase1-s3-progress]],
 [[feedback-verify-the-shape-of-the-risk]], [[s3-13-reading-test]].
