@@ -1,0 +1,46 @@
+{
+  "retrieved_on": "2026-12-01",
+  "note": "Exact pinned source and CSS retrieved over HTTPS; no third-party JavaScript or TypeScript retained.",
+  "sources": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/src/ui/control/attribution_control.ts",
+      "bytes": 8467,
+      "sha256": "d0e5f83a1529d5717e23d433888acd83e23edb722f217635659c3d1216fdbe2f"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@3.6.2/src/ui/control/attribution_control.ts",
+      "bytes": 8068,
+      "sha256": "8173859cb84fa2ac84c701b53c5d7e132eb239f1bd410aaff6dad64fb7527809"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@3.6.2/src/ui/map.ts",
+      "bytes": 141225,
+      "sha256": "1803950a626890449c0687ae6cad8ba1c82c25bb2a244d8f97ee7e443474953d"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/src/ui/map.ts",
+      "bytes": 167692,
+      "sha256": "796a5bb616f87ee26de1241c5375db0569a6a5ce0122954e16ce1c11c574763e"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@3.6.2/src/ui/control/logo_control.ts",
+      "bytes": 2415,
+      "sha256": "7a28cedb3f048b78bf9ae41a8c758243c8ad8fa12fd4d46811f1ea6c431ad18c"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@3.6.2/dist/maplibre-gl.css",
+      "bytes": 63722,
+      "sha256": "731181d400d65a8b09d842f55b70bc4dc11010b15b8549e2c65a69d233fbdd2e"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/src/ui/control/logo_control.ts",
+      "bytes": 2476,
+      "sha256": "ec1e2612cef8db68444b4c2d7be9a0f9efda5b783ec6b4417924629c6030aa62"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css",
+      "bytes": 70024,
+      "sha256": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "Exact extracted upstream/helper JavaScript bodies, with explicit unit-test stubs; not browser measurements.",
+  "scroll": {
+    "before_scroll_document_y": 2489,
+    "post_scroll_y": 2045,
+    "returned": {
+      "scrolled": true,
+      "was_already_on_screen": false,
+      "how_far_down_the_page_it_is": 4534
+    },
+    "error_pixels": 2045
+  },
+  "compact_drag": [
+    {
+      "version": "3.6.2",
+      "after_drag_classes": [
+        "maplibregl-compact"
+      ],
+      "inner_hidden_by_pinned_stylesheet": true
+    },
+    {
+      "version": "5.24.0",
+      "after_drag_classes": [
+        "maplibregl-compact"
+      ],
+      "inner_hidden_by_pinned_stylesheet": true
+    }
+  ],
+  "comment_stripper_port": {
+    "trailing_comment_passes": true,
+    "single_line_block_survives": "/* compact: false */"
+  }
+}

@@ -1,0 +1,888 @@
+{
+  "reviewed_head": "52cb8c4774cb5c579f80a0059fd8410b89102a47",
+  "branch": "v2-rethink",
+  "verification_scope": {
+    "executed": [
+      "Node filesystem and Git loose-object reads",
+      "Independent JS arithmetic on both saved records",
+      "Current card.js cellForLonLat in a Node vm",
+      "Published binary value/status/flag/destination probe reads",
+      "Independent JS compare_passes port",
+      "Independent JS _js_code_lines port"
+    ],
+    "not_executed": [
+      "pytest",
+      "headless Chrome scripts",
+      "13-row control harness",
+      "prototype pre/post layout and resize traces"
+    ],
+    "blockers": [
+      "exec_command: windows unelevated restricted-token sandbox cannot enforce split writable root sets directly; refusing to run unsandboxed",
+      "node child_process: spawn EPERM",
+      "CUA browser inventory: browser access host unavailable",
+      "CUA Google Chrome: Computer Use was not approved to use Google Chrome"
+    ]
+  },
+  "arithmetic": {
+    "before": {
+      "lattice": {
+        "map_canvas": {
+          "left": 0,
+          "top": 57,
+          "width": 1184,
+          "height": 848
+        },
+        "sample_step_px": 4,
+        "points_sampled": 62752,
+        "points_a_pointer_cannot_reach_the_map_at": 382,
+        "share_of_the_map_pane_percent": 0.609,
+        "bounding_box_of_the_covered_sample_cells": {
+          "left": 916,
+          "top": 869,
+          "width": 256,
+          "height": 24,
+          "what_it_is": "the envelope of the covered sample cells, each 4px square, not a measured rectangle of the covering element"
+        },
+        "what_a_pointer_lands_on_instead": [
+          {
+            "element": "div.maplibregl-ctrl-attrib-inner",
+            "points": 143,
+            "text": "MapLibre | © OpenStreetMap contributors"
+          },
+          {
+            "element": "a",
+            "points": 132,
+            "text": "MapLibre"
+          },
+          {
+            "element": "details.maplibregl-ctrl maplibregl-ctrl-attrib maplibregl-compact maplibregl-compact-show",
+            "points": 77,
+            "text": "MapLibre | © OpenStreetMap contributors"
+          },
+          {
+            "element": "summary.maplibregl-ctrl-attrib-button",
+            "points": 30,
+            "text": ""
+          }
+        ],
+        "how_this_was_measured": "elementFromPoint, which is the hit test the browser itself uses, on a 4-pixel grid over the map canvas. THIS IS A LATTICE ESTIMATE, not an area: a strip thinner than the step, lying between two sample rows, would be missed entirely, and moving an edge across a row adds a whole row of sites at once. Bounding boxes were tried first and gave 0.245%. The reason recorded for that at the time -- that the boxes overlap -- was wrong, because overlap would make a sum too LARGE: the actual mechanism is that the element a pointer lands on is a padded container, and a leaf-only filter never listed it. The pinned MapLibre stylesheet gives the compact attribution padding 2px 28px 2px 8px",
+        "published_rows_and_columns_for_scale": {
+          "nrows": 514,
+          "ncols": 643,
+          "bounds": [
+            -79.2,
+            35.7,
+            -78.5,
+            36.15
+          ]
+        }
+      },
+      "recomputed_share": 0.608745537990821,
+      "recomputed_samples": 62752,
+      "element_total": 382
+    },
+    "after": {
+      "recomputed_samples": 60976,
+      "recorded_samples": 60976,
+      "height_lost": 23,
+      "probe_count": 12,
+      "real_count": 12,
+      "per_probe_disagreements": 0,
+      "real_reachable": 12
+    },
+    "contrast": {
+      "g3": 5.300074607275808,
+      "prototype": 5.99714143729494,
+      "alpha_zero_accepted": 5.300074607275808,
+      "fully_composited_alpha_zero": 1
+    },
+    "narrow": {
+      "share": 1.8832391713747645,
+      "implied_lattice": "171 columns * 118 rows = 20,178; 684 * 473 CSS px produces this lattice"
+    },
+    "probes": [
+      {
+        "id": "corner_nw",
+        "before_screen": {
+          "x": 78.858,
+          "y": 16.796
+        },
+        "after_screen": {
+          "x": 82.002,
+          "y": 7.791
+        },
+        "before_pixel": {
+          "x": 79,
+          "y": 16.813
+        },
+        "after_pixel": {
+          "x": 82,
+          "y": 7.813
+        },
+        "before_cell": {
+          "row": 0,
+          "col": 0
+        },
+        "after_cell": {
+          "row": 0,
+          "col": 0
+        }
+      },
+      {
+        "id": "corner_ne",
+        "before_screen": {
+          "x": 1105.142,
+          "y": 16.796
+        },
+        "after_screen": {
+          "x": 1101.998,
+          "y": 7.791
+        },
+        "before_pixel": {
+          "x": 1105,
+          "y": 16.813
+        },
+        "after_pixel": {
+          "x": 1102,
+          "y": 7.813
+        },
+        "before_cell": {
+          "row": 0,
+          "col": 642
+        },
+        "after_cell": {
+          "row": 0,
+          "col": 642
+        }
+      },
+      {
+        "id": "corner_sw",
+        "before_screen": {
+          "x": 78.858,
+          "y": 831.209
+        },
+        "after_screen": {
+          "x": 82.002,
+          "y": 817.213
+        },
+        "before_pixel": {
+          "x": 79,
+          "y": 830.813
+        },
+        "after_pixel": {
+          "x": 82,
+          "y": 816.813
+        },
+        "before_cell": {
+          "row": 513,
+          "col": 0
+        },
+        "after_cell": {
+          "row": 513,
+          "col": 0
+        }
+      },
+      {
+        "id": "corner_se",
+        "before_screen": {
+          "x": 1105.142,
+          "y": 831.209
+        },
+        "after_screen": {
+          "x": 1101.998,
+          "y": 817.213
+        },
+        "before_pixel": {
+          "x": 1105,
+          "y": 830.813
+        },
+        "after_pixel": {
+          "x": 1102,
+          "y": 816.813
+        },
+        "before_cell": {
+          "row": 513,
+          "col": 642
+        },
+        "after_cell": {
+          "row": 513,
+          "col": 642
+        }
+      },
+      {
+        "id": "the_walked_cell_location",
+        "before_screen": {
+          "x": 280.278,
+          "y": 465.057
+        },
+        "after_screen": {
+          "x": 282.188,
+          "y": 453.305
+        },
+        "before_pixel": {
+          "x": 280,
+          "y": 464.813
+        },
+        "after_pixel": {
+          "x": 282,
+          "y": 452.813
+        },
+        "before_cell": {
+          "row": 282,
+          "col": 126
+        },
+        "after_cell": {
+          "row": 282,
+          "col": 126
+        }
+      },
+      {
+        "id": "boundary_north",
+        "before_screen": {
+          "x": 243.511,
+          "y": 176.551
+        },
+        "after_screen": {
+          "x": 245.646,
+          "y": 166.567
+        },
+        "before_pixel": {
+          "x": 244,
+          "y": 175.813
+        },
+        "after_pixel": {
+          "x": 246,
+          "y": 165.813
+        },
+        "before_cell": {
+          "row": 100,
+          "col": 103
+        },
+        "after_cell": {
+          "row": 100,
+          "col": 103
+        }
+      },
+      {
+        "id": "boundary_mid",
+        "before_screen": {
+          "x": 245.11,
+          "y": 426.009
+        },
+        "after_screen": {
+          "x": 247.235,
+          "y": 414.497
+        },
+        "before_pixel": {
+          "x": 245,
+          "y": 425.813
+        },
+        "after_pixel": {
+          "x": 247,
+          "y": 413.813
+        },
+        "before_cell": {
+          "row": 257,
+          "col": 104
+        },
+        "after_cell": {
+          "row": 257,
+          "col": 104
+        }
+      },
+      {
+        "id": "boundary_south",
+        "before_screen": {
+          "x": 574.416,
+          "y": 684.543
+        },
+        "after_screen": {
+          "x": 574.523,
+          "y": 671.446
+        },
+        "before_pixel": {
+          "x": 574,
+          "y": 683.813
+        },
+        "after_pixel": {
+          "x": 575,
+          "y": 670.813
+        },
+        "before_cell": {
+          "row": 420,
+          "col": 310
+        },
+        "after_cell": {
+          "row": 420,
+          "col": 310
+        }
+      },
+      {
+        "id": "shared_destination_node",
+        "before_screen": {
+          "x": 221.131,
+          "y": 166.373
+        },
+        "after_screen": {
+          "x": 223.403,
+          "y": 156.451
+        },
+        "before_pixel": {
+          "x": 221,
+          "y": 166.813
+        },
+        "after_pixel": {
+          "x": 223,
+          "y": 156.813
+        },
+        "before_cell": {
+          "row": 94,
+          "col": 89
+        },
+        "after_cell": {
+          "row": 94,
+          "col": 89
+        }
+      },
+      {
+        "id": "inert_interior",
+        "before_screen": {
+          "x": 277.081,
+          "y": 336.445
+        },
+        "after_screen": {
+          "x": 279.011,
+          "y": 325.481
+        },
+        "before_pixel": {
+          "x": 277,
+          "y": 336.813
+        },
+        "after_pixel": {
+          "x": 279,
+          "y": 325.813
+        },
+        "before_cell": {
+          "row": 201,
+          "col": 124
+        },
+        "after_cell": {
+          "row": 201,
+          "col": 124
+        }
+      },
+      {
+        "id": "outside_west",
+        "before_screen": {
+          "x": 76.46,
+          "y": 175.119
+        },
+        "after_screen": {
+          "x": 79.619,
+          "y": 165.144
+        },
+        "before_pixel": {
+          "x": 76,
+          "y": 174.813
+        },
+        "after_pixel": {
+          "x": 80,
+          "y": 164.813
+        },
+        "before_cell": null,
+        "after_cell": null
+      },
+      {
+        "id": "outside_north",
+        "before_screen": {
+          "x": 237.916,
+          "y": 14.408
+        },
+        "after_screen": {
+          "x": 240.086,
+          "y": 5.418
+        },
+        "before_pixel": {
+          "x": 238,
+          "y": 14.813
+        },
+        "after_pixel": {
+          "x": 240,
+          "y": 5.813
+        },
+        "before_cell": null,
+        "after_cell": null
+      }
+    ]
+  },
+  "raw_probe_checks": [
+    {
+      "id": "corner_nw",
+      "cell": {
+        "row": 0,
+        "col": 0
+      },
+      "drawn_row": 0,
+      "expected_drawn_row": 0,
+      "bytes": {
+        "value": 3,
+        "status": 1,
+        "flag": 0,
+        "dest": 65535
+      },
+      "saved_card_cell": {
+        "row": 0,
+        "col": 0
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "corner_ne",
+      "cell": {
+        "row": 0,
+        "col": 642
+      },
+      "drawn_row": 0,
+      "expected_drawn_row": 0,
+      "bytes": {
+        "value": 4,
+        "status": 1,
+        "flag": 0,
+        "dest": 65535
+      },
+      "saved_card_cell": {
+        "row": 0,
+        "col": 642
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "corner_sw",
+      "cell": {
+        "row": 513,
+        "col": 0
+      },
+      "drawn_row": 513,
+      "expected_drawn_row": 513,
+      "bytes": {
+        "value": 3,
+        "status": 1,
+        "flag": 0,
+        "dest": 65535
+      },
+      "saved_card_cell": {
+        "row": 513,
+        "col": 0
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "corner_se",
+      "cell": {
+        "row": 513,
+        "col": 642
+      },
+      "drawn_row": 513,
+      "expected_drawn_row": 513,
+      "bytes": {
+        "value": 76,
+        "status": 0,
+        "flag": 1,
+        "dest": 148
+      },
+      "saved_card_cell": {
+        "row": 513,
+        "col": 642
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "the_walked_cell_location",
+      "cell": {
+        "row": 282,
+        "col": 126
+      },
+      "drawn_row": 282,
+      "expected_drawn_row": 282,
+      "bytes": {
+        "value": 21,
+        "status": 0,
+        "flag": 1,
+        "dest": 51
+      },
+      "saved_card_cell": {
+        "row": 282,
+        "col": 126
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "boundary_north",
+      "cell": {
+        "row": 100,
+        "col": 103
+      },
+      "drawn_row": 101,
+      "expected_drawn_row": 101,
+      "bytes": {
+        "value": 21,
+        "status": 0,
+        "flag": 1,
+        "dest": 203
+      },
+      "saved_card_cell": {
+        "row": 100,
+        "col": 103
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "boundary_mid",
+      "cell": {
+        "row": 257,
+        "col": 104
+      },
+      "drawn_row": 258,
+      "expected_drawn_row": 258,
+      "bytes": {
+        "value": 24,
+        "status": 0,
+        "flag": 0,
+        "dest": 50
+      },
+      "saved_card_cell": {
+        "row": 257,
+        "col": 104
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "boundary_south",
+      "cell": {
+        "row": 420,
+        "col": 310
+      },
+      "drawn_row": 421,
+      "expected_drawn_row": 421,
+      "bytes": {
+        "value": 20,
+        "status": 0,
+        "flag": 0,
+        "dest": 40
+      },
+      "saved_card_cell": {
+        "row": 420,
+        "col": 310
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "shared_destination_node",
+      "cell": {
+        "row": 94,
+        "col": 89
+      },
+      "drawn_row": 94,
+      "expected_drawn_row": 94,
+      "bytes": {
+        "value": 9,
+        "status": 0,
+        "flag": 0,
+        "dest": 2
+      },
+      "saved_card_cell": {
+        "row": 94,
+        "col": 89
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "inert_interior",
+      "cell": {
+        "row": 201,
+        "col": 124
+      },
+      "drawn_row": 201,
+      "expected_drawn_row": 201,
+      "bytes": {
+        "value": 12,
+        "status": 0,
+        "flag": 0,
+        "dest": 35
+      },
+      "saved_card_cell": {
+        "row": 201,
+        "col": 124
+      },
+      "same_as_oracle": true
+    },
+    {
+      "id": "outside_west",
+      "cell": null,
+      "drawn_row": null,
+      "expected_drawn_row": null,
+      "bytes": null,
+      "saved_card_cell": null,
+      "same_as_oracle": true
+    },
+    {
+      "id": "outside_north",
+      "cell": null,
+      "drawn_row": null,
+      "expected_drawn_row": null,
+      "bytes": null,
+      "saved_card_cell": null,
+      "same_as_oracle": true
+    }
+  ],
+  "control_table": {
+    "recorded_rows": 13,
+    "browser_only_rows": 5,
+    "rows": [
+      {
+        "name": "MapLibre asked to draw it in the pane again",
+        "caught_by_file": true,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the mount deleted, so there is no credit at all",
+        "caught_by_file": true,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the strip taken out of the markup",
+        "caught_by_file": true,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the strip positioned back over the map",
+        "caught_by_file": false,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the strip hidden",
+        "caught_by_file": false,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the credit made unclickable",
+        "caught_by_file": false,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the credit dimmed past readable",
+        "caught_by_file": false,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the credit asked for compact mode",
+        "caught_by_file": true,
+        "caught_by_browser": false
+      },
+      {
+        "name": "a harmless change to how the strip is aligned",
+        "caught_by_file": false,
+        "caught_by_browser": false
+      },
+      {
+        "name": "MapLibre asked to draw it in the pane again",
+        "caught_by_file": true,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the mount deleted, so there is no credit at all",
+        "caught_by_file": true,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the strip taken out of one prototype page",
+        "caught_by_file": true,
+        "caught_by_browser": true
+      },
+      {
+        "name": "the credit made unclickable",
+        "caught_by_file": false,
+        "caught_by_browser": true
+      }
+    ]
+  },
+  "comparison_baseline": {
+    "compared": true,
+    "probes_compared": 12,
+    "differences": [],
+    "missing": [],
+    "unreachable": []
+  },
+  "doctored_record_comparisons": [
+    {
+      "name": "synthetic_timeout",
+      "comparison": {
+        "compared": true,
+        "probes_compared": 12,
+        "differences": [],
+        "missing": [],
+        "unreachable": []
+      },
+      "scope": "Independent JS port of compare_passes and source dependency analysis, not a pytest execution",
+      "unchanged_summary": true
+    },
+    {
+      "name": "both_pointers_fabricated",
+      "comparison": {
+        "compared": true,
+        "probes_compared": 12,
+        "differences": [],
+        "missing": [],
+        "unreachable": []
+      },
+      "scope": "Independent JS port of compare_passes and source dependency analysis, not a pytest execution",
+      "unchanged_summary": true
+    },
+    {
+      "name": "contradict_raw_picture",
+      "comparison": {
+        "compared": true,
+        "probes_compared": 12,
+        "differences": [],
+        "missing": [],
+        "unreachable": []
+      },
+      "scope": "Independent JS port of compare_passes and source dependency analysis, not a pytest execution",
+      "unchanged_summary": true
+    },
+    {
+      "name": "both_placement_flags_false",
+      "comparison": {
+        "compared": true,
+        "probes_compared": 12,
+        "differences": [],
+        "missing": [],
+        "unreachable": []
+      },
+      "scope": "Independent JS port of compare_passes and source dependency analysis, not a pytest execution",
+      "unchanged_summary": true
+    },
+    {
+      "name": "current_finding_ignored",
+      "comparison": {
+        "compared": true,
+        "probes_compared": 12,
+        "differences": [],
+        "missing": [],
+        "unreachable": []
+      },
+      "scope": "Independent JS port of compare_passes and source dependency analysis, not a pytest execution",
+      "unchanged_summary": true
+    },
+    {
+      "name": "furniture_sample_count",
+      "comparison": {
+        "compared": true,
+        "probes_compared": 12,
+        "differences": [],
+        "missing": [],
+        "unreachable": []
+      },
+      "scope": "Independent JS port of compare_passes and source dependency analysis, not a pytest execution",
+      "unchanged_summary": true
+    }
+  ],
+  "unread_raw_fields": {
+    "drawn_cell": false,
+    "rgba_under_the_pointer": false,
+    "rgba_of_the_cell_the_card_names": false
+  },
+  "source_sha256": {
+    "v2/scripts/check_credit_outside_the_map.py": "5c131a9cb853032c41eb539a70d97c60278b66f5e393d8e12587f8892f63e147",
+    "v2/scripts/control_credit_strip.py": "514b9ab7c4375323dce8d1e2953dee595a9442a44262c309d099f2f4587973fa",
+    "v2/scripts/control_off_state_guards.py": "8996727d8248d403ad9b208fbe3de00f62217f2747a66aaf634f34e691cc509e",
+    "v2/tests/test_browser_conformance.py": "9713b7d716fa49f5860e6a28167ce8fc80b397dc79bb7cfc0fea0b524d9fed1f",
+    "v2/tests/test_placement_rerun.py": "da4df25644842009157e908c1dc509ade41368f570dde444701b807d53f19ff7",
+    "v2/scripts/run_placement_probe_headless.py": "a06760bb3236dca87e9d394243ca7ff408fe919f864e7cd687ec971e15f036dc",
+    "v2/spikes/g3-render/index.html": "3148044124cc021331d40bd95701e3c86bdd04d92f6ee87234ae48850dd4827c",
+    "v2/spikes/g3-render/styles.css": "ed09382b0d26d954a76f1dc9eedc1a62daa8c9ebfee60c8a5399ce41b1f11162",
+    "v2/spikes/g3-render/app.js": "b6cee9d8bbdd0d4cfd48642dd0369da0943463db0c8e266115e170c253d5ee99",
+    "v2/spikes/g5a-protos/address-first.html": "95e3978ff9582d07b1078accfc23e643c6bfadb12774da03b23377337af34f21",
+    "v2/spikes/g5a-protos/describe-it.html": "463312790a083f2ed878c7b67aeceac042abd6ff0dac49162084671e4ae6f7ee",
+    "v2/spikes/g5a-protos/shared.css": "2b9c880323a57cbfff9dbd7783da488c4d9c342f08346e744c8f94a793199f62",
+    "v2/spikes/g5a-protos/shared.js": "72b86bcffe7643167ce25eb28d6ad1b4291162ebd71d857568e38167223150d6"
+  },
+  "git_input_identity": [
+    {
+      "path": "v2/spikes/g3-render/worker.js",
+      "before": "3f44042633d50d6ff0d579a47d29e3edd8a6af8b",
+      "after": "3f44042633d50d6ff0d579a47d29e3edd8a6af8b",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g3-render/card.js",
+      "before": "5d2ce2030f28f5b434b0a724809ff1e0e8889d5e",
+      "after": "5d2ce2030f28f5b434b0a724809ff1e0e8889d5e",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g3-render/geom.js",
+      "before": "8d8b69a049e165eefb7802156449122eb8ee9b12",
+      "after": "8d8b69a049e165eefb7802156449122eb8ee9b12",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g3-render/probe_placement.js",
+      "before": "38edb3a9e990180745efae3240aa5e734b1763d4",
+      "after": "38edb3a9e990180745efae3240aa5e734b1763d4",
+      "unchanged": true
+    }
+  ],
+  "published_input_provenance": {
+    "note": "These inputs exist in the checkout but fixtures/published is absent from the HEAD Git tree and ignored by v2/.gitignore. They are not committed binary fixtures.",
+    "head_fixture_entries": [
+      "conformance",
+      "manifest.json",
+      "own_grocery_bike.bin",
+      "own_grocery_drive.bin",
+      "own_grocery_walk.bin",
+      "valhalla_grocery_bike.bin",
+      "valhalla_grocery_drive.bin",
+      "valhalla_grocery_walk.bin"
+    ],
+    "files": [
+      {
+        "file": "manifest.json",
+        "bytes": 24770,
+        "sha256": "6c23c65aad4fea745cdb3a6dc4118c6de651d6f85c6035a4452775cf74a981bc"
+      },
+      {
+        "file": "own_triangle_supermarket_walk.value.bin",
+        "bytes": 330502,
+        "sha256": "e9e9940b3f41f49d8375434059d30b1675efa32ab61aa5ec62c64403deaf5aa4"
+      },
+      {
+        "file": "own_triangle_supermarket_walk.status.bin",
+        "bytes": 330502,
+        "sha256": "38cc988c96b88eddcc557dfe4b16f4b312ba284702b728f80515263702456c31"
+      },
+      {
+        "file": "own_triangle_supermarket_walk.dest.bin",
+        "bytes": 661004,
+        "sha256": "3682a00e3e5b52536557e276fa0329963a6a38cc310f8200b53bff195fd16c7a"
+      },
+      {
+        "file": "own_triangle_supermarket_walk.flag.bin",
+        "bytes": 330502,
+        "sha256": "052be7d0ccccccfd41c0da09a8c0eb5ed1813bf2b5144ea207696953af3b2502"
+      }
+    ]
+  },
+  "saved_png_dimensions": [
+    {
+      "file": "credit-strip-wide.png",
+      "width": 1584,
+      "height": 905
+    },
+    {
+      "file": "credit-strip-narrow.png",
+      "width": 684,
+      "height": 905
+    }
+  ]
+}

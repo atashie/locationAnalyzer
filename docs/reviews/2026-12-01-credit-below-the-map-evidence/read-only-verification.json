@@ -1,0 +1,93 @@
+{
+  "code_files": [
+    {
+      "path": "v2/scripts/check_credit_outside_the_map.py",
+      "unchanged": true
+    },
+    {
+      "path": "v2/scripts/control_credit_strip.py",
+      "unchanged": true
+    },
+    {
+      "path": "v2/scripts/control_off_state_guards.py",
+      "unchanged": true
+    },
+    {
+      "path": "v2/tests/test_browser_conformance.py",
+      "unchanged": true
+    },
+    {
+      "path": "v2/tests/test_placement_rerun.py",
+      "unchanged": true
+    },
+    {
+      "path": "v2/scripts/run_placement_probe_headless.py",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g3-render/index.html",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g3-render/styles.css",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g3-render/app.js",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g5a-protos/address-first.html",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g5a-protos/describe-it.html",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g5a-protos/shared.css",
+      "unchanged": true
+    },
+    {
+      "path": "v2/spikes/g5a-protos/shared.js",
+      "unchanged": true
+    }
+  ],
+  "head": "52cb8c4774cb5c579f80a0059fd8410b89102a47\n",
+  "root_temporary_files_found": [],
+  "mutation_anchor_checks": [
+    {
+      "file": "v2/spikes/g3-render/styles.css",
+      "anchor": "#map-credit a { color: inherit; text-decoration: underline; }",
+      "matches": 1
+    },
+    {
+      "file": "v2/spikes/g5a-protos/shared.css",
+      "anchor": "#map-credit a { color: inherit; text-decoration: underline; }",
+      "matches": 1
+    },
+    {
+      "file": "v2/spikes/g3-render/app.js",
+      "anchor": "document.getElementById('map-credit').appendChild(credit.onAdd(map));",
+      "matches": 1
+    },
+    {
+      "file": "v2/spikes/g3-render/app.js",
+      "anchor": "new maplibregl.AttributionControl({ compact: false })",
+      "matches": 1
+    },
+    {
+      "file": "v2/spikes/g5a-protos/shared.js",
+      "anchor": "href=\"https://www.openstreetmap.org/copyright\"",
+      "matches": 1
+    }
+  ],
+  "retained_evidence_files": [
+    "candidate_control_rows.py",
+    "maplibre-source-provenance.json",
+    "recomputed-evidence.json",
+    "reproduce_assertions.py",
+    "source-function-unit-checks.json"
+  ],
+  "notes": "Hashes compare code before review artifact writes and after. Worktree source equals HEAD after normalizing existing CRLF/LF checkout differences. No Python or headless browser runs succeeded."
+}
