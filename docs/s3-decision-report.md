@@ -202,12 +202,19 @@ cost above is measured rather than modelled: **6,274** structures at twenty minu
 the picture contradicts the card, and nothing about that changed when a browser was finally
 pointed at it. `s3-14-placement-rerun-headless.json`.
 
-**And one thing a browser found that nothing else could.** The 2026-12-01 run moved a REAL
-pointer, not the synthesised event both earlier runs used, and at the footprint's south-east
-corner a real pointer lands on the OpenStreetMap credit rather than the map: the attribution
-control covers 0.609% of the map pane along the bottom edge, so a household hovering there gets
-no card for the place underneath. Not repaired — the credit has to stay visible and clickable —
-and raised as an ask.
+**And one thing a browser found that nothing else could — now fixed.** The 2026-12-01 run moved
+a REAL pointer, not the synthesised event both earlier runs used, and at the footprint's
+south-east corner a real pointer landed on the OpenStreetMap credit rather than the map: MapLibre
+draws its credit inside the map pane, and the credit takes the pointer. It covered 0.609% of the
+pane at a wide window and 1.883% at a narrow one, so a household hovering there got no card for
+the place underneath.
+
+*(**Repaired the same day, ask 27:** the credit now renders in a strip directly below the map
+rather than on top of it, which keeps it visible and clickable and gives the map its corner back.
+The whole pane is reachable again — 0 of 60,976 sampled points cannot reach the map, against 382
+of 62,752 before — and the probe that found this reads `(row 513, col 642)`. The cost is 23px of
+map height. `docs/experiments/s3-15-placement-after-the-credit-moved.json`, and
+[[engineering-notes/project-phase1-s3-the-credit-was-standing-on-the-map]].)*
 
 Also outstanding: **phone decode latency is unmeasured** (it needs a device), the
 **recomputation-eligibility UI** is absent although the format carries what it needs, there is

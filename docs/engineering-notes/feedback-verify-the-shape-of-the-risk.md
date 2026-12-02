@@ -2086,6 +2086,45 @@ and MISSED was correct: a later `min(max(value, lo), hi)` already covered them, 
 could be made to fail. Deleted. A control group whose rows all pass is worth less than one that
 tells you which of your lines are inert.
 
-Seventy-one instances now.
+## 72. The better a line is documented, the easier a text guard is to fool
+
+2026-12-01, ask 27. The repair turns MapLibre's in-pane attribution control off and mounts the
+control into a strip below the map. One option matters to how it renders:
+
+```js
+const credit = new maplibregl.AttributionControl({ compact: false });
+```
+
+so I wrote two lines of comment above it explaining what `compact: false` is for. The cheap
+tripwire asserts `"compact: false" in source`. The control row that changes the code to
+`compact: true` was **not caught**: the phrase is still in the file, in the comment that exists
+precisely because the line matters.
+
+This is instance 69's family -- a search for a literal only rules out a literal -- and the CSS
+brace hidden in a comment is the same shape. What is new is the direction of the effect. **The
+more carefully a line is explained, the more certain it is that a substring test for that line
+will keep passing after the line is deleted.** Documentation and text guards are in tension, and
+the documentation is not the thing to give up.
+
+The repair strips whole-line and block comments before the substring tests. Deliberately
+line-based rather than a string-aware scanner: `shared.js` holds `/[&<>"']/g` and
+`/[’‘'`]/g`, regex literals containing both kinds of quote and a backtick, which walk a
+quote-tracking stripper straight off the end. What it still cannot see is a comment TRAILING a line
+of code, which is why the authority for ask 27 is a browser and this is the cheap half.
+
+### And the way it was found is the other half of the rule
+
+The control table recorded `caught, caught` for that row because I **predicted** both guards would
+object. One prediction was wrong in each direction on the same day: the text guard missed
+`compact: true` (above), and the browser guard also missed it -- correctly, as it turned out,
+because in the strip MapLibre keeps `maplibregl-compact-show` and renders the credit in full,
+adding only a redundant 24x24 button. Measured, not argued: the control row forced both answers
+out.
+
+A control table is a record of measurements. When a row disagrees with it, the next step is to
+find out which of the three is wrong -- the guard, the page, or the prediction -- and never to
+edit the table until that is known.
+
+Seventy-two instances now.
 
 

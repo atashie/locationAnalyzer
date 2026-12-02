@@ -193,13 +193,19 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    ([[project-phase1-s3-the-measurement-was-of-the-wrong-layer]]). `THIS SPOT`, Polygonize and
    Auto-bench are still untouched by a pointer, and the timings panel is still empty in every
    capture because nothing has moved a slider.
-3. **Part of the map pane cannot be reached by a pointer at all.** The MapLibre attribution
-   control covers a 256 x 24 strip along the bottom edge -- 0.609% of the pane, measured with
-   `elementFromPoint` on a four-pixel grid -- so a household hovering there gets no card for the
-   cell underneath. Found 2026-12-01 by the real-pointer pass; invisible to a synthesised event,
-   which skips hit testing. Recorded in `s3-14-placement-rerun-headless.json` and pinned by
-   `tests/test_placement_rerun.py`. **Not repaired: raised as an ask**, because the attribution
-   has to stay visible and clickable.
+3. ~~**Part of the map pane cannot be reached by a pointer at all.**~~ **DONE 2026-12-01, ask
+   27.** The MapLibre attribution control covered a 256 x 24 strip along the bottom edge -- 0.609%
+   of the pane wide, 1.883% narrow, measured with `elementFromPoint` on a four-pixel grid -- so a
+   household hovering there got no card for the cell underneath. Found by the real-pointer pass
+   and invisible to a synthesised event, which skips hit testing. The owner answered *"render the
+   credit in teh strip below the map"*: `attributionControl: false` and MapLibre's own
+   `AttributionControl` mounted into a `#map-credit` strip below the pane, on the render spike and
+   both G5a prototypes. **0 of 60,976 sampled points** cannot reach the map now, at either
+   viewport, and `corner_se` reads a card. Before: `s3-14-placement-rerun-headless.json`. After:
+   `s3-15-placement-after-the-credit-moved.json`. Guarded by
+   `scripts/check_credit_outside_the_map.py` over all three pages, with 13 mutation rows in
+   `scripts/control_credit_strip.py`, all behaving as recorded.
+   [[project-phase1-s3-the-credit-was-standing-on-the-map]].
 4. ~~**`measure_drawn_pixel.py` and the walked-cell record still read
    `own_triangle_grocery_walk`**~~ **DONE 2026-12-01, ask 26.** The layer comes from
    `wire.opening_layer` and the opening minute from `wire.opening_threshold_min`, both compared

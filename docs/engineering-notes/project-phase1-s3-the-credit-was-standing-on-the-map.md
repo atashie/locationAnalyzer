@@ -1,0 +1,111 @@
+# The OpenStreetMap credit was standing on the map
+
+**2026-12-01.** Ask 27, answered *"render the credit in teh strip below the map"*.
+
+## What was wrong
+
+MapLibre draws its attribution control inside the map pane, in a corner, and the control takes the
+pointer. On the G3 render spike at a 1600x1000 window that was a 256x24 strip at (916, 869) --
+**0.609% of the pane, 382 of 62,752 sampled points** -- and the published footprint's south-east
+corner fell inside it. A household hovering there landed on the word `contributors` and got no
+card for the cell underneath.
+
+Two recorded sessions had probed that same corner and read a card, because both moved the pointer
+with `new MouseEvent('mousemove', …)` dispatched at the canvas, which skips hit testing entirely.
+The defect only appeared when a run dispatched a real browser input event
+(`docs/experiments/s3-14-placement-rerun-headless.json`, ledger 70).
+
+**And it was worse on a narrow page, which nothing had measured.** The control's size barely
+changes with the window, so the same strip took **1.883% of the pane at 700x1000** -- three times
+the share. The record predicted that in prose; the ask-27 guard measured it.
+
+## What changed
+
+Three files per page, and the credit is still MapLibre's own:
+
+```js
+attributionControl: false,                                  // not in the pane
+const credit = new maplibregl.AttributionControl({ compact: false });
+document.getElementById('map-credit').appendChild(credit.onAdd(map));
+```
+
+`onAdd` is the interface `map.addControl` itself calls, so the control keeps aggregating every
+source's `attribution` and keeps updating on `styledata`. A string copied into the HTML would
+have frozen the credit at whatever the sources said the day it was written. What changed is where
+the element goes: a `#map-credit` strip inside the `.mapwrap` wrapper, directly below the pane,
+with `background: var(--panel)` and a top border so it reads as part of the map component.
+
+`compact: false` keeps it open. In the pane it rendered compact at every window size this project
+measured -- `maplibregl-compact maplibregl-compact-show` in both records.
+
+The same change went into both G5a prototypes, which is where later work copies from. On those
+pages a click on the map is what explains a spot, so the covered corner opened osm.org instead.
+
+## What it cost, and what it bought
+
+| | before | after |
+|---|---|---|
+| sampled points that cannot reach the map, 1600x1000 | 382 of 62,752 (0.609%) | **0 of 60,976** |
+| sampled points that cannot reach the map, 700x1000 | 380 of 20,178 (1.883%) | **0 of 20,178** |
+| map pane, 1600x1000 | 1184x848 | 1184x825 |
+| `corner_se` with a real pointer | lands on `div.maplibregl-ctrl-attrib-inner` | `(row 513, col 642)` |
+| probes comparable between a real and a synthetic pointer | 11 of 12 | **12 of 12** |
+
+The cost is 23px of map height, which is the strip. `docs/experiments/s3-15-placement-after-the-credit-moved.json`
+is the placement run against the repaired page: twelve probes, zero disagreements, no findings.
+
+## What the prototypes turned up on the way
+
+The prototype credit did **not** move up the page: measured against a copy of the pre-change files,
+it was 2,489px down the document before and 2,489px after. At a wide window those pages lay out
+the map beside a long rail and the grid row stretches to match it, so the pane is 2,402px tall and
+its bottom edge is below the fold wherever the credit sits. MapLibre's in-pane control was
+positioned against the pane, not the window, so it was equally below it.
+
+**What did change was the canvas.** Before: `1189x1073` inside a 2,402px pane -- the map painted
+the top 44% of its own pane and the rest showed background. After: `1189x2402`. Removing the mount
+while keeping the markup and CSS puts it back to 1,073, so the mount is the cause: appending the
+control grows the strip from empty to 18px, `#map` shrinks by that much, and MapLibre's resize
+tracking fires `map.resize()` -- which makes the canvas catch up with a container it had never
+measured correctly. The stale canvas was a pre-existing prototype defect that nothing was looking
+for, and one resize of any kind fixes it. **Not** repaired at the source here: the prototypes
+construct their map before the layout settles, and that is a separate question from ask 27.
+
+## The guards
+
+`scripts/check_credit_outside_the_map.py` drives headless Chrome over all three pages with a map,
+at a wide and a narrow viewport, and asserts: the credit exists and is MapLibre's own, found by
+MapLibre's class rather than by our container; it is not a descendant of `#map`; its box does not
+overlap the pane and sits below it; the licence link is present, legible against the nearest
+*painted* ancestor background, and **reachable by the browser's own hit test**, because `a.click()`
+fires through `pointer-events: none` exactly as `btn.click()` does.
+
+Two decoys run before any of that is believed. One takes the pointer over the middle of the
+visible pane and the lattice must report it; one with `pointer-events: none` must leave the
+reading unchanged. Without the first, a lattice that had lost its selector would report a clean
+pane for ever.
+
+`tests/test_browser_conformance.py -k "credit or strip"` is the cheap half: it walks a table of
+every page with a map and checks the markup, the mount and the stylesheet.
+
+`scripts/control_credit_strip.py` breaks all of it on purpose -- 13 rows, **all 13 behaving as
+recorded**. Four of them are caught by the browser alone, and they are the argument for it: the
+strip can be positioned straight back over the map, hidden, made unclickable or dimmed to 1.17:1
+**with the markup and the script left exactly as the repair left them**.
+
+## What this does not establish
+
+* Anything about a phone. One desktop Chrome, headless, devicePixelRatio 1, two window sizes.
+* Anything about the rest of the page. THIS SPOT, Polygonize and Auto-bench are still unprobed by
+  a real pointer; this run covers hover cards, as s3-14 did.
+* That nothing covers the prototypes' maps. Their zoom buttons take 0.263% of the visible pane and
+  their markers up to 4.9% more at a narrow window. Those are deliberate controls, reported by the
+  guard with their share and not judged by it. The rule that holds on every page is that the
+  credit is not among them.
+
+## Related
+
+[[project-phase1-s3-the-measurement-was-of-the-wrong-layer]] is the run that found this.
+[[feedback-verify-the-shape-of-the-risk]] instances 70 (a synthetic event is not a pointer), 71 (a
+watched property with no rule) and 72 (the better a line is documented, the easier a text guard is
+to fool -- found by the control row for `compact: false`).

@@ -173,8 +173,11 @@ the attribution control. A household moving a pointer there gets no card for the
 cannot see anything drawn over the map. Ledger instance 70, and the third instance of the same
 error in three places: asking something cheaper than the question.
 
-**Not repaired.** The attribution has to stay visible and clickable, so making it ignore the
-pointer is a decision rather than a refactor. Raised as an ask.
+**Repaired on 2026-12-01, ask 27**, and not by making the credit ignore the pointer -- it has
+to stay visible and clickable. It renders in a strip directly below the map now, so the pane is
+reachable everywhere: 0 of 60,976 sampled points at a wide window, 0 of 20,178 at a narrow one,
+where this run found 382 and the repair's own measurement found 380.
+[[project-phase1-s3-the-credit-was-standing-on-the-map]].
 
 `tests/test_placement_rerun.py` pins the finding with its measurement **for the window this run
 used**, 1600x1000. That is narrower than this note first claimed. The test reads the saved record,
