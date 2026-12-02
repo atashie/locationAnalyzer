@@ -530,10 +530,11 @@ ACCEPTED_PLACES_PARQUET = (pathlib.Path(__file__).resolve().parents[1] / "data" 
 #
 # **A SKIP READS LIKE A PASS.** Six tests below carry
 # `skipif(not ACCEPTED_PLACES_PARQUET.exists())`, because `data/triangle/` is gitignored: the
-# frame is 140 MB of Overture extract and is not in the repository. On this machine they run; on
-# a fresh checkout, on another machine, or in any environment that has only the repository, all
-# six skip and the suite still reports green. Nothing then says that the rules they carry --
-# which include every owner admission reaching the layer a household gets -- were never checked.
+# frame is 19,745,620 bytes of Overture extract and is not in the repository. On this machine
+# they run; on a fresh checkout, on another machine, or in any environment that has only the
+# repository, all six skip and the suite still reports green. Nothing then says that the rules
+# they carry -- which include every owner admission reaching the layer a household gets --
+# were never checked.
 #
 # So each rule is a FUNCTION here, used twice: once by the real-data test, which is the claim
 # about the published selection, and once by a positive control that builds a tiny frame
@@ -1247,6 +1248,8 @@ def test_the_protected_words_rule_is_quiet_about_a_record_it_should_not_object_t
     monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", {"an-office"})
     frame = _places({"id": "an-office", "name": "Acme Staffing Solutions"})
     assert protected_records_removed_by_ask_fifteen(frame) == []
+
+
 #: An ask-15 reason with everything the rule requires, used by the quiet control below. Written
 #: once: a reason that satisfies the shape is as much a part of the rule as one that does not.
 WELL_FORMED_ASK15 = ("ask 15, 2026-11-23: answered cells 0 at 20 min; Nearest surviving grocery "

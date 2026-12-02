@@ -32,7 +32,6 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import pathlib
-import re
 import subprocess
 import sys
 
@@ -236,18 +235,14 @@ def selected_tests(guard: Guard) -> int:
     """
     done = subprocess.run(
         [str(PYTHON), "-m", "pytest", "tests/test_browser_conformance.py",
-         "-k", guard.tests, "--collect-only", "-q"],
+         "-k", guard.tests, "--collect-only"],
         cwd=V2, capture_output=True, text=True, timeout=600)
-    # Two output shapes, because `-q --collect-only` prints one id per line in some pytest
-    # versions and a `path: N` tally in others. Counting only the first shape read zero from
-    # the second and condemned a guard that was fine.
-    named = sum(1 for line in done.stdout.splitlines() if "::test_" in line)
-    if named:
-        return named
-    return sum(int(m.group(1))
-               for m in (re.search(r":\s*(\d+)\s*$", line)
-                         for line in done.stdout.splitlines() if ".py" in line)
-               if m)
+    # No `-q` here. `pyproject.toml` already sets `addopts = "-q"`, so passing it again makes it
+    # `-qq`, and `-qq --collect-only` prints a `path: N` tally instead of one node id per line.
+    # An earlier version passed `-q`, counted node ids, read zero, and condemned a guard that was
+    # fine; the fallback that rescued it blamed "some pytest versions", which was never true. The
+    # doubled flag is the only cause. See [[reference-a-stale-junitxml-reports-another-day]].
+    return sum(1 for line in done.stdout.splitlines() if "::test_" in line)
 
 
 def run_browser_guard(guard: Guard) -> bool:

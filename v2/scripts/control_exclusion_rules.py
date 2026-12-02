@@ -75,19 +75,19 @@ def pytest_objects(expression: str) -> bool:
 
 
 def selected(expression: str) -> int:
-    """How many tests an expression selects, so a renamed control is not read as a hole."""
+    """How many tests an expression selects, so a renamed control is not read as a hole.
+
+    No `-q` here. `pyproject.toml` already sets `addopts = "-q"`, so passing it again makes it
+    `-qq`, and `-qq --collect-only` prints a `path: N` tally rather than one node id per line.
+    This function used to pass `-q` and count node ids with a tally fallback behind it; on this
+    machine the fallback was the only branch that ever ran, which is a line of code pretending to
+    be a safety net. See [[reference-a-stale-junitxml-reports-another-day]].
+    """
     done = subprocess.run(
         [str(PYTHON), "-m", "pytest", "tests/test_place_exclusions.py", "-k", expression,
-         "--collect-only", "-q"],
+         "--collect-only"],
         cwd=V2, capture_output=True, text=True, timeout=900)
-    named = sum(1 for line in done.stdout.splitlines() if "::test_" in line)
-    if named:
-        return named
-    import re
-    return sum(int(m.group(1))
-               for m in (re.search(r":\s*(\d+)\s*$", line) for line in done.stdout.splitlines()
-                         if ".py" in line)
-               if m)
+    return sum(1 for line in done.stdout.splitlines() if "::test_" in line)
 
 
 def main(argv: list[str] | None = None) -> int:

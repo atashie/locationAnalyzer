@@ -2161,6 +2161,61 @@ from 6 of 20 to 20 of 20 -- rather than about a side effect that something else 
 produced. The record carries both readings per control, and the test recomputes the verdict from
 them instead of reading the conclusion beside them.
 
-Seventy-three instances now.
+## 74. The skips were inside the number I called "passed"
+
+**Six commit messages on this branch close with "Suite N passed / 0 failed / 24 skipped". N is the
+number COLLECTED, and the 24 is already inside it.** The pass count is N minus 24 every time.
+
+`pyproject.toml` sets `addopts = "-q"`, so the suite prints no totals line of its own, and a
+second `-q` on the command line makes it `-qq`, which prints no totals at all. Every figure this
+project has quoted therefore came out of a `--junitxml` — and the junitxml root carries
+`tests="1934" failures="0" errors="0" skipped="24"`. `tests` is what was collected. The runner in
+[[reference-a-stale-junitxml-reports-another-day]] prints it faithfully as `tests 1934 ...
+skipped 24`, and I turned that into *"1,934 passed ... 24 skipped"*, which counts the 24 twice:
+once inside the total and once beside it.
+
+Measured today, by `scripts/suite_counts.py`:
+
+```
+collected=1934 passed=1910 failed=0 errors=0 skipped=24
+```
+
+Two of the older figures were checked rather than assumed:
+
+* `6dcb249` says 1,909 passed. A detached worktree at that commit collects **1,898**, plus the
+  **11** in `test_drawn_pixel.py`, which cannot collect there because its input is a gitignored
+  build output. 1,898 + 11 = **1,909 collected**; 1,885 passed.
+* `3594cd1` says 1,922 passed. `eda2566` added exactly twelve tests to one module (58 to 70
+  top-level `def test_`), and today's tree collects 1,934. 1,934 − 12 = **1,922 collected**;
+  1,898 passed.
+
+The other two figures — 1,913 at `af4f5ca`, 1,916 at `bef029c` and `cf25b29` — sit between those
+and were not re-measured. The commit messages are pushed; this entry is the correction, not a
+rewrite of them.
+
+### Why it is the worst possible week for this error
+
+The work those commits describe was about **a skip reading like a pass**: six exclusion tests that
+skip when a gitignored frame is absent, and a suite that still reports green. Every one of those
+commits closed with a figure in which the skips *were* counted as passes. The number was real, the
+parse was right, and the word next to it was wrong — instance 63 and instance 67 again, in the one
+place I was watching hardest.
+
+Nothing could have caught it. No test reads a commit message. The figure was the one artifact in
+the whole pass that was copied by hand from a tool's output, and the only one with no check on it
+at all.
+
+### The rule
+
+**A count is only as good as the label the tool put on it.** `tests` in a junitxml is the number
+collected, not the number that passed; passes are `tests - failures - errors - skipped`, and if
+that subtraction is not printed beside the word "passed", the word is unsupported.
+
+The repair is `v2/scripts/suite_counts.py`, because a rule in prose has already failed to hold six
+times. It never prints a bare total: it prints `collected=`, `passed=`, `failed=`, `errors=` and
+`skipped=` each against its own name, then the one sentence that is true, and then says in words
+how many tests did not run.
+
+Seventy-four instances now.
 
 
