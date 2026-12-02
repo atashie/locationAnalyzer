@@ -650,7 +650,13 @@ def ask_fifteen_entries_without_their_evidence(places) -> list[str]:
     published = set(select_overture(places, "grocery")["id"])
     bad = []
     for place_id, why in exclusions.EXCLUDED_PLACE_IDS.items():
-        if "ask 15, 2026-11-23" not in why:
+        # **Recognised by `ask 15` alone, and the DATE is then required.** This used to gate on
+        # `"ask 15, 2026-11-23"` and then ask whether `"2026-11-23"` was missing -- a branch no
+        # input could reach, and a hole besides: an ask-15 reason that lost its date was not
+        # reported, it was skipped, so it left the rule's attention entirely. Review 2026-12-02,
+        # finding 10. Measured when this changed: both markers select the same eleven entries, so
+        # nothing about the real table moved.
+        if "ask 15" not in why:
             continue
         if place_id in published:
             bad.append(f"{place_id} is still published")
@@ -1105,15 +1111,23 @@ def test_the_table_contract_objects_to_an_id_that_is_not_in_the_data(monkeypatch
 
 def test_the_table_contract_objects_to_an_admission_that_does_not_reach_the_layer(monkeypatch):
     """An admission is the owner saying this record IS the thing. If it does not select, the
-    decision was recorded and not applied -- which is the failure mode the admissions exist for."""
-    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {})
+    decision was recorded and not applied -- which is the failure mode the admissions exist for.
+
+    **The record EXISTS and is still not published.** The first version planted an id that was
+    in no frame at all, so the "not in the data" promise broke in the same breath: weakening the
+    rule's test from `pid not in selected` to `pid not in ids` left this control green, because
+    an absent id satisfies both (review 2026-12-02, finding 9). Admitted AND excluded is the
+    shape that isolates it: exclusion beats inclusion, so the record is in the frame, is named by
+    the admissions table, and does not reach the layer.
+    """
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS",
+                        {"admitted-and-excluded": "excluded, for the control"})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", frozenset({"admitted-and-excluded"}))
     monkeypatch.setattr(exclusions, "HELD_SERVICE_POINTS", {})
     monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS",
-                        {"grocery": {"admitted-but-absent": "owner admission, for the control"}})
-    # The frame holds a different record, so the admitted id exists nowhere: BOTH promises break,
-    # and the one this control is about is named in the assertion.
-    bad = missing_or_misplaced_table_ids(_places({"id": "some-other-shop"}), lifted={})
-    assert any("admitted but not published: admitted-but-absent" in line for line in bad), bad
+                        {"grocery": {"admitted-and-excluded": "owner admission, for the control"}})
+    bad = missing_or_misplaced_table_ids(_places({"id": "admitted-and-excluded"}), lifted={})
+    assert bad == ["admitted but not published: admitted-and-excluded"], bad
 
 
 def test_the_table_contract_objects_to_an_exclusion_that_is_still_published(monkeypatch):
@@ -1221,6 +1235,36 @@ def test_the_ask_fifteen_rule_objects_to_a_reason_with_no_evidence(monkeypatch):
     assert any("does not say what it was answering" in line for line in bad), bad
     assert any("names no evidence" in line for line in bad), bad
     assert any("orphans the site" in line for line in bad), bad
+
+
+def test_the_ask_fifteen_rule_objects_to_a_removal_that_lost_its_date(monkeypatch):
+    """The branch that could not fire, now that `ask 15` alone marks an entry.
+
+    A reason with everything else and no date was previously SKIPPED rather than reported, which
+    is worse than a dead check: the entry left the rule's attention altogether. Review
+    2026-12-02, finding 10.
+    """
+    monkeypatch.setattr(
+        exclusions, "EXCLUDED_PLACE_IDS",
+        {"undated": "ask 15: answered cells 0 at 20 min; Nearest surviving grocery 1.1 km; "
+                    "websites field empty"})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", {"undated"})
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    bad = ask_fifteen_entries_without_their_evidence(_places({"id": "some-shop"}))
+    assert bad == ["undated does not carry its date"], bad
+
+
+def test_the_ask_fifteen_rule_objects_to_a_removal_that_is_still_published(monkeypatch):
+    """The other branch no control reached: removed in the table, still in the layer.
+
+    This is the state the whole exclusion machinery exists to prevent, and until now only the
+    real-data test spoke for it -- which is to say, only on this machine.
+    """
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {"still-there": WELL_FORMED_ASK15})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", frozenset())
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    bad = ask_fifteen_entries_without_their_evidence(_places({"id": "still-there"}))
+    assert bad == ["still-there is still published"], bad
 
 
 def test_the_protected_words_rule_objects_to_a_tortilleria_being_removed(monkeypatch):

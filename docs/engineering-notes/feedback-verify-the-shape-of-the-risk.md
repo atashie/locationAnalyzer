@@ -2164,10 +2164,14 @@ them instead of reading the conclusion beside them.
 ## 74. The skips were inside the number I called "passed"
 
 **Six commit messages on this branch close with "Suite N passed / 0 failed / 24 skipped". N is the
-number COLLECTED, and the 24 is already inside it.** The pass count is N minus 24 every time.
+number COLLECTED, and the 24 is already inside it.** Three of the five distinct figures were
+checked and each was a collection total; the pass count for those is N minus 24. The other two
+were not re-measured, and are named below.
 
 `pyproject.toml` sets `addopts = "-q"`, so the suite prints no totals line of its own, and a
-second `-q` on the command line makes it `-qq`, which prints no totals at all. Every figure this
+second `-q` on the command line makes it `-qq`, which prints no totals at all. (One `-q` is what
+suppresses the per-test lines; it is the SECOND that removes the summary, which is the distinction
+the no-frame script's repair turns on.) Every figure this
 project has quoted therefore came out of a `--junitxml` — and the junitxml root carries
 `tests="1934" failures="0" errors="0" skipped="24"`. `tests` is what was collected. The runner in
 [[reference-a-stale-junitxml-reports-another-day]] prints it faithfully as `tests 1934 ...
@@ -2216,6 +2220,51 @@ times. It never prints a bare total: it prints `collected=`, `passed=`, `failed=
 `skipped=` each against its own name, then the one sentence that is true, and then says in words
 how many tests did not run.
 
-Seventy-four instances now.
+## 75. A line no input can reach is not a check, and a whole-function mutation cannot see it
+
+Two of them in one file, four days apart, and the second was found by a reviewer rather than by
+any of the twelve mutations written to answer for that file.
+
+**The first.** `admissions_missing_from_the_default_layer` asserted that every admitted record
+*in* the default layer classifies as `supermarket`. It cannot be otherwise: `supermarket` carries
+`grocery_classes: {"supermarket"}` and `select_overture` applies that filter with `&` after the
+inclusions, so nothing in that selection can classify as anything else. The control written to
+exercise that half planted a specialty-branded admission and watched the *other* half object. Both
+halves were green and only one of them existed.
+
+**The second.** `ask_fifteen_entries_without_their_evidence` skipped any entry whose reason did
+not contain `"ask 15, 2026-11-23"`, and then asked whether `"2026-11-23"` was missing from it.
+Never, by construction. And the dead branch hid a live hole: an ask-15 removal whose reason had
+lost its date was not reported as undated, it was **skipped**, so it left the rule's attention
+entirely. The marker is now `"ask 15"` and the date is required. Measured before changing it: both
+markers select the same eleven entries, so nothing about the real table moved.
+
+### Why the mutations could not see either
+
+`scripts/control_exclusion_rules.py` redefines a whole rule to return `[]` and requires its
+control to go red. That answers one question -- can this rule object at all? -- and it is the
+right question for the hole it was built for. It says nothing about the rule's constituent
+branches, because replacing the whole function removes every branch at once and the control only
+needs one of them to have been working.
+
+So **a function-level mutation measures a function, and a branch needs a branch-level control.**
+Either a control per branch, with an assertion naming that branch's own complaint, or a coverage
+reading over the rule with the controls running and nothing else. The twelve rows stay; what they
+prove is narrower than it looked.
+
+### The tell, in both cases
+
+In both, a condition was nested inside a stronger one that already implied it. That is a thing a
+reader can look for without running anything: **an `if` inside an `if` that cannot be false.**
+Both were written as "require the marker, then check its parts", which reads as thorough and is
+the exact shape that makes the parts unreachable.
+
+A third one appeared the same day in `run_the_exclusions_without_the_frame.py`, and that one is
+instance 72 rather than this: a count of `skipif(not ACCEPTED_PLACES_PARQUET.exists()` anywhere
+in the test file found seven, because the comment above those tests quotes the decorator while
+explaining it. Three instances of 72 in one day, the third inside a check written that hour to
+make a measurement falsifiable.
+
+Seventy-five instances now.
 
 

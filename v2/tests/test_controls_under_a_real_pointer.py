@@ -23,7 +23,11 @@ V2 = pathlib.Path(__file__).resolve().parents[1]
 DOCS = V2.parent / "docs"
 ARTIFACT = DOCS / "experiments" / "s3-16-the-controls-under-a-real-pointer.json"
 RUNNER = V2 / "scripts" / "press_the_controls_with_a_real_pointer.py"
+SPIKE = V2 / "spikes" / "g3-render"
 sys.path.insert(0, str(V2 / "scripts"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import reading_source                                                       # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -35,6 +39,39 @@ def doc() -> dict:
 
 def _blank(value) -> bool:
     return value in (None, "", "–", "-")
+
+
+#: Every control the run is supposed to have pressed. **Without this, the record could be cut
+#: down to one entry and all of these tests would still pass**: nothing counted them and nothing
+#: named them (review 2026-12-02, finding 8).
+EXPECTED_CONTROLS = ("Polygonize", "Clear polygon", "Auto-bench", "Reset")
+
+
+def test_the_record_covers_every_control_and_the_page_it_was_taken_from(doc):
+    """A record of six controls on one page, pinned to both.
+
+    Two holes at once before this. The record could hold a single control and every other test
+    here passed, because they all iterate what is there. And nothing tied the record to the page:
+    change a button's stylesheet and these assertions went on describing a page that no longer
+    existed, which is precisely the quotation this module's docstring says it prevents.
+    """
+    names = [control["control"] for control in doc["the_controls"]]
+    for wanted in EXPECTED_CONTROLS:
+        assert wanted in names, (
+            f"the record has no entry for {wanted!r}, so this run did not press it and nothing "
+            f"here was going to say so. It holds: {names}")
+    assert any(name.startswith("criterion") for name in names), names
+    assert any("slider" in name for name in names), names
+    assert len(names) == len(set(names)) == 6, names
+
+    recorded = doc["where"]["the_page_as_it_was"]
+    assert recorded, "the record does not say which page it was taken from"
+    now = {name: reading_source.digest(SPIKE / name)
+           for name in recorded if (SPIKE / name).exists()}
+    assert now == recorded, (
+        "the page has changed since this record was written, so the record describes a page that "
+        "no longer exists. Re-run `scripts/press_the_controls_with_a_real_pointer.py` and commit "
+        f"the new record. Recorded {recorded}, now {now}")
 
 
 def test_every_control_was_reached_by_a_pointer_not_just_by_a_script(doc):
@@ -89,6 +126,16 @@ def test_each_control_did_what_it_is_for_recomputed_from_the_two_states(doc):
             assert now >= 20 > was, (
                 f"the samples window went from {was} to {now} of 20, so twenty scripted changes "
                 "did not run")
+            # **A full window is not twenty changes.** `app.js` keeps the window at twenty by
+            # shifting the oldest out, so from six it takes fourteen -- and a loop bound of
+            # fourteen satisfied the line above (review 2026-12-02, finding 5). What says the run
+            # happened and finished is the button going disabled and coming back.
+            assert after["went_busy_while_running"] is True, (
+                "Auto-bench never showed as running: its button stayed enabled throughout, so a "
+                "full window at the end could have come from anything that recomputes")
+            assert before["button_disabled"] is False and after["button_disabled"] is False, (
+                f"the button was {before['button_disabled']} before and "
+                f"{after['button_disabled']} after; a household cannot run it twice")
         elif name.startswith("criterion"):
             assert before["checked"] is False and after["checked"] is True, control
             assert after["off_class"] is False, (
@@ -98,10 +145,19 @@ def test_each_control_did_what_it_is_for_recomputed_from_the_two_states(doc):
             assert f"{after['value']} min" in (after["shown"] or ""), (
                 f"the slider holds {after['value']} and the panel reads {after['shown']!r}")
         elif name == "Reset":
-            assert before["checked"] != after["checked"] or before["values"] != after["values"]
-            # **Not everything on.** `resetAll`'s own comment records that this was the defect
-            # once: with seven criteria, everything on is the intersection of all of them, which
-            # is the blank map `layerOpensOn` exists to prevent.
+            # **Element by element, against the state the page OPENED in.** "Any change, and not
+            # everything checked" was the old test, and `resetAll` assigning `checked = false`
+            # would have passed it (review 2026-12-02, finding 4). The opening state is in the
+            # record because the runner read it before pressing anything.
+            opening = after["the_opening_state"]
+            assert before["had_moved_away_from_the_opening_state"] is True, (
+                "the criteria were already in their opening state when Reset was pressed, so "
+                "restoring them says nothing")
+            assert after["checked"] == opening["checked"], (after["checked"], opening["checked"])
+            assert after["values"] == opening["values"], (after["values"], opening["values"])
+            # Everything on is the specific wrong answer `resetAll` gave once: with seven
+            # criteria it is the intersection of all of them, the blank map `layerOpensOn`
+            # exists to prevent. The equality above excludes it; naming it keeps the reason.
             assert not all(after["checked"]), (
                 "Reset turned every criterion on, which hands a household a blank map")
         else:
@@ -127,11 +183,17 @@ def test_the_runner_is_committed_and_still_moves_a_real_pointer():
     """`CLAUDE.md`: what is needed to rebuild an artifact is committed beside it."""
     assert RUNNER.exists(), f"{RUNNER.name} is gone and the run cannot be repeated"
     source = RUNNER.read_text(encoding="utf-8")
-    assert "Input.dispatchMouseEvent" in source, (
-        "the runner no longer dispatches real input events, so it is pressing controls the way "
-        "every earlier record did")
-    assert "elementFromPoint" in source, (
-        "the runner no longer asks what is at each control before pressing it")
+    # **Read where the token can only be operational.** `assert "Input.dispatchMouseEvent" in
+    # source` passed on a file whose docstring explains that it dispatches
+    # `Input.dispatchMouseEvent`: delete every call, keep the docstring, green. Instance 72, in a
+    # guard written the day after instance 72 (review 2026-12-02, finding 7).
+    called = reading_source.called_with_first_argument(source)
+    assert "Input.dispatchMouseEvent" in called, (
+        "the runner no longer CALLS `Input.dispatchMouseEvent`, so it is pressing controls the "
+        f"way every earlier record did. The DevTools methods it calls are {sorted(called)}")
+    assert "elementFromPoint" in reading_source.injected_js(source), (
+        "the runner's injected JavaScript no longer asks what is at each control before pressing "
+        "it")
     assert "REQUIRED_IDS" in source, (
         "the runner no longer checks that the fields it reads exist. A missing field reads as "
         "blank, and blank reads as `the control did nothing` -- which is exactly what its first "

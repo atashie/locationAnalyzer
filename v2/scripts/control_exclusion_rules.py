@@ -30,6 +30,10 @@ import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from control_off_state_guards import normalised                             # noqa: E402
+
 V2 = HERE.parent
 TEST = V2 / "tests" / "test_place_exclusions.py"
 PYTHON = V2 / ".venv" / "Scripts" / "python.exe"
@@ -98,9 +102,13 @@ def main(argv: list[str] | None = None) -> int:
 
     rules = [r for r in RULES if args.rule is None or r.name == args.rule]
     original = TEST.read_bytes()
-    text = original.decode("utf-8")
-    crlf = original.count(b"\r\n")
-    pure = crlf > 0 and (original.count(b"\n") - crlf) == 0
+    # **The endings have to be NORMALISED before a mutation is built**, not only re-expanded
+    # after. This read the bytes, kept their `\r\n`, and then replaced every `\n` with `\r\n`:
+    # measured at 1,286 occurrences of CR CR LF in the file on disk during each mutation. The
+    # original bytes were written back, so the tree ended clean and all twelve rows behaved -- but
+    # the file the harness said it wrote is not the file it wrote. Review 2026-12-02, finding 12;
+    # `control_off_state_guards.normalised()` already solved this and was not used.
+    text, pure = normalised(original)
 
     for rule in rules:
         if f"def {rule.name}(" not in text:

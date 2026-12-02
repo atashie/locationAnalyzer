@@ -3,7 +3,14 @@
   "when": "2026-12-02",
   "where": {
     "browser": "Chrome/158.0.8127.89, headless=new, window 1600,1000, devicePixelRatio 1",
-    "driven_by": "scripts/press_the_controls_with_a_real_pointer.py over the DevTools Protocol; the page is served from loopback by the same script"
+    "driven_by": "scripts/press_the_controls_with_a_real_pointer.py over the DevTools Protocol; the page is served from loopback by the same script",
+    "the_page_as_it_was": {
+      "index.html": "43c78c8d530b",
+      "app.js": "62702c09c2f3",
+      "styles.css": "98dc94dd4913",
+      "card.js": "886751292ad4",
+      "worker.js": "c1319550a83f"
+    }
   },
   "why_this_run_exists": "every state change this project had recorded was made by script. `render_bundle_headless.py` ticks criteria with `checkbox.click()` and assigns `slider.value`; the placement runs moved a real pointer but only to hover. Both records say `THIS SPOT, Polygonize and Auto-bench are not touched by this run`. The ask-25 review found an Unmute button that `btn.click()` pressed happily while `pointer-events: none` stopped a household pressing it at all, and the ask-27 review found a licence link whose click was cancelled while every measurement said it was reachable. A control that answers to a script and not to a person is a control nobody has tested",
   "the_controls": [
@@ -33,11 +40,11 @@
         "valid": "\u2013"
       },
       "after": {
-        "mask": "16.9 ms",
-        "contour": "16.8 ms",
-        "transform": "1.6 ms",
-        "render": "7.3 ms",
-        "total": "42.6 ms",
+        "mask": "1.4 ms",
+        "contour": "17.2 ms",
+        "transform": "1.7 ms",
+        "render": "6.9 ms",
+        "total": "27.4 ms",
         "topology": "97 / 178 / 17391",
         "area": "499.68 / 499.29 km^2",
         "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
@@ -59,11 +66,11 @@
       "what_was_expected": "the polygon's figures go back to their dash",
       "did_it_happen": true,
       "before": {
-        "mask": "16.9 ms",
-        "contour": "16.8 ms",
-        "transform": "1.6 ms",
-        "render": "7.3 ms",
-        "total": "42.6 ms",
+        "mask": "1.4 ms",
+        "contour": "17.2 ms",
+        "transform": "1.7 ms",
+        "render": "6.9 ms",
+        "total": "27.4 ms",
         "topology": "97 / 178 / 17391",
         "area": "499.68 / 499.29 km^2",
         "valid": "OK (closed, >=4 vertices, in-bounds, exterior CCW, holes CW)"
@@ -81,7 +88,7 @@
     },
     {
       "control": "criterion 'Specialty grocer, walk'",
-      "label": "Specialty grocer, walk",
+      "label": "",
       "its_box": {
         "left": 1201,
         "top": 146.9,
@@ -105,7 +112,7 @@
     },
     {
       "control": "the 'Specialty grocer, walk' slider",
-      "label": "Specialty grocer, walk slider",
+      "label": "",
       "its_box": {
         "left": 1197,
         "top": 167.2,
@@ -120,7 +127,9 @@
       "did_it_happen": true,
       "before": {
         "value": 20,
-        "shown": "<= 20 min"
+        "shown": "<= 20 min",
+        "row": 1,
+        "was_the_row_just_ticked": true
       },
       "after": {
         "value": 55,
@@ -140,19 +149,24 @@
       "what_the_pointer_lands_on_instead": null,
       "pointer_events": "auto",
       "disabled_before": false,
-      "what_was_expected": "the samples window fills to twenty, from 6, and the median slider-to-repaint and worker-compute timings are shown",
+      "what_was_expected": "the button goes disabled while it runs, comes back enabled, and the samples window is full at the end -- from 6 of 20",
       "did_it_happen": true,
       "before": {
-        "total": "49.5 / 46.5 ms",
-        "compute": "6.5 / 4.6 ms",
-        "transfer": "41.7 / 33.8 ms",
-        "samples": "6 / 20"
+        "total": "50.6 / 46.3 ms",
+        "compute": "5.3 / 4.9 ms",
+        "transfer": "43.0 / 34.4 ms",
+        "samples": "6 / 20",
+        "samples_in_window": 6,
+        "button_disabled": false
       },
       "after": {
-        "total": "16.3 / 16.2 ms",
-        "compute": "7.2 / 6.6 ms",
-        "transfer": "8.8 / 8.9 ms",
-        "samples": "20 / 20"
+        "total": "16.0 / 16.2 ms",
+        "compute": "6.2 / 6.1 ms",
+        "transfer": "8.9 / 8.9 ms",
+        "samples": "20 / 20",
+        "samples_in_window": 20,
+        "button_disabled": false,
+        "went_busy_while_running": true
       }
     },
     {
@@ -168,7 +182,7 @@
       "what_the_pointer_lands_on_instead": null,
       "pointer_events": "auto",
       "disabled_before": false,
-      "what_was_expected": "the criteria go back to how the page opened",
+      "what_was_expected": "every criterion and every minute is back to the value the page opened with, element by element",
       "did_it_happen": true,
       "before": {
         "checked": [
@@ -194,7 +208,8 @@
           15,
           37,
           54
-        ]
+        ],
+        "had_moved_away_from_the_opening_state": true
       },
       "after": {
         "checked": [
@@ -220,7 +235,45 @@
           15,
           30,
           40
-        ]
+        ],
+        "the_opening_state": {
+          "checked": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "values": [
+            20,
+            20,
+            20,
+            15,
+            20,
+            10,
+            10,
+            15,
+            30,
+            40
+          ],
+          "shown": [
+            "<= 20 min",
+            "<= 20 min",
+            "<= 20 min",
+            "<= 15 min",
+            "<= 20 min",
+            "<= 10 min",
+            "<= 10 min",
+            "<= 15 min",
+            "<= 30 min",
+            "<= 40 min"
+          ]
+        }
       }
     }
   ],
@@ -287,6 +340,32 @@
         "off_class": false,
         "value": 20,
         "shown": "<= 20 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 94.7,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 115,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 94.7,
@@ -312,6 +391,32 @@
         "off_class": true,
         "value": 20,
         "shown": "<= 20 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 146.9,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 167.2,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 146.9,
@@ -337,6 +442,32 @@
         "off_class": true,
         "value": 20,
         "shown": "<= 20 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 199,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 219.3,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 199,
@@ -362,6 +493,32 @@
         "off_class": true,
         "value": 15,
         "shown": "<= 15 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 251.2,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 271.5,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 251.2,
@@ -387,6 +544,32 @@
         "off_class": true,
         "value": 20,
         "shown": "<= 20 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 303.4,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 323.7,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 303.4,
@@ -412,6 +595,32 @@
         "off_class": true,
         "value": 10,
         "shown": "<= 10 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 355.6,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 375.9,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 355.6,
@@ -437,6 +646,32 @@
         "off_class": true,
         "value": 10,
         "shown": "<= 10 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 407.8,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 428.1,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 407.8,
@@ -462,6 +697,32 @@
         "off_class": true,
         "value": 15,
         "shown": "<= 15 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 460,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 480.3,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 460,
@@ -487,6 +748,32 @@
         "off_class": true,
         "value": 30,
         "shown": "<= 30 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 512.2,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 532.5,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 512.2,
@@ -512,6 +799,32 @@
         "off_class": true,
         "value": 40,
         "shown": "<= 40 min",
+        "checkbox_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1201,
+            "top": 564.4,
+            "width": 13,
+            "height": 13
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
+        "slider_hit": {
+          "label": "",
+          "disabled": false,
+          "box": {
+            "left": 1197,
+            "top": 584.7,
+            "width": 360,
+            "height": 16
+          },
+          "pointerEvents": "auto",
+          "the_pointer_reaches_it": true,
+          "what_the_pointer_lands_on_instead": null
+        },
         "checkbox_box": {
           "left": 1201,
           "top": 564.4,
@@ -544,9 +857,9 @@
       "valid": "\u2013"
     },
     "timings": {
-      "total": "16.3 / 16.2 ms",
-      "compute": "7.2 / 6.6 ms",
-      "transfer": "8.8 / 8.9 ms",
+      "total": "16.0 / 16.2 ms",
+      "compute": "6.2 / 6.1 ms",
+      "transfer": "8.9 / 8.9 ms",
       "samples": "20 / 20"
     },
     "error_banner": null

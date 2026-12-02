@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import pathlib
 import shutil
@@ -62,8 +63,13 @@ STATE_JS = r"""
       const el = document.getElementById(id);
       return el ? (el.textContent || '').trim() : null;
     };
-    const button = (id) => {
-      const el = document.getElementById(id);
+    // **What a pointer at the middle of one element actually hits.** `el.click()` ignores every
+    // one of the reasons this can be something else. Used for every control, not only the
+    // buttons: the first version of this script built this dict IN PYTHON for the checkbox and
+    // the slider -- `the_pointer_reaches_it: true` with nothing having asked -- so the record
+    // asserted a browser reading no browser had made, and a slider under `pointer-events: none`
+    // would have been recorded as reached and inert. Review 2026-12-02, finding 2.
+    const hit = (el) => {
       if (!el) return null;
       const r = el.getBoundingClientRect();
       const s = window.getComputedStyle(el);
@@ -76,8 +82,6 @@ STATE_JS = r"""
         box: { left: +r.left.toFixed(1), top: +r.top.toFixed(1),
                width: +r.width.toFixed(1), height: +r.height.toFixed(1) },
         pointerEvents: s.pointerEvents,
-        // **What a pointer at the middle of this control actually hits.** `btn.click()` ignores
-        // every one of the reasons this can be something else.
         the_pointer_reaches_it: !!at && (at === el || el.contains(at)),
         what_the_pointer_lands_on_instead: at && !(at === el || el.contains(at))
           ? at.tagName.toLowerCase() + (at.id ? '#' + at.id : '')
@@ -85,6 +89,7 @@ STATE_JS = r"""
           : null,
       };
     };
+    const button = (id) => hit(document.getElementById(id));
     const rows = [...document.querySelectorAll('#layers .layer')].map((row, i) => {
       const box = row.querySelector('input[type=checkbox]');
       const slider = row.querySelector('input[type=range]');
@@ -97,6 +102,10 @@ STATE_JS = r"""
         off_class: row.classList.contains('off'),
         value: slider ? Number(slider.value) : null,
         shown: ((document.getElementById('val-' + i) || {}).textContent || '').trim(),
+        // The browser's own hit test for this row's two controls, on the same footing as the
+        // buttons'. `checkbox_box` and `slider_box` are kept because the press targets them.
+        checkbox_hit: hit(box),
+        slider_hit: hit(slider),
         checkbox_box: brect ? { left: +brect.left.toFixed(1), top: +brect.top.toFixed(1),
                                 width: +brect.width.toFixed(1),
                                 height: +brect.height.toFixed(1) } : null,
@@ -157,6 +166,43 @@ REQUIRED_IDS = [
     "pl-area", "pl-valid",
     "st-total", "st-compute", "st-transfer", "st-samples",
 ]
+
+#: The per-row ids, which are built from the manifest and so are not a fixed list. `STATE_JS`
+#: reads `val-<i>` for every row, and the list above claimed to be every id this script reads
+#: while leaving them out (review 2026-12-02, prose correction). Checked against the rows the
+#: page actually built, which is also a check that it built any.
+ROW_IDS_JS = r"""
+  (() => {
+    const rows = document.querySelectorAll('#layers .layer').length;
+    const missing = [];
+    for (let i = 0; i < rows; i += 1) {
+      for (const id of ['en-' + i, 'th-' + i, 'val-' + i]) {
+        if (!document.getElementById(id)) { missing.push(id); }
+      }
+    }
+    return {rows: rows, missing: missing};
+  })()
+"""
+
+
+#: The files that make up the page. A record of what this page did is worthless for a different
+#: page, so the digest of each goes in the record and the test module recomputes it.
+PAGE_FILES = ("index.html", "app.js", "styles.css", "card.js", "worker.js")
+
+
+def page_digest() -> dict[str, str]:
+    """Twelve hex characters of SHA-256 per page file, with line endings normalised.
+
+    Normalised because a checkout can turn `\\r\\n` into `\\n` without changing anything the page
+    does, and a digest that moves with the checkout fires for the wrong reason.
+    """
+    got = {}
+    for name in PAGE_FILES:
+        path = SPIKE / name
+        if path.exists():
+            raw = path.read_bytes().replace(b"\r\n", b"\n")
+            got[name] = hashlib.sha256(raw).hexdigest()[:12]
+    return got
 
 
 def press(ws: WS, box: dict, *, dx: float = 0.0, dy: float = 0.0) -> tuple[float, float]:
@@ -271,8 +317,19 @@ def main(argv: list[str] | None = None) -> int:
                 "assertion below would read them as blank, and blank reads as `the control did "
                 "nothing` -- which is how the first run of this script reported Auto-bench as "
                 "inert. Fix the ids before trusting a single line of its output.")
+        rows_check = js(ws, ROW_IDS_JS)
+        if rows_check["rows"] == 0:
+            raise SystemExit("the page built no criterion rows, so there are no criteria to "
+                             "press and every row assertion below would be vacuous")
+        if rows_check["missing"]:
+            raise SystemExit(
+                f"the page built {rows_check['rows']} criterion rows and these per-row elements "
+                f"are missing: {rows_check['missing']}. `STATE_JS` reads all three per row.")
 
-        opening = js(ws, STATE_JS)
+        #: The state the page opened in, read once, before anything is pressed. Reset is checked
+        #: against THIS and not against a name that later steps reassign.
+        at_rest = js(ws, STATE_JS)
+        opening = at_rest
 
         def record(what: str, control: dict, before: dict, after: dict, ok: bool,
                    expected: str) -> None:
@@ -344,34 +401,41 @@ def main(argv: list[str] | None = None) -> int:
             opening = after
 
         # ---- 3. a criterion, ticked with a real pointer ------------------------------------
+        ticked = None            # which row was ticked, so the slider step can use the same one
         off_rows = [r for r in opening["rows"] if not r["checked"]]
         if not off_rows:
             failures.append("every criterion is already on, so there is nothing to tick")
         else:
             row = off_rows[0]
-            before = opening
-            press(ws, row["checkbox_box"])
-            after, ok = wait_until(
-                ws, lambda s: s["rows"][row["index"]]["checked"], settle_ms=8000)
-            record(f"criterion {row['label']!r}",
-                   {"label": row["label"], "box": row["checkbox_box"], "disabled": False,
-                    "pointerEvents": "auto", "the_pointer_reaches_it": True,
-                    "what_the_pointer_lands_on_instead": None},
-                   {"checked": row["checked"], "off_class": row["off_class"]},
-                   {"checked": after["rows"][row["index"]]["checked"],
-                    "off_class": after["rows"][row["index"]]["off_class"]},
-                   ok, "the criterion is ticked")
-            if ok and after["rows"][row["index"]]["off_class"]:
-                failures.append(
-                    f"{row['label']!r} is ticked and its row still carries the `off` class, so "
-                    "the panel shows a criterion in use as one that is not")
-            opening = after
+            ticked = row["index"]
+            if reachable(f"criterion {row['label']!r}", row["checkbox_hit"]):
+                before = opening
+                press(ws, row["checkbox_box"])
+                after, ok = wait_until(
+                    ws, lambda s: s["rows"][ticked]["checked"], settle_ms=8000)
+                record(f"criterion {row['label']!r}", row["checkbox_hit"],
+                       {"checked": row["checked"], "off_class": row["off_class"]},
+                       {"checked": after["rows"][ticked]["checked"],
+                        "off_class": after["rows"][ticked]["off_class"]},
+                       ok, "the criterion is ticked")
+                if ok and after["rows"][ticked]["off_class"]:
+                    failures.append(
+                        f"{row['label']!r} is ticked and its row still carries the `off` class, "
+                        "so the panel shows a criterion in use as one that is not")
+                opening = after
 
         # ---- 4. a slider, dragged with a real pointer --------------------------------------
-        row = next((r for r in opening["rows"] if r["checked"] and r["slider_box"]), None)
+        # **The slider of the criterion just ticked**, when there was one. The first version took
+        # the first checked row, which need not be that one, while the note said otherwise:
+        # review 2026-12-02, prose correction on `project-phase1-s3-the-controls-under-a-real-
+        # pointer.md:37`. Which row it was is recorded, so the record answers for itself.
+        row = next((r for r in opening["rows"]
+                    if r["index"] == ticked and r["checked"] and r["slider_box"]), None)
+        if row is None:
+            row = next((r for r in opening["rows"] if r["checked"] and r["slider_box"]), None)
         if row is None:
             failures.append("no enabled criterion has a slider to drag")
-        else:
+        elif reachable(f"the {row['label']!r} slider", row["slider_hit"]):
             before = opening
             # Toward the far end, so the value must change whatever it started at.
             fraction = 0.9 if row["value"] < (row["slider_bounds"]["hi"] * 0.6) else 0.1
@@ -379,11 +443,9 @@ def main(argv: list[str] | None = None) -> int:
             after, ok = wait_until(
                 ws, lambda s: s["rows"][row["index"]]["value"] != row["value"], settle_ms=8000)
             moved = after["rows"][row["index"]]
-            record(f"the {row['label']!r} slider",
-                   {"label": f"{row['label']} slider", "box": row["slider_box"],
-                    "disabled": False, "pointerEvents": "auto", "the_pointer_reaches_it": True,
-                    "what_the_pointer_lands_on_instead": None},
-                   {"value": row["value"], "shown": row["shown"]},
+            record(f"the {row['label']!r} slider", row["slider_hit"],
+                   {"value": row["value"], "shown": row["shown"],
+                    "row": row["index"], "was_the_row_just_ticked": row["index"] == ticked},
                    {"value": moved["value"], "shown": moved["shown"]}, ok,
                    "the minute changes")
             if ok and f"{moved['value']} min" not in (moved["shown"] or ""):
@@ -401,45 +463,88 @@ def main(argv: list[str] | None = None) -> int:
             # it was satisfied before the button was pressed, and Auto-bench was recorded as
             # working without having done anything. The button runs twenty changes and the
             # samples window holds twenty, so what it is FOR is a full window.
+            #
+            # **A FULL WINDOW IS NOT TWENTY CHANGES**, and this waited only for a full window.
+            # `app.js` keeps the window at twenty by shifting the oldest out, so from six it takes
+            # fourteen more -- and a loop bound of fourteen would have satisfied this and the
+            # record test both (review 2026-12-02, finding 5). What the button is for is twenty
+            # changes, and what the page shows of that is the button going disabled while it runs
+            # and enabled again at the end. So the condition now has three parts: the window
+            # must start UNFULL or there is nothing to watch fill, the run must finish (the
+            # button comes back), and the window must be full when it does.
             was = samples_in_window(before["timings"]["samples"])
-            press(ws, before["buttons"]["bench"]["box"])
-            after, ok = wait_until(
-                ws, lambda s: samples_in_window(s["timings"]["samples"]) >= 20
-                and not blank(s["timings"]["total"]) and not blank(s["timings"]["compute"]))
-            record("Auto-bench", before["buttons"]["bench"],
-                   before["timings"], after["timings"], ok,
-                   f"the samples window fills to twenty, from {was}, and the median "
-                   "slider-to-repaint and worker-compute timings are shown")
-            if ok and after["buttons"]["bench"]["disabled"]:
+            if was >= 20:
                 failures.append(
-                    "Auto-bench finished and its own button is still disabled, so a household "
-                    "cannot run it twice")
-            opening = after
+                    f"the samples window already holds {was} of 20 before Auto-bench was "
+                    "pressed, so a full window afterwards would say nothing about this press. "
+                    "Something earlier in this run filled it; the order of the steps is wrong")
+            else:
+                press(ws, before["buttons"]["bench"]["box"])
+                # It must first go BUSY, or `enabled again` is just its resting state.
+                busy, started = wait_until(
+                    ws, lambda s: s["buttons"]["bench"]["disabled"], settle_ms=8000)
+                after, ok = wait_until(
+                    ws, lambda s: not s["buttons"]["bench"]["disabled"]
+                    and samples_in_window(s["timings"]["samples"]) >= 20
+                    and not blank(s["timings"]["total"]) and not blank(s["timings"]["compute"]))
+                record("Auto-bench", before["buttons"]["bench"],
+                       {**before["timings"], "samples_in_window": was,
+                        "button_disabled": before["buttons"]["bench"]["disabled"]},
+                       {**after["timings"],
+                        "samples_in_window": samples_in_window(after["timings"]["samples"]),
+                        "button_disabled": after["buttons"]["bench"]["disabled"],
+                        "went_busy_while_running": started},
+                       ok and started,
+                       f"the button goes disabled while it runs, comes back enabled, and the "
+                       f"samples window is full at the end -- from {was} of 20")
+                if ok and not started:
+                    failures.append(
+                        "Auto-bench never showed as running: its button stayed enabled "
+                        "throughout, so a full window at the end could have come from anything "
+                        "else that recomputes")
+                opening = after
 
         # ---- 6. Reset, which must restore the OPENING state --------------------------------
+        #
+        # **AGAINST THE STATE THE PAGE OPENED IN**, which is `at_rest`, captured before anything
+        # was pressed. The first version compared against `opening`, a name reassigned after each
+        # of the five steps above, and accepted ANY change plus "not everything checked" -- so
+        # `resetAll` assigning `checked = false` would have passed, while a comment here claimed
+        # the opposite (review 2026-12-02, finding 4).
         if reachable("Reset", opening["buttons"]["reset"]):
             before = opening
+            wanted = {"checked": [r["checked"] for r in at_rest["rows"]],
+                      "values": [r["value"] for r in at_rest["rows"]],
+                      "shown": [r["shown"] for r in at_rest["rows"]]}
+            moved_away = (wanted["checked"] != [r["checked"] for r in before["rows"]]
+                          or wanted["values"] != [r["value"] for r in before["rows"]])
+            if not moved_away:
+                failures.append(
+                    "the criteria are already in their opening state before Reset was pressed, "
+                    "so restoring them proves nothing. The steps above are supposed to have "
+                    "moved them")
             press(ws, before["buttons"]["reset"]["box"])
             after, ok = wait_until(
-                ws, lambda s: [r["checked"] for r in s["rows"]] != [r["checked"] for r in
-                                                                    before["rows"]]
-                or [r["value"] for r in s["rows"]] != [r["value"] for r in before["rows"]],
+                ws, lambda s: [r["checked"] for r in s["rows"]] == wanted["checked"]
+                and [r["value"] for r in s["rows"]] == wanted["values"]
+                and [r["shown"] for r in s["rows"]] == wanted["shown"],
                 settle_ms=15000)
             record("Reset", before["buttons"]["reset"],
                    {"checked": [r["checked"] for r in before["rows"]],
-                    "values": [r["value"] for r in before["rows"]]},
+                    "values": [r["value"] for r in before["rows"]],
+                    "had_moved_away_from_the_opening_state": moved_away},
                    {"checked": [r["checked"] for r in after["rows"]],
-                    "values": [r["value"] for r in after["rows"]]},
-                   ok, "the criteria go back to how the page opened")
-            # And it is the OPENING state, not "everything on" -- which `resetAll`'s own comment
-            # says was the defect once. Checked against the state this run started from.
-            if ok:
-                first = js(ws, STATE_JS)
-                if all(r["checked"] for r in first["rows"]):
-                    failures.append(
-                        "Reset turned every criterion on. `resetAll` exists to hand back the "
-                        "OPENING state; everything on is the intersection of all of them, which "
-                        "is the blank map `layerOpensOn` prevents")
+                    "values": [r["value"] for r in after["rows"]],
+                    "the_opening_state": wanted},
+                   ok, "every criterion and every minute is back to the value the page opened "
+                       "with, element by element")
+            # "Everything on" is the specific wrong answer `resetAll` gave once, and it is worth
+            # naming even though the equality above already excludes it.
+            if ok and all(r["checked"] for r in after["rows"]):
+                failures.append(
+                    "Reset turned every criterion on, AND that is apparently the opening state, "
+                    "which is the intersection of all of them -- the blank map `layerOpensOn` "
+                    "exists to prevent")
 
         state = js(ws, STATE_JS)
         if state["error_banner"]:
@@ -464,6 +569,11 @@ def main(argv: list[str] | None = None) -> int:
                            "devicePixelRatio 1",
                 "driven_by": "scripts/press_the_controls_with_a_real_pointer.py over the DevTools "
                              "Protocol; the page is served from loopback by the same script",
+                # **Which page this was**, so the record cannot be quoted for a page that has
+                # since changed. Nothing bound the two before: altering a button's CSS left
+                # every historical assertion in the test module untouched (review 2026-12-02,
+                # finding 8; also R10/R16 of the ask-27 review, which asked for exactly this).
+                "the_page_as_it_was": page_digest(),
             },
             "why_this_run_exists": (
                 "every state change this project had recorded was made by script. "

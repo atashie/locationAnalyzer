@@ -27,6 +27,7 @@ both times.
 from __future__ import annotations
 
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -38,27 +39,65 @@ PYTHON = V2 / ".venv" / "Scripts" / "python.exe"
 MODULE = "tests/test_place_exclusions.py"
 
 
-def run() -> str:
-    """Run the module and return its exit code, its own count line, and which tests skipped.
+#: `SKIPPED [6] tests\...py:685: the reason` -- the number in brackets is how many tests that one
+#: line stands for. Counting the LINES read that as one skip (review 2026-12-02, finding 11).
+SKIP_LINE = re.compile(r"^SKIPPED \[(\d+)\]\s*(\S+?):(\d+)?:?\s*(.*)$")
+
+
+def run() -> dict:
+    """Run the module and return what it reported, as data rather than as a display string.
 
     The count line is picked by name rather than by position: with `-rs` the skip reasons are
-    printed around it, and an earlier version of this script took the last four lines and showed
-    four skip reasons with no counts at all -- which is the figure the whole measurement is for.
+    printed around it, and an earlier version took the last four lines and showed four skip
+    reasons with no counts at all -- which is the figure the whole measurement is for.
 
     **`-q` is NOT passed here.** `pyproject.toml` already carries `addopts = "-q"`, so passing it
     again makes it `-qq`, and `-qq` prints no count line at all -- the run then ends on the
-    progress bar and any script reading the counts gets nothing. That is how the version above
-    came to show four skip reasons: there was no count line to find.
+    progress bar and any script reading the counts gets nothing.
     """
     done = subprocess.run([str(PYTHON), "-m", "pytest", MODULE, "-rs"],
                           cwd=V2, capture_output=True, text=True, timeout=900)
     lines = [line.strip() for line in done.stdout.splitlines() if line.strip()]
     counts = [line for line in lines
               if ("passed" in line or "failed" in line or "error" in line) and " in " in line]
-    skipped = [line for line in lines if line.startswith("SKIPPED")]
-    shown = [f"exit={done.returncode}", f"counts: {counts[-1] if counts else 'NO COUNT LINE'}",
-             f"skipped: {len(skipped)}"]
-    return "\n  ".join(shown + [f"  {line}" for line in skipped])
+    skips = [SKIP_LINE.match(line) for line in lines if line.startswith("SKIPPED")]
+    return {
+        "exit": done.returncode,
+        "counts": counts[-1] if counts else None,
+        "skipped": sum(int(m.group(1)) for m in skips if m),
+        "where": [f"{m.group(2)}:{m.group(3)}" for m in skips if m],
+        "reasons": sorted({m.group(4) for m in skips if m}),
+        "unparsed": [line for line in lines
+                     if line.startswith("SKIPPED") and not SKIP_LINE.match(line)],
+    }
+
+
+def show(got: dict) -> None:
+    print(f"  exit={got['exit']}")
+    print(f"  counts: {got['counts'] or 'NO COUNT LINE'}")
+    print(f"  skipped: {got['skipped']} test(s) in {len(got['where'])} line(s)")
+    for where, reason in zip(got["where"], got["reasons"] * len(got["where"])):
+        print(f"    {where}: {reason}")
+    for line in got["unparsed"]:
+        print(f"    UNPARSED: {line}")
+
+
+def tests_that_need_the_frame() -> int:
+    """How many tests carry the skip, counted from the test file rather than assumed.
+
+    So "six skipped" is checked against the six that are supposed to skip, and a seventh skip
+    appearing for some other reason is a finding rather than a coincidence.
+
+    **Counted from the DECORATOR, not from the text.** The first version counted
+    `"skipif(not ACCEPTED_PLACES_PARQUET.exists()"` anywhere in the file and found seven, because
+    the comment above those tests quotes the decorator while explaining it -- so the measurement
+    reported a shortfall of one against a comment. That is ledger instance 72 for the third time
+    in one day, in the check written to make this measurement falsifiable.
+    """
+    source = (V2 / MODULE).read_text(encoding="utf-8")
+    return sum(1 for line in source.splitlines()
+               if line.lstrip().startswith("@pytest.mark.skipif(")
+               and "ACCEPTED_PLACES_PARQUET.exists()" in line)
 
 
 def main() -> int:
@@ -73,13 +112,19 @@ def main() -> int:
         print(f"{HIDDEN.name} already exists beside the frame; refusing to overwrite it")
         return 2
 
+    expected = tests_that_need_the_frame()
+    print(f"{expected} test(s) in {MODULE} carry the frame's `skipif`")
+
     print("WITH the frame:")
-    print("  " + run())
+    with_it = run()
+    show(with_it)
     FRAME.rename(HIDDEN)
     restored = False
+    without = None
     try:
         print("WITHOUT the frame:")
-        print("  " + run())
+        without = run()
+        show(without)
     finally:
         # No `return` in here: it would discard an exception raised by the run above, and that is
         # the one thing that must reach the caller unchanged.
@@ -89,7 +134,39 @@ def main() -> int:
             print(f"  frame restored: {FRAME.stat().st_size:,} bytes")
         else:
             print(f"  THE FRAME IS NOT BACK -- look for {HIDDEN.name} in {FRAME.parent}")
-    return 0 if restored else 2
+
+    # **The measurement has to be able to fail.** The first version put pytest's exit code in a
+    # display string and then returned 0 whenever the rename came back, so any failing exclusion
+    # test still left this reporting success (review 2026-12-02, finding 11).
+    problems = []
+    if not restored:
+        problems.append("the frame was not restored")
+    for label, got, want_skipped in (("with the frame", with_it, 0),
+                                     ("without the frame", without, expected)):
+        if got is None:
+            problems.append(f"{label}: the run did not happen")
+            continue
+        if got["exit"] != 0:
+            problems.append(f"{label}: pytest exited {got['exit']}")
+        if got["counts"] is None:
+            problems.append(f"{label}: no count line, so nothing was measured")
+        if got["skipped"] != want_skipped:
+            problems.append(f"{label}: {got['skipped']} test(s) skipped, expected "
+                            f"{want_skipped}")
+        if got["unparsed"]:
+            problems.append(f"{label}: {len(got['unparsed'])} skip line(s) could not be read, "
+                            "so the count is not trustworthy")
+    if without is not None and not any(MODULE.split("/")[-1] in where
+                                       for where in without["where"]) and expected:
+        problems.append("the skips without the frame are not in the module under measurement")
+    if problems:
+        print("\nTHIS MEASUREMENT DID NOT HOLD:")
+        for line in problems:
+            print("  -", line)
+        return 1
+    print(f"\n{with_it['counts']} with the frame; {without['counts']} without it. The "
+          f"{expected} tests that need the data are the only ones that skip.")
+    return 0
 
 
 if __name__ == "__main__":

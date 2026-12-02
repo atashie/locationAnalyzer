@@ -11,6 +11,7 @@ a silent pass would be worse than no test.
 """
 from __future__ import annotations
 
+import ast
 import functools
 import inspect
 import json
@@ -972,11 +973,16 @@ def test_every_map_page_mounts_the_credit_into_a_strip_of_its_own():
 
 #: Each control and the function the page must attach to it, read as a pair so a handler that is
 #: renamed in one place and not the other shows up here rather than in a browser run.
+#: Each control's id in the markup, the name `app.js` holds it under, and the handler it must be
+#: wired to. **The middle column is why this is a triple.** With only the id and the handler, the
+#: listener could be attached to ANY element and all three assertions still held: rewriting
+#: `el.btnClear.addEventListener('click', clearPolygon)` as `el.btnReset.addEventListener(...)`
+#: left Clear with no handler and this test green. Review 2026-12-02, finding 6.
 WIRED_CONTROLS = [
-    ("btn-polygonize", "polygonize"),
-    ("btn-clear", "clearPolygon"),
-    ("btn-bench", "autoBench"),
-    ("btn-reset", "resetAll"),
+    ("btn-polygonize", "btnPolygonize", "polygonize"),
+    ("btn-clear", "btnClear", "clearPolygon"),
+    ("btn-bench", "btnBench", "autoBench"),
+    ("btn-reset", "btnReset", "resetAll"),
 ]
 
 
@@ -989,16 +995,55 @@ def test_every_control_on_the_render_spike_is_wired_to_a_handler():
     """
     markup = SPIKE.joinpath("index.html").read_text(encoding="utf-8")
     source = _js_code_lines(APP.read_text(encoding="utf-8"))
-    for control, handler in WIRED_CONTROLS:
+    for control, held_as, handler in WIRED_CONTROLS:
         assert f'id="{control}"' in markup, f"{control} is gone from index.html"
-        assert f"addEventListener('click', {handler})" in source, (
+        assert f"{held_as}.addEventListener('click', {handler})" in source, (
             f"nothing listens for a click on {control}: `app.js` has no "
-            f"`addEventListener('click', {handler})`. A button with no handler is a control that "
-            "does nothing, and the markup still shows it as something to press"
+            f"`{held_as}.addEventListener('click', {handler})`. A button with no handler is a "
+            "control that does nothing, and the markup still shows it as something to press. "
+            "The element is named here as well as the handler, because a listener attached to "
+            "some other button satisfies both halves separately"
+        )
+        assert f"{held_as}:" in source or f"{held_as} =" in source, (
+            f"`app.js` listens on `{held_as}` and never binds that name to an element, so the "
+            f"listener for {control} is attached to nothing"
         )
         assert f"function {handler}" in source, (
             f"{control} is wired to `{handler}`, which `app.js` does not define"
         )
+
+
+def _cdp_methods(source: str) -> set[str]:
+    """Every DevTools method this file actually calls, read from the call sites.
+
+    `ws.call("Input.dispatchMouseEvent", ...)` puts the method in the first argument, so an
+    argument is checkable and a mention is not. **A token search could not tell the two apart**:
+    the runner's own docstring says the words `Input.dispatchMouseEvent`, so deleting every
+    dispatch call and keeping the docstring passed the old assertion. That is instance 72 in a
+    tripwire written the day after instance 72. Review 2026-12-02, finding 7.
+    """
+    called = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Call) and node.args:
+            first = node.args[0]
+            if isinstance(first, ast.Constant) and isinstance(first.value, str):
+                called.add(first.value)
+    return called
+
+
+def _injected_js(source: str) -> str:
+    """The JavaScript this file injects: its module-level `*_JS` string constants, joined.
+
+    Same reason as above. `elementFromPoint` is inside injected JS rather than at a call site, so
+    what is checkable is that it is in the JS, not that the word is in the file.
+    """
+    out = []
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) \
+                and isinstance(node.value.value, str):
+            if any(isinstance(t, ast.Name) and t.id.endswith("_JS") for t in node.targets):
+                out.append(node.value.value)
+    return "\n".join(out)
 
 
 def test_the_real_pointer_pass_over_the_controls_is_committed():
@@ -1006,5 +1051,12 @@ def test_the_real_pointer_pass_over_the_controls_is_committed():
     runner = SPIKE.parents[1] / "scripts" / "press_the_controls_with_a_real_pointer.py"
     assert runner.exists(), f"{runner.name} is gone and the controls have no browser pass"
     source = runner.read_text(encoding="utf-8")
-    assert "Input.dispatchMouseEvent" in source
-    assert "elementFromPoint" in source
+    called = _cdp_methods(source)
+    assert "Input.dispatchMouseEvent" in called, (
+        "the runner no longer CALLS `Input.dispatchMouseEvent`; whatever it says about itself, "
+        f"the DevTools methods it calls are {sorted(called)}"
+    )
+    assert "elementFromPoint" in _injected_js(source), (
+        "the runner's injected JavaScript no longer asks the browser's own hit test what is at a "
+        "control, so a press that missed cannot be told from a control that did nothing"
+    )
