@@ -62,11 +62,54 @@ header .sub {
   min-height: 0;
 }
 
+/* The map pane and the credit strip beneath it, which is why the wrapper exists: ask 27 moved
+   the OpenStreetMap credit out of the map and into a strip of its own directly below it. The
+   wrapper carries the sizing the map used to carry, and the map keeps a DEFINITE height, which
+   matters -- a zero-height container at construction time is why the mask once did not paint. */
+.mapwrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
 #map {
   height: 52vh;
   min-height: 260px;
   width: 100%;
 }
+
+/* The credit stays visible and clickable, which is the whole constraint: the tile licence
+   requires it, so it cannot simply be told to ignore the pointer. Below the map it keeps both
+   and the map gets its corner back. `var(--muted)` on `var(--panel)` measures 5.30:1, and
+   `scripts/check_credit_outside_the_map.py` asserts the ratio rather than trusting these two. */
+#map-credit {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+/* MapLibre's own stylesheet boxes and positions this control for life inside the map pane. Only
+   the rules that make no sense outside it are undone, so a version bump still brings whatever
+   else it brings. */
+#map-credit .maplibregl-ctrl,
+#map-credit .maplibregl-ctrl-attrib {
+  margin: 0;
+  padding: 0;
+  float: none;
+  clear: none;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+#map-credit a { color: inherit; text-decoration: underline; }
 
 .panel {
   flex: 1;
@@ -204,6 +247,7 @@ pre#log {
 
 @media (min-width: 880px) {
   .layout { flex-direction: row; }
+  .mapwrap { flex: 1; min-width: 0; }
   #map { height: auto; flex: 1; min-height: 0; }
   .panel { flex: 0 0 400px; border-top: 0; border-left: 1px solid var(--line); }
 }

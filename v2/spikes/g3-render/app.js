@@ -490,8 +490,22 @@
           [state.bounds[2], state.bounds[3]],
         ],
         fitBoundsOptions: { padding: 16 },
-        attributionControl: true,
+        // Ask 27: NOT in the map. MapLibre's own control puts itself in the bottom-right corner
+        // of the pane and takes the pointer there, which cost 0.609% of the pane at 1600x1000
+        // and 1.883% at 700 wide -- including the published footprint's SE corner, where a real
+        // pointer landed on the word `contributors` instead of the map
+        // (docs/experiments/s3-14-placement-rerun-headless.json).
+        attributionControl: false,
       });
+      // The credit still belongs to MapLibre, so what it says keeps coming from the map's
+      // sources: `AttributionControl` aggregates every source's `attribution` and updates on
+      // `styledata`, which a string copied into the HTML would not. Only where it sits changes.
+      // `onAdd` is the IControl interface `map.addControl` itself calls; calling it directly is
+      // what lets the element go somewhere that is not one of the map's four corners.
+      // `compact: false` keeps it open rather than collapsing to a button a household has to
+      // find -- in the pane it rendered compact at every window size this project measured.
+      const credit = new maplibregl.AttributionControl({ compact: false });
+      document.getElementById('map-credit').appendChild(credit.onAdd(map));
       map.on('error', (e) => showError(`map error: ${e && e.error ? e.error.message : e}`));
       map.on('load', () => {
         state.mapLoadedMs = performance.now();

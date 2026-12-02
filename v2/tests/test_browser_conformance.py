@@ -827,3 +827,120 @@ def test_a_muted_prototype_card_still_says_it_is_muted_and_stays_readable():
                 "readable is the strikethrough problem again: the household cannot read the "
                 "card it needs in order to un-mute it (ask 25)."
             )
+# ---- ask 27: the OpenStreetMap credit belongs below the map, not on top of it ----------------
+#
+# A real pointer at the published footprint's south-east corner landed on the word
+# `contributors`: MapLibre draws its attribution control inside the map pane, bottom-right, and
+# the control takes the pointer. 0.609% of the pane at 1600x1000, 1.883% at 700 wide, every cell
+# underneath unreadable (docs/experiments/s3-14-placement-rerun-headless.json). Owner decision
+# 2026-12-01: *"27) render the credit in teh strip below the map"*.
+#
+# THIS IS THE TRIPWIRE, NOT THE GUARD. It reads three files as text and can see none of what
+# matters: where the credit actually renders, whether a pointer reaches the map, whether the
+# credit is legible, whether the link can be clicked. Those are measured by
+# `scripts/check_credit_outside_the_map.py`, which drives a real browser over all three pages and
+# hit-tests the pane on a 4-pixel lattice. What these catch is the cheap reintroduction, on every
+# suite run, with no browser: `attributionControl: true` coming back, or the mount disappearing.
+
+#: Every page that builds a MapLibre map, and the file that builds it. A new page with a map and
+#: no entry here is the hole this table cannot see; the browser guard's `PAGES` is the other half.
+MAP_PAGES = [
+    (SPIKE / "index.html", SPIKE / "app.js", SPIKE / "styles.css"),
+    (PROTOS / "address-first.html", SHARED_JS, SHARED_CSS),
+    (PROTOS / "describe-it.html", SHARED_JS, SHARED_CSS),
+]
+
+
+def _js_code_lines(source: str) -> str:
+    """`source` with whole-line and block comments dropped, so a substring test reads code.
+
+    The ask-27 control changed `compact: false` to `compact: true` in the mount and the assertion
+    below went on passing: the comment above it explains what `compact: false` is for, and `in`
+    cannot tell an instruction from an explanation about one. The same shape as the brace hidden
+    in a CSS comment, and as ledger 69.
+
+    Deliberately line-based rather than a scanner. `shared.js` contains `/[&<>"\']/g` and
+    `/[\u2019\u2018\'`]/g` -- regex literals holding both kinds of quote and a backtick -- and a
+    string-aware stripper walks straight off the end of them. What this cannot see is a comment
+    TRAILING a line of code, which is why the authority for ask 27 is
+    `scripts/check_credit_outside_the_map.py` and this is the cheap half.
+    """
+    kept = []
+    in_block = False
+    for line in source.splitlines():
+        bare = line.lstrip()
+        if in_block:
+            if "*/" in line:
+                in_block = False
+                bare = line.split("*/", 1)[1].lstrip()
+            else:
+                continue
+        if bare.startswith("/*") and "*/" not in bare:
+            in_block = True
+            continue
+        if bare.startswith("//") or bare.startswith("*"):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+def _markup_without_comments(markup: str) -> str:
+    """`markup` with `<!-- ... -->` removed. HTML comments cannot nest, so this is exact."""
+    return re.sub(r"<!--.*?-->", " ", markup, flags=re.S)
+
+
+def test_no_page_asks_maplibre_to_draw_the_credit_inside_the_map():
+    """`attributionControl: true` is the defect, spelled out in one option.
+
+    MapLibre's default is to draw the control in a corner OF THE PANE, where it covers the map
+    and takes the pointer. Each page turns it off and mounts the control into its own strip
+    instead, so the credit still comes from the map's sources and still answers for the licence.
+    """
+    for _, script, _ in MAP_PAGES:
+        source = _js_code_lines(script.read_text(encoding="utf-8"))
+        assert "attributionControl: false" in source, (
+            f"{script.name} does not turn MapLibre's in-pane attribution control off. Its "
+            "default corner is over the map, and a pointer there never reaches the map (ask 27)."
+        )
+        assert "attributionControl: true" not in source, (
+            f"{script.name} asks MapLibre to draw the credit inside the map pane again"
+        )
+
+
+def test_every_map_page_mounts_the_credit_into_a_strip_of_its_own():
+    """The markup, the mount and the styling, which only mean anything together.
+
+    A strip with no control in it is an empty box; a control with no strip to go in has nowhere
+    to be; and a strip nothing styles is a bare line of text with no separation from the map. The
+    browser guard judges the result -- this says the three parts are present.
+    """
+    for page, script, styles in MAP_PAGES:
+        markup = _markup_without_comments(page.read_text(encoding="utf-8"))
+        assert 'id="map-credit"' in markup, (
+            f"{page.name} has no `#map-credit` strip for the credit to go in (ask 27)"
+        )
+        # Inside the wrapper that holds the map, so the two read as one component. A strip at the
+        # far end of the document is not "the strip below the map".
+        wrapper = re.search(r'<div class="mapwrap">(.*?)</div>\s*</div>', markup, re.S)
+        assert wrapper and 'id="map-credit"' in wrapper.group(1), (
+            f"{page.name} has a `#map-credit` but not inside `.mapwrap` beside the map"
+        )
+        source = _js_code_lines(script.read_text(encoding="utf-8"))
+        assert "AttributionControl" in source and "map-credit" in source, (
+            f"{script.name} does not mount MapLibre's AttributionControl into `#map-credit`, so "
+            "turning the in-pane control off leaves the page with no credit at all -- which the "
+            "tile licence does not allow"
+        )
+        assert "compact: false" in source, (
+            f"{script.name} lets the credit collapse to a button. In the pane it rendered "
+            "compact at every window size measured, and a credit behind an `i` is one more "
+            "thing to find"
+        )
+        rules = [body for selector, body in _css_rules(styles.read_text(encoding="utf-8"),
+                                                       name=styles.name)
+                 if "#map-credit" in selector]
+        assert rules, f"{styles.name} styles no `#map-credit`"
+        assert any("background" in body for body in rules), (
+            f"{styles.name} gives `#map-credit` no background, so the credit sits on whatever is "
+            "behind it and the contrast it was measured at is not the contrast it has"
+        )

@@ -270,13 +270,38 @@ def main(argv: list[str] | None = None) -> int:
     if not rows:
         print("no mutations selected")
         return 2
+    return run_controls(rows, file_only=args.file_only)
 
+
+def normalised(raw: bytes) -> tuple[str, bool]:
+    """A file's text with LF line endings, and whether the file itself is pure CRLF.
+
+    Every file here is read as bytes and written back as bytes, so a mutation cannot change a
+    file's line endings -- `CLAUDE.md` asks for each file's own to be preserved. Multi-line
+    anchors are matched against the LF form, because a control row written in a Python string
+    has LF endings whatever the file has: a `#map-credit { ... }` anchor in a CRLF stylesheet
+    reported ANCHOR MISSING and the page had not moved at all.
+    """
+    crlf = raw.count(b"\r\n")
+    text = raw.decode("utf-8")
+    pure = crlf > 0 and (raw.count(b"\n") - crlf) == 0
+    return (text.replace("\r\n", "\n") if pure else text), pure
+
+
+def run_controls(rows: list[Mutation], *, file_only: bool) -> int:
+    """Run one table of mutations: break, ask both guards, restore, and verify the tree.
+
+    Shared with `control_credit_strip.py`, which has its own table and its own guards. Everything
+    that makes a control trustworthy rather than decorative lives here -- the anchor check, the
+    unmutated baseline, restoring EVERY file before each row, and checking the restoration -- so
+    there is one of each rather than one per table.
+    """
     # Keyed by (spike, file): two spikes now, and `shared.css` and `styles.css` are different
     # files with the same job.
     targets = {(m.guard.spike, m.file) for m in rows}
     originals = {key: (SPIKES / key[0] / key[1]).read_bytes() for key in targets}
     for key, raw in originals.items():
-        text = raw.decode("utf-8")
+        text = normalised(raw)[0]
         for mutation in (m for m in rows if (m.guard.spike, m.file) == key):
             if text.count(mutation.find) != 1:
                 print(f"ANCHOR MISSING in {key[0]}/{key[1]}: {mutation.find[:60]!r} appears "
@@ -309,11 +334,12 @@ def main(argv: list[str] | None = None) -> int:
                 (SPIKES / key[0] / key[1]).write_bytes(raw)
             key = (mutation.guard.spike, mutation.file)
             path = SPIKES / key[0] / key[1]
-            text = originals[key].decode("utf-8")
-            path.write_bytes(text.replace(mutation.find, mutation.replace, 1).encode("utf-8"))
+            text, crlf = normalised(originals[key])
+            broken = text.replace(mutation.find, mutation.replace, 1)
+            path.write_bytes((broken.replace("\n", "\r\n") if crlf else broken).encode("utf-8"))
 
             by_file = run_file_guard(mutation.guard)
-            by_browser = None if args.file_only else run_browser_guard(mutation.guard)
+            by_browser = None if file_only else run_browser_guard(mutation.guard)
 
             marks = []
             for who, got, want in (("file", by_file, mutation.caught_by_file),

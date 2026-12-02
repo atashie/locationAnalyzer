@@ -20,7 +20,19 @@
   </header>
 
   <main class="layout">
-    <div id="map" role="img" aria-label="Map with travel-time mask overlay"></div>
+    <!--
+      The map and the credit under it are one component. MapLibre draws its attribution control
+      INSIDE the map pane by default, bottom-right, and the control takes the pointer: it covered
+      0.609% of the pane at 1600x1000 and 1.883% at 700 wide, the published footprint's south-east
+      corner among it, so a household hovering there landed on the word "contributors" and got no
+      card for the cell underneath (docs/experiments/s3-14-placement-rerun-headless.json). Ask 27,
+      answered "render the credit in the strip below the map". `app.js` mounts MapLibre's own
+      control into the strip, so what the credit SAYS still comes from the map's sources.
+    -->
+    <div class="mapwrap">
+      <div id="map" role="img" aria-label="Map with travel-time mask overlay"></div>
+      <div id="map-credit"></div>
+    </div>
 
     <aside class="panel">
       <section>

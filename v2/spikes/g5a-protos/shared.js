@@ -776,8 +776,21 @@
       },
       center: F.center,
       zoom: F.zoom,
-      attributionControl: true
+      // Ask 27: the credit goes in the strip below the map, not on top of it. MapLibre's own
+      // control sits in a corner of the pane and TAKES THE POINTER there -- measured on the G3
+      // render spike at 0.609% of the pane wide and 1.883% narrow, including the published
+      // footprint's SE corner, where a real pointer landed on the word `contributors` and the
+      // page gave no card (docs/experiments/s3-14-placement-rerun-headless.json). Here a click
+      // on the map is what explains a spot, so the same corner would open osm.org instead.
+      attributionControl: false
     });
+    // Still MapLibre's control, so what the credit says keeps coming from the map's sources;
+    // `onAdd` is the interface `addControl` itself calls, which is what lets the element go
+    // somewhere that is not one of the four corners. `compact: false` keeps it open.
+    var creditStrip = $('map-credit');
+    if (creditStrip) {
+      creditStrip.appendChild(new root.maplibregl.AttributionControl({ compact: false }).onAdd(map));
+    }
     map.addControl(new root.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
     map.on('load', function () {
       map.addSource('coverage', { type: 'geojson', data: F.coverage });

@@ -127,6 +127,37 @@ label { display: block; font-size: 0.92rem; color: var(--muted); margin-bottom: 
 }
 .mapwrap { position: relative; display: flex; flex-direction: column; min-height: 420px; }
 #map { flex: 1; min-height: 360px; }
+
+/* The OpenStreetMap credit, in a strip of its own below the map. Ask 27: MapLibre draws it
+   inside the pane by default, where it takes the pointer in one corner -- and on this page a
+   click on the map is what explains a spot, so that corner opened osm.org instead. It has to
+   stay visible and clickable, which is why it moved rather than being told to ignore the
+   pointer. `var(--muted)` on `var(--panel)` measures 6.00:1. */
+#map-credit {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  text-align: right;
+}
+
+/* Only the rules MapLibre's own stylesheet brings for life inside the pane are undone. */
+#map-credit .maplibregl-ctrl,
+#map-credit .maplibregl-ctrl-attrib {
+  margin: 0;
+  padding: 0;
+  float: none;
+  clear: none;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+#map-credit a { color: inherit; text-decoration: underline; }
 .map-fixture-label {
   position: absolute;
   top: 10px;
