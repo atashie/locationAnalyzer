@@ -1112,6 +1112,18 @@
     initMap();
     log('init', 'variant ' + S.variant + (S.seed ? ' seed=1' : ''));
     renderAll();
+    // **The map measured its container before the rail had anything in it.** `renderAll` fills
+    // the rail, the grid row grows to match, and the map pane grows with it -- all after
+    // `initMap` has already sized the canvas. MapLibre 3.6.2's ResizeObserver deliberately
+    // discards its FIRST notification, so that growth was never picked up: measured on
+    // 2026-12-01, the canvas painted 1189x1073 of a 1189x2402 pane at a 1600x1000 window, which
+    // is the top 44% of the map and background below it. The only thing that had ever corrected
+    // it was the ask-27 credit strip appearing and shrinking `#map` by 18px, which triggered a
+    // LATER notification -- an accident to depend on. `scripts/check_credit_outside_the_map.py`
+    // asserts the canvas fills its own pane, on every page, which is what keeps this honest.
+    if (S.map && typeof S.map.resize === 'function' && typeof root.requestAnimationFrame === 'function') {
+      root.requestAnimationFrame(function () { S.map.resize(); });
+    }
     if (S.logOn) { renderLog(); }
     var demo = param('demo') === '1';
     var spot = param('spot');

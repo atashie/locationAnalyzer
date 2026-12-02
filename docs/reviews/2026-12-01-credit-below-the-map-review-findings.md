@@ -102,7 +102,9 @@ than a paragraph.
   prototypes make, says not off-screen. "It was already below the fold" explains the absence of a
   regression and establishes nothing about compliance. Accepted, and raised as **ask 28** rather
   than decided: the repair is to stop the prototype map growing past the window, which changes how
-  those pages look.
+  those pages look. **Answered 2026-12-02: leave it.** The finding stands as written; the owner's
+  decision is not to act on it for two prototype pages, and the note records what that leaves
+  open. Nothing about the render spike depends on it.
 
 ## The three P3s, all mine rather than the code's
 

@@ -622,8 +622,15 @@ def check_the_credit(ws: WS, *, when: str) -> list[str]:
     """The credit is below the map, legible, clickable, and off the map pane."""
     scroll = js(ws, SCROLL_TO_CREDIT_JS)
     if scroll.get("scrolled"):
+        # **Printed every run, and accepted by decision rather than by silence.** The OSM tile
+        # usage policy names off-screen attribution, and on the G5a prototypes the pane grows past
+        # the window beside a long rail, which puts the credit below the fold wherever it sits --
+        # as MapLibre's in-pane control also was. Ask 28, answered 2026-12-02: leave it. The
+        # figure stays in the output so the decision is visible to whoever reads a run, instead of
+        # being rediscovered as a defect.
         print(f"  [{when}] the credit is {scroll['how_far_down_the_page_it_is']:,}px down the "
-              "page, below the fold at this window, and was scrolled to before being hit-tested")
+              "page, below the fold at this window, and was scrolled to before being hit-tested "
+              "(ask 28, 2026-12-02: left as it is)")
     got = js(ws, PROBE_JS)
     failures: list[str] = []
 

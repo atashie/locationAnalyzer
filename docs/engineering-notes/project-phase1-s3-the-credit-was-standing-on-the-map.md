@@ -79,9 +79,15 @@ much, and MapLibre's resize tracking calls `map.resize()`, which makes the canva
 container it had never measured correctly. The ask-27 review read 3.6.2's source and found its
 `ResizeObserver` deliberately discards the FIRST notification, which fits: `initMap` runs before
 the demo fills the rail, so the layout change that stretched the pane was the one thrown away.
-Nothing here recorded the resize events themselves. **Not** repaired at the source: the
-prototypes construct their map before the layout settles, which is a separate question from
-ask 27 and is listed as open work.
+Nothing here recorded the resize events themselves.
+
+**Repaired at the source on 2026-12-02**, because depending on a credit strip appearing in order
+to size a map is an accident to rely on. `init` fills the rail with `renderAll` and only then can
+the pane be its real height, so it now asks the map to measure itself again on the next frame.
+Measured against a copy with the credit mount removed and the resize in place: `1189x2420`, the
+whole pane. Before the resize, that same copy read `1189x1073`. The assertion that keeps it honest
+is in the credit guard rather than in a comment -- the canvas must fill its own pane, on every
+page, every run, which is also what catches review finding F3's shrunken canvas.
 
 ## What the licence actually requires, read rather than assumed
 
@@ -110,8 +116,17 @@ Three consequences, one of them awkward:
 3. **The prototypes are not, and were not before this change either.** At a wide window their map
    pane is 2,402px tall and the credit is 2,489px down the document, so it is off-screen until a
    household scrolls -- which is the words the Tile Policy uses. MapLibre's in-pane control was in
-   the same place for the same reason. Raised as **ask 28** rather than decided, because the fix
-   is to stop the prototype map growing past the window, which changes how those pages look.
+   the same place for the same reason.
+
+   **Ask 28, answered 2026-12-02: leave it.** The recommendation was to cap the prototype map at
+   the window height; the owner decided against changing those pages. So this stays open and known
+   rather than fixed, on two pages that are a usability comparison from gate G5a and not the
+   product. What it does NOT affect: the render spike, where the credit is in the viewport at both
+   window sizes measured, and which is the page the published region work is built on. The
+   prototypes also carry the credit a second time in their page footer, which is further down
+   still. `scripts/check_credit_outside_the_map.py` prints how far down the page the credit sits
+   on every run, so the figure stays in front of whoever reads the output rather than living only
+   here.
 
 ## The guards
 

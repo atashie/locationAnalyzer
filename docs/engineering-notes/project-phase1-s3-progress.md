@@ -203,9 +203,18 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    both G5a prototypes. **0 of 60,976 sampled points** cannot reach the map now, at either
    viewport, and `corner_se` reads a card. Before: `s3-14-placement-rerun-headless.json`. After:
    `s3-15-placement-after-the-credit-moved.json`. Guarded by
-   `scripts/check_credit_outside_the_map.py` over all three pages, with 13 mutation rows in
-   `scripts/control_credit_strip.py`, all behaving as recorded.
+   `scripts/check_credit_outside_the_map.py` over all three pages, with 23 mutation rows in
+   `scripts/control_credit_strip.py`, all behaving as recorded -- ten of them written by the
+   ask-27 review, and **every one of those ten passed both guards when it was written**
+   ([[../reviews/2026-12-01-credit-below-the-map-review-findings]]).
    [[project-phase1-s3-the-credit-was-standing-on-the-map]].
+   **Ask 28, answered 2026-12-02: LEAVE IT.** On the two G5a prototypes the map pane grows to
+   2,402px beside a long rail at a wide window, so the credit under it is 2,489px down the
+   document and off-screen until a household scrolls -- which is the case the OSM tile usage
+   policy names. MapLibre's in-pane control sat in the same place for the same reason, so this is
+   neither caused nor fixed by ask 27. The recommendation was to cap the prototype map at the
+   window height; the owner decided not to change those pages. Open and known, on two gate-G5a
+   comparison prototypes rather than on the render spike.
 4. ~~**`measure_drawn_pixel.py` and the walked-cell record still read
    `own_triangle_grocery_walk`**~~ **DONE 2026-12-01, ask 26.** The layer comes from
    `wire.opening_layer` and the opening minute from `wire.opening_threshold_min`, both compared
