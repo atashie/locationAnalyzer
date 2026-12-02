@@ -503,7 +503,12 @@
       // `onAdd` is the IControl interface `map.addControl` itself calls; calling it directly is
       // what lets the element go somewhere that is not one of the map's four corners.
       // `compact: false` keeps it open rather than collapsing to a button a household has to
-      // find -- in the pane it rendered compact at every window size this project measured.
+      // find -- in the pane it rendered compact at every window size this project measured, and
+      // the OSM tile usage policy asks for attribution that is not hidden behind a toggle.
+      // WHAT THIS DOES NOT DO: register the control with the map. `map.remove()` iterates the
+      // map's own list and would not call `onRemove`, so the five map listeners the control
+      // registers would outlive a destroyed map. This page never destroys its map. A registered
+      // adapter that delegates `onRemove` is the cleaner pattern if one ever does.
       const credit = new maplibregl.AttributionControl({ compact: false });
       document.getElementById('map-credit').appendChild(credit.onAdd(map));
       map.on('error', (e) => showError(`map error: ${e && e.error ? e.error.message : e}`));

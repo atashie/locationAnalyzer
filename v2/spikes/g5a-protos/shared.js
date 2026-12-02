@@ -784,9 +784,11 @@
       // on the map is what explains a spot, so the same corner would open osm.org instead.
       attributionControl: false
     });
-    // Still MapLibre's control, so what the credit says keeps coming from the map's sources;
+    // Still MapLibre's control, so what the credit says keeps coming from the sources in use;
     // `onAdd` is the interface `addControl` itself calls, which is what lets the element go
-    // somewhere that is not one of the four corners. `compact: false` keeps it open.
+    // somewhere that is not one of the four corners. `compact: false` keeps it open. It is NOT
+    // registered with the map, so `map.remove()` would not call `onRemove`; this page never
+    // destroys its map.
     var creditStrip = $('map-credit');
     if (creditStrip) {
       creditStrip.appendChild(new root.maplibregl.AttributionControl({ compact: false }).onAdd(map));

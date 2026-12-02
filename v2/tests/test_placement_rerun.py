@@ -75,6 +75,114 @@ def run(doc) -> dict:
     return doc["the_run"]
 
 
+def _same_colour(a, b) -> bool:
+    """`probe_placement.js::sameColour`, in Python: alpha exactly, channels to within one count.
+
+    A browser canvas stores a translucent pixel premultiplied in eight bits, so `getImageData`
+    cannot return the byte that was written -- the page's blue (24, 119, 242, 150) reads back as
+    (24, 119, 241, 150). The tolerance is the browser's, and alpha is what separates included from
+    unknown from excluded, so alpha is compared exactly.
+    """
+    if not (isinstance(a, list) and isinstance(b, list) and len(a) == len(b) == 4):
+        return False
+    return a[3] == b[3] and all(abs(x - y) <= 1 for x, y in zip(a[:3], b[:3]))
+
+
+def _recompute_disagreements(probe: dict, want: dict) -> list[str]:
+    """What this probe's `disagreements` list MUST hold, derived from its own saved readings.
+
+    A mirror of the rules in `spikes/g3-render/probe_placement.js`, which is the only place they
+    otherwise exist. Review finding F2: counting the saved list asks the record whether the record
+    is happy. Every value below is a primitive the browser wrote -- a cell, a row, four bytes, a
+    label -- and every conclusion is derived here rather than read.
+    """
+    bad: list[str] = []
+    trip = probe.get("round_trip_degrees") or {}
+    if abs(trip.get("lon", 1)) > 1e-6 or abs(trip.get("lat", 1)) > 1e-6:
+        bad.append(f"project/unproject round trip {trip}")
+
+    card = probe.get("card_cell")
+    expected = want.get("expected_published_cell")
+    if bool(card) != bool(expected):
+        bad.append(f"the page resolves a cell here: {card} against {expected}")
+    elif card and expected and (card["row"] != expected["row"] or card["col"] != expected["col"]):
+        bad.append(f"the cell the card names: {card} against {expected}")
+
+    if card and expected:
+        drawn = probe.get("drawn_cell") or {}
+        if drawn.get("row") != want.get("expected_drawn_row"):
+            bad.append(f"the row the page draws here: {drawn.get('row')} against "
+                       f"{want.get('expected_drawn_row')}")
+        if drawn.get("col") != card["col"]:
+            bad.append(f"the column the page draws here: {drawn.get('col')} against "
+                       f"{card['col']}")
+        # The offset is arithmetic over two cells in the same record, so it is recomputed rather
+        # than read: mutation 2 of finding F2 moved `drawn_cell.row` to 999 and left it alone.
+        if probe.get("drawn_minus_published_row") != drawn.get("row", 0) - card["row"]:
+            bad.append(
+                f"drawn_minus_published_row says {probe.get('drawn_minus_published_row')} and the "
+                f"two cells give {drawn.get('row', 0) - card['row']}")
+        named = probe.get("rgba_of_the_cell_the_card_names")
+        under = probe.get("rgba_under_the_pointer")
+        if not _same_colour(named, (want.get("expected_card") or {})
+                            .get("rgba_of_the_cell_the_card_names")):
+            bad.append(f"the painted input for the card's cell: {named}")
+        if not _same_colour(under, want.get("expected_rgba_under_the_pointer")):
+            bad.append(f"the painted input under the pointer: {under}")
+        # **The flag against the bytes it is a statement about.** Mutation 2 of F2 zeroed one
+        # colour and kept the flag, so the record said the two colours agree AND that the picture
+        # contradicts the card. Note `same`, not `sameColour`: the probe compares the two
+        # readings exactly here, because both come from the same canvas in the same call.
+        contradicts = named != under
+        if probe.get("the_picture_contradicts_the_card_here") != contradicts:
+            bad.append(
+                f"the contradiction flag says {probe.get('the_picture_contradicts_the_card_here')} "
+                f"and the two saved colours are {named} and {under}")
+        if contradicts != bool(want.get("the_picture_contradicts_the_card_here")):
+            bad.append("whether the picture contradicts the card here, against the oracle")
+
+    hover = probe.get("hover") or {}
+    reached = hover.get("cell_under_the_pixel_the_pointer_reached")
+    if hover:
+        # The label is checked against the cell the pointer REACHED, which is how the probe
+        # itself judges it. Mutation 3 of F2 set both passes' labels to `(row 999, col 999)`.
+        wanted = f"(row {reached['row']}, col {reached['col']})" if reached else ""
+        if reached and (hover.get("cell_label") or "").strip() != wanted:
+            bad.append(f"the cell label the card shows: {hover.get('cell_label')!r} against "
+                       f"{wanted!r}")
+        if not reached and "Outside the published area" not in (hover.get("card_text") or ""):
+            bad.append(f"the card for a point outside the footprint: {hover.get('card_text')!r}")
+        # `placed_on_the_probe_cell` is a statement about two cells in the record, so it is
+        # derived: mutation 4 of F2 set it false in BOTH passes, where equality held and truth
+        # did not. **For a probe outside the footprint the rule inverts** -- `g3MakePointerPlacer`
+        # uses `hit = !cell` when there is no cell to want, so landing outside IS landing right,
+        # and a mirror that compared cells called the record wrong at `outside_west`.
+        if expected:
+            placed = bool(reached and reached["row"] == expected["row"]
+                          and reached["col"] == expected["col"])
+        else:
+            placed = reached is None
+        if bool(hover.get("placed_on_the_probe_cell")) != placed:
+            bad.append(
+                f"placed_on_the_probe_cell says {hover.get('placed_on_the_probe_cell')} while the "
+                f"pointer reached {reached} and the probe cell is {card}")
+        if hover.get("timed_out"):
+            bad.append("the synthetic hover timed out, so its card was never read")
+    return bad
+
+
+def _lattice_population(canvas: dict, step: int) -> int:
+    """How many sample sites a `step`-pixel lattice has over this rectangle.
+
+    `for (x = left + step/2; x < right; x += step)`, counted rather than believed: mutation 6 of
+    finding F2 changed the saved count from 60,976 to 50,001 and the test asked only for more
+    than 50,000.
+    """
+    def sites(length: float) -> int:
+        return max(0, int((length - step / 2 - 1e-9) // step) + 1) if length > step / 2 else 0
+    return sites(canvas["width"]) * sites(canvas["height"])
+
+
 def test_the_run_is_against_the_oracle_that_is_committed(run, oracle):
     """A run against a different oracle is not evidence for this one.
 
@@ -443,3 +551,57 @@ def test_the_credit_guard_is_committed_beside_the_record():
     assert "openstreetmap.org/copyright" in source, (
         "the guard no longer checks that the licence link is there and reachable; a credit that "
         "cannot be followed does not answer for the tile licence")
+def test_every_probe_verdict_is_recomputed_from_its_own_readings(run, oracle):
+    """Finding F2: the saved `disagreements` list is a conclusion, not a reading.
+
+    The earlier review caught this one level up -- a summary beside a run, asserted instead of
+    recomputed -- and the repair moved the trust from the run's summary to each probe's summary.
+    Six mutations then kept every other assertion in this module true. Here each probe's verdict
+    is derived again from the cells, rows, bytes and labels the browser wrote, with
+    `probe_placement.js`'s own rules mirrored in Python, and the saved list is checked against it.
+    """
+    by_id = {p["id"]: p for p in oracle["probes"]}
+    for probe in run["probes"]:
+        want = by_id[probe["id"]]
+        recomputed = _recompute_disagreements(probe, want)
+        assert recomputed == [], (
+            f"{probe['id']}: the saved readings do not support the saved verdict: {recomputed}")
+        saved = [d["what"] for d in probe.get("disagreements") or []]
+        assert saved == [], f"{probe['id']} records disagreements: {saved}"
+
+
+def test_the_findings_and_the_verdict_belong_to_this_record(doc):
+    """A finding in the current record must be a finding, and a clean verdict must mean one.
+
+    Mutation 5 of finding F2: a finding appended to the CURRENT record passed everything, because
+    the only findings any test read were the before's. The after of a repair is the record that
+    has to be empty.
+    """
+    assert doc["findings"] == [], (
+        f"the record carries findings and this module treats it as clean: {doc['findings']}")
+    assert doc["the_runs_own_verdict"]["clean"] is True
+    furniture = doc["the_furniture_over_the_map_pane"]
+    assert furniture["points_a_pointer_cannot_reach_the_map_at"] == 0, (
+        "the record has no findings and its own lattice says part of the map cannot be reached")
+    # And the per-probe reachability flags against that lattice, in the direction that matters:
+    # a probe cannot be covered on a pane where nothing covers anything.
+    covered = [p["id"] for p in doc["the_real_pointer_pass"]["probes"]
+               if not p["the_pointer_reaches_the_map_here"]]
+    assert covered == [], (
+        f"{covered} are recorded as unreachable while the lattice found nothing over the pane")
+
+
+def test_the_lattice_population_is_recomputed_from_the_pane(doc, before):
+    """The sample count is arithmetic over a rectangle and a step, so it is done rather than read.
+
+    Mutation 6 of finding F2 changed 60,976 to 50,001, which satisfied a `> 50_000` floor.
+    """
+    for which, record in (("after", doc), ("before", before)):
+        furniture = record["the_furniture_over_the_map_pane"]
+        canvas = furniture["map_canvas"]
+        step = furniture["sample_step_px"]
+        expected = _lattice_population(canvas, step)
+        assert furniture["points_sampled"] == expected, (
+            f"the {which} record says {furniture['points_sampled']:,} points were sampled over a "
+            f"{canvas['width']}x{canvas['height']} pane at {step}px, and that rectangle holds "
+            f"{expected:,} sites")

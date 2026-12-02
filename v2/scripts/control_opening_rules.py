@@ -13,9 +13,12 @@ for a claim.
   run under node. Three careless translations.
 * **slider** -- `wire.opening_slider_min` against eight values measured in a real range input.
   Five careless translations of HTML's sanitisation.
-* **record** -- `tests/test_placement_rerun.py` against four edits to the committed browser
-  record. **Two of these passed before the review**: a fabricated card text and a truncated probe
-  list, which is pass 55's F7 a second time.
+* **record** -- `tests/test_placement_rerun.py` against twelve edits to the two committed
+  browser records. **Two of these passed before the ask-25/26 review**: a fabricated card text and
+  a truncated probe list, which is pass 55's F7 a second time. **Six more passed before the ask-27
+  review**, which is that finding a third time, one level down: the tests had stopped trusting the
+  run summary and started trusting each probe's own summary. Those six are marked F2 below. The
+  last two mutate the BEFORE record, where the only thing asserted is the defect ask 27 repaired.
 * **probe-set** -- the shared-node probe removed from `measure_drawn_pixel.py`, the oracle
   regenerated, and `probe_placement_selftest.mjs` must object. Slowest group, because it rebuilds
   the oracle.
@@ -33,6 +36,7 @@ import copy
 import dataclasses
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -40,7 +44,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 V2 = HERE.parent
 WIRE = V2 / "locfinder" / "wire.py"
 SCRIPT = HERE / "measure_drawn_pixel.py"
-RECORD = V2.parent / "docs" / "experiments" / "s3-14-placement-rerun-headless.json"
+#: The record `tests/test_placement_rerun.py` is about, and the one it keeps as the before.
+RECORD = V2.parent / "docs" / "experiments" / "s3-15-placement-after-the-credit-moved.json"
+BEFORE_RECORD = V2.parent / "docs" / "experiments" / "s3-14-placement-rerun-headless.json"
 ORACLE = V2.parent / "docs" / "experiments" / "s3-10-drawn-pixel.json"
 PYTHON = V2 / ".venv" / "Scripts" / "python.exe"
 
@@ -104,6 +110,18 @@ PROBE_SET = [
 ]
 
 
+
+def indent_of(raw: str) -> int:
+    """The indent a JSON artifact was written with, so a mutation round-trip cannot reformat it.
+
+    s3-11 was written at 1 and s3-12 at 2; rewriting one at the other's indent turns a four-field
+    change into a 1,300-line diff. The controls restore the original bytes either way, but a
+    mutation that reformats the file makes every failure message in between unreadable.
+    """
+    match = re.search(r"\n(\s+)\"", raw)
+    return len(match.group(1)) if match else 2
+
+
 def record_fabricate(doc: dict) -> dict:
     """The review's own construction: rewrite one real card_text, leave the summary alone."""
     doc["the_real_pointer_pass"]["probes"][0]["card_text"] = "Fabricated disagreement"
@@ -131,11 +149,86 @@ def record_lie_in_summary(doc: dict) -> dict:
     return doc
 
 
+def record_synthetic_timeout(doc: dict) -> dict:
+    """F2.1: a synthetic hover that never read its card, with every summary left alone."""
+    doc["the_run"]["probes"][0]["hover"]["timed_out"] = True
+    return doc
+
+
+def record_colours_agree_but_flag_says_not(doc: dict) -> dict:
+    """F2.2: the two saved colours agree while the contradiction flag says they do not.
+
+    The sharpest of the six. `drawn_cell.row` goes to 999 and the colour under the pointer is
+    zeroed, and the record keeps `the_picture_contradicts_the_card_here: true` and an empty
+    disagreements list. Nothing read either field.
+    """
+    for probe in doc["the_run"]["probes"]:
+        if probe["id"] == "boundary_north":
+            probe["drawn_cell"] = {"row": 999, "col": probe["drawn_cell"]["col"]}
+            probe["rgba_under_the_pointer"] = probe["rgba_of_the_cell_the_card_names"]
+            return doc
+    raise AssertionError("boundary_north is gone from the record")
+
+
+def record_matching_false_labels(doc: dict) -> dict:
+    """F2.3: both passes given the same fabricated card and the same fabricated cell label."""
+    doc["the_run"]["probes"][0]["hover"]["card_text"] = "Fabricated agreement"
+    doc["the_run"]["probes"][0]["hover"]["cell_label"] = "(row 999, col 999)"
+    real = doc["the_real_pointer_pass"]["probes"][0]
+    real["card_text"] = "Fabricated agreement"
+    real["cell_label"] = "(row 999, col 999)"
+    return doc
+
+
+def record_placed_false_in_both(doc: dict) -> dict:
+    """F2.4: `placed_on_the_probe_cell` false in BOTH passes -- equality held, truth did not."""
+    doc["the_run"]["probes"][0]["hover"]["placed_on_the_probe_cell"] = False
+    doc["the_real_pointer_pass"]["probes"][0]["placed_on_the_probe_cell"] = False
+    return doc
+
+
+def record_finding_with_a_clean_verdict(doc: dict) -> dict:
+    """F2.5: a finding in the CURRENT record, which no test read; only the before's were read."""
+    doc["findings"].append({"what": "something covered the map and nobody noticed",
+                            "probes_affected": ["corner_se"]})
+    return doc
+
+
+def record_sample_count_moved(doc: dict) -> dict:
+    """F2.6: 60,976 sampled points become 50,001, over the same rectangle at the same step."""
+    doc["the_furniture_over_the_map_pane"]["points_sampled"] = 50_001
+    return doc
+
+
 RECORD_ROWS = [
     ("one real card_text fabricated", record_fabricate),
     ("the real list truncated to one probe", record_truncate),
     ("every probe declared covered", record_cover_everything),
     ("the summary contradicting its own probes", record_lie_in_summary),
+    ("F2.1 a synthetic hover that timed out", record_synthetic_timeout),
+    ("F2.2 colours that agree under a flag that says not", record_colours_agree_but_flag_says_not),
+    ("F2.3 the same fabricated label in both passes", record_matching_false_labels),
+    ("F2.4 placed_on_the_probe_cell false in both", record_placed_false_in_both),
+    ("F2.5 a finding beside a clean verdict", record_finding_with_a_clean_verdict),
+    ("F2.6 the sample count moved under the same pane", record_sample_count_moved),
+]
+
+
+def before_drop_the_finding(doc: dict) -> dict:
+    """The before record is the only evidence the defect was real; losing it must be caught."""
+    doc["findings"] = []
+    return doc
+
+
+def before_move_the_measured_share(doc: dict) -> dict:
+    """And its measurement must stay the measurement, counts and share together."""
+    doc["findings"][0]["how_much_of_the_map_pane"]["share_of_the_map_pane_percent"] = 0.1
+    return doc
+
+
+BEFORE_ROWS = [
+    ("the before record's finding deleted", before_drop_the_finding),
+    ("the before record's measured share moved", before_move_the_measured_share),
 ]
 
 
@@ -179,33 +272,42 @@ def run_text_group(name: str, path: pathlib.Path, rows, guard) -> list[str]:
 
 
 def run_record_group() -> list[str]:
-    """Mutate the committed browser record, which is what a careless edit would do."""
-    if not RECORD.exists():
-        print("  [record] s3-14-placement-rerun-headless.json is absent; skipped")
-        return []
-    original = RECORD.read_bytes()
-    doc = json.loads(original.decode("utf-8"))
+    """Mutate the committed browser records, which is what a careless edit would do."""
+    for path in (RECORD, BEFORE_RECORD):
+        if not path.exists():
+            print(f"  [record] {path.name} is absent; skipped")
+            return []
+    originals = {path: path.read_bytes() for path in (RECORD, BEFORE_RECORD)}
+    docs = {path: json.loads(raw.decode("utf-8")) for path, raw in originals.items()}
 
     def guard() -> bool:
         return pytest_objects("tests/test_placement_rerun.py")
 
     if guard():
-        print("  [record] the tests already object to the record as committed")
+        print("  [record] the tests already object to the records as committed")
         return ["baseline red"]
-    print("  [record] baseline: the record as committed passes")
+    print("  [record] baseline: both records as committed pass")
     bad: list[str] = []
     try:
-        for what, mutate in RECORD_ROWS:
-            RECORD.write_bytes(
-                (json.dumps(mutate(copy.deepcopy(doc)), indent=2) + "\n").encode("utf-8"))
-            caught = guard()
-            print(f"    {what:<44} {'caught' if caught else 'MISSED'}")
-            if not caught:
-                bad.append(f"[record] {what}")
+        for path, rows in ((RECORD, RECORD_ROWS), (BEFORE_RECORD, BEFORE_ROWS)):
+            indent = indent_of(originals[path].decode("utf-8"))
+            for what, mutate in rows:
+                # Every file back to original first: a leftover mutation in the other record
+                # would have the next row reporting `caught` on somebody else's breakage.
+                for other, raw in originals.items():
+                    other.write_bytes(raw)
+                path.write_bytes(
+                    (json.dumps(mutate(copy.deepcopy(docs[path])), indent=indent) + "\n")
+                    .encode("utf-8"))
+                caught = guard()
+                print(f"    {what:<48} {'caught' if caught else 'MISSED'}")
+                if not caught:
+                    bad.append(f"[record] {what}")
     finally:
-        RECORD.write_bytes(original)
-        if RECORD.read_bytes() != original:
-            print("  [record] THE TREE IS NOT CLEAN -- git checkout the record")
+        for path, raw in originals.items():
+            path.write_bytes(raw)
+        if any(path.read_bytes() != raw for path, raw in originals.items()):
+            print("  [record] THE TREE IS NOT CLEAN -- git checkout the records")
             return ["not restored"]
         print("  [record] restored: True")
     return bad
@@ -277,8 +379,12 @@ def main(argv: list[str] | None = None) -> int:
     rows = 0
     for name in chosen:
         bad.extend(GROUPS[name]())
+        # The record group mutates BOTH records, so its count is both lists. It read
+        # `len(RECORD_ROWS)` and reported ten rows for a run of twelve -- a tally that does not
+        # match what ran is the first thing a reader stops believing.
         rows += {"threshold-mirror": len(THRESHOLD_MIRROR), "slider": len(SLIDER),
-                 "record": len(RECORD_ROWS), "probe-set": len(PROBE_SET)}[name]
+                 "record": len(RECORD_ROWS) + len(BEFORE_ROWS),
+                 "probe-set": len(PROBE_SET)}[name]
 
     print()
     if bad:

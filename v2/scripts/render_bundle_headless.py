@@ -394,18 +394,39 @@ def serve(directory: pathlib.Path, port: int) -> socketserver.TCPServer:
     return httpd
 
 
+def channels(text: str) -> tuple[list[float], float]:
+    """The three colour channels of a computed colour, 0-1, and its alpha.
+
+    **The alpha is the point.** This used to take `re.findall(...)[:3]` and drop the fourth
+    number, so `color: transparent` -- which computes to `rgba(0, 0, 0, 0)` -- was read as pure
+    black and scored 21:1 against white: the best mark the contrast function can give, for text
+    nobody can see. MapLibre's own `rgba(0, 0, 0, 0.75)` was being read as pure black too.
+    """
+    nums = [float(n) for n in re.findall(r"[\d.]+", text)]
+    rgb = [n / 255 for n in nums[:3]] or [0.0, 0.0, 0.0]
+    alpha = nums[3] if len(nums) > 3 else 1.0
+    return rgb, max(0.0, min(1.0, alpha))
+
+
+def luminance(rgb: list[float]) -> float:
+    """WCAG relative luminance of three 0-1 channels."""
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
 def contrast(rgb: str, background: str) -> float:
-    """WCAG 2.x contrast ratio between two computed `rgb(...)` strings."""
-    def channels(text: str) -> list[float]:
-        nums = re.findall(r"[\d.]+", text)[:3]
-        return [float(n) / 255 for n in nums]
+    """WCAG 2.x contrast ratio between two computed colours, the first composited over the second.
 
-    def luminance(text: str) -> float:
-        linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-                  for c in channels(text)]
-        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
-
-    lighter, darker = sorted((luminance(rgb), luminance(background)), reverse=True)
+    A partly transparent foreground is what the eye sees mixed with what is behind it, so it is
+    mixed here too: `transparent` over white is white, and the ratio comes out 1.00:1 rather than
+    21:1. A partly transparent BACKGROUND is not composited -- the caller is expected to have
+    walked to the nearest painted ancestor -- and its own alpha is ignored, which is wrong by at
+    most the difference between it and white and is recorded here rather than silently assumed.
+    """
+    fg, alpha = channels(rgb)
+    bg, _ = channels(background)
+    mixed = [f * alpha + b * (1 - alpha) for f, b in zip(fg, bg)]
+    lighter, darker = sorted((luminance(mixed), luminance(bg)), reverse=True)
     return (lighter + 0.05) / (darker + 0.05)
 
 

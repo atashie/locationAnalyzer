@@ -861,9 +861,18 @@ def _js_code_lines(source: str) -> str:
 
     Deliberately line-based rather than a scanner. `shared.js` contains `/[&<>"\']/g` and
     `/[\u2019\u2018\'`]/g` -- regex literals holding both kinds of quote and a backtick -- and a
-    string-aware stripper walks straight off the end of them. What this cannot see is a comment
-    TRAILING a line of code, which is why the authority for ask 27 is
-    `scripts/check_credit_outside_the_map.py` and this is the cheap half.
+    string-aware stripper walks straight off the end of them.
+
+    **Inline `/* ... */` spans are removed too, which the first version did not do.** Review
+    finding F5: `AttributionControl({ compact: true }) /* compact: false */` kept the phrase on
+    the code line, and so did a whole-line `/* compact: false */`. Neither was covered by the
+    "trailing comment" caveat this docstring used to end on. Checked first: neither map script
+    contains `/*` inside a string or a regex literal, so removing the spans cannot eat code here.
+
+    What it still cannot see is a `//` comment trailing a line of code, which is why the authority
+    for ask 27 is `scripts/check_credit_outside_the_map.py`, and why the assertions below now pair
+    every required phrase with a forbidden one -- looking for the good value without ruling out
+    the bad one is the shape that survived this mutation.
     """
     kept = []
     in_block = False
@@ -880,7 +889,7 @@ def _js_code_lines(source: str) -> str:
             continue
         if bare.startswith("//") or bare.startswith("*"):
             continue
-        kept.append(line)
+        kept.append(re.sub(r"/\*.*?\*/", " ", line))
     return "\n".join(kept)
 
 
@@ -935,6 +944,15 @@ def test_every_map_page_mounts_the_credit_into_a_strip_of_its_own():
             f"{script.name} lets the credit collapse to a button. In the pane it rendered "
             "compact at every window size measured, and a credit behind an `i` is one more "
             "thing to find"
+        )
+        # **And the bad value ruled out, not just the good one present.** Finding F5: the mutation
+        # left `compact: false` in a trailing comment and set `compact: true` in the code, and
+        # this assertion passed. Why it matters beyond tidiness: the Tile Usage Policy asks for
+        # attribution that is not hidden behind a toggle, and both pinned MapLibre versions drop
+        # `maplibregl-compact-show` when the map is dragged.
+        assert "compact: true" not in source, (
+            f"{script.name} asks the credit to collapse behind an `i` button, so the credit a "
+            "household is left with after panning the map is a button"
         )
         rules = [body for selector, body in _css_rules(styles.read_text(encoding="utf-8"),
                                                        name=styles.name)

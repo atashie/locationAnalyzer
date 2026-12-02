@@ -60,6 +60,12 @@ STRIP_RULE = """#map-credit {
   text-align: right;
 }"""
 
+#: The link rule each stylesheet ends its credit section with, used as an anchor by the rows that
+#: APPEND a declaration rather than replacing one -- the more realistic attack, since the rule the
+#: repair wrote stays in place and satisfies a reader.
+LINK_RULE = "#map-credit a { color: inherit; text-decoration: underline; }"
+PROTO_LINK_RULE = LINK_RULE
+
 #: The prototypes, where the same change is written in the prototypes' own idiom.
 PROTO_OFF = "attributionControl: false"
 PROTO_MOUNT = ("creditStrip.appendChild(new root.maplibregl.AttributionControl"
@@ -103,13 +109,16 @@ MUTATIONS = [
              "1.17:1 on white. A credit nobody can read is not a credit", guard=G3),
     Mutation("the credit asked for compact mode", "app.js",
              "new maplibregl.AttributionControl({ compact: false })",
-             "new maplibregl.AttributionControl({ compact: true })", True, False,
-             "RECORDED AS THE BROWSER MISSING IT, and that is correct. I predicted a credit "
-             "collapsed to a 24px button; measured, MapLibre adds `maplibregl-compact-show` and "
-             "leaves the `details` open, so the text still renders in full (1153x18) and only "
-             "gains a redundant 24x24 `i` button. Nothing about the credit's visibility, "
-             "contrast or clickability changes, so the rendered guard has nothing to object to "
-             "and the text guard is what keeps the button out", guard=G3),
+             "new maplibregl.AttributionControl({ compact: true })", True, True,
+             "TWICE RECORDED WRONG, AND THE SECOND TIME IS THE INTERESTING ONE. I first predicted "
+             "the browser would catch a collapsed credit; measured, MapLibre adds "
+             "`maplibregl-compact-show` and leaves the `details` open, so ON ARRIVAL the text "
+             "renders in full (1153x18) and only gains a redundant 24x24 button, and the row "
+             "went down as `browser missed`. The ask-27 review then read both MapLibre sources "
+             "and said the compact control drops `compact-show` ON MAP DRAG. It does: after a "
+             "real drag the inner element is hidden, the licence link has no box at all, and the "
+             "ink in the strip falls from 8.19% to 1.26% -- the button. The guard drags the map "
+             "now, which is why this reads `caught`", guard=G3),
     Mutation("a harmless change to how the strip is aligned", "styles.css", STRIP_RULE,
              STRIP_RULE.replace("  text-align: right;", "  text-align: left;"), False, False,
              "neither guard may object: where the text sits inside the strip is a choice, not a "
@@ -130,6 +139,69 @@ MUTATIONS = [
              "with no credit, which the browser guard reports", guard=PROTO),
     Mutation("the credit made unclickable", "shared.css", "#map-credit a { color: inherit;",
              "#map-credit a { pointer-events: none; color: inherit;", False, True, guard=PROTO),
+
+    # ---- the nine the ask-27 review constructed, M01-M09, plus one I found re-reading the
+    # ---- guard. EVERY ONE OF THEM PASSED BOTH GUARDS before the repair. The review could not
+    # ---- run a browser -- its sandbox refused -- so it published them as predictions; these
+    # ---- columns are what a browser then did.
+    Mutation("M01 transparent ink, scored as 5.30:1", "styles.css", STRIP_RULE,
+             STRIP_RULE.replace("  color: var(--muted);", "  color: rgba(107, 107, 112, 0);"),
+             False, True,
+             "THE P1: `contrast()` took the first three numbers and dropped the alpha, so "
+             "invisible text scored exactly what the visible text scores. Caught now by "
+             "compositing the colour over its background AND by reading the painted pixels",
+             guard=G3),
+    Mutation("M02 a filter on the strip above the credit", "styles.css", LINK_RULE,
+             LINK_RULE + "\n#map-credit { filter: opacity(0); }", False, True,
+             "`effectiveOpacity` multiplies `opacity` up the tree and knows nothing about "
+             "`filter`, and the only filter read was the control's own", guard=G3),
+    Mutation("M03 transparent glyph fill, opaque colour", "styles.css", LINK_RULE,
+             LINK_RULE + "\n#map-credit { -webkit-text-fill-color: transparent; }", False, True,
+             "what Chrome paints the letters with is not what `color` says", guard=G3),
+    Mutation("M04 a one-pixel font in an 18px line box", "styles.css", LINK_RULE,
+             LINK_RULE + "\n#map-credit { font-size: 1px; line-height: 18px; }", False, True,
+             "every box stays exactly as it was, and `fontSize` was collected and never judged",
+             guard=G3),
+    Mutation("M05 the licence click cancelled", "app.js", MOUNT,
+             MOUNT + "\n      document.getElementById('map-credit')"
+                     ".addEventListener('click', (e) => e.preventDefault());",
+             False, True,
+             "the pointer reaches the link and the link does nothing. Caught by pressing it with "
+             "a real input event and reading `defaultPrevented` from a listener that runs last",
+             guard=G3),
+    Mutation("M06 the licence link pointing somewhere else", "shared.js",
+             'href="https://www.openstreetmap.org/copyright"',
+             'href="https://example.invalid/?openstreetmap.org/copyright"', False, True,
+             "`\"openstreetmap.org/copyright\" in href` is satisfied by a query string on another "
+             "host. The host and path are parsed now", guard=PROTO),
+    Mutation("M07 the credit's inner text translated over the map", "shared.css", PROTO_LINK_RULE,
+             PROTO_LINK_RULE + "\n@media (min-width: 900px) { #map-credit "
+             ".maplibregl-ctrl-attrib-inner { transform: translateY(-100px); } }",
+             False, True,
+             "the sharpest of the nine: a descendant transform puts the link over the map while "
+             "the box the geometry check reads does not move, and the first lattice ran before "
+             "the scroll that brings it into view. Caught by judging every rectangle the credit "
+             "paints into and sampling again after the scroll", guard=PROTO),
+    Mutation("M08 a short canvas redefining the pane", "styles.css", LINK_RULE,
+             LINK_RULE + "\n.mapwrap { position: relative; }\n"
+             "#map canvas { height: 51% !important; }\n"
+             "#map-credit { position: absolute; right: 0; bottom: 0; }", False, True,
+             "the credit is over `#map` and still `below the canvas`, because the canvas was "
+             "shrunk. Caught by requiring the canvas to fill its own pane", guard=G3),
+    Mutation("M09 compact: true behind an inline comment", "app.js",
+             "new maplibregl.AttributionControl({ compact: false })",
+             "new maplibregl.AttributionControl({ compact: true }) /* compact: false */",
+             True, True,
+             "the review's disguise for the row above: the phrase stays on the code line inside a "
+             "block comment, which the first comment stripper kept. Both guards object now -- the "
+             "text one because it strips inline spans and rules out `compact: true`, the browser "
+             "one because it drags the map", guard=G3),
+    Mutation("the strip pushed away from the map", "styles.css", STRIP_RULE,
+             STRIP_RULE.replace("  flex: 0 0 auto;", "  flex: 0 0 auto;\n  margin-top: 400px;"),
+             False, True,
+             "mine, from re-reading the guard rather than from the review: `below the map` was "
+             "satisfied by a credit 400px down the page with the criteria panel in between",
+             guard=G3),
 ]
 
 
