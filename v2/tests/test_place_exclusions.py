@@ -25,6 +25,7 @@ import geopandas as gpd
 import pytest
 from shapely.geometry import Point
 
+from locfinder.places import exclusions
 from locfinder.places.categories import select_overture
 from locfinder.places.exclusions import (
     DROPPED_PLACE_IDS,
@@ -525,6 +526,161 @@ ACCEPTED_PLACES_PARQUET = (pathlib.Path(__file__).resolve().parents[1] / "data" 
                            / "overture_places_accepted.parquet")
 
 
+# ---- the six rules that need the real frame, and the controls that prove they can object -----
+#
+# **A SKIP READS LIKE A PASS.** Six tests below carry
+# `skipif(not ACCEPTED_PLACES_PARQUET.exists())`, because `data/triangle/` is gitignored: the
+# frame is 140 MB of Overture extract and is not in the repository. On this machine they run; on
+# a fresh checkout, on another machine, or in any environment that has only the repository, all
+# six skip and the suite still reports green. Nothing then says that the rules they carry --
+# which include every owner admission reaching the layer a household gets -- were never checked.
+#
+# So each rule is a FUNCTION here, used twice: once by the real-data test, which is the claim
+# about the published selection, and once by a positive control that builds a tiny frame
+# violating it on purpose. The control runs everywhere. If the rule stops being able to object,
+# the control fails on a machine with no data at all.
+#
+# The functions read the tables from the `exclusions` MODULE rather than from the names imported
+# at the top of this file, so a control can replace a table with `monkeypatch.setattr` and have
+# `select_overture` see the replacement too -- it consults the same module.
+
+
+def _primary_name(record) -> str:
+    """Overture's `names.primary`, which is a struct and not a column."""
+    names = record.get("names")
+    return str(names.get("primary") or "") if hasattr(names, "get") else ""
+
+
+def missing_or_misplaced_table_ids(places, *, lifted: dict | None = None) -> list[str]:
+    """The four promises every table makes about the data, as a list of what is broken.
+
+    The sixth review replaced an admitted id with a nonexistent UUID, kept its reason and the
+    count, and all 49 tests passed while the published selection fell by one. Every assertion in
+    this module was about the shape of a table; this is the one that consults the world.
+    """
+    # `LIFTED_BAY_PARENTS` lives in this module rather than in `exclusions`, so a control cannot
+    # reach it with `monkeypatch.setattr(exclusions, ...)` like the rest. Taking it as an argument
+    # is what lets the controls below exercise the bay promise AND leave it out of a frame that is
+    # meant to break nothing -- the quiet control found this by reporting seven real bays missing
+    # from a two-record synthetic frame.
+    lifted = LIFTED_BAY_PARENTS if lifted is None else lifted
+    ids = set(places["id"])
+    selected = set(select_overture(places, "grocery")["id"])
+    tables = {
+        "EXCLUDED_PLACE_IDS": exclusions.EXCLUDED_PLACE_IDS,
+        "HELD_SERVICE_POINTS": exclusions.HELD_SERVICE_POINTS,
+        "INCLUDED_PLACE_IDS['grocery']": exclusions.INCLUDED_PLACE_IDS["grocery"],
+    }
+    bad = [f"in a table and not in the data: {label}:{pid}"
+           for label, table in tables.items() for pid in table if pid not in ids]
+    bad += [f"admitted but not published: {pid}"
+            for pid in exclusions.INCLUDED_PLACE_IDS["grocery"] if pid not in selected]
+    bad += [f"excluded but still published: {pid}"
+            for pid in exclusions.EXCLUDED_PLACE_IDS if pid in selected]
+    bad += [f"held but not published, so the site lost its only record: {pid}"
+            for pid in exclusions.HELD_SERVICE_POINTS if pid not in selected]
+    bad += [f"a bay was removed and its replacement is not published: {bay}->{parent}"
+            for bay, parent in lifted.items() if parent not in selected]
+    return sorted(bad)
+
+
+#: The three published counts the notes record, kept beside the rule that checks them rather than
+#: inline in an assertion: a count quoted without a date is meaningless, and the dates and the
+#: reasons for every move are in the test's docstring below.
+RECORDED_COUNTS = {"grocery": 539, "supermarket": 265, "specialty_grocery": 26}
+
+
+def published_counts(places) -> dict[str, int]:
+    """What the selector returns for the three published categories."""
+    return {name: len(select_overture(places, name))
+            for name in ("grocery", "supermarket", "specialty_grocery")}
+
+
+def count_mismatches(places, expected: dict[str, int]) -> list[str]:
+    """Every published count that is not the number the notes record."""
+    got = published_counts(places)
+    return [f"{name}: the selector returns {got[name]} and the notes record {want}"
+            for name, want in expected.items() if got[name] != want]
+
+
+def admissions_missing_from_the_default_layer(places) -> list[str]:
+    """Owner admissions that do not reach `supermarket`, or that it files as something else.
+
+    The fixture test in `test_categories` pins the MECHANISM on a hand-built frame. This is the
+    OUTCOME on whatever frame it is given: no record the owner admitted by hand is missing from
+    the layer a household actually gets.
+    """
+    admitted = set(exclusions.INCLUDED_PLACE_IDS["grocery"])
+    in_default = set(select_overture(places, "supermarket")["id"])
+    rows = places[places["id"].isin(admitted)]
+    # **One assertion, because the second one could not fail.** This also checked that every
+    # admitted record IN the default layer classifies as `supermarket`, and the positive control
+    # below showed that unfalsifiable: `supermarket` carries `grocery_classes: {"supermarket"}`
+    # and `select_overture` applies that filter with `&` AFTER the inclusions, so nothing in that
+    # selection can classify as anything else. A line no mutation can reach is not doing anything
+    # (ledger 72); what is left is the claim the test was written for -- that no record the owner
+    # admitted by hand is missing from the layer a household gets.
+    return [f"admitted and not in the default layer: {_primary_name(r)!r}"
+            for _, r in rows.iterrows() if str(r["id"]) not in in_default]
+
+
+def published_records_our_classifier_refuses(places) -> list[str]:
+    """Published as a grocery while `classify_grocery` calls it `not_a_grocery`.
+
+    A guard and deliberately NOT a filter: giving `grocery` a class filter would mean the next
+    brand added to `NOT_A_GROCERY_BRANDS` silently removed published records. A red test puts a
+    person in front of the contradiction instead.
+    """
+    from locfinder.places.grocery import classify_grocery
+
+    published = select_overture(places, "grocery")
+    return [f"{record['id']} {_primary_name(record)!r}"
+            for _, record in published.iterrows()
+            if classify_grocery(record) == "not_a_grocery"]
+
+
+def ask_fifteen_entries_without_their_evidence(places) -> list[str]:
+    """Ask-15 removals that are still published, or whose reason does not carry its evidence.
+
+    The 2026-11-18 decision forbids parsing a name to guess what KIND of shop something is, so
+    each reason rests on the record's own fields or on an external check. This asserts the SHAPE
+    of that evidence, because content is what a reader checks and shape is what a test can.
+    """
+    published = set(select_overture(places, "grocery")["id"])
+    bad = []
+    for place_id, why in exclusions.EXCLUDED_PLACE_IDS.items():
+        if "ask 15, 2026-11-23" not in why:
+            continue
+        if place_id in published:
+            bad.append(f"{place_id} is still published")
+        if "2026-11-23" not in why:
+            bad.append(f"{place_id} does not carry its date")
+        if "answered cells" not in why:
+            bad.append(f"{place_id} does not say what it was answering")
+        if "Nearest surviving grocery" not in why:
+            bad.append(f"{place_id} does not say whether removing it orphans the site")
+        if not ("websites" in why or "address" in why.lower() or "names.primary" in why
+                or "owner named this record" in why):
+            bad.append(f"{place_id} names no evidence")
+    return bad
+
+
+#: The words this metro's records actually use, rather than a general idea of "ethnic". All three
+#: of our sources under-record shops in the neighbourhoods these serve, so a missing record there
+#: is evidence about the sources and not about the shop.
+PROTECTED_WORDS = ("tienda", "tortill", "halal", "carniceria", "mercado", "oriental", "asian",
+                   "african", "caribbean", "mexican", "latino", "ranchito", "variedades")
+
+
+def protected_records_removed_by_ask_fifteen(places) -> list[str]:
+    """Ask-15 removals whose name carries one of the words the owner protected by name."""
+    ask15 = {pid for pid, why in exclusions.EXCLUDED_PLACE_IDS.items()
+             if "ask 15, 2026-11-23" in why}
+    rows = places[places["id"].isin(ask15)]
+    return [_primary_name(r) for _, r in rows.iterrows()
+            if any(word in _primary_name(r).lower() for word in PROTECTED_WORDS)]
+
+
 @pytest.mark.skipif(not ACCEPTED_PLACES_PARQUET.exists(),
                     reason="the accepted places frame is not on this machine")
 def test_every_table_id_exists_in_the_accepted_frame_and_lands_where_it_should():
@@ -545,30 +701,7 @@ def test_every_table_id_exists_in_the_accepted_frame_and_lands_where_it_should()
       another table.
     """
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
-    ids = set(places["id"])
-    selected = set(select_overture(places, "grocery")["id"])
-
-    tables = {
-        "EXCLUDED_PLACE_IDS": EXCLUDED_PLACE_IDS,
-        "HELD_SERVICE_POINTS": HELD_SERVICE_POINTS,
-        "INCLUDED_PLACE_IDS['grocery']": INCLUDED_PLACE_IDS["grocery"],
-    }
-    missing = {f"{label}:{pid}" for label, table in tables.items() for pid in table
-               if pid not in ids}
-    assert not missing, f"these ids are in a table and not in the data: {sorted(missing)}"
-
-    not_selected = [pid for pid in INCLUDED_PLACE_IDS["grocery"] if pid not in selected]
-    assert not not_selected, f"admitted but not published: {not_selected}"
-
-    still_selected = [pid for pid in EXCLUDED_PLACE_IDS if pid in selected]
-    assert not still_selected, f"excluded but still published: {still_selected}"
-
-    bays_gone = [pid for pid in HELD_SERVICE_POINTS if pid not in selected]
-    assert not bays_gone, f"held but not published, so the site lost its only record: {bays_gone}"
-
-    orphaned = [f"{bay}->{parent}" for bay, parent in LIFTED_BAY_PARENTS.items()
-                if parent not in selected]
-    assert not orphaned, f"a bay was removed and its replacement is not published: {orphaned}"
+    assert missing_or_misplaced_table_ids(places) == []
 
 
 @pytest.mark.skipif(not ACCEPTED_PLACES_PARQUET.exists(),
@@ -626,9 +759,7 @@ def test_the_published_grocery_count_is_the_one_recorded_in_the_notes():
     carry no `brand` field and are pinned separately below.
     """
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
-    assert len(select_overture(places, "grocery")) == 539
-    assert len(select_overture(places, "supermarket")) == 265
-    assert len(select_overture(places, "specialty_grocery")) == 26
+    assert count_mismatches(places, RECORDED_COUNTS) == []
 
 
 @pytest.mark.skipif(not ACCEPTED_PLACES_PARQUET.exists(),
@@ -646,22 +777,8 @@ def test_every_admission_a_supermarket_reaches_the_default_layer():
     The expectation is an EMPTY LIST rather than a count of zero, so that a record falling out
     again names itself here instead of reporting a number that moved.
     """
-    from locfinder.places.grocery import classify_grocery
-
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
-    admitted = set(INCLUDED_PLACE_IDS["grocery"])
-    in_default = set(select_overture(places, "supermarket")["id"])
-    rows = places[places["id"].isin(admitted)]
-
-    def primary_name(record):
-        names = record.get("names")
-        return str(names.get("primary") or "") if hasattr(names, "get") else ""
-
-    out = sorted(primary_name(r) for _, r in rows.iterrows() if str(r["id"]) not in in_default)
-    assert out == [], out
-    for _, record in rows.iterrows():
-        if str(record["id"]) in in_default:
-            assert classify_grocery(record) == "supermarket", primary_name(record)
+    assert admissions_missing_from_the_default_layer(places) == []
 
 
 @pytest.mark.skipif(not ACCEPTED_PLACES_PARQUET.exists(),
@@ -679,18 +796,8 @@ def test_no_published_grocery_record_is_one_our_own_classifier_refuses():
     number may not move as a side effect of a name being typed into a table. A red test puts a
     person in front of the next contradiction instead, which is the whole difference.
     """
-    from locfinder.places.grocery import classify_grocery
-
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
-    published = select_overture(places, "grocery")
-
-    def primary_name(record):
-        names = record.get("names")
-        return str(names.get("primary") or "") if hasattr(names, "get") else ""
-
-    refused = [f"{record['id']} {primary_name(record)!r}"
-               for _, record in published.iterrows()
-               if classify_grocery(record) == "not_a_grocery"]
+    refused = published_records_our_classifier_refuses(places)
     assert not refused, (
         "published as a grocery while `classify_grocery` refuses them: " + "; ".join(refused))
 
@@ -707,18 +814,9 @@ def test_every_ask_fifteen_removal_is_gone_and_names_its_own_evidence():
     content, because content is what a reader checks and shape is what a test can.
     """
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
-    published = set(select_overture(places, "grocery")["id"])
     ask15 = {pid: why for pid, why in EXCLUDED_PLACE_IDS.items() if "ask 15, 2026-11-23" in why}
     assert len(ask15) == 11, f"{len(ask15)} ask-15 removals, expected 11"
-    for place_id, why in ask15.items():
-        assert place_id not in published, f"{place_id} is still published"
-        assert "2026-11-23" in why, place_id
-        assert "answered cells" in why, f"{place_id} does not say what it was answering"
-        assert "Nearest surviving grocery" in why, (
-            f"{place_id} does not say whether removing it orphans the site")
-        # The evidence must be a field of the record or an external check -- never the name alone.
-        assert ("websites" in why or "address" in why.lower() or "names.primary" in why
-                or "owner named this record" in why), f"{place_id} names no evidence"
+    assert ask_fifteen_entries_without_their_evidence(places) == []
 
 
 @pytest.mark.skipif(not ACCEPTED_PLACES_PARQUET.exists(),
@@ -732,17 +830,7 @@ def test_no_tienda_tortilleria_or_ethnic_market_was_removed():
     that actually appear in this metro's records rather than on a general idea of "ethnic".
     """
     places = gpd.read_parquet(ACCEPTED_PLACES_PARQUET)
-    ask15 = {pid for pid, why in EXCLUDED_PLACE_IDS.items() if "ask 15, 2026-11-23" in why}
-    rows = places[places["id"].isin(ask15)]
-
-    def primary_name(record):
-        names = record.get("names")
-        return str(names.get("primary") or "") if hasattr(names, "get") else ""
-
-    protected = ("tienda", "tortill", "halal", "carniceria", "mercado", "oriental", "asian",
-                 "african", "caribbean", "mexican", "latino", "ranchito", "variedades")
-    hits = [primary_name(r) for _, r in rows.iterrows()
-            if any(word in primary_name(r).lower() for word in protected)]
+    hits = protected_records_removed_by_ask_fifteen(places)
     assert hits == [], f"ask 15 removed a protected record: {hits}"
 
 
@@ -966,3 +1054,230 @@ def test_every_inclusion_would_have_to_record_why(monkeypatch):
     monkeypatch.setitem(INCLUDED_PLACE_IDS["grocery"], FORCED, "too short")
     bad = [pid for pid, why in INCLUDED_PLACE_IDS["grocery"].items() if len(why) <= 40]
     assert bad == [FORCED], "the check above must actually be able to fail"
+# ---- the positive controls, which run with no data at all ------------------------------------
+#
+# Every rule above is a claim about the published selection, and every test of it skips when
+# `data/triangle/overture_places_accepted.parquet` is absent. A skip reads like a pass, so each
+# rule is exercised here against a frame built to break it. **If a rule stops being able to
+# object, these fail where the real-data tests would say nothing.**
+#
+# They are controls in the strict sense: the planted violation is named in the assertion, so a
+# rule that objects for some OTHER reason -- progress-note instance 30, a positive control that
+# can pass on the wrong cause -- fails them too.
+
+#: A record Overture files as a grocery, which is what makes it selectable without an admission.
+GROCERY_TAXONOMY = {"primary": "grocery_store", "hierarchy": ["eat_and_drink", "grocery_store"]}
+
+
+def _places(*rows):
+    """A frame shaped like the accepted Overture extract, with only the fields the rules read."""
+    from shapely.geometry import Point
+
+    filled = []
+    for i, row in enumerate(rows):
+        record = {
+            "id": row.get("id", f"synthetic-{i}"),
+            "taxonomy": row.get("taxonomy", GROCERY_TAXONOMY),
+            "names": {"primary": row.get("name", f"Synthetic Shop {i}")},
+            "brand": row.get("brand", {"names": {"primary": ""}}),
+            "confidence": row.get("confidence", 0.9),
+        }
+        filled.append(record)
+    return gpd.GeoDataFrame(filled, geometry=[Point(0, i) for i in range(len(filled))],
+                            crs="EPSG:4326")
+
+
+def test_the_table_contract_objects_to_an_id_that_is_not_in_the_data(monkeypatch):
+    """The hole the sixth review demonstrated: a nonexistent UUID in a table, every test green.
+
+    The real-data test is the only one in this module that consults the world. This proves it
+    would notice, on a machine that has no world to consult.
+    """
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS",
+                        {"00000000-0000-4000-8000-000000000123": "a record that does not exist"})
+    monkeypatch.setattr(exclusions, "HELD_SERVICE_POINTS", {})
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    bad = missing_or_misplaced_table_ids(_places({"id": "real-shop"}), lifted={})
+    assert any("in a table and not in the data" in line and "000000000123" in line
+               for line in bad), bad
+
+
+def test_the_table_contract_objects_to_an_admission_that_does_not_reach_the_layer(monkeypatch):
+    """An admission is the owner saying this record IS the thing. If it does not select, the
+    decision was recorded and not applied -- which is the failure mode the admissions exist for."""
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {})
+    monkeypatch.setattr(exclusions, "HELD_SERVICE_POINTS", {})
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS",
+                        {"grocery": {"admitted-but-absent": "owner admission, for the control"}})
+    # The frame holds a different record, so the admitted id exists nowhere: BOTH promises break,
+    # and the one this control is about is named in the assertion.
+    bad = missing_or_misplaced_table_ids(_places({"id": "some-other-shop"}), lifted={})
+    assert any("admitted but not published: admitted-but-absent" in line for line in bad), bad
+
+
+def test_the_table_contract_objects_to_an_exclusion_that_is_still_published(monkeypatch):
+    """The other direction, and the one a careless filter order would produce."""
+    monkeypatch.setattr(exclusions, "HELD_SERVICE_POINTS", {})
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    # Excluded in the table that `missing_or_misplaced_table_ids` reads, and NOT excluded in the
+    # one `drop_excluded` reads, which is how a record can be in both states at once.
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {"still-here": "excluded, for the control"})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", set())
+    bad = missing_or_misplaced_table_ids(_places({"id": "still-here"}), lifted={})
+    assert any("excluded but still published: still-here" in line for line in bad), bad
+
+
+def test_the_table_contract_objects_to_a_held_bay_that_is_not_published(monkeypatch):
+    """A held bay is a service point kept BECAUSE it is the only record at its site.
+
+    If it stops being published the site loses its only record, which is the invariant the whole
+    bay episode was about. Planted: held in the table, dropped from the selection.
+    """
+    monkeypatch.setattr(exclusions, "HELD_SERVICE_POINTS",
+                        {"held-bay": "the only record at this site, for the control"})
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {})
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", frozenset({"held-bay"}))
+    bad = missing_or_misplaced_table_ids(_places({"id": "held-bay"}), lifted={})
+    assert bad == ["held but not published, so the site lost its only record: held-bay"], bad
+
+
+def test_the_table_contract_objects_to_a_lifted_bay_whose_parent_is_gone(monkeypatch):
+    """Lifting a bay is only safe while the record that replaces it is published.
+
+    The bay is removed because its parent site carries a proper record; if that parent is not in
+    the selection, the lift removed the site's representation instead of improving it.
+    """
+    monkeypatch.setattr(exclusions, "HELD_SERVICE_POINTS", {})
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {})
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", frozenset())
+    bad = missing_or_misplaced_table_ids(_places({"id": "the-bay"}),
+                                         lifted={"the-bay": "absent-parent"})
+    assert bad == ["a bay was removed and its replacement is not published: "
+                   "the-bay->absent-parent"], bad
+
+
+def test_the_counts_rule_objects_when_the_selector_returns_something_else():
+    """A count quoted without a date is meaningless; a count nothing compares is worse.
+
+    The real test pins 539 / 265 / 26. This proves the comparison happens, against a frame whose
+    answer is one.
+    """
+    bad = count_mismatches(_places({"id": "the-only-shop"}), RECORDED_COUNTS)
+    assert any("grocery: the selector returns 1" in line for line in bad), bad
+    assert len(bad) == 3, bad
+
+
+def test_the_admissions_rule_objects_when_an_admission_misses_the_default_layer(monkeypatch):
+    """The defect that actually happened, planted: an admission keyed on `grocery` alone.
+
+    Three of the 23 stayed out of `supermarket` until owner ask 18, because the admissions were
+    keyed on `grocery` and Overture files those records outside `grocery_store` -- an Aldi as
+    `discount_store`, a Walmart as `department_store`. The taxonomy mask drops them and only a
+    `supermarket` key brings them back. This plants exactly that shape: admitted in `grocery`,
+    filed as a department store, absent from the layer a household gets by default.
+
+    **This control is also what showed the rule's other half was unfalsifiable.** It first planted
+    a specialty-branded admission and expected the classifier assertion to object; what objected
+    was this one, because `grocery_classes` makes the other impossible. The inert half is gone.
+    """
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS",
+                        {"grocery": {"admitted-department-store": "owner admission, for the "
+                                     "control"}})
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", set())
+    frame = _places({"id": "admitted-department-store", "name": "Walmart Supercenter",
+                     "taxonomy": {"primary": "department_store",
+                                  "hierarchy": ["shopping", "department_store"]}})
+    bad = admissions_missing_from_the_default_layer(frame)
+    assert bad == ["admitted and not in the default layer: 'Walmart Supercenter'"], bad
+
+
+def test_the_classifier_rule_objects_to_a_published_record_it_refuses(monkeypatch):
+    """`grocery` is taxonomy-based and never calls `classify_grocery`, which is how a record whose
+    brand is in `NOT_A_GROCERY_BRANDS` was published as a grocery destination (owner ask 14)."""
+    from locfinder.places.grocery import NOT_A_GROCERY_BRANDS
+
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", set())
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    refused_brand = sorted(NOT_A_GROCERY_BRANDS)[0]
+    frame = _places({"id": "not-a-grocery", "name": refused_brand,
+                     "brand": {"names": {"primary": refused_brand}}})
+    bad = published_records_our_classifier_refuses(frame)
+    assert any("not-a-grocery" in line for line in bad), (bad, refused_brand)
+
+
+def test_the_ask_fifteen_rule_objects_to_a_reason_with_no_evidence(monkeypatch):
+    """Each ask-15 reason must carry what it was answering, whether it orphans the site, and
+    evidence from the record's own fields -- never the name alone (the 2026-11-18 decision)."""
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS",
+                        {"thin-reason": "ask 15, 2026-11-23: it looked wrong"})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", set())
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    bad = ask_fifteen_entries_without_their_evidence(_places({"id": "some-shop"}))
+    assert any("does not say what it was answering" in line for line in bad), bad
+    assert any("names no evidence" in line for line in bad), bad
+    assert any("orphans the site" in line for line in bad), bad
+
+
+def test_the_protected_words_rule_objects_to_a_tortilleria_being_removed(monkeypatch):
+    """The explicit condition on ask 15. All three of our sources under-record shops in the
+    neighbourhoods these serve, so a missing record there is evidence about the sources."""
+    monkeypatch.setattr(
+        exclusions, "EXCLUDED_PLACE_IDS",
+        {"a-protected-shop": "ask 15, 2026-11-23: answered cells; Nearest surviving grocery 1km; "
+                             "websites field empty"})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", {"a-protected-shop"})
+    frame = _places({"id": "a-protected-shop", "name": "Tortilleria La Perla"})
+    assert protected_records_removed_by_ask_fifteen(frame) == ["Tortilleria La Perla"]
+
+
+def test_the_protected_words_rule_is_quiet_about_a_record_it_should_not_object_to(monkeypatch):
+    """The other half of a control: it must not object to everything.
+
+    A removal whose name carries none of the protected words is an ordinary ask-15 removal, and a
+    rule that flagged it would make the real-data test unfailable in the useful direction.
+    """
+    monkeypatch.setattr(
+        exclusions, "EXCLUDED_PLACE_IDS",
+        {"an-office": "ask 15, 2026-11-23: answered cells; Nearest surviving grocery 1km; "
+                      "websites field names a staffing agency"})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", {"an-office"})
+    frame = _places({"id": "an-office", "name": "Acme Staffing Solutions"})
+    assert protected_records_removed_by_ask_fifteen(frame) == []
+#: An ask-15 reason with everything the rule requires, used by the quiet control below. Written
+#: once: a reason that satisfies the shape is as much a part of the rule as one that does not.
+WELL_FORMED_ASK15 = ("ask 15, 2026-11-23: answered cells 0 at 20 min; Nearest surviving grocery "
+                     "1.1 km; websites field names a staffing agency")
+
+
+def test_every_rule_is_quiet_on_a_frame_that_breaks_none_of_them(monkeypatch):
+    """The half of a control nobody writes, and the one that makes the other eight mean something.
+
+    A rule that objects to EVERYTHING passes every positive control above. So all six are given a
+    frame they should have nothing to say about -- two records, one of them an ask-15 removal with
+    a well-formed reason, tables that agree with the frame -- and silence is the assertion.
+
+    Progress-note instance 30: a positive control that can pass on the wrong cause is not a
+    control. This is how the eight above are kept from passing on the wrong cause.
+    """
+    monkeypatch.setattr(exclusions, "EXCLUDED_PLACE_IDS", {"dropped-shop": WELL_FORMED_ASK15})
+    monkeypatch.setattr(exclusions, "DROPPED_PLACE_IDS", frozenset({"dropped-shop"}))
+    monkeypatch.setattr(exclusions, "HELD_SERVICE_POINTS", {})
+    monkeypatch.setattr(exclusions, "INCLUDED_PLACE_IDS", {"grocery": {}})
+    frame = _places({"id": "dropped-shop", "name": "Acme Staffing Solutions"},
+                    {"id": "kept-shop", "name": "Corner Grocery"})
+
+    assert missing_or_misplaced_table_ids(frame, lifted={}) == []
+    assert admissions_missing_from_the_default_layer(frame) == []
+    assert published_records_our_classifier_refuses(frame) == []
+    assert ask_fifteen_entries_without_their_evidence(frame) == []
+    assert protected_records_removed_by_ask_fifteen(frame) == []
+    # The counts rule is compared against what this frame actually holds, since the recorded
+    # numbers are about the real extract: one record published, the dropped one gone.
+    assert count_mismatches(frame, published_counts(frame)) == []
+    assert published_counts(frame)["grocery"] == 1, (
+        "the dropped record is still published, so this frame is not the clean one this control "
+        "needs and every assertion above was about something else")
