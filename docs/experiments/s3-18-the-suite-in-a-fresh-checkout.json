@@ -1,0 +1,59 @@
+{
+  "what_this_measures": "how much of this suite actually runs for somebody who has just cloned the repository, with the gitignored build outputs absent",
+  "measured": "2026-12-07",
+  "held_aside": [
+    "data",
+    "spikes/g3-render/fixtures/published"
+  ],
+  "why_they_are_ignored": "they are build outputs: .gitignore's own comment says the generator is what the repository has to carry. That argument is sound and is not what this measures -- this measures the consequence, because a skip reads like a pass",
+  "collected": 2289,
+  "as_the_repository_stands": {
+    "cases": 2289,
+    "passed": 2265,
+    "skipped": 24,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 28.0,
+    "skip_reasons": {
+      "more than one journey exists, so the selected one may legitimately switch": 24
+    },
+    "the_tests_that_did_not_pass": [],
+    "the_first_error": "",
+    "the_last_of_what_pytest_printed": "...................................... [ 56%]\n...........................................................sss.sssssssss [ 59%]\nsssssssss.sss........................................................... [ 62%]\n........................................................................ [ 66%]\n........................................................................ [ 69%]\n........................................................................ [ 72%]\n........................................................................ [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 88%]\n........................................................................ [ 91%]\n........................................................................ [ 94%]\n........................................................................ [ 97%]\n.........................................................                [100%]\n2265 passed, 24 skipped in 27.21s\n",
+    "exit": 0
+  },
+  "as_a_fresh_checkout": {
+    "cases": 2279,
+    "passed": 2221,
+    "skipped": 58,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 13.3,
+    "skip_reasons": {
+      "more than one journey exists, so the selected one may legitimately switch": 24,
+      "the published layer is not on this checkout": 10,
+      "run scripts/export_published_layers.py to build the bundle": 8,
+      "the accepted places frame is not on this machine": 6,
+      "not exported": 3,
+      "run scripts/export_published_layers.py first": 2,
+      "collection skipped": 1,
+      "no published bundle on disk": 1,
+      "no frozen frames on this machine; v2/data/ is not tracked": 1,
+      "the Foursquare snapshot is not on this machine": 1,
+      "no published fixture bundle to check": 1
+    },
+    "the_tests_that_did_not_pass": [],
+    "the_first_error": "",
+    "the_last_of_what_pytest_printed": "...................................... [ 56%]\n................................................sss.ssssssssssssssssss.s [ 60%]\nss...................................................................... [ 63%]\n........................................................................ [ 66%]\n........................................................................ [ 69%]\n........................................................................ [ 72%]\n........................................................................ [ 75%]\n.................................................ssssss................. [ 79%]\n.................s...................................................... [ 82%]\n........................................................................ [ 85%]\n........................................................................ [ 88%]\n........................................................................ [ 91%]\n........................................................................ [ 94%]\n...........................................s.s...ssssssssss............. [ 97%]\n.................................s........s..s                           [100%]\n2221 passed, 58 skipped in 12.52s\n",
+    "exit": 0
+  },
+  "modules_that_cannot_even_be_imported": {
+    "count": 0,
+    "modules": {},
+    "why_it_matters": "a collection error is not a skipped test. pytest aborts the whole run, so the number of tests that execute in a fresh clone is ZERO, not the number that do not depend on the missing file"
+  },
+  "what_happens_in_a_fresh_checkout": "44 fewer tests pass and 34 more skip",
+  "tests_that_run_here": 2289,
+  "tests_that_run_in_a_fresh_checkout": 2279,
+  "what_this_does_not_establish": "that a fresh clone can REBUILD these inputs. Holding them aside measures what the suite does without them; it says nothing about how long the generators take, whether they need the network, or whether an Overture release the project pinned is still downloadable"
+}

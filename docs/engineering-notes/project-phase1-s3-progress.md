@@ -314,11 +314,26 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    `docs/experiments/s3-19-what-one-cell-of-error-costs.json`. It also feeds S3.1: this is the
    first measurement of how much the published answer depends on which cell you are in, taken on
    the 100 m grid, and the 200 m half has not been run.
-9. **Ask-27 F9 has a measurement waiting to be run.**
-   `scripts/measure_the_suite_in_a_fresh_checkout.py` holds `v2/data/` and
-   `fixtures/published/` aside by rename, runs the suite and groups the skips by reason, then puts
-   them back in a `finally`. Committed unrun, because renaming `v2/data` while an adversarial
-   review is reading the tree would poison the review.
+9. ~~**Ask-27 F9, the gitignored build outputs.**~~ **MEASURED AND REPAIRED 2026-12-07, and it was
+   far worse than the finding said.** `scripts/measure_the_suite_in_a_fresh_checkout.py` holds
+   `v2/data/` and `fixtures/published/` aside by rename and runs the suite. **In a fresh clone
+   this suite ran ZERO of its 2,289 tests**, because `tests/test_drawn_pixel.py` resolved its
+   layer stem at import time from the published manifest, so collection aborted and pytest ran
+   nothing at all. A collection error is not a skipped test. Repaired with a module-level skip,
+   plus five `skipif` decorators for five tests that FAILED rather than skipped -- a failure tells
+   somebody who has just cloned the repository that the code is broken. **A fresh checkout now
+   runs 2,221 passed / 58 skipped / 0 failed / 0 errors.**
+   [[project-phase1-s3-nobody-could-run-the-tests]],
+   `docs/experiments/s3-18-the-suite-in-a-fresh-checkout.json`.
+   **Three things the run found that reasoning did not.** The suite recreated `data/layers` while
+   the real directory was held aside, so the first restore refused and left 3 GB under the aside
+   name (nothing lost; the refusal printed the command). My own guard caught **14 MB of TRACKED
+   `osmfinder` output under `v2/files/`**, which `.gitignore` claims to ignore -- an ignore rule
+   does not untrack what is already tracked, and nothing in this repository references those three
+   files, not even by their slice ids. **Ask 31.** And the syntactic tripwire I wanted -- "no test
+   module may read a file at import" -- finds **0 of 61 modules**, including the one that aborted
+   the suite, because the read sits behind a helper call. The measurement is the guard for this
+   class, and it is run by hand.
 10. Carried: the 43 WEAK rows, three held bays, the pharmacy shortlist, FSQ promotion to the
     identity pass, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question,
     the band choice for §12 item 6, E1c's interval method and the exact-distance cap, the
@@ -338,7 +353,7 @@ passed between them.
 
 **Communication.** Plain English, bullets, next steps split into mine versus theirs. Every ask
 carries what is asked, what goes wrong if it is left alone, and the recommendation, and must be
-answerable without scrolling. Number every ask; the next is **31**.
+answerable without scrolling. Number every ask; the next is **32**.
 
 **TWO ASKS ARE OPEN.** **29:** any of the reading-test reader's words that can still be recalled
 -- what they said the map was for, what they made of the grey, any place they said we had wrong.
@@ -349,6 +364,13 @@ is corroborated by the 5,621 m2 building its point sits inside. Admitting it to
 footprint corroboration and a review"; the corroboration is done and the review is the ask. A
 second `Save A Lot` record was reached in the same run and REFUTED by the footprint screen, so
 nothing is owed on that one.
+**31, new on 2026-12-07:** three `osmfinder` parquet outputs under `v2/files/` are **tracked**,
+14 MB, although `.gitignore` lists `files/` -- an ignore rule does not untrack what is already
+tracked. Nothing in this repository references them: no code, no document, no experiment record,
+not even their slice ids. Untracking them with `git rm --cached` leaves them on this disk and in
+history, and takes 14 MB out of every future clone; keeping them costs that 14 MB and is the safe
+choice if they are the only copy of an input to a committed experiment. **Recommendation:**
+untrack, since nothing names them. Worth a glance from you because it changes what a clone gets.
 [[feedback-write-for-a-reader-who-was-not-here]].
 
 ---

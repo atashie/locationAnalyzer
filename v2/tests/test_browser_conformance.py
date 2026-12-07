@@ -31,11 +31,23 @@ from locfinder.wire import READABLE_ENCODINGS  # noqa: E402
 SPIKE = pathlib.Path(__file__).resolve().parents[1] / "spikes" / "g3-render"
 HARNESS = SPIKE / "worker_conformance.mjs"
 VECTORS = SPIKE / "fixtures" / "conformance" / "vectors.json"
+#: The exported bundle's manifest, a gitignored build output. Defined HERE rather than beside its
+#: first use further down, because a decorator is evaluated at import: the first version of the
+#: guard below referred to the copy declared on line 66 and raised `NameError` at collection,
+#: which took the whole suite down -- the very defect the guard was being added to prevent.
+#: There are two more copies of this path in this file; they are not worth the churn today.
+BUNDLE = SPIKE / "fixtures" / "published" / "manifest.json"
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
 @pytest.mark.skipif(not VECTORS.exists(),
                     reason="run scripts/make_wire_vectors.py to generate the vectors")
+# The harness reads the published bundle, which is a gitignored build output. Without this it
+# FAILED in a fresh checkout rather than skipping -- measured 2026-12-07,
+# `docs/experiments/s3-18-the-suite-in-a-fresh-checkout.json`. A failure tells somebody who has
+# just cloned the repository that the code is broken.
+@pytest.mark.skipif(not BUNDLE.exists(),
+                    reason="run scripts/export_published_layers.py to build the bundle")
 def test_the_browser_decoder_agrees_with_the_python_one():
     out = subprocess.run(["node", str(HARNESS)], capture_output=True, text=True, timeout=300)
     assert out.returncode == 0, f"{out.stdout}\n{out.stderr}"

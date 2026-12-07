@@ -21,6 +21,12 @@ from locfinder.status import (CATEGORY_COST_SELECTED, Criterion, Outcome, Reason
 
 LAYERS = pathlib.Path(__file__).resolve().parents[1] / "data" / "layers"
 PUBLISHED = LAYERS / "own_triangle_grocery_walk.npy"
+#: The exported bundle's manifest. Both are gitignored build outputs, and a test that reads one
+#: without checking FAILS in a fresh checkout rather than skipping -- which tells somebody who has
+#: just cloned the repository that the code is broken. Measured 2026-12-07,
+#: `docs/experiments/s3-18-the-suite-in-a-fresh-checkout.json`.
+BUNDLE = (pathlib.Path(__file__).resolve().parents[1]
+          / "spikes" / "g3-render" / "fixtures" / "published" / "manifest.json")
 
 
 def surface_from(seconds, reason, lower, horizon_s=7200.0) -> Surface:
@@ -679,6 +685,8 @@ def test_the_opening_layer_refuses_to_guess():
         wire.opening_layer({"layers": [{"id": "a"}, {"id": "b", "default_on": True}]})
 
 
+@pytest.mark.skipif(not BUNDLE.exists(),
+                    reason="run scripts/export_published_layers.py to build the bundle")
 def test_the_shipped_bundle_opens_on_exactly_one_layer():
     """The id is deliberately not asserted: pinning it here would re-create the constant this
     function exists to remove. What matters is that the page has one opening answer and that it
@@ -755,6 +763,8 @@ def test_the_slider_bounds_are_read_from_the_page_and_not_restated():
         wire.slider_bounds(app_js + app_js)
 
 
+@pytest.mark.skipif(not BUNDLE.exists(),
+                    reason="run scripts/export_published_layers.py to build the bundle")
 def test_the_opening_slider_minute_is_what_the_measurement_uses():
     """The published artifact has to record the minute the page holds, and say both numbers.
 

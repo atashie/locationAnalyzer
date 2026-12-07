@@ -47,7 +47,13 @@ HELD_SUFFIX = ".held-aside-by-the-fresh-checkout-measurement"
 CANDIDATES = (
     pathlib.Path("data"),
     pathlib.Path("spikes/g3-render/fixtures/published"),
-    pathlib.Path("files"),
+    # `files/` is NOT here, and the reason is a finding this guard produced on its first run.
+    # `.gitignore` lists `files/`, so I listed it as a gitignored input -- and `git check-ignore`
+    # said no, because **three parquet files under it are TRACKED**, 14 MB of `osmfinder` output
+    # committed before the ignore rule existed. An ignore rule does not untrack what is already
+    # tracked. A fresh checkout therefore HAS that directory, so holding it aside would measure
+    # deleting committed files rather than cloning. Ask 31 asks whether to untrack them; until
+    # then they are part of a fresh checkout and this measurement treats them as such.
 )
 
 
@@ -72,17 +78,31 @@ def to_hold() -> list[pathlib.Path]:
     return found
 
 
-def run_the_suite(label: str) -> dict:
-    """One full run, counted from the cases themselves, with the skip reasons grouped."""
+def run_the_suite(label: str, target: tuple[str, ...] = ("tests",)) -> dict:
+    """One full run, counted from the cases themselves, with the skip reasons grouped.
+
+    `target` narrows it to named node ids, which is how the five tests that FAIL rather than skip
+    in a fresh checkout were diagnosed: the hold-aside and the restore stay in one place instead
+    of being copied into a throwaway script, which is how two implementations of one rule start.
+    """
     stamp = time.strftime("%Y%m%d-%H%M%S")
     xml = pathlib.Path(tempfile.gettempdir()) / f"locfinder-fresh-{label}-{stamp}.xml"
     xml.unlink(missing_ok=True)
     started = time.time()
-    done = subprocess.run([str(PYTHON), "-m", "pytest", "tests", f"--junitxml={xml}"],
+    done = subprocess.run([str(PYTHON), "-m", "pytest", *target, f"--junitxml={xml}"],
                           cwd=V2, capture_output=True, text=True, timeout=3600)
     if not xml.exists():
         raise SystemExit(f"[{label}] no junitxml written, so pytest did not run:\n"
                          f"{(done.stdout or '')[-2000:]}\n{(done.stderr or '')[-800:]}")
+    # A collection error is one `<testcase>` with an `<error>` and it is the ANSWER, not a
+    # failure of the measurement: a suite that cannot be collected in a fresh clone does not run
+    # at all there. So the reason is kept rather than summarised away.
+    collection_error = ""
+    for case in ET.parse(xml).getroot().iter("testcase"):
+        node = case.find("error")
+        if node is not None and (node.get("message") or "").strip():
+            collection_error = (node.get("message") or "").strip()[:400]
+            break
     if xml.stat().st_mtime < started - 1.0:
         raise SystemExit(f"[{label}] {xml} is older than the run that wrote it: a stale file")
 
@@ -103,8 +123,70 @@ def run_the_suite(label: str) -> dict:
         "seconds": round(time.time() - started, 1),
         "skip_reasons": dict(reasons.most_common()),
         "the_tests_that_did_not_pass": broke[:40],
+        "the_first_error": collection_error,
+        "the_last_of_what_pytest_printed": (done.stdout or "")[-1200:],
         "exit": done.returncode,
     }
+
+
+def modules_that_cannot_even_be_imported() -> dict:
+    """Every test module that fails at COLLECTION, not at a test.
+
+    A module that reads a file at import time takes the whole suite down with it: pytest reports
+    `Interrupted: 1 error during collection` and runs nothing at all. The default run therefore
+    stops at the first such module and cannot say how many there are, so this asks again with
+    `--continue-on-collection-errors`, which is the only way to see the rest of the list.
+    """
+    done = subprocess.run([str(PYTHON), "-m", "pytest", "tests", "--collect-only",
+                           "--continue-on-collection-errors"],
+                          cwd=V2, capture_output=True, text=True, timeout=1800)
+    offenders: dict[str, str] = {}
+    for line in (done.stdout or "").splitlines():
+        if line.startswith("ERROR ") and " - " in line:
+            name, _sep, why = line[len("ERROR "):].partition(" - ")
+            offenders[name.strip()] = why.strip()[:200]
+    return {
+        "count": len(offenders),
+        "modules": offenders,
+        "why_it_matters": (
+            "a collection error is not a skipped test. pytest aborts the whole run, so the number "
+            "of tests that execute in a fresh clone is ZERO, not the number that do not depend on "
+            "the missing file"),
+    }
+
+
+def restore(moved: list[tuple[pathlib.Path, pathlib.Path]]) -> None:
+    """Put every held-aside directory back, and raise if one could not be put back.
+
+    **What happened on the first run.** The suite recreated `data/layers` and `data/triangle`
+    while the real directory was held aside -- something does `mkdir(parents=True, exist_ok=True)`
+    -- so the rename back found the name taken and refused, leaving 3 GB under the aside name and
+    two empty directories in its place. An empty tree is now removed and the restore proceeds,
+    because that case is this script's own doing and nothing can be lost by it: a directory
+    holding no FILE at any depth is removed bottom-up, and anything else still refuses and says
+    the one command that undoes it.
+
+    No `return` anywhere in here, and the failure RAISES: a restoration that cannot finish must
+    not be swallowed by a successful-looking exit.
+    `run_the_exclusions_without_the_frame.py` learned the first half of that.
+    """
+    for path, aside in reversed(moved):
+        if path.exists() and not any(p.is_file() for p in path.rglob("*")):
+            for stale in sorted(path.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+                stale.rmdir()
+            path.rmdir()
+            print(f"removed the empty {path.name} the suite recreated while it was held aside")
+        if path.exists():
+            print(f"CANNOT RESTORE {path}: something has taken its place, and it holds files. "
+                  f"Nothing has been deleted. Put it back by hand:\n    mv '{aside}' '{path}'")
+            continue
+        aside.rename(path)
+    still = [str(a) for _p, a in moved if a.exists()]
+    if still:
+        raise SystemExit("these were NOT put back, and that is the only thing that matters now: "
+                         + ", ".join(still))
+    if moved:
+        print("everything put back")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -112,6 +194,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=pathlib.Path,
                     default=V2.parent / "docs" / "experiments"
                     / "s3-18-the-suite-in-a-fresh-checkout.json")
+    ap.add_argument("--only", nargs="*", default=None,
+                    help="run just these node ids with the inputs held aside, print what pytest "
+                         "said, and write no record. For diagnosing one failure")
     args = ap.parse_args(argv)
 
     if not PYTHON.exists():
@@ -125,6 +210,20 @@ def main(argv: list[str] | None = None) -> int:
                 f"{aside} already exists, so a previous run was interrupted before it put things "
                 f"back. Restore it first, by hand, and nothing else:\n"
                 f"    mv '{aside}' '{path}'")
+
+    if args.only:
+        moved: list[tuple[pathlib.Path, pathlib.Path]] = []
+        try:
+            for path in held:
+                aside = path.with_name(path.name + HELD_SUFFIX)
+                path.rename(aside)
+                moved.append((path, aside))
+                print(f"held aside: {path.relative_to(V2).as_posix()}")
+            got = run_the_suite("only", tuple(args.only))
+            print(got["the_last_of_what_pytest_printed"])
+        finally:
+            restore(moved)
+        return 0
 
     print("the suite as the repository stands ...")
     collected = collect(["tests"])
@@ -143,19 +242,11 @@ def main(argv: list[str] | None = None) -> int:
         fresh = run_the_suite("fresh")
         print(f"  {fresh['passed']:,} passed, {fresh['skipped']} skipped, "
               f"{fresh['failed']} failed, {fresh['errors']} errors, of {fresh['cases']:,} cases")
+        uncollectable = modules_that_cannot_even_be_imported()
+        print(f"  {uncollectable['count']} module(s) cannot be imported at all: "
+              f"{', '.join(sorted(uncollectable['modules'])) or 'none'}")
     finally:
-        # No `return` in here: a restoration that cannot finish must raise, not be swallowed by a
-        # successful-looking exit. `run_the_exclusions_without_the_frame.py` learned this one.
-        for path, aside in reversed(moved):
-            if path.exists():
-                print(f"CANNOT RESTORE {path}: something has taken its place. {aside} is yours.")
-                continue
-            aside.rename(path)
-        still = [str(a) for _p, a in moved if a.exists()]
-        if still:
-            raise SystemExit("these were NOT put back, and that is the only thing that matters "
-                             "now: " + ", ".join(still))
-        print("everything put back")
+        restore(moved)
 
     record = {
         "what_this_measures": (
@@ -170,8 +261,17 @@ def main(argv: list[str] | None = None) -> int:
         "collected": collected,
         "as_the_repository_stands": present,
         "as_a_fresh_checkout": fresh,
-        "tests_that_stop_running": fresh["skipped"] - present["skipped"],
-        "tests_that_break_rather_than_skip": fresh["failed"] + fresh["errors"],
+        "modules_that_cannot_even_be_imported": uncollectable,
+        # A subtraction of skip counts is meaningless when the second run collected nothing: the
+        # first version of this record printed MINUS 24 tests stopped running, which is the sort
+        # of figure that gets quoted. So the headline is what happened, not an arithmetic.
+        "what_happens_in_a_fresh_checkout": (
+            "the suite does not run at all: collection aborts"
+            if fresh["errors"] and fresh["passed"] == 0 else
+            f"{present['passed'] - fresh['passed']:,} fewer tests pass and "
+            f"{fresh['skipped'] - present['skipped']:,} more skip"),
+        "tests_that_run_here": present["passed"] + present["skipped"],
+        "tests_that_run_in_a_fresh_checkout": fresh["passed"] + fresh["skipped"],
         "what_this_does_not_establish": (
             "that a fresh clone can REBUILD these inputs. Holding them aside measures what the "
             "suite does without them; it says nothing about how long the generators take, "
@@ -181,8 +281,9 @@ def main(argv: list[str] | None = None) -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(record, indent=2), encoding="utf-8")
     print(f"\nwrote {args.out}")
-    print(f"{record['tests_that_stop_running']} tests stop running in a fresh checkout, and "
-          f"{record['tests_that_break_rather_than_skip']} break rather than skip")
+    print(f"here: {record['tests_that_run_here']:,} tests run. In a fresh checkout: "
+          f"{record['tests_that_run_in_a_fresh_checkout']:,}. "
+          f"{record['what_happens_in_a_fresh_checkout']}")
     return 0
 
 

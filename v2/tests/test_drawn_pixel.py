@@ -45,6 +45,24 @@ def manifest() -> dict:
     return json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
 
 
+# **This module used to take the whole suite down in a fresh clone.** `STEM` below calls
+# `manifest()` at import time, and the published bundle is a gitignored build output, so in a
+# checkout without it the read raised `FileNotFoundError` during COLLECTION -- and a collection
+# error is not a skipped test: pytest reports `Interrupted: 1 error during collection` and runs
+# NOTHING. Measured 2026-12-07 by holding `data/` and `fixtures/published/` aside:
+# **2,289 tests here, 0 in a fresh checkout**, on account of this one line.
+# `docs/experiments/s3-18-the-suite-in-a-fresh-checkout.json`.
+#
+# A module-level skip is the pytest-sanctioned way to say "this file has nothing to offer without
+# its inputs" without destroying everybody else's run.
+if not (PUBLISHED / "manifest.json").exists():
+    pytest.skip(
+        "the published bundle is absent: it is a gitignored build output, rebuilt with "
+        "scripts/export_published_layers.py. Skipped at module level because reading it at import "
+        "aborts collection and takes the entire suite with it",
+        allow_module_level=True)
+
+
 #: The layer under test, from the bundle's own `default_on` rather than a constant. This was a
 #: literal `"own_triangle_grocery_walk"`, a third copy of a stem the script also held, and the
 #: two agreed with each other long after both had stopped agreeing with the page. Ask 26.

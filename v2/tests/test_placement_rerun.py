@@ -223,6 +223,9 @@ def test_the_run_is_about_the_layer_a_household_opens(doc, oracle):
     assert read_against["page_default_threshold_min"] == oracle["page_default_threshold_min"]
 
 
+@pytest.mark.skipif(
+    not (V2 / "spikes" / "g3-render" / "fixtures" / "published" / "manifest.json").exists(),
+    reason="run scripts/export_published_layers.py to build the bundle")
 def test_it_ran_on_the_opening_state_with_nothing_touched(doc, oracle):
     """One criterion enabled, and it is the one the oracle is about.
 

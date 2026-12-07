@@ -131,6 +131,7 @@ def test_the_specialty_layer_is_published_and_asks_the_same_question_as_its_sibl
     assert label == "Specialty grocer, walk", label
 
 
+@pytest.mark.skipif(not (PUBLISHED / "manifest.json").exists(), reason="not exported")
 def test_every_exported_status_code_is_one_the_decoder_defines():
     manifest = json.loads((PUBLISHED / "manifest.json").read_text(encoding="utf-8"))
     for layer in manifest["layers"]:
