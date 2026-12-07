@@ -16,6 +16,8 @@ import ast
 import pathlib
 import sys
 
+import pytest
+
 V2 = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(V2 / "scripts"))
 
@@ -62,10 +64,20 @@ def test_pasting_the_block_over_an_unchanged_derivation_changes_nothing():
 
 
 def test_the_emitted_block_is_the_block_the_module_already_has():
-    """Byte for byte, line for line, against the committed table. The paste is a no-op.
+    """Line for line against the committed table. The paste is a no-op.
 
-    This is the strongest form of the claim: not "an equivalent dict" but the same text, so a
-    person who pastes it sees no diff and a person who sees a diff knows something really moved.
+    Stronger than "an equivalent dict": the same text, so a person who pastes it sees no diff and
+    a person who sees a diff knows something really moved.
+
+    **It is NOT a byte comparison, and the first version of this docstring and two commit messages
+    called it one** (review 2026-12-07, F12). `read_text()` and `splitlines()` normalise and
+    discard line endings, so a CRLF module and an LF block compare equal here -- which is what we
+    want, since each file keeps its own endings, but it is a line comparison and must say so.
+
+    The slice is also brittle rather than general: it ends at the first column-zero `}` after the
+    declaration, so a value containing a newline followed by one would truncate it. Every value is
+    a single-line string today and the comparison would fail loudly rather than silently if that
+    changed.
     """
     source = (V2 / "locfinder" / "places" / "grocery.py").read_text(encoding="utf-8")
     opening = "NAME_CONFIRMED_SUPERMARKETS: dict[str, str] = {"
@@ -121,8 +133,50 @@ def test_a_sentence_with_a_quote_in_it_still_parses():
     lines, _report = recover.table_block(tricky, {})
     got = parsed(lines)
     assert got == tricky
+    # The apostrophe appears as itself rather than as `\\u2019`. **This is about the bytes in the
+    # file, not about the string**: review 2026-12-07 F20a measured that
+    # `ast.literal_eval(json.dumps(v, ensure_ascii=True)) == v`, so the escaped form parses to the
+    # same character and the earlier explanation here -- that escaping would stop the table
+    # matching the record -- confused source presentation with value. What it really buys is the
+    # line-for-line match with the committed table, which does carry the character.
     assert "\u2019" in "\n".join(lines), (
-        "the non-ASCII character was escaped, so the pasted table stops matching the record")
+        "the non-ASCII character was escaped, so the emitted block no longer matches the bytes of "
+        "the committed table and the paste produces a diff nobody intended")
+
+
+def test_a_key_that_looks_like_an_escape_cannot_overwrite_a_judgement():
+    """Review 2026-12-07, F11. The merge preserved the text and the SERIALISATION lost it.
+
+    Values went through `json.dumps` and keys were interpolated into quotes, so a module key of
+    `\\x61` and a derived key of `a` emitted as two entries that Python parses as one -- and the
+    derived value, being second, won. The report still said one entry was carried over. Today's
+    keys are UUIDs and cannot do this; the function did not require that and did not check it.
+    """
+    lines, report = recover.table_block({"a": "Z derived"}, {r"\x61": "A hand DOUBT"})
+    got = parsed(lines)
+    assert got == {r"\x61": "A hand DOUBT", "a": "Z derived"}, got
+    assert report["carried_over"] == 1
+
+
+def test_the_emitter_refuses_a_value_that_cannot_be_written_as_source():
+    """F13. A lone surrogate survives `ensure_ascii=False` and cannot be encoded as UTF-8, so the
+    block could not become Python source at all. It is refused where it is built rather than at
+    the paste."""
+    with pytest.raises(SystemExit, match="cannot be written as UTF-8"):
+        recover.table_block({"s": "a lone surrogate: \ud800"}, {})
+
+
+def test_the_emitter_checks_its_own_output_and_the_check_can_fail():
+    """The control on the self-check: handed a block that does not say what it means, it refuses.
+
+    This is the shape the destination gate took the same morning -- the check travels with the
+    thing it checks -- and it closes F11 and F13 as a class rather than patching each case.
+    """
+    lines, _report = recover.table_block({"a": "one"}, {})
+    with pytest.raises(SystemExit, match="does not say what it means"):
+        recover.check_the_block_says_what_it_means(lines, {"a": "something else"})
+    # And it accepts the block it really did emit.
+    recover.check_the_block_says_what_it_means(lines, {"a": "one"})
 
 
 def test_the_block_declares_the_table_it_is_pasted_into():

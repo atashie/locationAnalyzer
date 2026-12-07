@@ -7,8 +7,9 @@ metadata:
 
 # Two reads, and a lost judgement
 
-**2026-12-07.** Two items came off the unrepaired list today. They were filed separately, months
-apart, and they turn out to be the same defect wearing different clothes: **a procedure in two
+**2026-12-07.** Two items came off the unrepaired list today. They were filed twelve days apart --
+2026-11-18 and 2026-11-30; an earlier draft of this line said "months apart", which the repository
+does not support -- and they turn out to be the same defect wearing different clothes: **a procedure in two
 steps, where what the first step knew does not reach the second one.** Nothing in either case is
 wrong at a line. Both were found by inspection, both sat recorded, and both survived reviews that
 read the code carefully, because the fault is in a *relationship* and a relationship is not
@@ -58,6 +59,16 @@ over the real planes -- 514 x 643, 255,879 journeys, the committed destination p
 `f4d0e8a2e3f0b956032967e43a889284`, which is the digest already in the build record. Nothing
 published moves.
 
+**What that run does not establish, which this paragraph did not say until the review asked
+(F5).** The recomputation handed to the gate was `seconds.astype(np.float64)` -- the stored
+surface cast, which `wire.earned_surface_fingerprint`'s own docstring names as the input that
+satisfies it trivially. So it establishes that the mask half passes on the real planes and that
+the digest is continuous with the published record. It does **not** independently validate the
+seconds, and it is not a rebuild. Only the build step, with a graph, can earn that half, and the
+record says it already did: 255,879 cells compared, 0 differing. The scratchpad script that
+produced the figure carried this disclosure in its docstring and the artifact a reader keeps did
+not, which is the half that matters.
+
 ### And the consuming side had the same shape
 
 `export_published_layers.load_route_flag` parsed `<stem>_restricted_route_build.json` twice, once
@@ -66,18 +77,27 @@ the flag plane and its fingerprint from another. One read, both fields.
 
 ### The guard, and what was measured before writing it
 
-`tests/test_arrays_are_read_once.py`: no function under `scripts/` or `locfinder/` may call
-`np.load` twice with a syntactically identical path. **Measured first.** Across both directories
-that shape occurred in **exactly one place** -- this writer -- so the rule costs no migration and
-names a defect rather than a style. The same scan over text reads found eleven, every one a
-mutation control that reads a file, mutates it and reads it back, which is that script's whole
-job; so the rule is about ARRAYS, where a fingerprint binds, and is not quietly widened to reads
-whose duplication is the point.
+`tests/test_arrays_are_read_once.py`: no function under `scripts/` or `locfinder/` may read an
+array twice from a syntactically identical path. **Measured first.** Across both directories that
+shape occurred in **exactly one place** -- this writer -- so the rule costs no migration and names
+a defect rather than a style. That part survived review.
+
+**The claim about text reads did not, and the way it failed is worth more than the rule.** I wrote
+that the same scan found "eleven, every one of them a mutation control that reads a file, mutates
+it and reads it back, which is that script's whole job". Recounted at `1f71ddd` with one scope per
+function: **10 groups across 7 files and 9 scopes**; eleven was a count of printed PAIRS. And one
+of the ten was `export_published_layers.load_route_flag` -- **the defect repaired two files away in
+the same commit**. I used it as evidence that duplicates of its kind are deliberate while agreeing
+it was not. Nine of the ten are mutation controls; the tenth was the thing I was fixing. Review
+2026-12-07, F8, and ledger instance 77.
 
 What it does not establish, written in the file so the claim cannot drift upward: an array read
 once into two names, a read inside a helper called twice, and two reads in two different functions
-are all invisible to it. The control that reproduces the defect is on an explicit exemption, and
-its own test asserts the control still contains one.
+are all invisible to it. A **fourth** hole was unlisted until the same review found it -- a keyword
+`np.load(file=p)` and a bare imported `load(p)`, which a rule keyed on positional arguments cannot
+see. Both are now read by `path_read_by`, which reads a call by what it calls. **A list of limits
+is read as the boundary, so a list missing one is worse than no list.** The control that reproduces
+the defect is on an explicit exemption, and its own test asserts the control still contains one.
 
 ## 2. The paste workflow printed over a judgement
 
@@ -105,13 +125,28 @@ the paste, which is worth having and is not a repair.
 * an id the derivation **no longer proposes** stays in the block and is named, because removing a
   chain is a decision the same way adding one is.
 
-The strongest of the eight tests is byte-for-byte: for an unchanged derivation, the emitted block
-equals the block committed in `grocery.py`, line for line. The paste is a no-op, so a diff means
-something really moved. The emitter also writes values with `json.dumps(..., ensure_ascii=False)`
-rather than interpolating them into quotes -- `print(f'"{why}",')` hands you broken Python the
-moment a sentence carries a double quote, which would be found at a paste, months from now, in the
-evidence somebody had just written. Nothing in the table carries one today; one entry does carry a
-curly apostrophe, `Carlie C’s Iga`, which `ensure_ascii=True` would have escaped.
+The strongest of the eleven tests compares the emitted block with the block committed in
+`grocery.py` **line for line**: the paste is a no-op, so a diff means something really moved. Not
+byte for byte, which is what I first called it -- `read_text()` and `splitlines()` normalise line
+endings, deliberately, since each file keeps its own (F12).
+
+The emitter writes keys and values with `json.dumps` rather than interpolating them into quotes.
+`print(f'"{why}",')` hands you broken Python the moment a sentence carries a double quote, and an
+interpolated KEY is worse: review finding F11 showed `\x61` and `a` emitting as two entries that
+Python parses as one, so **the merge preserved the judgement and the serialisation lost it**, with
+the report still saying one entry was carried over. Today's keys are UUIDs and cannot do that; the
+function did not require it and did not check it.
+
+So the emitter now **reads its own block back** and refuses unless it is the mapping it meant to
+emit. That closes F11 and F13 -- a lone surrogate that no UTF-8 file can hold -- as a class rather
+than patching each case, and it is the same shape as the morning's repair: the check travels with
+the thing it checks. A paste is the one step nobody can undo by re-running something.
+
+`ensure_ascii=False` is a **presentation** choice and I first wrote it as a correctness one,
+claiming the default escaping would stop the table matching the record. Measured:
+`ast.literal_eval(json.dumps(v, ensure_ascii=True)) == v`, so `"’"` parses to the same
+apostrophe as the character. What it buys is the line-for-line match with a committed file that
+carries the character itself (F20a).
 
 ### Running it for real found a decision, which is the point
 
@@ -132,12 +167,27 @@ construction. And the sentence "accepts eight ids; the table holds seven" was ar
 happened to stay true for a **different reason** -- the eighth used to be the refused Fresh Market
 and is now the Save-A-Lot -- which is worse than a count going wrong, because nothing goes red.
 
-## The rule both cases leave
+## The rule both cases leave, narrowed after review
 
-**Between two steps, only what is passed survives.** If two steps must agree about a value, one of
-them has to hand it to the other: a return value, a merge, one read bound to a name. Where the gap
-is bridged by prose -- a comment saying the arrays are the same, a docstring saying the tables are
-kept apart -- the agreement is already broken and nothing will go red when it breaks again. Ledger
-instance 76.
+The first version of this section said **"between two steps, only what is passed survives"**, and
+that is a universal these two cases do not support. Immutable, versioned inputs are a
+counterexample: two steps can agree about a value neither hands the other, because the value
+cannot change underneath them. And if "passed" is widened to cover every way of persisting
+something, the sentence stops being falsifiable, which in this project is a defect and not a
+slogan (F19).
+
+What the two cases do support is two concrete requirements:
+
+1. **Bind a check and a digest to the same snapshot.** One read, in hand, used by both.
+2. **Preserve existing judgement text when regenerating the thing that holds it** -- and report a
+   disagreement rather than resolving it.
+
+Neither was wrong at a line, which is why reviews read past them: the fault is a relationship, and
+a relationship is not visible at a line. **"Nothing goes red when it breaks again" was also too
+strong**: the ALDI judgement test would have gone red after a destructive paste, which this note
+says two sections above. A tripwire on one record is worth having and is not a repair -- it tells
+you a judgement went missing, after it went missing, if someone happened to pin that one.
+
+Ledger instances 76 and 77.
 
 Suite 2,244 passed / 0 failed / 0 errors / 24 skipped, of 2,268 collected.

@@ -2303,13 +2303,29 @@ in two steps, where what the first step knew does not reach the second.
 **Both were recorded and both sat.** The first had "no race reproduced" written beside it, and a
 defect without a reproduction is a claim, which can be deferred. Reproducing it took twenty lines.
 
-### The rule
+### The rule, as first written and then narrowed
 
-If two steps must agree about a value, **one of them has to hand it to the other** -- a return
-value, a merge, one read bound to a name. Where the gap is bridged by prose, a comment that the
-arrays are the same or a docstring that the tables are kept apart, the agreement is already broken
-and nothing goes red when it breaks again. Neither of these was wrong at a line, which is why six
-reviews read past them: the fault is a relationship, and a relationship is not visible at a line.
+I first wrote: *"between two steps, only what is passed survives -- if two steps must agree about a
+value, one of them has to hand it to the other, and where the gap is bridged by prose the
+agreement is already broken and nothing goes red when it breaks again."*
+
+**The 2026-12-07 review took both halves apart, and it was right on both.** Immutable, versioned
+inputs are a counterexample to the first: two steps can agree about a value neither hands the
+other, because it cannot change underneath them. Widen "passed" to cover every way of persisting
+something and the sentence stops being falsifiable, which is the defect this whole ledger is
+about. And "nothing goes red" is false for the paste case: the ALDI judgement test would have gone
+red after a destructive paste, as the note said two paragraphs earlier.
+
+What the two cases support is narrower and still useful:
+
+1. **Bind a check and a digest to the same snapshot.** One read, in hand, used by both.
+2. **Preserve existing judgement text when regenerating the artifact that holds it**, and report a
+   disagreement rather than resolving it.
+
+Neither defect was wrong at a line, which is why six reviews read past them: the fault is a
+relationship, and a relationship is not visible at a line. A tripwire on one record -- the test
+pinning the ALDI doubt -- tells you a judgement went missing, after it went missing, if somebody
+happened to pin that one. That is worth having and is not a repair.
 
 ### And the shape of the measurement, which is the other half
 
@@ -2320,5 +2336,39 @@ existing call sites is not a guard, it is a migration nobody asked for -- and th
 own file that it does not cover the rest.
 
 Seventy-six instances now.
+
+---
+
+## 77. The evidence for the rule's scope included the defect I was repairing
+
+The guard above forbids reading the same ARRAY twice in one function, and it is scoped to arrays
+because of a measurement I took before writing it. I ran the same scan over TEXT reads, found
+duplicates, and wrote: *"eleven, every one of them a mutation control that reads a file, mutates it
+and reads it back, which is that script's whole job."* So text reads were left out of the rule.
+
+**One of those duplicates was `export_published_layers.load_route_flag`, which I repaired in the
+same commit for being exactly this defect** -- it parsed one build record twice, taking its horizon
+from one parse and its fingerprint from another. The commit message describes that repair eight
+paragraphs after offering the scan as proof that such duplicates are deliberate.
+
+The count was wrong as well: eleven was a count of printed PAIRS, since a function reading one path
+three times printed two lines. Recounted with one scope per function, 10 groups across 7 files. My
+first attempt to verify the reviewer's recount was wrong in the other direction -- it walked the
+whole tree for the module scope as well as each function and counted every function's group twice,
+reporting 22. Three counts of one thing before the right one.
+
+### The rule
+
+**A scan that justifies a rule's scope must be read, not just totalled.** The total said "eleven
+deliberate"; the list said `export_published_layers.py` on line six, and I had the repair for it
+open in another file. An exclusion from a rule is a claim about every item it excludes, so it is
+the one place where the rows have to be looked at individually rather than counted.
+
+And the narrower habit this is the third instance of: **a figure printed by a script I wrote in the
+same session is not a measurement until I have read what it is a count OF.** Pairs are not groups,
+cases are not files -- the same commit called 122 files "124 files" because 124 was the test-case
+count -- and collected is not passed (instance 74).
+
+Seventy-seven instances now.
 
 

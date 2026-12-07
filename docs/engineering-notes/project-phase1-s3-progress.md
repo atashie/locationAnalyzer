@@ -49,6 +49,13 @@ failed, 0 errors, 24 skipped, of 2,268 collected**, plus **55 card checks** in
 total: the number used to be read off the junitxml `tests` attribute, which is the COLLECTED count,
 so six commit messages reported 24 skips as passes (ledger 74).
 
+**AND NOW WE KNOW WHAT THE 24 SKIPS ARE**, which no figure in this project had said. They are all
+parameter cases of ONE test, `test_a_total_is_affine_in_the_scale_where_only_one_journey_exists`,
+whose condition is `n_journeys != 1`. Established by the 2026-12-07 review. Nothing in this
+project's recent work adds a skip, and the 6 exclusion tests that skip without
+`overture_places_accepted.parquet` do not appear here because that file is present on this
+machine.
+
 **Run the suite with `v2/.venv/Scripts/python.exe -m pytest`, not `uv run`.** On 2026-11-30
 `uv run` resolved to a bare uv-managed interpreter with no pytest, and because `addopts = "-q"`
 hides the totals line, the junitxml reader beside it reported a file left in the session scratchpad
@@ -286,14 +293,39 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    against `grocery.py` itself. Two stale claims went with it, including one whose arithmetic
    stayed true for a different reason.
    **Running the documented workflow for real then found a decision: ask 30.** Both items are
-   written up in [[project-phase1-s3-two-reads-and-a-lost-judgement]], ledger instance 76.
-8. Carried: the 43 WEAK rows, three held bays, the pharmacy shortlist, FSQ promotion to the
-   identity pass, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question,
-   the band choice for §12 item 6, E1c's interval method and the exact-distance cap, the
-   30-second-unit encoding decision, 28 candidate destinations and 4 masked identities.
-   **Two items came off this list on 2026-12-02:** the reading test was run and reported passed
-   (no observations recorded -- ask 29), and Auto-bench was pressed by a real pointer, which
-   filled the samples window from 6 of 20 to 20 of 20.
+   written up in [[project-phase1-s3-two-reads-and-a-lost-judgement]], ledger instances 76 and 77.
+   **REVIEWED THE SAME DAY, and the review is the more useful half.** No P1: the writer has no
+   path to an unearned digest, the control is faithful, the reason-shape check cannot reject a
+   legitimate pair, and the exporter preserves behaviour across ten constructed inputs. Four P2
+   and six P3, **almost all of them about my CLAIMS rather than my code** -- the array guard had an
+   unlisted fourth hole (a keyword `np.load(file=p)`), the merged block could still lose a
+   judgement through an unescaped KEY, the behaviour-preserving figure did not say it was computed
+   with the stored surface as its own recomputation, and the printed line said "nothing a person
+   wrote is in the block" when the repair's whole point is that it is. Worst of all, the
+   measurement that set the guard's scope **counted the exporter defect I repaired in the same
+   commit as evidence that such duplicates are deliberate** -- ledger 77. All repaired; the
+   emitter now reads its own block back and refuses unless it is the mapping it meant to emit.
+   `docs/reviews/2026-12-07-two-reads-and-a-paste-*`.
+8. **Step 7's geocoding half is started, from the impact side.** [[project-phase1-s3-one-cell-of-error]].
+   A 98 m address error gives a household the **wrong yes or no** to the opening 20-minute grocery
+   walk question for **5.5% of structures**, 16.4% at a 10-minute limit, 28.4% at a kilometre --
+   and 0.02% on the drive layer. The accuracy curve is the budget an address box has to fit inside,
+   and it says the tight WALKING thresholds need a rooftop-accurate resolver.
+   `docs/experiments/s3-19-what-one-cell-of-error-costs.json`. It also feeds S3.1: this is the
+   first measurement of how much the published answer depends on which cell you are in, taken on
+   the 100 m grid, and the 200 m half has not been run.
+9. **Ask-27 F9 has a measurement waiting to be run.**
+   `scripts/measure_the_suite_in_a_fresh_checkout.py` holds `v2/data/` and
+   `fixtures/published/` aside by rename, runs the suite and groups the skips by reason, then puts
+   them back in a `finally`. Committed unrun, because renaming `v2/data` while an adversarial
+   review is reading the tree would poison the review.
+10. Carried: the 43 WEAK rows, three held bays, the pharmacy shortlist, FSQ promotion to the
+    identity pass, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question,
+    the band choice for §12 item 6, E1c's interval method and the exact-distance cap, the
+    30-second-unit encoding decision, 28 candidate destinations and 4 masked identities.
+    **Two items came off this list on 2026-12-02:** the reading test was run and reported passed
+    (no observations recorded -- ask 29), and Auto-bench was pressed by a real pointer, which
+    filled the samples window from 6 of 20 to 20 of 20.
 
 **Reviews.** The 2026-11-30 Codex pass is in `docs/reviews/2026-11-30-specialty-layer-and-flag-
 binding-*` -- prompt committed before the run, raw reply, and findings recorded before any repair.

@@ -8,17 +8,30 @@ produced a record binding the plane to a surface nothing had compared.
 replacement's. Both individual reads were correct, which is why six reviews and an inspection
 note did not close it: there is nothing wrong with either line.
 
-**Measured before the rule was written.** Across `scripts/` and `locfinder/`, `np.load` of a
-syntactically identical path twice in one function occurred in exactly ONE place -- the
-destination writer -- so this guard costs no migration and names a defect rather than a style.
-The same scan over text reads found eleven, every one of them a mutation control that reads a
-file, mutates it and reads it back, which is that script's whole job. So the rule is about
-ARRAYS, where a fingerprint binds, and it is not quietly extended to reads whose duplication is
-deliberate.
+**Measured before the rule was written, and the measurement was wrong twice.** Across `scripts/`
+and `locfinder/`, `np.load` of a syntactically identical path twice in one function occurred in
+exactly ONE place -- the destination writer -- and that part holds: this guard costs no migration
+and names a defect rather than a style.
+
+The claim about TEXT reads did not hold, and review 2026-12-07 F8 took it apart.
+
+* The figure was wrong. "Eleven" was a count of printed PAIRS; a function reading one path three
+  times printed two lines. Recounted with one scope per function, the way this file reads them:
+  **10 groups across 7 files and 9 scopes** at `1f71ddd`.
+* **The conclusion was worse.** "Every one of them a mutation control, which is that script's
+  whole job" was contradicted by my own repair in the same commit: one of the ten was
+  `export_published_layers.load_route_flag`, parsing one build record twice, and I fixed it two
+  files away while quoting it as evidence that such duplicates are deliberate. Nine of the ten
+  are mutation controls. The tenth was the defect.
+
+The rule is still about ARRAYS, which is where a fingerprint binds, but that is now a scope
+decision rather than a conclusion drawn from a count that included a defect.
 
 What it does NOT establish: an array read once into two variables, a read in a helper called
-twice, or two reads in two different functions of one build. The rule catches the shape that
-actually occurred, which is the shape a reader of a 400-line build step cannot see.
+twice, or two reads in two different functions of one build. A **fourth** hole was unlisted until
+the same review found it -- a keyword `np.load(file=p)` and a bare imported `load(p)`, both now
+read by `path_read_by`. A list of limits is read as the boundary, so a list that is missing one is
+worse than no list at all.
 """
 from __future__ import annotations
 
@@ -46,6 +59,39 @@ def python_files() -> list[pathlib.Path]:
     return found
 
 
+#: `np.load`'s first parameter. A keyword call reads the same file and looks nothing like a
+#: positional one, which was the guard's fourth hole -- review 2026-12-07, F7.
+PATH_KEYWORD = "file"
+
+
+def path_read_by(node: ast.AST) -> str | None:
+    """The path expression a `load` call reads, or `None` if this call is not one.
+
+    **Read by what the call CALLS**, not by the shape of its arguments. Three forms are the same
+    read and the first version of this guard saw only one of them:
+
+    * `np.load(p)` -- an attribute call with a positional path;
+    * `np.load(file=p)` -- the same function, by keyword, since numpy's parameter is named `file`;
+    * `load(p)` -- `load` imported from numpy, which is not an attribute call at all.
+
+    A keyword that is not the path, `mmap_mode` for instance, says nothing about which file is
+    read and is ignored.
+    """
+    if not isinstance(node, ast.Call):
+        return None
+    func = node.func
+    named = (func.attr if isinstance(func, ast.Attribute)
+             else func.id if isinstance(func, ast.Name) else None)
+    if named != "load":
+        return None
+    if node.args:
+        return ast.dump(node.args[0])
+    for keyword in node.keywords:
+        if keyword.arg == PATH_KEYWORD:
+            return ast.dump(keyword.value)
+    return None
+
+
 def double_reads(source: str) -> dict[str, list[int]]:
     """`{function: [line, line]}` for every array read twice from the same path expression.
 
@@ -60,9 +106,9 @@ def double_reads(source: str) -> dict[str, list[int]]:
                if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
         seen: dict[str, list[int]] = {}
         for node in ast.walk(fn):
-            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-                    and node.func.attr == "load" and node.args):
-                seen.setdefault(ast.dump(node.args[0]), []).append(node.lineno)
+            path = path_read_by(node)
+            if path is not None:
+                seen.setdefault(path, []).append(node.lineno)
         for lines in seen.values():
             if len(lines) > 1:
                 out.setdefault(fn.name, []).extend(sorted(lines))
@@ -113,6 +159,34 @@ def test_the_rule_catches_the_shape_it_was_written_for() -> None:
         "    digest, report = gate(ordinals, stored, reason, recomputed)\n"
     )
     assert double_reads(has) == {}
+
+    # **Review 2026-12-07, F7: the fourth hole, which this file listed three of and implied was
+    # the boundary.** `np.load`'s first parameter is named `file`, so a keyword call reads the
+    # same path twice while matching nothing that looks at positional arguments -- and a `load`
+    # imported from numpy is not an attribute call at all.
+    keyword = ("def build():\n"
+               "    checked = np.load(file=P)\n"
+               "    stamped = np.load(file=P)\n")
+    assert double_reads(keyword) == {"build": [2, 3]}, double_reads(keyword)
+
+    bare = ("from numpy import load\n"
+            "def build():\n"
+            "    a = load(P)\n"
+            "    b = load(P)\n")
+    assert double_reads(bare) == {"build": [3, 4]}, double_reads(bare)
+
+    # A keyword call and a positional one are the same read, so they count together.
+    mixed = ("def build():\n"
+             "    a = np.load(P)\n"
+             "    b = np.load(file=P)\n")
+    assert double_reads(mixed) == {"build": [2, 3]}, double_reads(mixed)
+
+    # And a DIFFERENT keyword argument is not the path: `mmap_mode` says nothing about which file
+    # is read, so two calls that share it and nothing else are not a double read.
+    unrelated = ("def build():\n"
+                 "    a = np.load(P, mmap_mode='r')\n"
+                 "    b = np.load(Q, mmap_mode='r')\n")
+    assert double_reads(unrelated) == {}, double_reads(unrelated)
 
     # A second read in a DIFFERENT function is not what this rule claims to catch, and saying so
     # here stops the claim drifting upward in a later reading.

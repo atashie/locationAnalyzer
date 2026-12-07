@@ -50,9 +50,16 @@ byte the block already in the module, which a test asserts against the committed
 candidates by asking which records are still `unclassified`, so once its answers were in the table
 it stopped seeing them -- 20 candidates where there should be 33 -- and `--emit` printed a table
 WITHOUT them. Anyone following this paragraph as a workflow would have deleted the recovery. It now
-asks `classify_grocery(rec, consult_name_table=False)`, and a re-run emits exactly the ids already
-in the table. Plus `docs/experiments/audit/grocery-name-recovery.csv` with every candidate and
-what happened to it, blank `verdict` column.
+asks `classify_grocery(rec, consult_name_table=False)`, so the records already in the table come
+back as candidates instead of disappearing. **The sentence that used to end this paragraph -- "a
+re-run emits exactly the ids already in the table" -- is false and was left standing through an
+edit of the paragraph around it** (review 2026-12-07, F20b). It was true when it was written and
+stopped being true the moment ask 23 made a new record reachable: today the emitted union is eight
+ids and the table holds seven. A derivation that can propose something new is the point of the
+script, so the claim was wrong to make in the first place.
+
+Plus `docs/experiments/audit/grocery-name-recovery.csv` with every candidate and what happened to
+it, blank `verdict` column.
 
 **The candidate population moves with the tables, so the count is dated whenever it is written.**
 34 of the 272 on 2026-11-18; **29, of which 8 accepted, on 2026-12-07**. Ask 23 put `Save-A-Lot`
@@ -74,6 +81,7 @@ Run from `v2/`:
 from __future__ import annotations
 
 import argparse
+import ast
 import collections
 import csv
 import json
@@ -150,11 +158,20 @@ def table_block(accepted: dict[str, str], existing: dict[str, str]) -> tuple[lis
       chain is a decision, the same way `SUPERMARKET_BRANDS` says adding one is; a record that
       stops qualifying is a finding to look at, not a row to drop while somebody pastes.
 
-    The value is written with `json.dumps`, not interpolated into quotes: a sentence carrying a
-    double quote or a backslash makes the interpolated form print broken Python, which would be
-    discovered at a paste, months later, in the evidence somebody had just written.
-    `ensure_ascii=False` because one record is named `Carlie C’s Iga` and an escaped
-    apostrophe stops the table matching the record it describes.
+    Keys and values both go through `json.dumps`, not interpolated into quotes: a sentence
+    carrying a double quote or a backslash makes the interpolated form print broken Python, which
+    would be discovered at a paste, months later, in the evidence somebody had just written. And
+    an interpolated KEY is how a block can preserve a judgement and lose it in the same breath --
+    review 2026-12-07, F11, where `\x61` and `a` emitted as two entries that Python parses as one.
+
+    `ensure_ascii=False` is a PRESENTATION choice and the first version of this docstring claimed
+    it was a correctness one. It said the default escaping would stop the table matching the
+    record it describes; measured, `ast.literal_eval(json.dumps(v, ensure_ascii=True)) == v`, so
+    `"’"` parses to the same apostrophe as the character itself. What it really buys is that
+    the emitted bytes match the committed file, which is what the line-for-line test compares.
+
+    `check_the_block_says_what_it_means` then reads the block back and refuses unless it is the
+    mapping it meant to be, because a serialisation defect is invisible in the merge logic.
     """
     merged: dict[str, str] = {}
     report: dict = {
@@ -180,10 +197,48 @@ def table_block(accepted: dict[str, str], existing: dict[str, str]) -> tuple[lis
 
     lines = ["NAME_CONFIRMED_SUPERMARKETS: dict[str, str] = {"]
     for pid, why in sorted(merged.items(), key=lambda kv: kv[1]):
-        lines.append(f'    "{pid}":')
+        # The KEY goes through the same serialiser as the value. Interpolated into quotes, a key
+        # of `\x61` emitted beside a key of `a` as two entries Python parses as ONE, and the
+        # second value won -- so the merge preserved a judgement and the serialisation lost it.
+        # Review 2026-12-07, F11.
+        lines.append(f"    {json.dumps(pid, ensure_ascii=False)}:")
         lines.append(f"        {json.dumps(why, ensure_ascii=False)},")
     lines.append("}")
+    check_the_block_says_what_it_means(lines, merged)
     return lines, report
+
+
+def check_the_block_says_what_it_means(lines: list[str], merged: dict[str, str]) -> None:
+    """Read the emitted block back as Python and refuse unless it is the mapping it meant to be.
+
+    **The check travels with the thing it checks**, which is the shape the destination gate took
+    the same morning. Two review findings were serialisation defects a reader of the merge logic
+    could not see -- an escaped key that collides with a plain one, and a lone surrogate that no
+    UTF-8 file can hold -- and a self-check closes that class rather than patching each case as it
+    is found. A paste is the one step nobody can undo by re-running something.
+    """
+    block = "\n".join(lines)
+    try:
+        block.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise SystemExit(
+            f"this block cannot be written as UTF-8, so it could not become Python source at "
+            f"all: {exc}. One of the sentences carries a character no file can hold -- a lone "
+            "surrogate, usually from text that was decoded badly upstream. Fix the sentence")
+    try:
+        written = ast.literal_eval(block[block.index("{"):])
+    except (SyntaxError, ValueError) as exc:
+        raise SystemExit(
+            f"this block is not valid Python, so pasting it would break the module: {exc}")
+    if written != merged:
+        lost = sorted(set(merged) - set(written))
+        changed = sorted(k for k in set(merged) & set(written) if merged[k] != written[k])
+        raise SystemExit(
+            f"the emitted block does not say what it means: {len(lost)} id(s) disappear when it "
+            f"is parsed and {len(changed)} change value. Missing: {lost[:3]}. Changed: "
+            f"{changed[:3]}. Two ids that differ only by an escape sequence parse as one key, and "
+            "the second one wins -- which is how a block can preserve a judgement and lose it in "
+            "the same breath")
 
 
 def gate(name: str, reached: int, found: int) -> None:
@@ -305,9 +360,15 @@ def main() -> None:
         lines, merge = table_block(accepted, NAME_CONFIRMED_SUPERMARKETS)
         print("\n# ---- paste into locfinder/places/grocery.py ----")
         print("\n".join(lines))
-        print(f"\n{merge['carried_over']} entr{'y' if merge['carried_over'] == 1 else 'ies'} "
-              f"carried over from the module verbatim, {len(merge['new'])} new from this "
-              "derivation. Nothing a person wrote is in the block from this run.")
+        # Review 2026-12-07, F14. This line used to end "Nothing a person wrote is in the block
+        # from this run", which says the OPPOSITE of what the repair does: the block carries the
+        # hand-written ALDI doubt precisely because it was preserved. It also implied the four
+        # categories partition, and they do not -- `carried_over` counts every id the module
+        # holds, including the ones listed below as disagreeing or as no longer proposed.
+        print(f"\n{merge['carried_over']} entr{'y' if merge['carried_over'] == 1 else 'ies'} kept "
+              f"with the module's own wording, {len(merge['new'])} new from this derivation. "
+              "Nothing a person wrote has been replaced. The counts below overlap: an entry kept "
+              "can also be one the derivation now disagrees with, or one it no longer proposes.")
         for pid in merge["new"]:
             print(f"  NEW                {pid}")
         for pid, both in merge["the_derivation_disagrees_with_the_module"].items():
