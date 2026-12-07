@@ -41,6 +41,47 @@ def test_the_worst_a_neighbour_says_is_measured_per_cell():
     assert got[2, 0] == cost.NOT_APPLICABLE, "a cell with no published minute has nothing to move"
 
 
+def test_a_ring_is_the_cells_exactly_that_far_out():
+    """A resolver's error is not always one cell, so the answer has to be a curve. The ring at
+    distance k is every cell k steps out and none closer -- 8 of them at 1, 16 at 2, 24 at 3."""
+    assert len(cost.ring(1)) == 8
+    assert set(cost.ring(1)) == set(cost.EIGHT)
+    assert len(cost.ring(2)) == 16
+    assert len(cost.ring(3)) == 24
+    assert (0, 0) not in cost.ring(2)
+    assert all(max(abs(dr), abs(dc)) == 2 for dr, dc in cost.ring(2))
+
+
+def test_a_ring_wider_than_the_plane_has_no_cells_rather_than_crashing():
+    """A ten-cell ring on a three-cell plane reaches nothing, which is an answer and not an error.
+
+    It WAS an error: the shift computed its source window and its destination window separately,
+    and for an offset at least as large as the dimension the two disagreed in size --
+    `could not broadcast input array from shape (1,2) into shape (0,0)`. The accuracy curve runs
+    out to ten cells, so this is the row that found it. The destination window is now derived from
+    the source window by subtracting the offset, which cannot disagree with it.
+    """
+    got = cost.worst_minute_move(VALUE, STATUS, cost.ring(10))
+    assert got[1, 1] == 0, "nothing is reachable at ten cells, so nothing moves"
+    flips = cost.threshold_flips(VALUE, STATUS, 20, cost.ring(10))
+    assert flips["cells_inside_with_a_neighbour_outside"] == 0
+    assert flips["chance_a_random_one_cell_error_flips_the_answer"] == 0.0
+
+
+def test_a_bigger_ring_cannot_make_the_answer_look_safer():
+    """On a plane that gets steadily worse outward, two cells of error must flip at least as much
+    as one. A curve that goes the wrong way means the ring is wrong, not the map."""
+    value = np.array([[10, 10, 10, 10, 60],
+                      [10, 10, 10, 10, 60],
+                      [10, 10, 10, 10, 60],
+                      [10, 10, 10, 10, 60],
+                      [10, 10, 10, 10, 60]], dtype=np.uint8)
+    status = np.zeros((5, 5), dtype=np.uint8)
+    one = cost.threshold_flips(value, status, 20, cost.ring(1))
+    two = cost.threshold_flips(value, status, 20, cost.ring(2))
+    assert two["cells_inside_with_a_neighbour_outside"] > one["cells_inside_with_a_neighbour_outside"]
+
+
 def test_the_average_direction_is_measured_as_well_as_the_worst_one():
     """The worst of eight directions is not what a household faces; they land in ONE of them.
 

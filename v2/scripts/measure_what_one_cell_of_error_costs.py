@@ -57,6 +57,23 @@ EIGHT = ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1))
 FOUR = ((-1, 0), (0, -1), (0, 1), (1, 0))
 
 
+def ring(cells: int) -> tuple[tuple[int, int], ...]:
+    """Every offset exactly `cells` steps out, and none closer.
+
+    **A resolver's error is not always one cell, so the answer has to be a curve rather than a
+    number.** A rooftop geocode is metres, a street-interpolated one is tens to a few hundred, and
+    a postcode centroid is kilometres -- which on this grid is one cell, two or three, and twenty.
+    The ring is the set of places an error of that size can put you, so the flip chance over the
+    ring is the chance of a wrong answer for an error of that size in a direction nobody chose.
+    """
+    if cells < 1:
+        raise SystemExit("a ring at distance 0 is the cell itself, which cannot be an error")
+    return tuple((dr, dc)
+                 for dr in range(-cells, cells + 1)
+                 for dc in range(-cells, cells + 1)
+                 if max(abs(dr), abs(dc)) == cells)
+
+
 def _check(value: np.ndarray, status: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     value = np.asarray(value)
     status = np.asarray(status)
@@ -84,13 +101,16 @@ def _neighbour_views(arr: np.ndarray, offsets=EIGHT):
     for dr, dc in offsets:
         out = np.zeros_like(arr)
         have = np.zeros(arr.shape, dtype=bool)
-        r0, r1 = max(0, dr), min(nrows, nrows + dr)
-        c0, c1 = max(0, dc), min(ncols, ncols + dc)
-        # The destination window, and the source window shifted by (dr, dc).
-        dr0, dr1 = max(0, -dr), min(nrows, nrows - dr)
-        dc0, dc1 = max(0, -dc), min(ncols, ncols - dc)
-        out[dr0:dr1, dc0:dc1] = arr[r0:r1, c0:c1]
-        have[dr0:dr1, dc0:dc1] = True
+        # The SOURCE window, clamped so an offset at least as wide as the plane leaves it empty.
+        r0 = max(0, dr)
+        r1 = max(r0, min(nrows, nrows + dr))
+        c0 = max(0, dc)
+        c1 = max(c0, min(ncols, ncols + dc))
+        # And the destination window DERIVED from it, rather than computed again. Computing both
+        # independently is what broke the ten-cell ring on a three-cell plane: the two windows
+        # disagreed in size and numpy refused the assignment.
+        out[r0 - dr:r1 - dr, c0 - dc:c1 - dc] = arr[r0:r1, c0:c1]
+        have[r0 - dr:r1 - dr, c0 - dc:c1 - dc] = True
         yield out, have
 
 
@@ -268,6 +288,22 @@ def summarise(value: np.ndarray, status: np.ndarray, *, thresholds=(10, 20, 30),
             "number into no answer, which is a less harmful failure than a wrong number and a "
             "more visible one: the page shades it and says so"),
         "thresholds": [threshold_flips(value, status, t, weights=weights) for t in thresholds],
+        "the_accuracy_curve": [
+            {
+                "error_cells": k,
+                "error_about_m": round(k * 98.0),
+                **{f"flip_chance_at_{t}_min": threshold_flips(
+                    value, status, t, ring(k), weights=weights
+                )["chance_weighted_by_structures"] for t in thresholds},
+            }
+            for k in (1, 2, 3, 5, 10)
+        ],
+        "what_the_accuracy_curve_is_for": (
+            "an address box does not exist yet, and this is the budget it has to fit inside. Each "
+            "row is the chance that an error of that size, in a direction nobody chose, gives a "
+            "household the wrong answer to their own threshold question -- weighted by structures. "
+            "A rooftop geocode is metres, a street-interpolated one tens to a few hundred, a "
+            "postcode centroid kilometres"),
         "what_this_does_not_establish": (
             "anything about a geocoder. No address was resolved: this is the cost of being one "
             "cell out, whatever puts you there, which is the budget a resolver has to fit inside. "

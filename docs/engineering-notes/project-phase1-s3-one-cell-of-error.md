@@ -61,6 +61,37 @@ So the plain statement: **a 98 m address error gives a household the wrong answe
 question about one time in eighteen at the 20-minute limit the page opens on, and about one time
 in six at a 10-minute limit.** Not a wrong number -- the wrong yes or no.
 
+## The budget, as a curve rather than a number
+
+A resolver's error is not always one cell. A rooftop geocode is metres, a street-interpolated one
+is tens to a few hundred, a postcode centroid is kilometres -- which on this grid is one cell, two
+or three, and ten. So the figure is measured over the **ring** at each distance: every cell exactly
+that far out, which is the set of places an error of that size can put you.
+
+Chance that an error of that size, in a direction nobody chose, gives the household the **wrong
+yes or no**, weighted by structures, on `own_triangle_grocery_walk`:
+
+| error | about | at 10 min | at 20 min | at 30 min |
+|---|---|---:|---:|---:|
+| 1 cell | 98 m | 16.4% | **5.5%** | 2.4% |
+| 2 cells | 196 m | 26.6% | 9.2% | 4.0% |
+| 3 cells | 294 m | 35.4% | 12.5% | 5.4% |
+| 5 cells | 490 m | 49.6% | 17.9% | 7.9% |
+| 10 cells | 980 m | **69.2%** | 28.4% | 13.5% |
+
+A postcode-centroid resolver, about a kilometre out, answers a 10-minute walking question wrongly
+**more often than it answers it rightly**. The same error on the drive layer at 20 minutes is
+0.06%.
+
+**The ten-cell row found a defect in the measurement itself.** The neighbour shift computed its
+source window and its destination window separately, and for an offset at least as wide as the
+plane the two disagreed in size: `could not broadcast input array from shape (1,2) into shape
+(0,0)`. It raised rather than returning a wrong number, so nothing measured before it was affected
+-- but the one-cell measurement had been committed before the curve was added, and the crash was
+found by the suite, not by me. The destination window is now derived from the source window by
+subtracting the offset, which cannot disagree with it, and
+`test_a_ring_wider_than_the_plane_has_no_cells_rather_than_crashing` holds it there.
+
 ## Walking and driving are not the same product
 
 `own_triangle_grocery_drive`, at 20 minutes: a random one-cell error flips the answer for **0.06%
