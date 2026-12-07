@@ -1,0 +1,363 @@
+{
+  "what_this_measures": "what a household is shown if their address resolves one cell away from the right cell, measured on the published planes the page decodes",
+  "one_cell_is_about": {
+    "north_south_m": 97.5,
+    "east_west_m": 98.1,
+    "diagonal_m": 138.3,
+    "why_it_matters": "it is the distance a resolver has to beat. A rooftop geocode and a street-interpolated one differ by tens of metres, which is a fraction of a cell here, while a centroid-of-postcode answer is kilometres and is several cells"
+  },
+  "grid": {
+    "nrows": 514,
+    "ncols": 643,
+    "bounds_wgs84": [
+      -79.2,
+      35.7,
+      -78.5,
+      36.15
+    ]
+  },
+  "layers": [
+    {
+      "layer": "own_triangle_grocery_walk",
+      "cells": 330502,
+      "cells_with_a_published_minute": 258048,
+      "worst_minute_move": {
+        "cells_measured": 258048,
+        "median": 4.0,
+        "mean": 5.417,
+        "p90": 11.0,
+        "p99": 31.0,
+        "max": 112,
+        "cells_over_5_min": 72537,
+        "cells_over_10_min": 26312
+      },
+      "worst_minute_move_four_neighbours": {
+        "cells_measured": 258048,
+        "median": 2.0,
+        "mean": 4.04,
+        "p90": 8.0,
+        "p99": 26.0,
+        "max": 112,
+        "cells_over_5_min": 46697,
+        "cells_over_10_min": 17214
+      },
+      "average_minute_move": {
+        "cells_measured": 258048,
+        "median": 1.625,
+        "mean": 2.247,
+        "p90": 4.0,
+        "p99": 11.125,
+        "max": 63,
+        "cells_over_5_min": 16434,
+        "cells_over_10_min": 3399
+      },
+      "why_both_the_worst_and_the_average": "the worst of eight directions answers 'how bad can this get' and the average answers 'how bad is this usually'. A household lands in ONE direction, so the average is the figure that describes them and the maximum is the figure that describes the map",
+      "what_the_minute_move_counts": "the largest difference in PUBLISHED minutes between a cell and any of its eight neighbours that also publishes one. Published minutes are whole numbers, so a difference of 1 can be a quantisation boundary rather than a real disagreement; 2 and above cannot",
+      "structures_where_one_cell_moves_the_figure_over_5_min": {
+        "structures_in_the_cells_counted": 107244.0,
+        "structures_in_the_denominator": 510193.0,
+        "the_denominator_is": "cells with a published minute",
+        "share_of_structures": 0.2102,
+        "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+      },
+      "neighbours_that_cannot_say": {
+        "cells_with_at_least_one": 35507,
+        "structures": {
+          "structures_in_the_cells_counted": 4428.0,
+          "structures_in_the_denominator": 510193.0,
+          "the_denominator_is": "cells with a published minute",
+          "share_of_structures": 0.0087,
+          "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+        },
+        "cells_with_at_least_one_share": 0.1376,
+        "cells_surrounded_by_them": 0
+      },
+      "what_a_neighbour_that_cannot_say_counts": "a neighbouring cell with no published minute at all. One cell of error there turns a number into no answer, which is a less harmful failure than a wrong number and a more visible one: the page shades it and says so",
+      "thresholds": [
+        {
+          "threshold_min": 10,
+          "cells_inside": 25152,
+          "cells_outside": 232896,
+          "cells_inside_with_a_neighbour_outside": 12687,
+          "cells_outside_with_a_neighbour_inside": 13563,
+          "share_of_cells_inside_that_sit_beside_outside": 0.5044,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.1662,
+          "chance_weighted_by_structures": 0.1644,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 40976.0,
+            "structures_in_the_denominator": 82448.0,
+            "the_denominator_is": "cells inside 10 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.497,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        },
+        {
+          "threshold_min": 20,
+          "cells_inside": 74391,
+          "cells_outside": 183657,
+          "cells_inside_with_a_neighbour_outside": 17325,
+          "cells_outside_with_a_neighbour_inside": 15394,
+          "share_of_cells_inside_that_sit_beside_outside": 0.2329,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.0699,
+          "chance_weighted_by_structures": 0.0549,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 46853.0,
+            "structures_in_the_denominator": 250111.0,
+            "the_denominator_is": "cells inside 20 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.1873,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        },
+        {
+          "threshold_min": 30,
+          "cells_inside": 116278,
+          "cells_outside": 141770,
+          "cells_inside_with_a_neighbour_outside": 14944,
+          "cells_outside_with_a_neighbour_inside": 13105,
+          "share_of_cells_inside_that_sit_beside_outside": 0.1285,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.038,
+          "chance_weighted_by_structures": 0.0235,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 28589.0,
+            "structures_in_the_denominator": 354789.0,
+            "the_denominator_is": "cells inside 30 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.0806,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        }
+      ],
+      "what_this_does_not_establish": "anything about a geocoder. No address was resolved: this is the cost of being one cell out, whatever puts you there, which is the budget a resolver has to fit inside. It also says nothing about whether the minutes themselves are right -- two neighbouring cells can agree and both be wrong"
+    },
+    {
+      "layer": "own_triangle_park_walk",
+      "cells": 330502,
+      "cells_with_a_published_minute": 270308,
+      "worst_minute_move": {
+        "cells_measured": 270308,
+        "median": 4.0,
+        "mean": 5.692,
+        "p90": 11.0,
+        "p99": 34.0,
+        "max": 87,
+        "cells_over_5_min": 80048,
+        "cells_over_10_min": 30617
+      },
+      "worst_minute_move_four_neighbours": {
+        "cells_measured": 270308,
+        "median": 2.0,
+        "mean": 4.252,
+        "p90": 9.0,
+        "p99": 29.0,
+        "max": 87,
+        "cells_over_5_min": 52010,
+        "cells_over_10_min": 20287
+      },
+      "average_minute_move": {
+        "cells_measured": 270308,
+        "median": 1.625,
+        "mean": 2.339,
+        "p90": 4.25,
+        "p99": 12.333333333333334,
+        "max": 54,
+        "cells_over_5_min": 19545,
+        "cells_over_10_min": 4472
+      },
+      "why_both_the_worst_and_the_average": "the worst of eight directions answers 'how bad can this get' and the average answers 'how bad is this usually'. A household lands in ONE direction, so the average is the figure that describes them and the maximum is the figure that describes the map",
+      "what_the_minute_move_counts": "the largest difference in PUBLISHED minutes between a cell and any of its eight neighbours that also publishes one. Published minutes are whole numbers, so a difference of 1 can be a quantisation boundary rather than a real disagreement; 2 and above cannot",
+      "structures_where_one_cell_moves_the_figure_over_5_min": {
+        "structures_in_the_cells_counted": 119505.0,
+        "structures_in_the_denominator": 518997.0,
+        "the_denominator_is": "cells with a published minute",
+        "share_of_structures": 0.2303,
+        "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+      },
+      "neighbours_that_cannot_say": {
+        "cells_with_at_least_one": 37867,
+        "structures": {
+          "structures_in_the_cells_counted": 4116.0,
+          "structures_in_the_denominator": 518997.0,
+          "the_denominator_is": "cells with a published minute",
+          "share_of_structures": 0.0079,
+          "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+        },
+        "cells_with_at_least_one_share": 0.1401,
+        "cells_surrounded_by_them": 0
+      },
+      "what_a_neighbour_that_cannot_say_counts": "a neighbouring cell with no published minute at all. One cell of error there turns a number into no answer, which is a less harmful failure than a wrong number and a more visible one: the page shades it and says so",
+      "thresholds": [
+        {
+          "threshold_min": 10,
+          "cells_inside": 32843,
+          "cells_outside": 237465,
+          "cells_inside_with_a_neighbour_outside": 16565,
+          "cells_outside_with_a_neighbour_inside": 17649,
+          "share_of_cells_inside_that_sit_beside_outside": 0.5044,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.1671,
+          "chance_weighted_by_structures": 0.139,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 51100.0,
+            "structures_in_the_denominator": 119236.0,
+            "the_denominator_is": "cells inside 10 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.4286,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        },
+        {
+          "threshold_min": 20,
+          "cells_inside": 88358,
+          "cells_outside": 181950,
+          "cells_inside_with_a_neighbour_outside": 20200,
+          "cells_outside_with_a_neighbour_inside": 17618,
+          "share_of_cells_inside_that_sit_beside_outside": 0.2286,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.0681,
+          "chance_weighted_by_structures": 0.0486,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 47163.0,
+            "structures_in_the_denominator": 282028.0,
+            "the_denominator_is": "cells inside 20 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.1672,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        },
+        {
+          "threshold_min": 30,
+          "cells_inside": 132580,
+          "cells_outside": 137728,
+          "cells_inside_with_a_neighbour_outside": 15891,
+          "cells_outside_with_a_neighbour_inside": 13691,
+          "share_of_cells_inside_that_sit_beside_outside": 0.1199,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.0348,
+          "chance_weighted_by_structures": 0.0205,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 26501.0,
+            "structures_in_the_denominator": 376188.0,
+            "the_denominator_is": "cells inside 30 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.0704,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        }
+      ],
+      "what_this_does_not_establish": "anything about a geocoder. No address was resolved: this is the cost of being one cell out, whatever puts you there, which is the budget a resolver has to fit inside. It also says nothing about whether the minutes themselves are right -- two neighbouring cells can agree and both be wrong"
+    },
+    {
+      "layer": "own_triangle_grocery_drive",
+      "cells": 330502,
+      "cells_with_a_published_minute": 267317,
+      "worst_minute_move": {
+        "cells_measured": 267317,
+        "median": 1.0,
+        "mean": 1.325,
+        "p90": 2.0,
+        "p99": 5.0,
+        "max": 16,
+        "cells_over_5_min": 1479,
+        "cells_over_10_min": 55
+      },
+      "worst_minute_move_four_neighbours": {
+        "cells_measured": 267317,
+        "median": 1.0,
+        "mean": 1.06,
+        "p90": 2.0,
+        "p99": 4.0,
+        "max": 15,
+        "cells_over_5_min": 881,
+        "cells_over_10_min": 35
+      },
+      "average_minute_move": {
+        "cells_measured": 267317,
+        "median": 0.5,
+        "mean": 0.576,
+        "p90": 1.0,
+        "p99": 2.0,
+        "max": 11,
+        "cells_over_5_min": 32,
+        "cells_over_10_min": 1
+      },
+      "why_both_the_worst_and_the_average": "the worst of eight directions answers 'how bad can this get' and the average answers 'how bad is this usually'. A household lands in ONE direction, so the average is the figure that describes them and the maximum is the figure that describes the map",
+      "what_the_minute_move_counts": "the largest difference in PUBLISHED minutes between a cell and any of its eight neighbours that also publishes one. Published minutes are whole numbers, so a difference of 1 can be a quantisation boundary rather than a real disagreement; 2 and above cannot",
+      "structures_where_one_cell_moves_the_figure_over_5_min": {
+        "structures_in_the_cells_counted": 597.0,
+        "structures_in_the_denominator": 523297.0,
+        "the_denominator_is": "cells with a published minute",
+        "share_of_structures": 0.0011,
+        "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+      },
+      "neighbours_that_cannot_say": {
+        "cells_with_at_least_one": 39418,
+        "structures": {
+          "structures_in_the_cells_counted": 3913.0,
+          "structures_in_the_denominator": 523297.0,
+          "the_denominator_is": "cells with a published minute",
+          "share_of_structures": 0.0075,
+          "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+        },
+        "cells_with_at_least_one_share": 0.1475,
+        "cells_surrounded_by_them": 0
+      },
+      "what_a_neighbour_that_cannot_say_counts": "a neighbouring cell with no published minute at all. One cell of error there turns a number into no answer, which is a less harmful failure than a wrong number and a more visible one: the page shades it and says so",
+      "thresholds": [
+        {
+          "threshold_min": 10,
+          "cells_inside": 227725,
+          "cells_outside": 39592,
+          "cells_inside_with_a_neighbour_outside": 10692,
+          "cells_outside_with_a_neighbour_inside": 8513,
+          "share_of_cells_inside_that_sit_beside_outside": 0.047,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.0134,
+          "chance_weighted_by_structures": 0.0043,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 7134.0,
+            "structures_in_the_denominator": 504211.0,
+            "the_denominator_is": "cells inside 10 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.0141,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        },
+        {
+          "threshold_min": 20,
+          "cells_inside": 266476,
+          "cells_outside": 841,
+          "cells_inside_with_a_neighbour_outside": 584,
+          "cells_outside_with_a_neighbour_inside": 439,
+          "share_of_cells_inside_that_sit_beside_outside": 0.0022,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.0006,
+          "chance_weighted_by_structures": 0.0002,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 398.0,
+            "structures_in_the_denominator": 523017.0,
+            "the_denominator_is": "cells inside 20 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.0008,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        },
+        {
+          "threshold_min": 30,
+          "cells_inside": 267296,
+          "cells_outside": 21,
+          "cells_inside_with_a_neighbour_outside": 11,
+          "cells_outside_with_a_neighbour_inside": 8,
+          "share_of_cells_inside_that_sit_beside_outside": 0.0,
+          "chance_a_random_one_cell_error_flips_the_answer": 0.0,
+          "chance_weighted_by_structures": 0.0,
+          "structures_inside_with_a_neighbour_outside": {
+            "structures_in_the_cells_counted": 0.0,
+            "structures_in_the_denominator": 523295.0,
+            "the_denominator_is": "cells inside 30 minutes, the same base as the cell share beside it",
+            "share_of_structures": 0.0,
+            "what_the_weights_are": "building footprints per cell, nearest-resampled onto the published grid, as a proxy for where households are. It counts every structure, so a warehouse district weighs like a neighbourhood"
+          },
+          "what_a_flip_means": "one cell of error here changes the answer to the household's actual question -- whether this place meets their limit -- and not merely the number they are shown"
+        }
+      ],
+      "what_this_does_not_establish": "anything about a geocoder. No address was resolved: this is the cost of being one cell out, whatever puts you there, which is the budget a resolver has to fit inside. It also says nothing about whether the minutes themselves are right -- two neighbouring cells can agree and both be wrong"
+    }
+  ]
+}
