@@ -32,18 +32,34 @@ applied and why the sheet reports which one fired.
 
 ## What it writes
 
-A generated block for `NAME_CONFIRMED_SUPERMARKETS` in `locfinder/places/grocery.py`, on the same
-footing as `OSM_CONFIRMED_SUPERMARKETS`: a **regenerable derivation**, kept apart from the
-hand-curated tables so a data refresh cannot overwrite somebody's judgement.
+A generated block for `NAME_CONFIRMED_SUPERMARKETS` in `locfinder/places/grocery.py`: a
+**regenerable derivation**, kept apart from the hand-curated tables so a data refresh cannot
+overwrite somebody's judgement.
+
+**That separation did not hold, and the table it protects is the one it failed on.** A DOUBT
+paragraph was added to the ALDI entry by hand on 2026-11-18 -- that 4241 Louisburg Rd may be a
+store which relocated in 2019 -- and `--emit` printed the raw derivation, so the block carried the
+one-line evidence sentence and nothing else. Run `--emit`, paste the block, as instructed, and a
+judgement is gone. Separate tables cannot protect a judgement written inside a generated one.
+So `table_block` MERGES: the module's own text wins for any id it already holds, a derivation that
+disagrees is printed with both readings and applied to neither, and an id the derivation has
+stopped proposing is kept and named. The emitted block for an unchanged derivation is byte for
+byte the block already in the module, which a test asserts against the committed file.
 
 **"Regenerable" was false when it was first written** and is true now. This script picks its
 candidates by asking which records are still `unclassified`, so once its answers were in the table
 it stopped seeing them -- 20 candidates where there should be 33 -- and `--emit` printed a table
 WITHOUT them. Anyone following this paragraph as a workflow would have deleted the recovery. It now
 asks `classify_grocery(rec, consult_name_table=False)`, and a re-run emits exactly the ids already
-in the table. Plus
-`docs/experiments/audit/grocery-name-recovery.csv` with every one of the 34 and what happened to
-it, blank `verdict` column.
+in the table. Plus `docs/experiments/audit/grocery-name-recovery.csv` with every candidate and
+what happened to it, blank `verdict` column.
+
+**The candidate population moves with the tables, so the count is dated whenever it is written.**
+34 of the 272 on 2026-11-18; **29, of which 8 accepted, on 2026-12-07**. Ask 23 put `Save-A-Lot`
+into `SUPERMARKET_BRANDS` on 2026-11-30, which made two records reachable by name that were not
+candidates before: one is corroborated by the 5,621 m2 building its point sits inside and is the
+eighth acceptance, and one is refuted by the footprint screen on a neighbour's 1,796 m2 building.
+The difference between 34 and 29 has NOT been attributed row by row.
 
 **Licence.** This uses ODbL building footprints to corroborate a classification that feeds a
 **published** layer. That use was authorised by the owner on 2026-11-18 and the Buildings row in
@@ -60,6 +76,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -83,6 +100,7 @@ from locfinder.places.footprint import (  # noqa: E402
     why_not_corroborated,
 )
 from locfinder.places.grocery import (  # noqa: E402
+    NAME_CONFIRMED_SUPERMARKETS,
     NAME_RECOVERY_REFUSED,
     chain_in_name,
     classify_grocery,
@@ -108,6 +126,64 @@ def place_name(rec) -> str:
         return str(dict(rec.get("names")).get("primary") or "")
     except Exception:
         return ""
+
+
+def table_block(accepted: dict[str, str], existing: dict[str, str]) -> tuple[list[str], dict]:
+    """The block to paste, MERGED with the table it is pasted into, and what merging found.
+
+    **The defect this replaces.** `--emit` printed the raw derivation, so the **DOUBT** paragraph
+    added by hand to the ALDI entry on 2026-11-18 -- that 4241 Louisburg Rd may be a store which
+    relocated in 2019 -- was not in the block, and the workflow this module documents deleted a
+    judgement. Nobody had to make a mistake for that to happen: run `--emit`, paste the block, as
+    instructed.
+
+    So the derivation no longer decides what the table says about a record already in it:
+
+    * An id in the module is emitted with **the module's own text**, whatever the derivation now
+      says about it.
+    * An id only the derivation has is emitted from the derivation. That is what this script is
+      for.
+    * A derivation that **disagrees** with the module is reported with both readings and applied
+      to neither. A changed sentence is evidence about a record, not an instruction to overwrite
+      what a person wrote about it.
+    * An id the derivation **no longer proposes** stays in the block and is named. Removing a
+      chain is a decision, the same way `SUPERMARKET_BRANDS` says adding one is; a record that
+      stops qualifying is a finding to look at, not a row to drop while somebody pastes.
+
+    The value is written with `json.dumps`, not interpolated into quotes: a sentence carrying a
+    double quote or a backslash makes the interpolated form print broken Python, which would be
+    discovered at a paste, months later, in the evidence somebody had just written.
+    `ensure_ascii=False` because one record is named `Carlie C’s Iga` and an escaped
+    apostrophe stops the table matching the record it describes.
+    """
+    merged: dict[str, str] = {}
+    report: dict = {
+        "carried_over": 0,
+        "new": [],
+        "the_derivation_disagrees_with_the_module": {},
+        "no_longer_proposed": [],
+    }
+    for pid in sorted(set(accepted) | set(existing)):
+        if pid in existing:
+            merged[pid] = existing[pid]
+            report["carried_over"] += 1
+            if pid not in accepted:
+                report["no_longer_proposed"].append(pid)
+            elif accepted[pid] != existing[pid]:
+                report["the_derivation_disagrees_with_the_module"][pid] = {
+                    "the_module_says": existing[pid],
+                    "the_derivation_now_says": accepted[pid],
+                }
+        else:
+            merged[pid] = accepted[pid]
+            report["new"].append(pid)
+
+    lines = ["NAME_CONFIRMED_SUPERMARKETS: dict[str, str] = {"]
+    for pid, why in sorted(merged.items(), key=lambda kv: kv[1]):
+        lines.append(f'    "{pid}":')
+        lines.append(f"        {json.dumps(why, ensure_ascii=False)},")
+    lines.append("}")
+    return lines, report
 
 
 def gate(name: str, reached: int, found: int) -> None:
@@ -226,12 +302,22 @@ def main() -> None:
     print(f"\nwrote {out}")
 
     if args.emit:
+        lines, merge = table_block(accepted, NAME_CONFIRMED_SUPERMARKETS)
         print("\n# ---- paste into locfinder/places/grocery.py ----")
-        print("NAME_CONFIRMED_SUPERMARKETS: dict[str, str] = {")
-        for pid, why in sorted(accepted.items(), key=lambda kv: kv[1]):
-            print(f'    "{pid}":')
-            print(f'        "{why}",')
-        print("}")
+        print("\n".join(lines))
+        print(f"\n{merge['carried_over']} entr{'y' if merge['carried_over'] == 1 else 'ies'} "
+              f"carried over from the module verbatim, {len(merge['new'])} new from this "
+              "derivation. Nothing a person wrote is in the block from this run.")
+        for pid in merge["new"]:
+            print(f"  NEW                {pid}")
+        for pid, both in merge["the_derivation_disagrees_with_the_module"].items():
+            print(f"  DISAGREES          {pid}: the module's text is KEPT and the derivation is "
+                  "not applied. This is yours to decide.")
+            print(f"    the module says  : {both['the_module_says']}")
+            print(f"    it now derives   : {both['the_derivation_now_says']}")
+        for pid in merge["no_longer_proposed"]:
+            print(f"  NO LONGER PROPOSED {pid}: kept in the block, because removing a chain is a "
+                  "decision and not a side effect of a re-run.")
 
 
 if __name__ == "__main__":

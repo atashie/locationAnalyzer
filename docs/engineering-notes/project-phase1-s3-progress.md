@@ -41,11 +41,13 @@ it was built, at the top of the document a resuming session reads first.
 
 ## In flight right now, and what comes next
 
-### CURRENT STATE, 2026-11-30. Read this block first; everything below it is older.
+### CURRENT STATE, 2026-12-07. Read this block first; everything below it is older.
 
-**Nothing is running.** `v2-rethink` at **`118c4b9`**, pushed, working tree clean. V2 suite
-**1,880 passed, 0 failed, 0 errors, 26 skipped**, plus **55 card checks** in
-`card_selftest.mjs`.
+**Nothing is running.** `v2-rethink` pushed, working tree clean. V2 suite **2,244 passed, 0
+failed, 0 errors, 24 skipped, of 2,268 collected**, plus **55 card checks** in
+`card_selftest.mjs`. The figure comes from `v2/scripts/suite_counts.py`, which never prints a bare
+total: the number used to be read off the junitxml `tests` attribute, which is the COLLECTED count,
+so six commit messages reported 24 skips as passes (ledger 74).
 
 **Run the suite with `v2/.venv/Scripts/python.exe -m pytest`, not `uv run`.** On 2026-11-30
 `uv run` resolved to a bare uv-managed interpreter with no pytest, and because `addopts = "-q"`
@@ -264,13 +266,27 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    because nothing imports a script. Repaired, and
    `tests/test_every_python_file_parses.py` now parses all 180 hand-written Python files in under
    a second, with its own control against an empty search.
-6. **The destination writer reloads its arrays between checking and stamping** (lines 343 and 402),
-   so a concurrent surface replacement would let it check one surface and stamp another. Found by
-   inspection on 2026-11-30, no race reproduced, not repaired.
-7. **`--emit` prints the raw derivation**, so the hand-added DOUBT note on the ALDI entry is absent
-   from it and the documented paste workflow deletes a judgement. Pinned by
-   `test_the_hand_added_doubt_on_the_aldi_entry_survives`; the real repair is for `--emit` to merge
-   rather than replace.
+6. ~~**The destination writer reloads its arrays between checking and stamping** (lines 343 and
+   402).~~ **DONE 2026-12-07, and the race is no longer a claim.**
+   `scripts/control_destination_fingerprint_reads.py` replaces the surface between the two reads
+   and measures what each shape stamps: the old one binds the record to a surface no gate
+   compared, the new one to the surface it checked.
+   `check_plane_describes_the_surface` now returns `(fingerprint, report)` through
+   `wire.earned_surface_fingerprint`, so **the digest comes back from the function that compared
+   the arrays**, and the writer reads each plane once into a name. The exporter had the same shape
+   on the consuming side, parsing one build record twice. Guarded by
+   `tests/test_arrays_are_read_once.py` -- measured first: that shape occurred in exactly one
+   place in `scripts/` and `locfinder/`, so the rule costs no migration. Behaviour-preserving,
+   measured on the published planes: the repaired gate returns the digest already in the record.
+7. ~~**`--emit` prints the raw derivation**, so the hand-added DOUBT note on the ALDI entry is
+   absent from it.~~ **DONE 2026-12-07.** `table_block` merges: the module's own text wins for any
+   id it already holds, a derivation that disagrees is printed with both readings and applied to
+   neither, and an id the derivation has stopped proposing is kept and named. For an unchanged
+   derivation the emitted block equals the committed block **byte for byte**, which a test asserts
+   against `grocery.py` itself. Two stale claims went with it, including one whose arithmetic
+   stayed true for a different reason.
+   **Running the documented workflow for real then found a decision: ask 30.** Both items are
+   written up in [[project-phase1-s3-two-reads-and-a-lost-judgement]], ledger instance 76.
 8. Carried: the 43 WEAK rows, three held bays, the pharmacy shortlist, FSQ promotion to the
    identity pass, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question,
    the band choice for §12 item 6, E1c's interval method and the exact-distance cap, the
@@ -281,14 +297,26 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
 
 **Reviews.** The 2026-11-30 Codex pass is in `docs/reviews/2026-11-30-specialty-layer-and-flag-
 binding-*` -- prompt committed before the run, raw reply, and findings recorded before any repair.
-Its P1 was in the repair I had just made. The risk ledger
-[[feedback-verify-the-shape-of-the-risk]] is at **67 instances**; 65 is checking that a digest was
-earned while writing down that the artifact was safe, 66 is a source-grid count set beside an
-exported one, and 67 is the stale junitxml.
+Its P1 was in the repair I had just made. The 2026-12-02 pass is in
+`docs/reviews/2026-12-02-controls-on-the-controls-*`: twelve findings, eleven real, two of them
+hit tests the runner had filled in for itself. The risk ledger
+[[feedback-verify-the-shape-of-the-risk]] is at **76 instances**; 74 is the skips inside the
+number I called "passed", 75 is a line no input can reach, and 76 is two steps with nothing
+passed between them.
 
 **Communication.** Plain English, bullets, next steps split into mine versus theirs. Every ask
 carries what is asked, what goes wrong if it is left alone, and the recommendation, and must be
-answerable without scrolling. Number every ask; the next is **24**.
+answerable without scrolling. Number every ask; the next is **31**.
+
+**TWO ASKS ARE OPEN.** **29:** any of the reading-test reader's words that can still be recalled
+-- what they said the map was for, what they made of the grey, any place they said we had wrong.
+**30, new on 2026-12-07:** a `Save-A-Lot` record, `e88cf882-7a31-42ee-b672-e7460dc20846`, now
+reaches the name-recovery derivation because ask 23 put the chain in `SUPERMARKET_BRANDS`, and it
+is corroborated by the 5,621 m2 building its point sits inside. Admitting it to
+`NAME_CONFIRMED_SUPERMARKETS` makes it a published supermarket. Ask 23 said this route "needs
+footprint corroboration and a review"; the corroboration is done and the review is the ask. A
+second `Save A Lot` record was reached in the same run and REFUTED by the footprint screen, so
+nothing is owed on that one.
 [[feedback-write-for-a-reader-who-was-not-here]].
 
 ---

@@ -132,9 +132,18 @@ CURATED_INDEPENDENT_SUPERMARKETS: dict[str, str] = {
 
 
 #: CHAIN supermarkets admitted by an owner decision, by Overture id, with the evidence each one
-#: rests on. **Hand-curated and written by no script**, which a test asserts: a judgement placed in
-#: `NAME_CONFIRMED_SUPERMARKETS` or `OSM_CONFIRMED_SUPERMARKETS` is erased the next time
-#: `recover_brandless_by_name.py` or `prefill_from_osm.py` runs.
+#: rests on. **Hand-curated and written by no script**, which a test asserts, and kept apart from
+#: `NAME_CONFIRMED_SUPERMARKETS` because that table has a generator and this one does not.
+#:
+#: The warning that used to stand here -- that a judgement placed in `NAME_CONFIRMED_SUPERMARKETS`
+#: or `OSM_CONFIRMED_SUPERMARKETS` "is erased the next time `recover_brandless_by_name.py` or
+#: `prefill_from_osm.py` runs" -- was true of one table and one script, and is no longer true of
+#: either. `prefill_from_osm.py` prints no table to paste at all; it writes a sheet. And
+#: `recover_brandless_by_name.py --emit` now MERGES: an id already in `NAME_CONFIRMED_SUPERMARKETS`
+#: comes back with the module's own text, a derivation that disagrees is reported for a person to
+#: decide, and an id the derivation has stopped proposing is kept and named. It printed the raw
+#: derivation until 2026-12-07, and the hand-added DOUBT paragraph on the ALDI entry was the
+#: judgement that would have been deleted by following the documented workflow correctly.
 #:
 #: Kept apart from `CURATED_INDEPENDENT_SUPERMARKETS` because that table is for independents the
 #: owner recognises one at a time. These are the opposite case: large chains whose Overture record
@@ -355,10 +364,18 @@ NAME_CONFIRMED_SUPERMARKETS: dict[str, str] = {
 
 #: Name-recovery proposals that were EXAMINED AND REFUSED, with the reason.
 #:
-#: `recover_brandless_by_name.py` accepts eight ids; `NAME_CONFIRMED_SUPERMARKETS` holds seven.
-#: Without this table that gap reads as an oversight, and the next person to run `--emit` closes
-#: it by pasting an eight-entry block -- undoing a decision by following the documented workflow
-#: correctly. The module has already been bitten once by a derivation that moved under a re-run.
+#: This table holds the record the derivation reaches and a person refused, so that the gap
+#: between what `--emit` proposes and what the module holds reads as a decision rather than as an
+#: oversight. Without it, the next person to run `--emit` closes the gap by pasting a block --
+#: undoing a decision by following the documented workflow correctly. The module has already been
+#: bitten once by a derivation that moved under a re-run.
+#:
+#: **The arithmetic that used to be written here is now a coincidence, so it has gone.** It said
+#: "accepts eight ids; the table holds seven", and the eighth WAS this refusal. Measured
+#: 2026-12-07, the run accepts eight again, and the eighth is now a different record: a
+#: `Save-A-Lot` that ask 23 made reachable by putting the chain in `SUPERMARKET_BRANDS`. The
+#: refused id is screened out before acceptance and is not among the eight at all. A count that
+#: stays true for a new reason is worse than one that goes wrong, because nothing goes red.
 #:
 #: So this is a judgement about one record, kept where judgements go, next to the derivation it
 #: overrides rather than inside it. A refusal here is NOT a removal: the record keeps answering

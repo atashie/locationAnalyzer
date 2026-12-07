@@ -2281,4 +2281,44 @@ constants -- and the keyboard claim is read from the record's own count of Tab p
 
 Seventy-five instances now.
 
+---
+
+## 76. Between two steps, only what is passed survives
+
+Two defects came off the unrepaired list on 2026-12-07 and turned out to be one shape: a procedure
+in two steps, where what the first step knew does not reach the second.
+
+1. **The destination writer** read the surface once to CHECK the destination plane against it and
+   again, sixty lines later, to STAMP the record's `surface_fingerprint`. Replace the file in
+   between and the record binds the plane to a surface nothing compared, while the plane on disk
+   describes the other one. Reproduced, not argued about:
+   `scripts/control_destination_fingerprint_reads.py`. The same shape was on the consuming side,
+   where the exporter parsed one build record twice, taking its horizon from one parse and its
+   fingerprint from another.
+2. **The `--emit` paste workflow** printed the raw derivation for a table that holds a DOUBT
+   paragraph somebody added by hand. Follow the documented workflow correctly and the judgement is
+   deleted. The module's defence was that generated tables are kept apart from curated ones, which
+   cannot protect a judgement written *inside* a generated one -- and that is where this one was.
+
+**Both were recorded and both sat.** The first had "no race reproduced" written beside it, and a
+defect without a reproduction is a claim, which can be deferred. Reproducing it took twenty lines.
+
+### The rule
+
+If two steps must agree about a value, **one of them has to hand it to the other** -- a return
+value, a merge, one read bound to a name. Where the gap is bridged by prose, a comment that the
+arrays are the same or a docstring that the tables are kept apart, the agreement is already broken
+and nothing goes red when it breaks again. Neither of these was wrong at a line, which is why six
+reviews read past them: the fault is a relationship, and a relationship is not visible at a line.
+
+### And the shape of the measurement, which is the other half
+
+Before forbidding "read the same array twice in one function", the shape was counted across
+`scripts/` and `locfinder/`: **one occurrence, the defect itself.** A rule that fires on thirty
+existing call sites is not a guard, it is a migration nobody asked for -- and the same scan over
+*text* reads found eleven, every one of them deliberate. So the rule covers arrays and says in its
+own file that it does not cover the rest.
+
+Seventy-six instances now.
+
 
