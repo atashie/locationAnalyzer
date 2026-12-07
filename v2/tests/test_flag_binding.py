@@ -305,7 +305,8 @@ def test_the_destination_gate_refuses_a_shape_mismatch_rather_than_broadcasting(
     ordinals = np.array([[0, 1], [1, wire.DEST_NONE]], dtype=wire.DEST_DTYPE)
     with pytest.raises(SystemExit, match="shape"):
         persist.check_plane_describes_the_surface(
-            ordinals, stored, np.array([300.0, 600.0]), HORIZON, label="s.npy")
+            ordinals, stored, np.zeros((2, 2), dtype=np.int8),
+            np.array([300.0, 600.0]), HORIZON, label="s.npy")
 
 
 def test_the_destination_gate_reports_the_mask_failure_first_when_both_fail():
@@ -321,4 +322,5 @@ def test_the_destination_gate_reports_the_mask_failure_first_when_both_fail():
     altered[0, 0] += 60.0                                          # and the times disagree
     with pytest.raises(SystemExit, match="names 1 cells the surface gives no journey"):
         persist.check_plane_describes_the_surface(
-            ordinals, stored, altered, HORIZON, label="s.npy")
+            ordinals, stored, np.zeros((2, 2), dtype=np.int8), altered, HORIZON,
+            label="s.npy")

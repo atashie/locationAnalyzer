@@ -127,9 +127,18 @@ CONTROL_SECONDS = 300.0
 CONTROL_DESTINATIONS = [0, 1]
 
 
-def check_plane_describes_the_surface(ordinals, stored, recomputed, horizon_s: float,
-                                      *, label: str) -> dict:
+def check_plane_describes_the_surface(ordinals, stored, reason, recomputed, horizon_s: float,
+                                      *, label: str) -> tuple[str, dict]:
     """Refuse to stamp a destination plane with a surface fingerprint it has not earned.
+
+    Returns `(fingerprint, report)`: **the digest comes back from the function that compared the
+    arrays**, because there is otherwise nothing connecting the verdict to the digest. The writer
+    used to read `<stem>.npy` once here and once again sixty lines later for
+    `wire.surface_fingerprint`, and both reads were correct in a quiet tree -- which is why this
+    sat recorded and unrepaired for a week with "no race reproduced" beside it. A surface replaced
+    between the two reads produces a record that binds the plane to a surface nothing compared,
+    while the plane on disk describes the other one.
+    `scripts/control_destination_fingerprint_reads.py` runs exactly that.
 
     **Pass 49 finding 1** put this check here at all: the fingerprint was taken of whatever
     `<stem>.npy` happened to hold, with nothing establishing that the plane and that surface
@@ -153,6 +162,12 @@ def check_plane_describes_the_surface(ordinals, stored, recomputed, horizon_s: f
     to fail is decoration.
     """
     stored = np.asarray(stored)
+    reason = np.asarray(reason)
+    if reason.shape != stored.shape:
+        raise SystemExit(
+            f"the reason plane has shape {reason.shape} and {label} has shape {stored.shape}, so "
+            "they are not two planes of one surface and the digest of the pair would name "
+            "nothing. Load both from the same build")
     journey = np.isfinite(stored) & (stored <= horizon_s)
     named = np.asarray(ordinals) != wire.DEST_NONE
     orphan = int((named & ~journey).sum())
@@ -163,10 +178,11 @@ def check_plane_describes_the_surface(ordinals, stored, recomputed, horizon_s: f
             f"leaves {missing:,} of the surface's journeys unnamed, so it does not describe "
             f"{label} and must not be stamped with its fingerprint. Rebuild the surface and the "
             "destinations from the same graph")
-    # The value half is `wire.check_seconds_describe_the_surface`, which the flag writer calls
-    # too. It lived here first and was copied nowhere, which is how the flag writer came to have
-    # no comparison at all: the gate was somebody else's local function. One implementation now.
-    return wire.check_seconds_describe_the_surface(stored, recomputed, label=label)
+    # The value half AND the digest are `wire.earned_surface_fingerprint`, which the flag writer
+    # calls too. The value half lived here first and was copied nowhere, which is how the flag
+    # writer came to have no comparison at all: the gate was somebody else's local function. One
+    # implementation now, and one read of the surface behind both answers.
+    return wire.earned_surface_fingerprint(stored, reason, recomputed, label=label)
 
 
 def place_record(row) -> dict:
@@ -339,8 +355,13 @@ def main(argv: list[str] | None = None) -> int:
             idx, seconds_n, xs.ravel(), ys.ravel(), mode=MODE, max_access_m=MAX_ACCESS_M,
             node_cost=node_cost, cutoff_s=HORIZON_S,
         ).reshape(grid.nrows, grid.ncols)
-        seconds_agreement = check_plane_describes_the_surface(
-            ordinals, np.load(LAYERS / f"{STEM}.npy"), recomputed, HORIZON_S,
+        # ONE read of each plane, and both answers -- the verdict and the digest -- come from
+        # these two arrays. Two reads is the defect `control_destination_fingerprint_reads.py`
+        # reproduces: the gate checked one read and the record stamped another.
+        stored_seconds = np.load(LAYERS / f"{STEM}.npy")
+        stored_reason = np.load(LAYERS / f"{STEM}_reason.npy")
+        surface_digest, seconds_agreement = check_plane_describes_the_surface(
+            ordinals, stored_seconds, stored_reason, recomputed, HORIZON_S,
             label=f"{STEM}.npy")
         path = LAYERS / f"{STEM}_selected_destination.npy"
         np.save(path, ordinals)
@@ -398,8 +419,8 @@ def main(argv: list[str] | None = None) -> int:
             # Pass 48 F3's lesson, applied at the start this time rather than after a review.
             "horizon_s": float(HORIZON_S),
             "seconds_agreement_with_the_surface": seconds_agreement,
-            "surface_fingerprint": wire.surface_fingerprint(
-                np.load(LAYERS / f"{STEM}.npy"), np.load(LAYERS / f"{STEM}_reason.npy")),
+            # The gate's own digest, of the arrays it compared. Not a fresh read.
+            "surface_fingerprint": surface_digest,
             "what_it_means": (
                 "the ordinal of the destination the cell's PUBLISHED journey ends at, indexing "
                 f"{STEM}_selected_destination_table.json. DEST_NONE where the cell has no "

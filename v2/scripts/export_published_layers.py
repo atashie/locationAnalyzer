@@ -207,9 +207,11 @@ def load_route_flag(stem: str, shape, horizon_s: float,
             f"{path.name} is {flag.shape} and the surface is {tuple(shape)}; refusing to publish a "
             "disclosure that does not describe this layer")
     meta_path = LAYERS / f"{stem}_restricted_route_build.json"
-    recorded = None
-    if meta_path.exists():
-        recorded = json.loads(meta_path.read_text(encoding="utf-8")).get("horizon_s")
+    # ONE read of the record, for both fields. Parsed twice, this function could take its horizon
+    # from one build of the flag plane and its fingerprint from another -- the same shape as the
+    # destination writer's two reads of the surface, on the consuming side.
+    build = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    recorded = build.get("horizon_s")
     if recorded is None:
         # The raster in the repository predates the field. Accepting it keeps this a check rather
         # than a rebuild, but the gap is named rather than passed over in silence.
@@ -226,7 +228,7 @@ def load_route_flag(stem: str, shape, horizon_s: float,
     # plane with one flag flipped down and one up, because a clear flag is not an assertion and
     # cannot be checked against anything. Provenance can be.
     if fingerprint is not None and meta_path.exists():
-        stated = json.loads(meta_path.read_text(encoding="utf-8")).get("surface_fingerprint")
+        stated = build.get("surface_fingerprint")
         if stated is None:
             print(f"  WARNING: {meta_path.name} records no surface_fingerprint, so this flag "
                   "cannot be tied to the surface it describes. Rebuild it with "
