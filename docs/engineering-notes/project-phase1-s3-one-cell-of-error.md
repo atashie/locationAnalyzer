@@ -144,6 +144,45 @@ both totals are in the record rather than averaged away.
 * **Nothing about where households actually are.** Structures are a proxy for that and a crude
   one.
 
+## And then the other half: what a real geocoder costs
+
+The curve says what an error of a given size costs. What was missing was how far out a real
+resolver is -- and that was measured on **2026-11-03** and has been sitting in
+`v2/data/geocode_bench.json` ever since: 40 OSM address points through the US Census geocoder and
+public Nominatim, with the distance from each answer to the truth.
+
+`scripts/measure_what_a_geocoder_costs.py` puts the two together by sampling rather than by
+arithmetic. Draw a cell weighted by structures from the cells that publish a minute; draw a uniform
+position **inside** it, because a household is somewhere in the cell and the centre is the furthest
+point from every boundary; draw an error distance from the provider's own distribution and a
+uniform direction; then compare the published verdict at the cell that lands in with the verdict at
+the cell the household is really in.
+
+Chance a household is given the **wrong yes or no** on `own_triangle_grocery_walk`, over all
+sampled households that have a published minute, weighted by structures:
+
+| provider | matched | median error | at 10 min | at 20 min | at 30 min |
+|---|---|---|---:|---:|---:|
+| US Census | 33 of 40 | 81 m | 5.07% | **4.93%** | 2.98% |
+| Nominatim | 36 of 40 | 0 m | 1.19% | 1.15% | 0.70% |
+| a perfect geocoder | -- | 0 m | -- | **0.00%** | -- |
+
+**About one household in twenty is told the wrong thing by the Census geocoder at the threshold the
+page opens on.** Another 0.5% are told nothing at all where there was an answer, and 0.13% land
+outside the published area entirely. The last row is the control: a resolver that is never wrong
+must cost nothing, and it measures zero.
+
+**Nominatim's figure is not a fair comparison and the bench says so in its own first line.** The
+truth set is the OSM address point each query was built from, and Nominatim IS built on OSM, so its
+median error of 0 m is partly a statement about the truth rather than about the geocoder. The
+Census number is the one to plan against.
+
+**What this does not establish**, and it is a lot: nothing about what households actually type. The
+40 queries were generated from OSM points, so there is no misspelling, no apartment number, no new
+subdivision, no rural route. And the match RATE is reported but not modelled -- **Census failed to
+resolve 7 of 40 addresses**, 17.5%, which is a bigger problem than the 5% it gets wrong, and a
+different one: the household gets no answer rather than a false one.
+
 ## Two things it feeds
 
 **The address box that does not exist yet** now has a budget: for walk layers at tight thresholds
@@ -156,7 +195,10 @@ the first measurement of how much the published answer depends on the cell you a
 the 100 m grid. The same script run against a 200 m export is the other half of that decision, and
 it has not been run.
 
-Suite 2,259 passed / 0 failed / 0 errors / 24 skipped, of 2,283 collected, by
-`scripts/suite_counts.py`. The first draft of this line said 2,254 of 2,278, which I had typed
+Suite 2,275 passed / 0 failed / 0 errors / 24 skipped, of 2,299 collected, by
+`scripts/suite_counts.py`. An earlier draft of this line said 2,254 of 2,278, which I had typed
 from an estimate before running the counter -- the third time this project has caught a
 hand-written suite figure, and the reason the counter exists.
+
+Records: `docs/experiments/s3-19-what-one-cell-of-error-costs.json` and
+`docs/experiments/s3-20-what-a-geocoder-costs.json`.

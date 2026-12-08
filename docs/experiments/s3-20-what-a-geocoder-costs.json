@@ -1,0 +1,167 @@
+{
+  "what_this_measures": "how often a household is given the wrong yes or no to their own threshold question, using each provider's OWN measured error distribution over the published planes",
+  "layer": "own_triangle_grocery_walk",
+  "measured": "2026-12-07",
+  "the_error_distributions": {
+    "census": {
+      "asked": 40,
+      "matched": 33,
+      "median_m": 81.2,
+      "p90_m": 246.7,
+      "max_m": 555.3,
+      "what_the_error_is_measured_against": "the OSM address point the query was built from, which the bench's own first line says favours Nominatim -- Nominatim IS built on OSM, so its median error of 0 m is partly a statement about the truth set"
+    },
+    "nominatim": {
+      "asked": 40,
+      "matched": 36,
+      "median_m": 0.0,
+      "p90_m": 65.5,
+      "max_m": 477.7,
+      "what_the_error_is_measured_against": "the OSM address point the query was built from, which the bench's own first line says favours Nominatim -- Nominatim IS built on OSM, so its median error of 0 m is partly a statement about the truth set"
+    }
+  },
+  "the_bench_is_from": "2026-11-03, 40 OSM address points in the Phase-0 slice",
+  "weights": {
+    "supplied": true,
+    "from": "own_triangle_buildings_per_cell.npy",
+    "structures_on_the_source_grid": 512633.0,
+    "structures_after_reprojection": 523987.0,
+    "cells_with_a_structure_source": 134477,
+    "cells_with_a_structure_published": 136467,
+    "why_the_total_moves": "NEAREST resampling, which the exporter uses for every plane because a status code is a name and a minute is a decision input. It does not conserve a COUNT: some source cells are read twice and some not at all. The two totals are printed so the distortion is visible rather than assumed away"
+  },
+  "results": [
+    {
+      "provider": "census",
+      "median_error_m": 81.2,
+      "samples": 200000,
+      "seed": 20261217,
+      "threshold_min": 10,
+      "wrong_answers": 10130,
+      "wrong_answer_rate": 0.05065,
+      "became_no_answer": 915,
+      "became_no_answer_rate": 0.00458,
+      "off_the_grid": 265,
+      "off_the_grid_rate": 0.00133,
+      "wrong_answer_rate_among_those_still_on_the_grid": 0.05072,
+      "rate_in_each_half": [
+        0.05019,
+        0.05111
+      ],
+      "what_a_wrong_answer_is": "the page says inside the limit for the cell the geocoder returned and outside it for the cell the household is really in, or the reverse. The verdict at the true cell is taken as the truth, so this measures the product contradicting ITSELF because it was handed the wrong cell -- not whether its minutes are right"
+    },
+    {
+      "provider": "census",
+      "median_error_m": 81.2,
+      "samples": 200000,
+      "seed": 20261227,
+      "threshold_min": 20,
+      "wrong_answers": 9865,
+      "wrong_answer_rate": 0.04933,
+      "became_no_answer": 990,
+      "became_no_answer_rate": 0.00495,
+      "off_the_grid": 258,
+      "off_the_grid_rate": 0.00129,
+      "wrong_answer_rate_among_those_still_on_the_grid": 0.04939,
+      "rate_in_each_half": [
+        0.04919,
+        0.04946
+      ],
+      "what_a_wrong_answer_is": "the page says inside the limit for the cell the geocoder returned and outside it for the cell the household is really in, or the reverse. The verdict at the true cell is taken as the truth, so this measures the product contradicting ITSELF because it was handed the wrong cell -- not whether its minutes are right"
+    },
+    {
+      "provider": "census",
+      "median_error_m": 81.2,
+      "samples": 200000,
+      "seed": 20261237,
+      "threshold_min": 30,
+      "wrong_answers": 5966,
+      "wrong_answer_rate": 0.02983,
+      "became_no_answer": 949,
+      "became_no_answer_rate": 0.00475,
+      "off_the_grid": 279,
+      "off_the_grid_rate": 0.00139,
+      "wrong_answer_rate_among_those_still_on_the_grid": 0.02987,
+      "rate_in_each_half": [
+        0.03026,
+        0.0294
+      ],
+      "what_a_wrong_answer_is": "the page says inside the limit for the cell the geocoder returned and outside it for the cell the household is really in, or the reverse. The verdict at the true cell is taken as the truth, so this measures the product contradicting ITSELF because it was handed the wrong cell -- not whether its minutes are right"
+    },
+    {
+      "provider": "nominatim",
+      "median_error_m": 0.0,
+      "samples": 200000,
+      "seed": 20261217,
+      "threshold_min": 10,
+      "wrong_answers": 2387,
+      "wrong_answer_rate": 0.01193,
+      "became_no_answer": 279,
+      "became_no_answer_rate": 0.00139,
+      "off_the_grid": 68,
+      "off_the_grid_rate": 0.00034,
+      "wrong_answer_rate_among_those_still_on_the_grid": 0.01194,
+      "rate_in_each_half": [
+        0.01219,
+        0.01168
+      ],
+      "what_a_wrong_answer_is": "the page says inside the limit for the cell the geocoder returned and outside it for the cell the household is really in, or the reverse. The verdict at the true cell is taken as the truth, so this measures the product contradicting ITSELF because it was handed the wrong cell -- not whether its minutes are right"
+    },
+    {
+      "provider": "nominatim",
+      "median_error_m": 0.0,
+      "samples": 200000,
+      "seed": 20261227,
+      "threshold_min": 20,
+      "wrong_answers": 2296,
+      "wrong_answer_rate": 0.01148,
+      "became_no_answer": 344,
+      "became_no_answer_rate": 0.00172,
+      "off_the_grid": 74,
+      "off_the_grid_rate": 0.00037,
+      "wrong_answer_rate_among_those_still_on_the_grid": 0.01148,
+      "rate_in_each_half": [
+        0.01139,
+        0.01157
+      ],
+      "what_a_wrong_answer_is": "the page says inside the limit for the cell the geocoder returned and outside it for the cell the household is really in, or the reverse. The verdict at the true cell is taken as the truth, so this measures the product contradicting ITSELF because it was handed the wrong cell -- not whether its minutes are right"
+    },
+    {
+      "provider": "nominatim",
+      "median_error_m": 0.0,
+      "samples": 200000,
+      "seed": 20261237,
+      "threshold_min": 30,
+      "wrong_answers": 1405,
+      "wrong_answer_rate": 0.00702,
+      "became_no_answer": 304,
+      "became_no_answer_rate": 0.00152,
+      "off_the_grid": 71,
+      "off_the_grid_rate": 0.00036,
+      "wrong_answer_rate_among_those_still_on_the_grid": 0.00703,
+      "rate_in_each_half": [
+        0.00715,
+        0.0069
+      ],
+      "what_a_wrong_answer_is": "the page says inside the limit for the cell the geocoder returned and outside it for the cell the household is really in, or the reverse. The verdict at the true cell is taken as the truth, so this measures the product contradicting ITSELF because it was handed the wrong cell -- not whether its minutes are right"
+    }
+  ],
+  "the_control_a_perfect_geocoder": {
+    "samples": 20000,
+    "seed": 20261207,
+    "threshold_min": 20,
+    "wrong_answers": 0,
+    "wrong_answer_rate": 0.0,
+    "became_no_answer": 0,
+    "became_no_answer_rate": 0.0,
+    "off_the_grid": 0,
+    "off_the_grid_rate": 0.0,
+    "wrong_answer_rate_among_those_still_on_the_grid": 0.0,
+    "rate_in_each_half": [
+      0.0,
+      0.0
+    ],
+    "what_a_wrong_answer_is": "the page says inside the limit for the cell the geocoder returned and outside it for the cell the household is really in, or the reverse. The verdict at the true cell is taken as the truth, so this measures the product contradicting ITSELF because it was handed the wrong cell -- not whether its minutes are right"
+  },
+  "what_this_does_not_establish": "that either provider would behave this way on what households actually type. The bench used 40 addresses built FROM OSM points and scored against those same points, which flatters Nominatim and says nothing about a misspelling, an apartment number, a new subdivision or a rural route. Match RATE is reported but not modelled: an address the provider cannot resolve at all is a different failure, and 7 of 40 for Census is a large one"
+}
