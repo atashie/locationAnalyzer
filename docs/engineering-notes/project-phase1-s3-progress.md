@@ -306,7 +306,15 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
    commit as evidence that such duplicates are deliberate** -- ledger 77. All repaired; the
    emitter now reads its own block back and refuses unless it is the mapping it meant to emit.
    `docs/reviews/2026-12-07-two-reads-and-a-paste-*`.
-8. **Step 7's geocoding half is started, from the impact side.** [[project-phase1-s3-one-cell-of-error]].
+8. **Step 7's geocoding half is MEASURED, from both ends.** [[project-phase1-s3-one-cell-of-error]].
+   **With the US Census geocoder, about one household in twenty is given the wrong yes or no at
+   the 20-minute threshold the page opens on** -- 4.93%, structure-weighted, over the published
+   planes, using the provider's own error distribution from the 2026-11-03 bench that had been
+   sitting in `data/geocode_bench.json` unused. Nominatim reads 1.15% and that figure is not a
+   fair comparison: the bench's truth set is the OSM points Nominatim is built from, as its own
+   first line says. Census also failed to resolve **7 of 40** addresses, which is a bigger problem
+   than the 5% it gets wrong and a different one. `docs/experiments/s3-20-what-a-geocoder-costs.json`.
+   The impact half:
    A 98 m address error gives a household the **wrong yes or no** to the opening 20-minute grocery
    walk question for **5.5% of structures**, 16.4% at a 10-minute limit, 28.4% at a kilometre --
    and 0.02% on the drive layer. The accuracy curve is the budget an address box has to fit inside,
