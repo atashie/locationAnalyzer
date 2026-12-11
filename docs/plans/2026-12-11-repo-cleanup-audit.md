@@ -57,15 +57,19 @@ scripts that would silently re-use them as a cache an explicit cache folder (G-4
 every search fails, because the backend it calls is on hiatus. Changing the page, even to add an
 "offline" line, is a deploy, which the standing instruction rules out. If left, a visitor who finds
 the old address gets a page that cannot search. **Recommendation:** leave it, since nobody uses
-the app; revisit only if you revive V1 (section 4).
+the app; revisit only if you revive V1 (U11).
 
-**33. What does Vercel build from, and does it build on every push to `master`?** Nothing in the
-repository records the branch or folder, and the two documents that try contradict each other.
-This matters only for the merge in U11: if Vercel rebuilds `master` automatically, merging after
-V1 has moved into `v1/` starts a build that fails (Vercel keeps the last good page, but it is
-still a deploy). Railway's settings matter only on revival, and may not be readable while the
-plan is paused. **Recommendation:** read the Vercel project's "Production Branch" and "Root
-Directory" and send them to me before U11; nothing else waits on this.
+**33. Does Vercel still build `master` from `frontend/` on every push?** The repository records
+that it does (`frontend/README.md:81`: "automatic deploys from the `master` branch";
+`DEPLOYMENT.md:59`: Root Directory `frontend`), but nobody has checked that against the dashboard
+since. (The contradiction in the deployment documents is Railway's, not Vercel's: `DEPLOYMENT.md:23`
+says `backend/`, the root `Dockerfile` and commit `f5fd1f7` say the repository root.) This matters
+only for the merge in U11: if the recorded settings hold, merging after V1 has moved into `v1/`
+starts a Vercel build that fails, and a build triggered from `master` is a deploy attempt, which
+the standing instruction rules out. What Vercel then serves depends on its settings, which I have
+not checked. Railway's settings matter only on revival, and may not be readable while the plan is
+paused. **Recommendation:** confirm the Vercel project's "Production Branch" and "Root Directory"
+against what the repository records, before U11; nothing else waits on this.
 
 **34. Merge the `skills` branch into `v2-rethink` first, then delete it?** The local `skills`
 branch has 12 commits that `v2-rethink` lacks: 5 are already on GitHub's `master`, **7 exist only
@@ -108,7 +112,9 @@ the owner asks". It is not in the ask list. The record was refused as a supermar
 (ask 22) but still answers 236 cells in the `grocery` layer. If left, the question is lost.
 **Recommendation:** I record it as an open ask in the resume note with the detail from
 `project-phase1-s3-ask22-a-duplicate-is-not-a-new-store.md`; no data change in this cleanup. I have
-not studied the record itself.
+not studied the record itself. Reading the archive ranges found more questions in the same state
+(a third `Save-A-Lot`, an `ALDI` that may have moved, the donut-holes decision); appendix A lists
+them, and U1 records each in the live note rather than numbering them all as asks today.
 
 Not asked, because it is a product decision rather than cleanup: the grocery name matcher misses
 "Trader Joes" without an apostrophe (P-12). No published number is wrong today.
@@ -134,9 +140,10 @@ S (under an hour), M (an afternoon), L (more). **Approve or strike by ID** -- fo
    files before deleting it; delete last.
 4. **Every gate must be able to fail.** Each gate names an input that would make it fail, or the
    item is not ready.
-5. **The three commits nobody has reviewed** (`bc1a739`, `8e36260`, `dc714e3`) are reviewed by the
-   review of whichever unit touches them (R13): `dc714e3` by U1; `bc1a739` by U4 (S-4) and U5;
-   `8e36260` by U5.
+5. **The three commits nobody has reviewed** (`bc1a739`, `8e36260`, `dc714e3`) (R13, F2):
+   `dc714e3` is reviewed with U1, which edits and splits its resume-note changes. `bc1a739` and
+   `8e36260` are reviewed separately by the review session, whatever happens to U5; the review of
+   any unit that touches their files (S-4 for `bc1a739`; U5 for both) says whether it covered them.
 
 ### U0. Merge `skills` (S, waits on ask 34)
 
@@ -219,7 +226,7 @@ v2/MOVED.tsv         old path -> new path, for every file moved
 
 | ID | What |
 |---|---|
-| S-7 | First, a test over every document: each cited path to a V2 file, written `v2/scripts/...` or bare `scripts/...`/`spikes/...` (157 bare citations), must exist, or appear in `MOVED.tsv` **with a destination that exists** (R6). |
+| S-7 | First, a test over every document: each cited path under any of the four V2 roots (`scripts/`, `spikes/`, `tests/`, `locfinder/`), written bare or with the `v2/` prefix, must exist, or appear in `MOVED.tsv` **with a destination that exists** (R6, F4). The 157 bare citations count all four roots. `MOVED.tsv` tells a reader where a cited file went; it does **not** make a committed script that builds an old path runnable again. |
 | S-10 | Then, a committed classification of all 115 tracked scripts and spikes (path, class, where cited), produced by a script so it can be re-run. The audit's classification found every file live or cited; one reviewer found 5 cited nowhere, so the table is derived again, not assumed (R6, R14). |
 | S-8 | Move `_common.py`'s paths and graph-cache guard into `locfinder`; `_common.py` becomes a re-export so archived spikes still run. Retarget `mutate_graph_cache_guard.py`. |
 | S-9 | Move the page to `v2/web/card/` and the publish steps to `v2/pipeline/`; then the rest by S-10's table. |
@@ -231,8 +238,12 @@ run end to end by the runbook; every `control_*` and `mutate_*` script; the head
 pointer and keyboard scripts; `v2/.gitignore:21`, which ignores the published bundle at its present
 path and must follow it; and a check that `test_export_published.py:443-460` still reads the
 page's own files rather than passing on an empty folder. Seven lines in committed evidence
-scripts under `docs/` build the old paths; by rule 2 they are not edited, and S-7's table is what
-keeps them followable. **unchecked**: the seven lines and the 157 count are a reviewer's.
+scripts under `docs/` build the old paths; by rule 2 they are not edited. `v2/MOVED.tsv` lets a
+reader follow them to the moved files; those scripts will not run unchanged after the move, and
+the unit says so beside each one. **unchecked**: the seven lines and the 157 count are a
+reviewer's.
+
+If U5 is kept, S-1 and S-3 from U4 fold into it, since both edit paths U5 changes (R11, F5).
 
 ### U6. Remove duplication in V2 code (M, some items can move numbers)
 
@@ -270,8 +281,8 @@ dropped: seven callers and a test (`test_placement_rerun.py:492`) name `wire.ope
 
 ### U8. Move V1 into `v1/` (M)
 
-Moving files on `v2-rethink` deploys nothing: production is paused and nothing here merges. Only
-U11 needs ask 33.
+Moving files on `v2-rethink` deploys nothing: the V1 backend is paused, the V1 frontend is live
+and builds from `master`, and nothing here merges. Only U11 needs ask 33.
 
 | ID | What |
 |---|---|
@@ -307,7 +318,7 @@ a deploy.
 
 | step | who | what |
 |---|---|---|
-| 1 | owner | Answer ask 33. If Vercel rebuilds `master` on every push, either pause its git integration or set its root to `v1/frontend` first, so the merge starts no failing build. |
+| 1 | owner | Answer ask 33. If Vercel rebuilds `master` on every push, pause its automatic builds (its git integration or an ignored-build rule) before the merge. Setting its root to `v1/frontend` first would itself break the build, because GitHub's `master` has no `v1/` folder until the merge lands (F3). |
 | 2 | me | Units as approved, each reviewed. |
 | 3 | me | Push `v2-rethink`; open a pull request into `master`. |
 | 4 | owner | Review and merge. |
@@ -345,12 +356,15 @@ line exactly once.
 |---|---|
 | 1-45 | header (re-dated), the "three things a household is owed" table, section heading |
 | 46-65 | the 2026-12-07 current state: suite, runner |
+| 66-90 | the 2026-11-30 owner decisions: ask 22 was **refused**, not applied, and 82-84 hold an **unmade** decision on a third `Save-A-Lot` (F1). Line 90's "next ask is 24" is corrected under D-1. |
 | 91-133 | live numbers and the four likely misreads |
-| 156-308 | the 2026-12-07 numbered items 1-7, **kept**: they hold the headless render command, the warning against one-shot `--headless --screenshot`, and the context for open asks 28-31 (R2). Done items shrink to a line each only where nothing live is inside them. |
+| 156-308 | the 2026-12-07 numbered items 1-7: the headless render command, the warning against one-shot `--headless --screenshot`, and the context for open asks 28-31 (R2) |
 | 309-385 | item 8 (geocoding, measured), items 9-10, reviews, communication, open asks |
-| 1081-1488 | **"Decisions the owner owes"**, kept until each entry is checked: it holds a standing owner restriction (1098-1104) and open encoding and publication questions (1458-1487) (R2). Answered entries then move, one by one, with a line saying where. |
+| 1081-1488 | "Decisions the owner owes": holds a standing restriction (1098-1104) and open encoding and publication questions (1458-1487) (R2). Answered entries move later, one by one, with a line saying where. |
 | 1489-1559 | standing and runtime constraints |
+| 1606-1630 | the ledger instances marked "currently live" (29-36) and the units rule: working rules |
 | 1631-1650 | queue heading and the still-open repeat walk |
+| 2415-2446 | item 3j, marked WORKING: the review page's generator, the loopback-server command, and three sandbox facts (F1) |
 | 2447-2468 | open queue items 4-6 and "still blocked", with item 5 corrected |
 
 **Moves to the archive, verbatim**, into
@@ -359,18 +373,66 @@ came from:
 
 | lines | what |
 |---|---|
-| 66-90 | the 2026-11-30 owner decisions (all applied) |
 | 134-155 | the 2026-11-30 code changes |
 | 386-515 | current state, 2026-11-24 (superseded) |
 | 516-733 | current state, 2026-11-19 (superseded) |
-| 734-812 | an owner judgement, since taken |
+| 734-812 | an owner judgement on the review chain, since taken |
 | 813-866 | verified state, 2026-11-16 |
-| 867-1080 | decisions the owner took, 2026-11-17 |
-| 1560-1630 | the stale ledger summary ("63 instances") |
-| 1651-2446 | the finished queue items 0-3m |
+| 867-1080 | decisions the owner took, 2026-11-17 and 2026-11-18 |
+| 1560-1605 | the stale ledger summary ("63 instances") |
+| 1651-2414 | the finished queue items 0 to 3m |
 
-Before the move, a list of every open decision, standing restriction and operating rule in the
-"moves" ranges is written into the live note; if any range holds one, that range stays (R2).
+**Live items inside the "moves" ranges** (F1). I read every line of the eight ranges above on
+2026-12-11. These items are still in force or still open. Before anything moves, U1 writes each one
+into a new section of the live note, "Standing decisions, rules and open questions", as one line
+with its source line number, so the archive holds the history and the live note holds the item.
+
+*Standing owner decisions and instructions:*
+
+| source | item |
+|---|---|
+| 476-482 | Four farms stay **held**, not removed (ask 20, 2026-11-30). A farm is not removed without checking the individual place. |
+| 572-577 | All business and establishment data is **preliminary**; do not present these layers to a household as authoritative. Read with 1098-1104, which decides that nothing the household sees says so. |
+| 869-874 | The restricted-road penalty is **kept as it is**. The real problem, snapping to the wrong nearest road, is a known issue deliberately deferred ([[project-phase1-s3-access-leg-admissibility]]). |
+| 877-879 | Parks: include a site only if it is **designated** a public park, not open space. |
+| 880-882 | The default grocery is "a supermarket you could do a weekly shop at"; specialty grocers are selectable. |
+| 883-886 | Apache §4(b): proceed for now; **revisit before the bundle leaves this machine** for a public audience. |
+| 887-889 | 30-second units: **not taken**; every displayed time is rounded up, and that is documented. Lines 345-351 and 1458-1466 still list this as open, which contradicts it; U1 reconciles them. |
+| 890-895 | The places provider: need documented, integration deferred; the 154 grocery and 180 pharmacy unreached records are documented backlog. |
+| 2335-2337 | **Do not open a Yelp account for the V2 job.** Foursquare is cleared for our ODbL layers, not for uploading into OSM (Decision 17 untouched). |
+
+*Working rules:*
+
+| source | item |
+|---|---|
+| 561-570 | Reviewer invocation: Antigravity read-only with `--sandbox`, no `--mode`; run the one-line smoke test rather than trusting the notes. Also in [[reference-codex-runtime-quirks]]. |
+| 728-732 | An owner holding a filled audit sheet runs `scripts/migrate_audit_sheet.py <their copy>`; never regenerate it. |
+
+*Open items, the owner's:*
+
+| source | item |
+|---|---|
+| 82-84 (stays) | Whether the third `Save-A-Lot`, at 101 Reed St, filed `drugstore`, should be admitted by an `INCLUDED_PLACE_IDS` decision. Unnumbered. |
+| 1076-1079 | Whether the `ALDI` at 4241 Louisburg Rd relocated in 2019. Said to be "in the owner asks"; it is not in the list (same fault as ask 37). The DOUBT note on its table entry carries it in code. |
+| 1749-1752 | Three deletions owed since pass 54: `byteswap_control.mjs`, `bench_explain.mjs` once its measurement is recorded, and `test_the_migrated_header_is_the_generators_order` with its `mutate_migrate.py` mutation. |
+| 2247-2269 | Pass 57 left four decisions with the owner. Decisions 2, 3 and 4 were taken on 2026-11-17 (869-876). **I found no record of decision 1, the donut holes, being taken**, in this note or in [[project-phase1-s3-donut-holes]]. |
+| 2360-2363 | Whether an `FSQ_CONFIRMED_PHARMACY` table should exist. Carried in item 10 as "the pharmacy shortlist". |
+
+*Open known issues and statuses U1 must confirm before moving:*
+
+| source | item |
+|---|---|
+| 597-600 | `Variety Pick-Up` is the weakest entry in the exclusions table; its entry says to revisit it first. |
+| 666-674 | 78 selected `grocery` records with no corroboration from any source, "nothing applied". Whether later screens triaged them is not stated in the live block. |
+| 1053-1059 | The Food House was still in the published fixtures on 2026-11-19. Whether a later republish removed it is not stated in the live block. |
+| 1061-1074 | The grocery rasters were stale on 2026-11-19 and "no grocery travel-time number should be quoted until they are rebuilt". Later republishes probably retired this; confirm. |
+| 2295-2296 | `TRIPADVISOR_API_KEY` still sits in `backend/.env` and Railway; nothing reads it (CLAUDE.md says the same). |
+| 2411-2413 | Two `Wal Mart` records share one 3,943 m2 building: probably one store, a de-duplication problem no table solves. |
+
+Two kinds of line were judged **not** live and move without a pointer: statements another live
+line repeats (the communication rule at 509-512 repeats 362-364; the deployment instruction at
+896-898 repeats 1517-1520), and instructions a later decision replaced (694-697, "do not start a
+pass 55 unasked", replaced by the review protocol).
 
 ---
 
@@ -385,3 +447,11 @@ gates, with S-13 withdrawn (R7); G-2 moved to its own unit (R8); S-6, P-7, V-2, 
 withdrawn (R10); the order (R11); ask 31 and G-4 (R12); the unreviewed commits named (R13); counts
 (R14); and the lock file, `uv.lock` and the second trip page (R15). The reviewers' advice to strike
 U5 and U6 is marked beside them and left for the owner.
+
+Repaired a second time after the follow-up check
+(`docs/reviews/2026-12-11-repo-cleanup-audit-followup-findings.md`, `7fdfe71`): appendix A now keeps
+66-90, 1606-1630 and 2415-2446 live, and lists every live item found by reading all eight "moves"
+ranges line by line (F1); rule 5 has the review session review `bc1a739` and `8e36260` whatever
+happens to U5 (F2); ask 33, U8's note and U11 step 1 say what the repository records about Vercel
+and that the frontend is live (F3); S-7 covers all four V2 roots and no longer implies `MOVED.tsv`
+makes an old script runnable (F4); and three wrong cross-references (F5).
