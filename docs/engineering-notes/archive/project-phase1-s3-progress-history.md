@@ -8,9 +8,10 @@ metadata:
 # S3 resume note: the superseded sections
 
 Moved verbatim from `docs/engineering-notes/project-phase1-s3-progress.md` as committed at `021fd89`, by `split_progress_note.py` in this
-folder (cleanup unit U1). **Nothing here is current state.** Every item in these sections that
-was still in force has one line in the live note, under "Standing decisions, rules and open
-questions", naming its source line. Line numbers below are those of the source note.
+folder (cleanup unit U1). **Nothing here is current state.** Items in these sections found still
+in force are indexed in the live note, under "Standing decisions, rules and open questions",
+each naming its source line. That index was reviewed once and is not a guarantee: this file is
+the full record. Line numbers below are those of the source note.
 
 The text is unchanged, so its three relative links to `../experiments/...` were written for
 the folder above and do not resolve from here. Working links to the same three records:

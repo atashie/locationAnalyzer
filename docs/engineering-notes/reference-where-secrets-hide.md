@@ -9,7 +9,8 @@ metadata:
 ---
 
 > *2026-12-11: V1 moved under `v1/`, so `backend/` and `frontend/` below are now `v1/backend/`
-> and `v1/frontend/`. The paths are left as written.*
+> and `v1/frontend/`, and the root `.env.example` is now `v1/.env.example`. The paths are left as
+> written.*
 
 Found 2026-11-09 while making the untracked `backend/test_*.py` diagnostic scripts committable
 (`02a0b24`, `48e776e`). Nothing was ever published — `git log -S<key> --all` found no match and no

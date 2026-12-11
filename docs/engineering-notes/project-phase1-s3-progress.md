@@ -962,8 +962,11 @@ Pointers where the reasoning is recorded; the rule itself is here so it cannot b
   always pass `--model gpt-6.1-sol` instead.
 * **Deployment: do not.** 2026-11-17: *"forget about deployment - nobody is using our app, and we
   will completely redevelop it in the future anyway."* Nothing is deployed, nothing is prepared for
-  deploy, and **a V1 defect is not a release blocker**. V1 fixes are worth making for the code and
-  for the lesson; the Railway and Vercel URLs in `CLAUDE.md` are V1's and are not a target.
+  deploy, and **a V1 defect is not a release blocker**. V1 is not developed further and is not
+  deployed; a V1 fix is made only when the owner asks for one. The Railway and Vercel URLs, now
+  in `v1/CLAUDE.md`, are V1's and are not a target. *(Until 2026-12-11 this said "V1 fixes are
+  worth making for the code and for the lesson" and placed the URLs in the root `CLAUDE.md`;
+  aligned with the V1 folder's own description, review finding U8-2.)*
 * **Prose:** short, plain, concrete sentences. The owner rejected decorated writing in those words.
   Do not write a sentence whose meaning cannot be checked.
 * **Replies to the owner, 2026-11-16:** plain English, bullet points wherever they fit, and

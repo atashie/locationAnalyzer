@@ -1,6 +1,7 @@
 # Location Analyzer (Distance Finder), V1
 
-> **Status, 2026-12-11: frozen.** This is the first version of the product, kept for reference.
+> **Status, 2026-12-11: frozen** -- not developed further and not deployed; a fix is made only
+> when the owner asks for one. This is the first version of the product, kept for reference.
 > Current work is V2, under [`../v2/`](../v2/README.md). The owner's standing instruction is not to
 > deploy: *"nobody is using our app, and we will completely redevelop it in the future anyway."*
 >
@@ -136,7 +137,7 @@ Premium Search takes **no** environment variable: a provider is registered in co
 - **Frontend**: React, TypeScript, Vite, Tailwind CSS, Leaflet
 - **Backend**: FastAPI, Python, GeoPandas, Shapely, OSMnx
 - **APIs**: OpenStreetMap, Valhalla
-- **Deployment**: Railway (backend), Vercel (frontend), both inactive
+- **Deployment**: Railway (backend, paused) and Vercel (frontend, still live; its searches fail)
 
 ## Limitations and known issues
 

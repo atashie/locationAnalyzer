@@ -1,6 +1,7 @@
 # Distance Finder V1 - Claude Code Context
 
-**V1 is frozen.** It is kept for reference; current work is V2, under `../v2/`, and the repository
+**V1 is frozen: it is not developed further and is not deployed, and a fix is made only when the
+owner asks for one.** It is kept for reference; current work is V2, under `../v2/`, and the repository
 root `CLAUDE.md` describes it. Do not deploy (standing owner instruction, 2026-11-17). The Railway
 backend is on hiatus since 2026-12-11; the Vercel frontend is still live and its searches fail.
 Paths below are relative to this `v1/` folder, which held the repository root until 2026-12-11.

@@ -102,5 +102,6 @@ cache/
 
 # Claude Code local settings. Per-machine, and the remembered Bash permission
 # entries can capture whatever was typed into an approved command, including
-# credentials. .claude/settings.json (shared config) stays tracked.
-.claude/settings.local.json
+# credentials. .claude/settings.json (shared config) stays tracked. Unanchored, so it also covers
+# v1/.claude/ and any other folder a session is started in.
+**/.claude/settings.local.json

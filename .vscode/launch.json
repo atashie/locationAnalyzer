@@ -12,6 +12,7 @@
     {
       "name": "V1 Backend: FastAPI",
       "type": "debugpy",
+      "python": "${workspaceFolder}/v1/backend/.venv/Scripts/python.exe",
       "request": "launch",
       "module": "uvicorn",
       "args": ["app.main:app", "--reload", "--port", "8000"],
@@ -24,6 +25,7 @@
     {
       "name": "V1 Backend: Current File",
       "type": "debugpy",
+      "python": "${workspaceFolder}/v1/backend/.venv/Scripts/python.exe",
       "request": "launch",
       "program": "${file}",
       "cwd": "${workspaceFolder}/v1/backend",
