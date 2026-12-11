@@ -1,10 +1,35 @@
 # Skills
 
-Personal Claude Code skills, version-controlled here. Everything is on `master`.
+Personal Claude Code skills, version-controlled here. The current copy is on branches `skills`
+and `v2-rethink` (merged 2026-12-11); `master` holds an older copy until `v2-rethink` is merged
+into it.
 
 | Skill | What it is for |
 |---|---|
 | `planning-route-stops` | Choosing where to stop along a journey. Holds provenance, recomputation and verification status in place; does not teach travel knowledge. Ships two measuring tools, a self-test, a doc checker and a complete worked trip. |
+
+## Which repository this is
+
+```bash
+git clone https://github.com/atashie/locationAnalyzer.git
+```
+
+Path `skills/` (see above for which branch). **The repo is `locationAnalyzer`.** Nothing else on the
+account is, however much it looks like it:
+
+| Looks like the right place | What it actually is |
+|---|---|
+| `atashie/distanceFinder` | A separate repo holding a small Streamlit location PoC. No skills, no trips. |
+| `distanceFinder/` inside *this* repo | The same PoC, kept for history. Six files, also not the skill. |
+| `atashie/cc-skills` | A genuine Claude Code plugin repo — but it carries `html-review-comments` and nothing else. |
+
+A local checkout of this repo is usually named `distancefinder`, and the app calls itself
+Distance Finder, so the collision is easy to walk into. It has been walked into: a session on a
+second machine pulled `distanceFinder`, found a Streamlit app, reported the route work missing
+and declined to touch the published page. It was on `master` here the whole time.
+
+If you have only a published page and need its source, the page says so in its own footer —
+every page this skill generates names the repo and path that built it.
 
 ## Setting up on a new machine
 
@@ -41,9 +66,9 @@ against the worked example's real figures, so the documentation cannot drift sil
 
 ## Worked example
 
-`planning-route-stops/examples/chapel-hill-thomasville/` is a complete trip — seven itineraries
-across three corridors, 23 researched facility schedules, a baked basemap — and it **rebuilds
-offline from what is committed**:
+`planning-route-stops/examples/chapel-hill-thomasville/` is a complete trip — nine itineraries
+across three corridors, the day the traveller chose from them, 230 researched candidates, a
+baked basemap — and it **rebuilds offline from what is committed**:
 
 ```bash
 cd skills/planning-route-stops/examples/chapel-hill-thomasville

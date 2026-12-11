@@ -1,0 +1,378 @@
+{
+ "all-day": {
+  "label": "Leave with the family, charge at breakfast and before lunch",
+  "depart": "04:00",
+  "arrive": "17:15",
+  "legs": [
+   {
+    "min": 153.72,
+    "mi": 153.39
+   },
+   {
+    "min": 179.74,
+    "mi": 192.42
+   },
+   {
+    "min": 20.87,
+    "mi": 17.44
+   },
+   {
+    "min": 8.4,
+    "mi": 3.62
+   },
+   {
+    "min": 99.64,
+    "mi": 90.41
+   },
+   {
+    "min": 110.58,
+    "mi": 105.96
+   }
+  ],
+  "rows": [
+   {
+    "kind": "charge",
+    "arrive_h": "06:34",
+    "soc_in": 42.97,
+    "leg_min": 153.72,
+    "leg_mi": 153.39,
+    "site": "Florence, SC - N Williston Rd",
+    "target": 95,
+    "charge_min": 35.9,
+    "leave_h": "07:10",
+    "during": "bucees_florence"
+   },
+   {
+    "kind": "meet",
+    "arrive_h": "10:09",
+    "soc_in": 23.46,
+    "leg_min": 179.74,
+    "leg_mi": 192.42,
+    "stop": "exhilarate",
+    "fam_arrive": 10.09,
+    "fam_leave": 12.09,
+    "mode": "early",
+    "together_from": 10.16,
+    "leave_h": "11:10"
+   },
+   {
+    "kind": "charge",
+    "arrive_h": "11:31",
+    "soc_in": 16.98,
+    "leg_min": 20.87,
+    "leg_mi": 17.44,
+    "site": "Richmond Hill, GA",
+    "target": 95,
+    "charge_min": 42.59,
+    "leave_h": "12:13",
+    "during": null
+   },
+   {
+    "kind": "meet",
+    "arrive_h": "12:22",
+    "soc_in": 93.65,
+    "leg_min": 8.4,
+    "leg_mi": 3.62,
+    "stop": "lunch_richmond_hill",
+    "fam_arrive": 12.49,
+    "fam_leave": 13.24,
+    "mode": "with",
+    "together_from": 12.49,
+    "leave_h": "13:14"
+   },
+   {
+    "kind": "meet",
+    "arrive_h": "14:54",
+    "soc_in": 60.04,
+    "leg_min": 99.64,
+    "leg_mi": 90.41,
+    "stop": "okefenokee_heritage",
+    "fam_arrive": 14.9,
+    "fam_leave": 15.4,
+    "mode": "with",
+    "together_from": 14.9,
+    "leave_h": "15:24"
+   },
+   {
+    "kind": "dest",
+    "arrive_h": "17:15",
+    "soc_in": 20.64,
+    "leg_min": 110.58,
+    "leg_mi": 105.96
+   }
+  ],
+  "charge_total_min": 78.5,
+  "together": [
+   [
+    "bucees_florence",
+    30.0
+   ],
+   [
+    "exhilarate",
+    60.6
+   ],
+   [
+    "lunch_richmond_hill",
+    45.0
+   ],
+   [
+    "okefenokee_heritage",
+    30.0
+   ]
+  ],
+  "in_together": true,
+  "lowest_pct": 17.0,
+  "door_pct": 20.6,
+  "works_at_kwh": {
+   "70": false,
+   "60": false
+  }
+ },
+ "join-at-lunch": {
+  "label": "Leave later, meet at lunch and drive in together",
+  "depart": "05:40",
+  "arrive": "17:15",
+  "legs": [
+   {
+    "min": 200.09,
+    "mi": 205.64
+   },
+   {
+    "min": 130.09,
+    "mi": 145.85
+   },
+   {
+    "min": 8.4,
+    "mi": 3.62
+   },
+   {
+    "min": 99.64,
+    "mi": 90.41
+   },
+   {
+    "min": 110.58,
+    "mi": 105.96
+   }
+  ],
+  "rows": [
+   {
+    "kind": "charge",
+    "arrive_h": "09:00",
+    "soc_in": 23.55,
+    "leg_min": 200.09,
+    "leg_mi": 205.64,
+    "site": "Manning, SC",
+    "target": 70,
+    "charge_min": 19.2,
+    "leave_h": "09:19",
+    "during": null
+   },
+   {
+    "kind": "charge",
+    "arrive_h": "11:29",
+    "soc_in": 15.78,
+    "leg_min": 130.09,
+    "leg_mi": 145.85,
+    "site": "Richmond Hill, GA",
+    "target": 95,
+    "charge_min": 42.87,
+    "leave_h": "12:12",
+    "during": null
+   },
+   {
+    "kind": "meet",
+    "arrive_h": "12:21",
+    "soc_in": 93.65,
+    "leg_min": 8.4,
+    "leg_mi": 3.62,
+    "stop": "lunch_richmond_hill",
+    "fam_arrive": 12.49,
+    "fam_leave": 13.24,
+    "mode": "with",
+    "together_from": 12.49,
+    "leave_h": "13:14"
+   },
+   {
+    "kind": "meet",
+    "arrive_h": "14:54",
+    "soc_in": 60.04,
+    "leg_min": 99.64,
+    "leg_mi": 90.41,
+    "stop": "okefenokee_heritage",
+    "fam_arrive": 14.9,
+    "fam_leave": 15.4,
+    "mode": "with",
+    "together_from": 14.9,
+    "leave_h": "15:24"
+   },
+   {
+    "kind": "dest",
+    "arrive_h": "17:15",
+    "soc_in": 20.64,
+    "leg_min": 110.58,
+    "leg_mi": 105.96
+   }
+  ],
+  "charge_total_min": 62.1,
+  "together": [
+   [
+    "lunch_richmond_hill",
+    45.0
+   ],
+   [
+    "okefenokee_heritage",
+    30.0
+   ]
+  ],
+  "in_together": true,
+  "lowest_pct": 15.8,
+  "door_pct": 20.6,
+  "works_at_kwh": {
+   "70": false,
+   "60": false
+  }
+ },
+ "join-at-waycross": {
+  "label": "Leave latest, meet at the museum and drive in together",
+  "depart": "06:40",
+  "arrive": "17:15",
+  "legs": [
+   {
+    "min": 200.09,
+    "mi": 205.64
+   },
+   {
+    "min": 130.09,
+    "mi": 145.85
+   },
+   {
+    "min": 92.81,
+    "mi": 87.0
+   },
+   {
+    "min": 110.58,
+    "mi": 105.96
+   }
+  ],
+  "rows": [
+   {
+    "kind": "charge",
+    "arrive_h": "10:00",
+    "soc_in": 23.55,
+    "leg_min": 200.09,
+    "leg_mi": 205.64,
+    "site": "Manning, SC",
+    "target": 70,
+    "charge_min": 19.2,
+    "leave_h": "10:19",
+    "during": null
+   },
+   {
+    "kind": "charge",
+    "arrive_h": "12:29",
+    "soc_in": 15.78,
+    "leg_min": 130.09,
+    "leg_mi": 145.85,
+    "site": "Richmond Hill, GA",
+    "target": 95,
+    "charge_min": 42.87,
+    "leave_h": "13:12",
+    "during": null
+   },
+   {
+    "kind": "meet",
+    "arrive_h": "14:45",
+    "soc_in": 62.65,
+    "leg_min": 92.81,
+    "leg_mi": 87.0,
+    "stop": "okefenokee_heritage",
+    "fam_arrive": 14.9,
+    "fam_leave": 15.4,
+    "mode": "with",
+    "together_from": 14.9,
+    "leave_h": "15:24"
+   },
+   {
+    "kind": "dest",
+    "arrive_h": "17:15",
+    "soc_in": 23.26,
+    "leg_min": 110.58,
+    "leg_mi": 105.96
+   }
+  ],
+  "charge_total_min": 62.1,
+  "together": [
+   [
+    "okefenokee_heritage",
+    30.0
+   ]
+  ],
+  "in_together": true,
+  "lowest_pct": 15.8,
+  "door_pct": 23.3,
+  "works_at_kwh": {
+   "70": false,
+   "60": false
+  }
+ },
+ "_model": {
+  "usable_kwh": 78.0,
+  "wh_per_mi": 290.0,
+  "curve_min_per_pct": [
+   [
+    0,
+    20,
+    0.23
+   ],
+   [
+    20,
+    40,
+    0.239
+   ],
+   [
+    40,
+    70,
+    0.409
+   ],
+   [
+    70,
+    80,
+    0.574
+   ],
+   [
+    80,
+    90,
+    0.744
+   ],
+   [
+    90,
+    100,
+    1.733
+   ]
+  ],
+  "family_option": "coast-rain-day",
+  "gap": [
+   "Richmond Hill, GA",
+   "Valdosta, GA - N St Augustine Rd",
+   151.2
+  ],
+  "home": [
+   [
+    "Lamont, FL",
+    27.6
+   ],
+   [
+    "Tallahassee, FL",
+    28.9
+   ],
+   [
+    "Tallahassee, FL - Thomasville Rd",
+    29.5
+   ],
+   [
+    "Valdosta, GA",
+    40.5
+   ]
+  ]
+ }
+}

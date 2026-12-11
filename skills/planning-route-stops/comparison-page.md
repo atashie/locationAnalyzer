@@ -88,6 +88,10 @@ for driving and the accent for stopped. This renders the real trade-off in one g
 Label each strip with its arrival time and its **longest single leg** — that number is what
 decides whether a plan survives a small child.
 
+One day on its own gets the same strip scaled to *its* elapsed time, not the longest option's,
+and a sentence saying what the bar is: 10h46 from leaving to arriving, 9h06 of it driving, 1h40
+stopped. Scaled against the nine it would read as a short bar with no information in it.
+
 ## Projection and geometry
 
 Artifact pages block every external fetch, so tiles never load and Leaflet renders blank. Bake
@@ -214,6 +218,35 @@ On the rhythm strips, anchor every bar to the *earliest* departure across all op
 the waiting time as a hatched lead-in. Otherwise an option that leaves two hours later looks
 shorter than it is, which is the one thing the strips exist to prevent.
 
+## When the traveller has chosen: a tab for the day
+
+A comparison stops being the point once they pick one. Keep it, put the chosen day in front of
+it, and switch with a two-button tab bar.
+
+**Measure the chosen day as its own option.** They rarely take a row unchanged: here they took
+the coastal option and dropped the stop it was named after. That collapses the two legs either
+side of the gap into one different leg — 869 s + 3977 s became 3299 s, the drive back out of
+the spur gone — so the total, the detour, the arrival, whether it beats sunset, the elapsed
+time and the cost all move at once. Route it. Do not adjust the row.
+
+**Keep it out of the comparison.** It shares a corridor with the option it came from, so
+counting it doubles that corridor in the groups, the totals, the cross-corridor separation and
+the rhythm scale. Name it in the spec (`plan.option`) and build `ORDER` from every other key.
+
+**Scope the switcher's queries to its own panel.** The new tab draws the same classes — a
+route, a markers group, a timeline — and an unscoped `document.querySelectorAll(".tl")` hid all
+three the moment an option was selected. `var CMP = document.getElementById("panel-compare")`,
+then query from `CMP`, fixes every one of them.
+
+**State the plan, not the case for it.** The first draft kept the dropped stop on the day,
+struck through, under a section on what skipping it bought. The traveller's reply: no need to
+say we are skipping it, just skip it. Record the reason in the spec, print the day.
+
+**Keep measured figures out of authored prose.** A note in the spec says what a stop is for;
+every clock time, duration and price on the page is rendered from the measurement. A sentence
+quoting one is a figure that no re-measure will ever update, which is the same defect as a
+hand-typed total. `doccheck.py` fails the example if a plan's prose contains either.
+
 ## Basemap layering
 
 `basemap.py` writes `basemap.json`; the generator inlines it as four SVG groups, in this order,
@@ -278,13 +311,49 @@ The residual distortion is the equirectangular approximation itself: a single
 `cos(mean latitude)` over a 6-degree span runs about 3% small at the southern edge and 4% large
 at the northern one, or 3–4 miles per 100 east–west. Fine for orientation, not for measuring
 off the map — and worth saying rather than implying the map is metrically true.
+## The page is the only copy that travels — so name its source on it
+
+A published page outlives the session that built it, reaches machines the repo is not on, and
+gets opened by people and agents holding nothing else. Put the **repo, branch and path** into
+the page's own provenance block, beside the measurement provenance.
+
+This is not tidiness. A later session was given only the published URL and asked to change a
+route. It did the hard parts unprompted — identified the router from the page, reproduced the
+direct trip to within a minute, and recovered the map projection from the city dots to about a
+pixel. Then it stopped, and said so: with nothing on the page naming the spec and generator, it
+could not tell whether editing meant updating the source of truth or forking away from it, so
+it declined to touch the routes. Everything it wanted was committed and pushed the whole time.
+The page simply did not say where.
+
+So the provenance block carries one line more than the measurements need:
+
+```html
+<p><strong>Source</strong> &mdash; this page is generated, not written by hand. The research
+  spec, the generator and the measurements are committed in
+  <span class="n">github.com/OWNER/REPO</span> on branch <span class="n">master</span>, at
+  <span class="n">PATH/</span>. It rebuilds offline from what is committed &mdash;
+  <span class="n">python build_page.py</span> &mdash; and changes belong there, republished to
+  this same URL rather than to a new page.</p>
+```
+
+Three things earn their place in that sentence:
+
+- **The repo by name, not the project by name.** A local checkout folder, the app's own title
+  and the remote are routinely three different words, and a sibling repo may own one of them.
+  Name the one `git clone` accepts.
+- **The branch.** A reader who finds the repo and looks at the wrong branch learns nothing.
+- **Republish, don't publish.** Publishing without the existing URL creates a *second*
+  artifact, and whoever holds the old link keeps reading the old page.
+
 
 ## The checks worth running before publishing
 
 A generated page makes these cheap, and each one has caught something real:
 
 ```python
-# every option produced exactly one of everything
+# every option produced exactly one of everything. Count inside the comparison panel: a
+# second tab draws a route, a markers group and a timeline of its own.
+cmp_html = html[html.index('id="panel-compare"'):]
 for pat in (r'class="opt"', r'class="route c', r'class="markers"',
             r'class="tl"', r'class="rhy"', r'<tr data-opt='):
     assert len(re.findall(pat, html)) == len(ORDER)
@@ -298,6 +367,8 @@ for t in ("div", "ul", "li", "ol", "section", "p", "span", "svg", "g", "text"):
 assert not re.findall(r"\{[a-z_]+\}", html)
 # every verification state that should appear, does
 assert re.findall(r'class="src src-standing"', html)
+# the page names the repo that built it, or it cannot be picked up anywhere else
+assert "github.com/" in html and "republished to this same URL" in html
 ```
 
 The one that keeps paying: **count the status labels after any change to the timeline**.
