@@ -57,6 +57,12 @@ The owner's reply, verbatim: *"31-37 yes, approve U0, U1, U7, U8; defer U5, U6"*
   decision are recorded as open owner items; the two places that still list 30-second units as open
   are corrected to the 2026-11-17 decision.
 * Asks 29 and 30 remain open.
+* **U0 done in part, `d182f3e`.** `skills` is merged and every one of its commits is on
+  `origin/v2-rethink`. Removing `../distancefinder-skills` and the `skills` branch is **held**:
+  `~/.claude/skills/planning-route-stops` is a junction into that worktree, and `skills/README.md`
+  documents the worktree, tracking `master`, as the design that keeps the skill loaded while this
+  checkout changes branch. `master` will not hold this content until U11. Until then the worktree
+  stays on `skills`, and any later edit to `skills/` is made on one branch and merged into the other.
 
 ## 1. Owner asks
 
