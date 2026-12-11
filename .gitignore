@@ -6,21 +6,11 @@ __pycache__/
 *$py.class
 *.so
 .Python
+# build/ is broad, and it is what keeps oneoff/*/build/ (a trip's 61 MB cache) out of git; it
+# stays until that folder has a rule of its own (cleanup plan U10).
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
 
 # Virtual environments
 .venv/
@@ -32,7 +22,6 @@ env/
 # Node.js
 # ===================
 node_modules/
-dist/
 .next/
 out/
 npm-debug.log*
@@ -48,6 +37,7 @@ yarn-error.log*
 .env.*.local
 *.pem
 secrets/
+.streamlit/secrets.toml
 
 # ===================
 # IDE & Editors
@@ -64,6 +54,8 @@ secrets/
 .settings/
 *.sublime-workspace
 *.sublime-project
+# LibreOffice / OpenOffice lock files, written beside any open document
+.~lock.*#
 
 # ===================
 # OS Files
@@ -105,7 +97,6 @@ cache/
 *.exe
 *.dll
 *.dylib
-__pycache__/
 .route-cache/
 
 # Claude Code local settings. Per-machine, and the remembered Bash permission
