@@ -62,8 +62,10 @@ The owner's reply, verbatim: *"31-37 yes, approve U0, U1, U7, U8; defer U5, U6"*
   ALDI at 4241 Louisburg Rd moved in 2019; whether the third `Save-A-Lot`, at 101 Reed St, should
   be admitted; whether pass 57's decision on the donut holes was ever taken; and whether two
   places that still list 30-second units as open should be corrected to the 2026-11-17 decision.
-  U1 followed the recommendation given for each: the first three are recorded in the resume note
-  as open owner items, and the two places are corrected. *(This named them "B1 to B4", labels
+  U1 followed the recommendation given for each: the first three are recorded in the resume note,
+  and the two places are corrected. *(The ALDI question then turned out to be answered already --
+  ask 2 of 2026-11-18, "keep" -- so the resume note records it as decided; U1 review finding
+  U1-3.)* *(This named them "B1 to B4", labels
   that existed only in chat; review finding U0-1.)*
 * Asks 29 and 30 remain open.
 * **U0 done in part, `d182f3e`.** `skills` is merged and every one of its commits is on

@@ -14,9 +14,9 @@ the current state, the open owner decisions and the standing constraints.
 |---|---|
 | `locfinder/` | The library: grid, travel-time engine, places and grocery classification, the wire format |
 | `scripts/` | Build, publish, audit and measurement scripts |
-| `spikes/` | Phase 0 and S1-S3 spikes, **and also live code**: `spikes/_common.py` (shared paths and config, imported by most scripts), the two layer builds `g1_own_graph_layer.py` and `s2_building_weighted_coverage.py`, and the shipped browser page `spikes/g3-render/` |
+| `spikes/` | Phase 0 and S1-S3 spikes, **and also live code**: `spikes/_common.py` (shared paths and config, named in about 35 of the 82 scripts and 29 of the 30 spike files), the two layer builds `g1_own_graph_layer.py` and `s2_building_weighted_coverage.py`, and the shipped browser page `spikes/g3-render/` |
 | `tests/` | The pytest suite |
-| `infra/` | The local Valhalla and transit servers |
+| `infra/` | The local Valhalla server's configuration (its README also names the transit server, whose configuration is not here) |
 | `licences/` | Licence texts shipped with the published bundle |
 
 Moving the live code out of `spikes/` was proposed and deferred on 2026-12-11

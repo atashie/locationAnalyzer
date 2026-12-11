@@ -174,8 +174,11 @@ alternatives drawn beside it.
 
 **The geocoding audit is unstarted** — whether a household's address resolves to the right cell.
 *(Corrected 2026-12-11: it was measured on 2026-12-07, from both ends. With the US Census
-geocoder, about one household in twenty gets the wrong yes or no at the 20-minute threshold the
-page opens on, and Census failed to resolve 7 of 40 addresses.
+geocoder, about one structure in twenty (4.93%, structure-weighted) gets the wrong yes or no at
+20 minutes on the switchable grocery walk layer. The layer the page opens on, the supermarket
+walk, was not measured, so the rate a household meets first is unknown. Census also failed to
+resolve 7 of 40 addresses. (A first version of this correction said "one household in twenty
+... at the threshold the page opens on"; review finding U1-1.)
 [s3-19](experiments/s3-19-what-one-cell-of-error-costs.json),
 [s3-20](experiments/s3-20-what-a-geocoder-costs.json).)*
 

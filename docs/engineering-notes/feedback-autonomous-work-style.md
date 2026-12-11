@@ -16,6 +16,9 @@ are still the owner's. Keep using `git commit --file=` rather than `-m` for
 anything multi-line -- see [[reference-codex-runtime-quirks]], where a
 double-quoted `-m` silently command-substituted backticks and still exited 0.
 
+*(Superseded 2026-12-11 by [[reference-review-session-protocol]]: reviews now run once per
+finished unit of work, by a separate review session, with Codex and Antigravity. The paragraph
+below is kept as written.)*
 **Codex cadence, standing:** run an adversarial Codex pass **very regularly** --
 after every major plan, and after every set of results lands *and has been
 analysed*. Commit the prompt before launching, as passes 42-49 did. Trust order,

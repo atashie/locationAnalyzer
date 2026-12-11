@@ -13,8 +13,11 @@ was still in force has one line in the live note, under "Standing decisions, rul
 questions", naming its source line. Line numbers below are those of the source note.
 
 The text is unchanged, so its three relative links to `../experiments/...` were written for
-the folder above and need one more `../` from here. `[[note]]` links name a note in
-`docs/engineering-notes/` and are unaffected.
+the folder above and do not resolve from here. Working links to the same three records:
+[s3-10](../../experiments/s3-10-drawn-pixel.json),
+[s3-11](../../experiments/s3-11-browser-placement.json),
+[s3-12](../../experiments/s3-12-what-the-page-says-at-the-walked-cell.json). `[[note]]` links
+name a note in `docs/engineering-notes/` and are unaffected.
 
 <!-- BEGIN source lines 134-155 at 021fd89: the 2026-11-30 code changes -->
 **WHAT IS NEW IN THE CODE.**

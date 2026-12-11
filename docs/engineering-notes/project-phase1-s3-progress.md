@@ -47,9 +47,11 @@ it was built, at the top of the document a resuming session reads first.
 
 **A repository cleanup is under way**, from the owner's request of 2026-12-11 to clean up, simplify,
 and make the documentation consistent. The plan, its two reviews and the owner's decisions are in
-`docs/plans/2026-12-11-repo-cleanup-audit.md`. Approved: U0 (merge `skills`, done in `d182f3e`),
-U1 (this note's corrections and split), U7, U8, and through asks 31 and 35, U9 and U10. Deferred:
-U5 and U6. Not approved: U2, U3, U4, U7b, U11.
+`docs/plans/2026-12-11-repo-cleanup-audit.md`. Approved: U0 (merge `skills`; **done in part** in
+`d182f3e` -- the second working folder and the `skills` branch are kept, because the loaded skill
+runs from them), U1 (this note's corrections and split), U7, U8, and ask 36 (a GitHub test job,
+not started). **Held** until the owner names them: U9 and U10 (ask 38). Deferred: U5 and U6. Not
+approved: U2, U3, U4, U7b, U11.
 
 **Reviews now follow [[reference-review-session-protocol]].** A separate review session runs Codex
 and Antigravity once per finished unit of work; repairs get one follow-up check, not a new pass.
@@ -57,13 +59,15 @@ This replaces the older cadence of a pass "after every major plan and every anal
 
 **This note was split on 2026-12-11.** 1,527 superseded lines moved verbatim to
 [the archive](archive/project-phase1-s3-progress-history.md); a pointer line marks each place.
-Everything in those lines that was still in force has one line under "Standing decisions, rules
-and open questions" below, with its source line number.
+Items from those lines found still in force are listed under "Standing decisions, rules and open
+questions" below, each with its source line. That list was reviewed once and corrected; it is an
+index, not a guarantee, and the archive remains the full record.
 
 **Suite, 2026-12-11: 2,275 passed / 0 failed / 0 errors / 24 skipped, of 2,299 collected**, from `.venv/Scripts/python.exe scripts/suite_counts.py` run in `v2/`. The 24 skips were identified on 2026-12-07 as cases of one parametrised test (below); they were not re-identified today. The 2026-12-07 figure below is that day's.
 
-**Owner asks 31 to 37 were answered on 2026-12-11: yes to all.** Asks 29 and 30 are still open.
-The next ask number is **38**. The risk ledger [[feedback-verify-the-shape-of-the-risk]] stands at
+**Owner asks 31 to 37 were answered on 2026-12-11: yes to all.** Asks 29 and 30 are still open,
+and two were put the same day: **38**, confirm U9 and U10 by name; **39**, fast-forward the
+`skills` branch so the loaded skill matches this branch. The next ask number is **40**. The risk ledger [[feedback-verify-the-shape-of-the-risk]] stands at
 **77 instances**.
 
 ### STATE, 2026-12-07, corrected 2026-12-11. Read the block above first; everything below this one is older.
@@ -113,7 +117,7 @@ destinations. Both parts were applied:
   `Earth Fare` is in that same bucket and is a real grocer.
 
 **No owner ask is outstanding.** The next ask number is **24**. *(True on 2026-11-30; the next is
-now 38, and asks 29 and 30 are open.)*
+now 40, and asks 29, 30, 38 and 39 are open.)*
 
 **LIVE NUMBERS, AND WHAT THEY ARE NUMBERS OF.** Never write a bare count, and **never a cell count
 without naming the grid** -- source-grid and exported-grid counts differ and both are correct.
@@ -313,16 +317,23 @@ this line said 27 above and 30 here until 2026-12-11.
    emitter now reads its own block back and refuses unless it is the mapping it meant to emit.
    `docs/reviews/2026-12-07-two-reads-and-a-paste-*`.
 8. **Step 7's geocoding half is MEASURED, from both ends.** [[project-phase1-s3-one-cell-of-error]].
-   **With the US Census geocoder, about one household in twenty is given the wrong yes or no at
-   the 20-minute threshold the page opens on** -- 4.93%, structure-weighted, over the published
-   planes, using the provider's own error distribution from the 2026-11-03 bench that had been
+   **With the US Census geocoder, about one structure in twenty (4.93%, structure-weighted) gets
+   the wrong yes or no at 20 minutes on the switchable grocery walk layer,
+   `own_triangle_grocery_walk`. The layer the page opens on, `own_triangle_supermarket_walk`,
+   was not measured, so the rate a household meets first is unknown.** *(Corrected 2026-12-11,
+   review finding U1-1: this said "about one household in twenty ... at the 20-minute threshold
+   the page opens on". `s3-20`'s own record names the grocery layer. Measuring the supermarket
+   layer is a separate decision.)* Computed over the published planes, using the provider's own error distribution from the 2026-11-03 bench that had been
    sitting in `data/geocode_bench.json` unused. Nominatim reads 1.15% and that figure is not a
-   fair comparison: the bench's truth set is the OSM points Nominatim is built from, as its own
-   first line says. Census also failed to resolve **7 of 40** addresses, which is a bigger problem
+   fair comparison: the bench's truth set is the OSM points Nominatim is built from, as
+   `docs/experiments/geocoding.md` says (this said "as its own first line says", of the JSON). Census also failed to resolve **7 of 40** addresses, which is a bigger problem
    than the 5% it gets wrong and a different one. `docs/experiments/s3-20-what-a-geocoder-costs.json`.
    The impact half:
-   A 98 m address error gives a household the **wrong yes or no** to the opening 20-minute grocery
-   walk question for **5.5% of structures**, 16.4% at a 10-minute limit, 28.4% at a kilometre --
+   A 98 m address error gives the **wrong yes or no** to the 20-minute question **on the grocery
+   walk layer** for **5.5% of structures**, 16.4% at a 10-minute limit, 28.4% at a kilometre --
+   *(these are the grocery layer's figures; `s3-19` measured the supermarket layer too, and its
+   figures are not quoted here; this said "the opening 20-minute grocery walk question" until
+   2026-12-11)* --
    and 0.02% on the drive layer. The accuracy curve is the budget an address box has to fit inside,
    and it says the tight WALKING thresholds need a rooftop-accurate resolver.
    `docs/experiments/s3-19-what-one-cell-of-error-costs.json`. It also feeds S3.1: this is the
@@ -370,8 +381,8 @@ repaired. *(This said 76 until 2026-12-11, after item 7 above had added 77.)*
 
 **Communication.** Plain English, bullets, next steps split into mine versus theirs. Every ask
 carries what is asked, what goes wrong if it is left alone, and the recommendation, and must be
-answerable without scrolling. Number every ask; the next is **38** (corrected 2026-12-11; asks
-32 to 37 are in the cleanup plan).
+answerable without scrolling. Number every ask; the next is **40** (corrected 2026-12-11; asks
+32 to 39 are in the cleanup plan and the 2026-12-11 block above).
 
 **ASKS 29 AND 30 ARE OPEN. 31 WAS ANSWERED "YES" ON 2026-12-11.** *(This said "two asks are
 open" above a list of three until 2026-12-11.)* **29:** any of the reading-test reader's words that can still be recalled
@@ -390,7 +401,7 @@ not even their slice ids. Untracking them with `git rm --cached` leaves them on 
 history, and takes 14 MB out of every future checkout -- **not out of a clone**, which downloads
 history (corrected 2026-12-11, review finding R12); keeping them costs that 14 MB and is the safe
 choice if they are the only copy of an input to a committed experiment. **Recommendation:**
-untrack, since nothing names them. Worth a glance from you because it changes what a clone gets.
+untrack, since nothing names them. Worth a glance from you because it changes what a checkout gets.
 [[feedback-write-for-a-reader-who-was-not-here]].
 
 ---
@@ -405,7 +416,8 @@ untrack, since nothing names them. Worth a glance from you because it changes wh
 Added 2026-12-11 when the note was split. Each line names where its full text is: "archive N" is
 source line N of [the archive](archive/project-phase1-s3-progress-history.md); "note N" is source
 line N of this note at `021fd89`. Decisions and rules here are in force until the owner changes
-them.
+them. Reviewed once (U1 review, 2026-12-11) and corrected: it is an index of what was found, not
+a guarantee that nothing else in the archive is live.
 
 **Owner decisions in force:**
 
@@ -417,17 +429,34 @@ them.
 * The restricted-road penalty is **kept as it is**. Snapping to the wrong nearest road is the real
   problem, a known issue deliberately deferred ([[project-phase1-s3-access-leg-admissibility]];
   archive 869-874).
-* Parks: include a site only if it is **designated** a public park, not open space (archive 877-879).
+* Parks on the **Harris nuclear site**: include one only if it is **designated** a public park, not
+  just open space (archive 877-879). The owner stated it for that site, not as a general rule.
 * The default grocery is "a supermarket you could do a weekly shop at"; specialty grocers are
   selectable (archive 880-882).
 * Apache §4(b): proceed for now; **revisit before the bundle leaves this machine** for a public
   audience (archive 883-886).
-* Whole minutes, **rounded up**, not 30-second units (2026-11-17, archive 887-889).
+* Whole minutes, **rounded up**, not 30-second units. The owner's words, 2026-11-17: "this is fine,
+  but note the upward rounding issue in documentation"
+  ([[project-phase1-s3-encoding-threshold-crossing]], lines 126-127; archive 887-889).
 * The places provider: the need is documented and integration deferred; the 154 grocery and 180
   pharmacy unreached records are documented backlog (archive 890-895).
-* **Do not open a Yelp account for the V2 job.** Foursquare is cleared for our ODbL layers, not for
-  uploading into OSM; Decision 17 is untouched (archive 2335-2337).
-* Ask 22 was **refused**: `NAME_RECOVERY_REFUSED` keeps `a2a12800` out of `supermarket` (note 73).
+* The `ALDI` at 4241 Louisburg Rd **stays** (ask 2 of 2026-11-18: "keep"; note 1203, 1216).
+  Whether it moved in 2019 is unresolved, and its table entry carries a DOUBT note (archive
+  1076-1079). *(Listed as an open owner item until the U1 review.)*
+* Ask 17: grocery scope is a **choice**, not a second checkbox. Criteria are intersected, so
+  alternative scopes must never both be on (archive 402, 473-474).
+* Collection bays come out **together with their replacement parent stores, or not at all**
+  (2026-11-19; archive 554-559, 1009-1017). Three are still held in `HELD_SERVICE_POINTS`.
+
+**Session conclusions in force, which are not owner decisions:**
+
+* **Do not open a Yelp account for the V2 job**: Yelp's 24-hour storage cap rules it out as a
+  source for a committed, published derivation. Foursquare is cleared for our ODbL layers, not
+  for uploading into OSM; Decision 17 is untouched. The author's licence conclusion; no owner
+  statement is recorded (archive 2335-2337).
+* Ask 22 is **not applied**: the owner said yes to it, and the session refused to apply its own
+  recommendation, which was wrong. `NAME_RECOVERY_REFUSED` keeps `a2a12800` out of
+  `supermarket` (note 73). The owner has not overturned the refusal.
 
 **Working rules:**
 
@@ -435,6 +464,11 @@ them.
   test rather than trusting a note ([[reference-codex-runtime-quirks]]; archive 561-570).
 * An owner holding a filled audit sheet runs `scripts/migrate_audit_sheet.py <their copy>`; never
   regenerate it, which blanks every owner column (archive 728-732).
+* Never write a bare "published grocery is N": say *selected* or *published*, and for published
+  give the bundle's build date (archive 540-542).
+* Run reports to the owner through the `plain-english` skill (archive 512).
+* Predict a number before believing a mechanism, and name in the note the number that would
+  refute it (archive 1585-1586).
 
 **Open, and the owner's:**
 
@@ -444,8 +478,10 @@ them.
   been recomputed without it (note 124-128).
 * Whether the third `Save-A-Lot`, at 101 Reed St, filed `drugstore`, should be admitted through
   `INCLUDED_PLACE_IDS` (note 82-84).
-* Whether the `ALDI` at 4241 Louisburg Rd relocated in 2019. The table entry carries a DOUBT note
-  (archive 1076-1079).
+* **The slider budget with every criterion on is unmeasured, and needs a person with the window on
+  screen** (archive 2134-2138). Gate G3 is a median slider-to-repaint under 100 ms, measured on a
+  one-layer bundle. Item 10's Auto-bench press of 2026-12-02 had one criterion on, so it does not
+  close this.
 * Three deletions owed since pass 54: `byteswap_control.mjs`, `bench_explain.mjs` once its
   measurement is recorded, and `test_the_migrated_header_is_the_generators_order` with its
   `mutate_migrate.py` mutation (archive 1749-1752).
@@ -460,18 +496,20 @@ them.
 * `Variety Pick-Up` is the weakest entry in the exclusions table; its entry says to revisit it first
   (archive 597-600).
 * 78 selected `grocery` records had no corroboration from any source on 2026-11-19, "nothing
-  applied" ([[project-phase1-s3-published-layer-uncorroborated]]; archive 666-674). Later screens
-  and ask 21 ("leave the 258 unchecked records") may have settled them; not confirmed here.
-* The Food House was still in the published fixtures on 2026-11-19 (archive 1053-1059), and the
-  grocery rasters were stale then (archive 1061-1074). The republishes of 2026-11-22, 11-23 and
-  11-30 rebuilt the bundle; whether each removal reached it is not confirmed here.
-* Two `Wal Mart` records share one 3,943 m2 building: probably one store, a de-duplication problem no
-  table solves (archive 2411-2413).
+  applied" ([[project-phase1-s3-published-layer-uncorroborated]]; archive 666-674). Ask 9's triage
+  (9a, applied 2026-11-22) took them to **76** (note 1113).
+* The Food House was still in the published fixtures on 2026-11-19 (archive 1053-1059). **It is no
+  longer**: no published destination file holds it (searched
+  `v2/spikes/g3-render/fixtures/published/*.json`, 2026-12-11). The grocery rasters were stale
+  then (archive 1061-1074); the bundle was rebuilt on 2026-11-22, 11-23 and 11-30, and their
+  freshness was not re-checked here.
 * `TRIPADVISOR_API_KEY` still sits in `v1/backend/.env` and in the Railway environment; nothing reads
-  it, and the owner said not to raise it (archive 2295-2296).
+  it (archive 2295-2296), and the owner said not to raise it (standing constraints below).
 
-Judged **not** live, so not listed: the communication rule at archive 509-512 (repeated in the
-2026-12-07 block), the deployment instruction at archive 896-898 (repeated under standing
+Judged **not** live, so not listed: the rest of the communication rule at archive 509-511
+(repeated in the 2026-12-07 block), the two `Wal Mart` records once thought to share a building
+(archive 2411-2413; the building is Europa Center, and ask 4 of 2026-11-18 closed them as "leave
+unclassified"), the deployment instruction at archive 896-898 (repeated under standing
 constraints), and archive 694-697's "do not start a pass 55 unasked" (replaced by the review
 protocol).
 
@@ -492,7 +530,7 @@ whether the 23 admissions were right, and the answers follow that ranking.
 | **7** rebuild the published bundle | **REPUBLISH** | the work item; nothing else here reaches a household until it is done |
 | **8** how PRELIMINARY reaches a household | **our own documentation only, nothing outward facing** | CLOSED by decision. No schema change, no `card.js` change, no manifest line |
 | **9** triage the 78 | **9a only** | APPLIED 2026-11-22. 9b not authorised |
-| **10** `supermarket` excludes the 23 | **have Codex review the options** | **REVIEWED 2026-11-22, still the owner's decision.** Codex ranks **3, 1, 4, 2** and calls option 2 incoherent. [[../reviews/2026-11-22-supermarket-layer-inclusion-review-findings]] |
+| **10** `supermarket` excludes the 23 | **have Codex review the options** | *(2026-12-11: settled since 2026-11-23 -- all 23 now reach `supermarket`, archive 420 and 463-465; this row was not updated.)* **REVIEWED 2026-11-22, still the owner's decision.** Codex ranks **3, 1, 4, 2** and calls option 2 incoherent. [[../reviews/2026-11-22-supermarket-layer-inclusion-review-findings]] |
 | **11** the two FSQ-only Walmarts | **ok -- keep them** | CLOSED by decision |
 
 **8 IS CLOSED AND THE CONSEQUENCE IS WORTH STATING PLAINLY.** The caveat stays where a developer
@@ -810,7 +848,7 @@ and no table was edited.
 * **ANSWERED 2026-11-18: the accuracy measurement was run** (`afd549b`,
   [[project-phase1-s3-fsq-accuracy]]). It raised three new decisions, all of them about **our own**
   pass rather than about FSQ:
-  * **ANSWERED 2026-11-18: the floor is in** (`398b501`, `4cd975e`, item 3k). On the open records
+  * **ANSWERED 2026-11-18: the floor is in** (`398b501`, `4cd975e`, item 3k, now in the archive). On the open records
     it was far worse than the 12.4% headline -- 43.6% of grocery proposals and 18.9% of pharmacy.
     **One thing is owed from it: an inclusive Jaccard floor at 0.25**, which the review showed
     *strictly dominates* the adopted rule on the measured sample -- it keeps all twelve correct
@@ -834,13 +872,13 @@ and no table was edited.
   but the same labels misfire on three `Walmart Neighborhood Market` records.
 
 * **The brandless grocery rule: MEASURED 2026-11-18, and floor area is not the answer**
-  (`868ec1b`, item 3l, [[project-phase1-s3-brandless-grocery]]). Floor area separates OSM
+  (`868ec1b`, item 3l, now in the archive, [[project-phase1-s3-brandless-grocery]]). Floor area separates OSM
   `shop=supermarket` from `shop=convenience` at **94.2% / 95.2%**, and still decides only **30 of
   272 records (11%)**, all of them negatives, because the records that need deciding are units in
   strip malls wearing the parade's footprint. The naive version of this rule would have put **135
   corner shops into the published weekly-shop layer**. Two things are owed:
   * **ANSWERED 2026-11-18, third pass, then CORRECTED by the third review the same day**
-    (`d224945`, then `0eaa8a5`; item 3m). **7** of the 32 candidates are in
+    (`d224945`, then `0eaa8a5`; item 3m, now in the archive). **7** of the 32 candidates are in
     `NAME_CONFIRMED_SUPERMARKETS` -- it was 13 until the review found that **8 of the 13 rested on
     a building their point is not inside**, naming Discount Tire, New Hope Baptist Church and
     Europa Center twice. **Unclassified grocery records: 272 -> 264**, 263 of them brandless.
@@ -861,8 +899,9 @@ and no table was edited.
   impossibility to a requirement after pass 42.
 * **E1c's interval method**, and **the exact-distance cap**.
 * **DECIDED 2026-11-17, kept here for its reasoning: whole minutes, not 30-second units.** The
-  owner's words: "30-second units: not taken. Document the rounding instead"
-  ([[project-phase1-s3-encoding-threshold-crossing]]; archive, source lines 887-889).
+  owner's words: "this is fine, but note the upward rounding issue in documentation"
+  ([[project-phase1-s3-encoding-threshold-crossing]], lines 126-127; archive, source lines
+  887-889). *(Until 2026-12-11 this quoted the author's heading as the owner's words.)*
   **Whether the published minute should become 30-second units.** New with the card's wording
   change, 2026-11-16. `encode_minutes` is `ceil` because the byte is a decision input the worker
   thresholds directly, which makes the displayed number an upper bound overstating by up to 60 s.
@@ -1031,9 +1070,11 @@ byte-identical to what is live. `styles.css` already gave `#map` a definite heig
 the skeleton; only the `@media (min-width: 880px)` rule broke it. The whole fix was to put the base
 rule back. Ledger 59.
 
-*(Retracted 2026-12-01: the overlay is complete 0.5 s after navigating, with nothing touched;
-[[project-phase1-s3-the-bundle-rendered-at-last]], ledger 68. The paragraph below is kept as
-written.)*
+*(2026-12-01: on the **local loopback spike**, the overlay is complete 0.5 s after navigating,
+with nothing touched ([[project-phase1-s3-the-bundle-rendered-at-last]], ledger 68). That test did
+not open this **standalone review page**, whose banner (`make_review_page.py:209-213`) still tells
+a reader to drag the scrollbar; the review page is untested since. Corrected 2026-12-11, review
+finding U1-4: this first said the quirk was retracted outright.)*
 **The one quirk, named on the page itself:** the overlay does not paint until the map container is
 resized. Tested and ruled out in fresh tabs -- panning or zooming the map, scrolling the page, the
 mouse wheel over the panel, waiting 50 seconds, and dispatching `resize` on `window` (MapLibre 5
