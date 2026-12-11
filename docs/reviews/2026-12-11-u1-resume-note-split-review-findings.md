@@ -179,3 +179,27 @@ headline claim is U1-1. Nothing it wrote was lost in the split.
 * `8e36260` and `bc1a739` as commits. U1-1 is a finding about a claim that `8e36260` produced;
   the script and its tests have not been read.
 * A re-run of any measurement.
+
+## Closure, 2026-12-11
+
+Added after the repair; nothing above this line was changed.
+
+Repaired in `54f4ed5`. The review session read the diff and ran no reviewer.
+
+* U1-1: both documents now name `own_triangle_grocery_walk`, say structures, and state the
+  opening layer's rate as unmeasured. Nothing was re-run. **The measurement on the supermarket
+  layer is still owed, and is the owner's to ask for.**
+* U1-2: the six items are in the list with source lines. The coding session corrected one of the
+  review's own citations: ask 17's row is source line 402, not 403. The claim that every live
+  item has a line is narrowed to "an index, not a guarantee".
+* U1-3: the Yelp and ask-22 lines sit under a new heading, "session conclusions in force, which
+  are not owner decisions". Parks is scoped to the Harris site. The 30-second quotation is the
+  owner's recorded words, in both places. The ALDI is listed as decided.
+* U1-4 to U1-9: repaired as asked. The archive changed in its header only (three working links);
+  the moved text is untouched.
+
+One thing left, small: the archive's header still says every item still in force "has one line
+in the live note", the claim the live note has now narrowed. Passed to the coding session.
+
+**Closed.** Asks 38 (confirm U9 and U10) and 39 (fast-forward `skills`) are recorded in the
+resume note as put to the owner; the next ask is 40.

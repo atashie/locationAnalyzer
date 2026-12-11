@@ -113,3 +113,15 @@ twice, `.route-cache/`, `gp/gp-panel.html`, `gp/gp-script.js`, `rain/rain-genera
 * GitHub itself: reachability was checked against the local remote-tracking ref, with no fetch.
 * Neither reviewer could read outside the repository, so the junction and the second folder were
   checked only by the review session.
+
+## Closure, 2026-12-11
+
+Added after the repair; nothing above this line was changed.
+
+Repaired in `1f7f2be`. The review session read the diff and ran no reviewer. U0-1: ask 33 is
+recorded as unverified, U9 and U10 are held, and the four unanswered questions are named. U0-2:
+the plan and `skills/README.md` say the loaded skill is `skills` at `27799f6` and give the
+fast-forward command; the branch was not moved. U0-3: three documents corrected; the generator's
+footer is left until U11, with the reason and its consequence stated. U0-4 and U0-5: recorded.
+`doccheck.py` still reports "prose and code agree" after the README edits (run by the review
+session). **Closed.** Open with the owner: whether to fast-forward `skills` (ask 39).

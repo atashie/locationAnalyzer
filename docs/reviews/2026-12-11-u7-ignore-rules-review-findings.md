@@ -61,3 +61,12 @@ check the path is ignored at that commit.
 * `v2/.pytest-review27-tmp/`, which neither reviewer could open.
 * Whether an editor held the lock file when it was deleted.
 * `bc1a739`, `8e36260` and `dc714e3`: this commit touches none of their files.
+
+## Closure, 2026-12-11
+
+Added after the repair; nothing above this line was changed.
+
+Repaired in `1f7f2be`. The rule is now `**/.streamlit/secrets.toml`. The review session ran
+`git check-ignore --no-index -v` on three paths: the repository root and `v2/x/` match the root
+rule, and `v1/poc/` matches that folder's own `.gitignore`. The `build/` comment names the two
+hand-made inputs. **Closed.**
