@@ -6,8 +6,9 @@ __pycache__/
 *$py.class
 *.so
 .Python
-# build/ is broad, and it is what keeps oneoff/*/build/ (a trip's 61 MB cache) out of git; it
-# stays until that folder has a rule of its own (cleanup plan U10).
+# build/ is broad, and it is what keeps oneoff/*/build/ out of git: a trip's 61 MB cache and two
+# hand-made inputs that no script writes (image_overrides.json, states_raw.json). It stays until
+# those inputs are committed and the folder has a rule of its own (cleanup plan U10).
 build/
 dist/
 *.egg-info/
@@ -37,7 +38,7 @@ yarn-error.log*
 .env.*.local
 *.pem
 secrets/
-.streamlit/secrets.toml
+**/.streamlit/secrets.toml
 
 # ===================
 # IDE & Editors

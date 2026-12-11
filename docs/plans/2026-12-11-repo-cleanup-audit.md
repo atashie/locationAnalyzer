@@ -45,24 +45,53 @@ so with its R number. Items marked **unchecked** rest on a reviewer's run, not m
 
 The owner's reply, verbatim: *"31-37 yes, approve U0, U1, U7, U8; defer U5, U6"*.
 
-* **Asks 31 to 37: yes.** Ask 31 approves U9, ask 34 approves U0's order, ask 35 approves U10,
-  ask 36 approves a GitHub test job, ask 37 is recorded in the live note by U1. Ask 33's "yes" is
-  read as: Vercel still builds `master` from `frontend/` as the repository records; it bears only
-  on U11, which is not approved.
-* **Approved:** U0, U1, U7, U8, and through the asks U9 and U10.
+* **Asks 31 to 37: yes.** Ask 34 approves U0's order, ask 36 approves a GitHub test job, ask 37
+  is recorded in the live note by U1. Ask 33 asked the owner to check Vercel's settings against
+  its dashboard; a "yes" in a batch of seven is not that check, so **Vercel's branch and root
+  folder remain unverified** (the repository records `master` and `frontend/`). It bears only
+  on U11, which is not approved. *(Corrected after review finding U0-1; this first read the
+  "yes" as confirming the settings.)*
+* **Approved:** U0, U1, U7, U8.
+* **HELD: U9 and U10**, until the owner confirms them in words. Asks 31 and 35 described
+  their actions, but the reply named four units and not these two, and U10 deletes a branch
+  and a 61 MB cache. The review session has put the question to the owner (U0-1). *(This
+  first listed them as approved "through the asks".)*
 * **Deferred:** U5 and U6.
 * **Not approved, so not started:** U2, U3, U4 (including S-1, S-2, S-4), U7b, U11.
-* **B1 to B4 in the reply to the owner were not answered**, so U1 follows the recommendation given
-  there: the ALDI at 4241 Louisburg Rd, the third `Save-A-Lot` at 101 Reed St and the donut-holes
-  decision are recorded as open owner items; the two places that still list 30-second units as open
-  are corrected to the 2026-11-17 decision.
+* **Four questions put to the owner in chat alongside the asks were not answered**: whether the
+  ALDI at 4241 Louisburg Rd moved in 2019; whether the third `Save-A-Lot`, at 101 Reed St, should
+  be admitted; whether pass 57's decision on the donut holes was ever taken; and whether two
+  places that still list 30-second units as open should be corrected to the 2026-11-17 decision.
+  U1 followed the recommendation given for each: the first three are recorded in the resume note
+  as open owner items, and the two places are corrected. *(This named them "B1 to B4", labels
+  that existed only in chat; review finding U0-1.)*
 * Asks 29 and 30 remain open.
 * **U0 done in part, `d182f3e`.** `skills` is merged and every one of its commits is on
-  `origin/v2-rethink`. Removing `../distancefinder-skills` and the `skills` branch is **held**:
+  `origin/v2-rethink`. After the merge `skills/planning-route-stops/` is byte-identical to the
+  `skills` branch; `skills/README.md` is not, because the merge commit corrected it. *(The merge
+  commit's message says "skills/ ... byte-identical"; it is pushed, so it stands, and this is
+  the accurate statement. Review finding U0-4.)*
+  Removing `../distancefinder-skills` and the `skills` branch is **held**:
   `~/.claude/skills/planning-route-stops` is a junction into that worktree, and `skills/README.md`
-  documents the worktree, tracking `master`, as the design that keeps the skill loaded while this
-  checkout changes branch. `master` will not hold this content until U11. Until then the worktree
-  stays on `skills`, and any later edit to `skills/` is made on one branch and merged into the other.
+  documents the worktree as the design that keeps the skill loaded while this checkout changes
+  branch. `master` will not hold this content until U11.
+* **The skill Claude loads is the `skills` branch, at `27799f6`, not this branch** (U0-2). Since
+  the merge, `v2-rethink` is ahead of it in `skills/` by documentation edits only:
+  `skills/README.md` and the example's `README.md`. Nothing that runs differs. `skills` is an
+  ancestor of `v2-rethink`, so it can be brought level with one fast-forward, run in the second
+  folder: `git -C ../distancefinder-skills merge --ff-only v2-rethink`. That changes what the
+  second folder has checked out (the whole of `v2-rethink`, not just `skills/`), so it waits for
+  the owner's word. Until then an edit to `skills/` made here does not reach the loaded skill, and
+  `selftest.py` run through the junction tests the loaded copy, not this one.
+* **Pages the route skill generates name `master` as their source** (`build_page.py:1087`), and
+  `origin/master` does not hold the rain and gp work (U0-3). Left as it is until U11: once
+  `v2-rethink` is merged, `master` is true again, and changing the generator before then would be
+  an edit the loaded copy does not have. **A page regenerated before U11 names a branch that does
+  not hold its generator**; regenerate after U11, or change the footer then.
+* **Ignored files in `../distancefinder-skills`**, listed by the review session before any removal
+  (ask 34's order; U0-5). They exist nowhere else and stay while the folder stays: `__pycache__/`
+  (twice), `.route-cache/`, `gp/gp-panel.html`, `gp/gp-script.js`, `rain/rain-generated.html`,
+  `route-options-published.html`, `route-options.html`.
 
 ## 1. Owner asks
 

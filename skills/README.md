@@ -4,6 +4,11 @@ Personal Claude Code skills, version-controlled here. The current copy is on bra
 and `v2-rethink` (merged 2026-12-11); `master` holds an older copy until `v2-rethink` is merged
 into it.
 
+**On the owner's machine the loaded copy is the `skills` branch**, checked out in
+`../distancefinder-skills` (see "Working on this repo"). Since the merge, `v2-rethink` has been
+ahead of it in documentation only. To bring the loaded copy level:
+`git -C ../distancefinder-skills merge --ff-only v2-rethink`.
+
 | Skill | What it is for |
 |---|---|
 | `planning-route-stops` | Choosing where to stop along a journey. Holds provenance, recomputation and verification status in place; does not teach travel knowledge. Ships two measuring tools, a self-test, a doc checker and a complete worked trip. |
@@ -81,10 +86,13 @@ trip: the spec format is much easier to copy than to infer.
 
 ## Working on this repo
 
-A git worktree keeps the junction stable while the main checkout's branch changes underneath:
+A git worktree keeps the junction stable while the main checkout's branch changes underneath.
+On the owner's machine it is on branch `skills`, because `master` does not yet hold the current
+skill; once `v2-rethink` is merged into `master`, the worktree can track `master` again:
 
 ```bash
-git worktree add ../distancefinder-skills master
+git worktree add ../distancefinder-skills skills    # today
+git worktree add ../distancefinder-skills master    # after v2-rethink is merged into master
 ```
 
 That is how this was developed — the junction points into the worktree, so switching the main

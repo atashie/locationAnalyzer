@@ -13,7 +13,9 @@ page that recomputes all of them cannot quietly keep one of them stale.
 
 Published artifact: https://claude.ai/code/artifact/bc120a95-023a-4184-81da-b12cebebe9b9
 
-Source of that page: `github.com/atashie/locationAnalyzer`, branch `master`, at
+Source of that page: `github.com/atashie/locationAnalyzer`, branch `master` *(until `v2-rethink`
+is merged into `master`, the current source is on `v2-rethink` and `skills`; the page's footer
+says `master` and is left until then)*, at
 `skills/planning-route-stops/examples/chapel-hill-thomasville/`. The page states this in its own
 provenance footer, so the artifact URL on its own is enough to find this directory — which was
 not true of the first version, and a session on another machine stalled on exactly that.

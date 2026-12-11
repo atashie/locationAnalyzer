@@ -33,7 +33,10 @@ spec, generator, measurements and basemap were on `origin/master` of `locationAn
 whole time, pushed two days earlier in `3c0360c`.
 
 **How to apply.** If something this repo's documentation describes appears to be absent, check
-`git remote -v` and `git ls-tree origin/master --name-only` *before* concluding it was lost.
+`git remote -v` and `git ls-tree -r origin/<branch> --name-only` *before* concluding it was lost,
+for the branch `CLAUDE.md` names as holding current work -- `v2-rethink` until it is merged into
+`master`. *(This said `origin/master` until 2026-12-11; `origin/master` does not hold the rain
+and gp work.)*
 Committed work going missing is far rarer than a wrong clone. The repo name is now stated in
 `CLAUDE.md`, in `skills/README.md`, and in the footer of every page the route skill generates —
 see [[feedback-a-published-page-must-name-its-source]].
