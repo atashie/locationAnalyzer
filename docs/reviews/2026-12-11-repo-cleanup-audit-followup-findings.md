@@ -99,3 +99,28 @@ not make a committed script with a hard-coded path run again, and the plan impli
 No network, test, script or render was run. Neither reviewer read every line of the "moves"
 ranges. The second working folder and the machine-local notes were not inspected. Parts of the
 plan the repair left alone were out of scope by design.
+
+## Closure, 2026-12-11
+
+Added after the repair; nothing above this line was changed.
+
+The coding session repaired F1 to F5 in `236bdb4`, which changes only the plan. The review session
+read the diff and ran no reviewer, as the protocol says.
+
+* **F1 repaired.** The ranges were re-added by hand from the plan's two tables: lines 1 to 133
+  stay, 134 to 155 move, 156 to 385 stay, 386 to 1080 move, 1081 to 1559 stay, 1560 to 1605 move,
+  1606 to 1650 stay, 1651 to 2414 move, 2415 to 2468 stay. Disjoint and complete. The plan now
+  lists the live items inside the moved ranges with source lines. That list is the coding
+  session's reading and was not re-read here.
+* **F2 repaired**, with one caution. Rule 5 now says the review session reviews `bc1a739` and
+  `8e36260` separately. The owner has not yet agreed to that; on 2026-12-11 they chose to wait.
+  The rule states the review session's recommendation, not a decision.
+* **F3, F4, F5 repaired** as asked.
+
+The repair's line-by-line reading surfaced three things that are not review findings and belong
+to the owner: an `ALDI` question that fell off the ask list (1076 to 1079); no record that pass
+57's decision 1, the donut holes, was ever taken (2247 to 2269); and the 30-second-unit decision
+recorded as "not taken" at 887 to 889 while two live passages still list it as open.
+
+**This review is closed.** The plan at `236bdb4` is the version for the owner to approve or
+strike. Each approved unit is reviewed once when it is finished.
