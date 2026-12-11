@@ -1,0 +1,19 @@
+[Executed] Reviewed `6b89f00` from git objects and inspected both working folders read-only. Changed and staged nothing.
+
+| Claim | Verdict | Evidence | Basis |
+|---|---|---|---|
+| 1. Removed rules changed no existing path’s ignore status | **NOT CHECKED fully**; no exposed path found in readable areas | Case-insensitive inventory found no matches for the 12 nonduplicate removals outside directories already ignored by surviving rules. Existing `dist/` and `__pycache__/` paths remain covered. One directory was inaccessible. | Executed |
+| 2. Removed duplicates were exact and order-independent | **CONFIRMED** | Parent `dist/` copies were at lines 11/35; `__pycache__/` at 4/108. No intervening negations; one copy of each survives. | Executed |
+| 3. Secrets rule is new; POC previously tried to ignore it; no tracked secrets | **CONFIRMED, but protection is incomplete** | `distanceFinder/.gitignore.txt` contains `.streamlit/secrets.toml`. Index, reviewed trees, and the requested all-ref addition-history search found no secrets file. The new root rule misses the POC path. | Executed + read |
+| 4. New lock rule matches the deleted file without hiding required tracked material | **CONFIRMED for reviewed trees** | `check-ignore` matches the deleted filename. Across parent/commit trees, that file was the only tracked basename matching `.~lock.*#`. | Executed |
+| 5. Deleted lock file was dispensable | **CONFIRMED** | Its 108 bytes contain account/host information, a timestamp and an application-profile URI—not experiment results. Repository citations identify it as cleanup material; the actual CSV remains tracked. | Executed + read |
+| 6. Retained `build/` comment is true | **CONFIRMED** | Root `build/` ignores the trip directory and its contents: 63,898,966 bytes, approximately 61 MiB. The plan defers a narrower rule to U10. | Executed + read |
+| 7. Report does not depend on deleted scratch folder | **CONFIRMED** | `REPORT.md:48` explicitly says the folder was neither used nor changed. It is currently absent. Its former emptiness cannot be established retrospectively. | Executed + read |
+
+[Executed + read] **P2 — The new secrets rule misses the application it was intended to protect.** At `.gitignore:40`, `.streamlit/secrets.toml` contains an internal slash, so it applies relative to the repository root. `git check-ignore --no-index -v -n` matched root `.streamlit/secrets.toml` but reported **no match** for `distanceFinder/.streamlit/secrets.toml`. At `6b89f00`, the POC has only the ineffective `.gitignore.txt`. Put the rule in an effective POC `.gitignore`, or use `**/.streamlit/secrets.toml` if protection should cover every application directory.
+
+[Executed] For claim 1, individually checked `develop-eggs/`, `downloads/`, `eggs/`, `.eggs/`, `lib/` including `Lib/`, `lib64/`, `parts/`, `sdist/`, `var/`, `wheels/`, `.installed.cfg`, and `*.egg`: none matched an accessible path outside an independently ignored directory in either working folder. Duplicate removals remained covered, including by separate nested ignore files.
+
+[Executed + read] **Scope and plan:** the commit changes exactly two files: root `.gitignore` and the deleted lock file. Its rule changes match U7/G-1; no named rule change was omitted or added beyond that scope. Keeping `build/` follows the plan. The empty-directory deletion cannot appear in a git diff.
+
+[Not checked] Contents of access-denied `v2/.pytest-review27-tmp/`; historical emptiness of `review32-i3g8fk_m/`; whether an editor held the lock when it was deleted. Independently ignored directory contents were excluded as instructed. No tests, generators, fetches or network operations were run.

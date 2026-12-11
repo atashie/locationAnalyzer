@@ -1,0 +1,33 @@
+### Claims 1–7 (`6b89f00`)
+
+| # | Claim | Verdict | Evidence | Check type |
+|---|---|---|---|---|
+| 1 | No path's ignore status changed from the 14 removed rules | **CONFIRMED** (this checkout; `../distancefinder-skills` **NOT CHECKED**) | Full `os.walk` + `git check-ignore -v -z --stdin` (using `<dir>/__probe__`) found 0 matches outside already-ignored dirs for the 12 removed packaging rules (including case-insensitive `Lib/`), 0 of 889 tracked files at `6b89f00` in those paths, and all 19 `__pycache__/` + 1 `v1/frontend/dist/` still ignored by surviving rules ([.gitignore](file:///C:/Users/arikt/documents/github/distancefinder/.gitignore#L4), [v2/.gitignore](file:///C:/Users/arikt/documents/github/distancefinder/v2/.gitignore#L3), `v1/frontend/.gitignore:11`). | **Executed** |
+| 2 | The two removed duplicates were exact duplicates with no negation between them | **CONFIRMED** | `git show 6b89f00~1:.gitignore` has identical `dist/` at lines 11 and 35, identical `__pycache__/` at lines 4 and 108, and 0 `!` negation lines anywhere in the file. | **Executed + Read** |
+| 3 | `.streamlit/secrets.toml` is new, PoC tried to ignore it via `distanceFinder/.gitignore.txt`, and no `*secrets.toml` was ever tracked | **CONFIRMED** *(rule has a scoping defect; see F1)* | `6b89f00:.gitignore:40` adds `.streamlit/secrets.toml`; `git show 6b89f00:distanceFinder/.gitignore.txt` has `.streamlit/secrets.toml` at line 20; `git log --all --diff-filter=A --name-only -- "*secrets.toml"`, `git ls-tree -r 6b89f00`, and disk scan all return 0 files. | **Executed + Read** |
+| 4 | `.~lock.*#` is new, matches the removed lock file, and matches nothing that should stay tracked | **CONFIRMED** | `git check-ignore -v` matches `docs/experiments/audit/.~lock.triangle-grocery-walk-chapelhill-with-destinations.csv#` at `.gitignore:58:.~lock.*#`; `git check-ignore -v --no-index --stdin` over all 889 tracked files at `6b89f00` returns 0 matches. | **Executed** |
+| 5 | Tracked lock file was committed by mistake, not cited as evidence, and held nothing a record depends on | **CONFIRMED** | Added silently in `917ea95`; `git grep -F ".~lock" 6b89f00` hits only the 2026-12-11 cleanup plan/reviews (never evidence); `git cat-file -s` / `git show 6b89f00~1:...` is 108 bytes of pure editor lock metadata (`,HEROBLASTER/arikt,heroBlaster,10.11.2026 09:51,file:///C:/Users/arikt/AppData/Roaming/Open%20Xlsx%20PLUS/4;`). | **Executed** |
+| 6 | `build/` is kept with a true comment | **CONFIRMED** *(minor wording imprecision; see F2)* | `oneoff/gnv-to-chapelhill-2026-11-28/build/` is the only non-pruned `build/` dir on disk, matches `.gitignore:11:build/`, totals 63,898,966 bytes (60.94 MiB) across 6 files, and matches [2026-12-11-repo-cleanup-audit.md](file:///C:/Users/arikt/documents/github/distancefinder/docs/plans/2026-12-11-repo-cleanup-audit.md#L295) / U10 (line 333). | **Executed + Read** |
+| 7 | `review32-i3g8fk_m/` deleted; `REPORT.md:48` does not depend on it | **CONFIRMED** *(pre-deletion emptiness **NOT CHECKED**)* | `Test-Path review32-i3g8fk_m` is `False`; `git grep -F "review32-i3g8fk_m" 6b89f00` hits only cleanup docs and [REPORT.md](file:///C:/Users/arikt/documents/github/distancefinder/docs/research/42-codex-review-pass41-counterexamples/REPORT.md#L48-L49) ("were neither used nor changed")—zero hits in the counterexample scripts. | **Executed + Read** |
+
+---
+
+### Findings (most severe first)
+
+1. **Medium — `.streamlit/secrets.toml` in root `.gitignore` is root-anchored and does not ignore `distanceFinder/.streamlit/secrets.toml` at `6b89f00`.**
+   Because the pattern contains a mid-path `/`, git anchors it to the repo root. **Executed** `git check-ignore -v "distanceFinder/.streamlit/secrets.toml" "sub/.streamlit/secrets.toml" ".streamlit/secrets.toml"`: only root `.streamlit/secrets.toml` matched (`.gitignore:40`); `distanceFinder/.streamlit/secrets.toml` and `sub/.streamlit/secrets.toml` were **not ignored**. At `6b89f00` (before U8 renames `distanceFinder/.gitignore.txt` to `v1/poc/.gitignore`), the commit therefore did not achieve the stated goal of ignoring the PoC's secrets path; matching in subdirectories from the root `.gitignore` requires `**/.streamlit/secrets.toml`. *(On disk right now, U8's staged `v1/poc/.gitignore:20` happens to cover `v1/poc/.streamlit/secrets.toml`, not root `.gitignore`.)*
+
+2. **Low — `build/` comment slightly understates what is inside `oneoff/*/build/`.**
+   **Read** `6b89f00:.gitignore:9-10`: calls `oneoff/*/build/` `(a trip's 61 MB cache)`. **Executed** `Get-ChildItem` on `oneoff/gnv-to-chapelhill-2026-11-28/build` and **read** Ask 35 ([2026-12-11-repo-cleanup-audit.md](file:///C:/Users/arikt/documents/github/distancefinder/docs/plans/2026-12-11-repo-cleanup-audit.md#L114-L116)): alongside the 61 MiB rebuildable cache (`overpass_roads.json` is 63,856,981 bytes), the folder also holds two unregenerable input files (`image_overrides.json`, 122 B; `states_raw.json`, 8,569 B) that U10 plans to commit before replacing the rule.
+
+3. **Info — Commit scope and alignment with plan item G-1.**
+   - **Touched anything else?** No. **Executed** `git diff-tree --no-commit-id -r --name-status 6b89f00`: only `M .gitignore` and `D docs/experiments/audit/.~lock.triangle-grocery-walk-chapelhill-with-destinations.csv#` (plus deleting untracked `review32-i3g8fk_m/` on disk, confirmed absent).
+   - **Plan G-1 alignment:** **Read** G-1 ([2026-12-11-repo-cleanup-audit.md](file:///C:/Users/arikt/documents/github/distancefinder/docs/plans/2026-12-11-repo-cleanup-audit.md#L295)) and **executed** `git show 6b89f00:.gitignore`. All named additions/retentions match G-1 verbatim (`.streamlit/secrets.toml` added, `.~lock.*#` added, `build/` kept). G-1 said "remove duplicate and dead rules" without enumerating them: the commit removed the 2 exact duplicates and 12 dead Python-packaging rules, while leaving one Windows case-insensitive duplicate (`ENV/` at line 18 vs `env/` at line 19, distinct on POSIX) and other standard boilerplate rules that currently match nothing on disk (`.next/`, `.tox/`, `.idea/`, `*.sublime-*`, etc.). No rule was changed contrary to the plan.
+
+---
+
+### What was not checked
+
+- **`../distancefinder-skills` worktree (Claim 1):** **Executed** scan failed with `[WinError 5] Access is denied` (outside this session's sandbox), so ignored/untracked paths there were not inspected.
+- **Pre-deletion contents/permissions of `review32-i3g8fk_m/` (Claim 7):** Already deleted and never tracked in git, so its emptiness prior to deletion could not be independently verified.
+- **Staged U8 working-tree changes:** Excluded per instructions; judged `6b89f00` from git objects and used disk only for untracked/ignored paths.
