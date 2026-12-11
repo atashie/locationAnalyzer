@@ -134,7 +134,7 @@ Nothing in this note authorises doing that.
 
 ## Where the code is ready
 
-`backend/app/services/places/` is the seam, left behind when the TripAdvisor client was removed.
+`v1/backend/app/services/places/` is the seam, left behind when the TripAdvisor client was removed.
 A provider implements `PlacesProvider` — `nearby_search`, `monthly_usage`, `monthly_limit` — and
 calls `register_provider(...)` at startup. Until one does, `POST /api/v1/premium-search` returns
 **503** and says so.
@@ -142,7 +142,7 @@ calls `register_provider(...)` at startup. Until one does, `POST /api/v1/premium
 The one rule that package enforces: **a transport failure raises `ProviderUnavailable` and is never
 cached**. The client that was removed returned `None` for both "the API refused us" and "no such
 place", and wrote the result to disk as `{"found": false, "error": null}`. See
-[[reference-tripadvisor-content-api-retired]] and `backend/tests/test_places_cache.py`.
+[[reference-tripadvisor-content-api-retired]] and `v1/backend/tests/test_places_cache.py`.
 
 ## What this note does NOT say
 

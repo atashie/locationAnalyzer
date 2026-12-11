@@ -467,7 +467,7 @@ them.
   11-30 rebuilt the bundle; whether each removal reached it is not confirmed here.
 * Two `Wal Mart` records share one 3,943 m2 building: probably one store, a de-duplication problem no
   table solves (archive 2411-2413).
-* `TRIPADVISOR_API_KEY` still sits in `backend/.env` and in the Railway environment; nothing reads
+* `TRIPADVISOR_API_KEY` still sits in `v1/backend/.env` and in the Railway environment; nothing reads
   it, and the owner said not to raise it (archive 2295-2296).
 
 Judged **not** live, so not listed: the communication rule at archive 509-512 (repeated in the

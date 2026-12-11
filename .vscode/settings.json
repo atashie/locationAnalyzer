@@ -1,6 +1,6 @@
 {
   // Python settings
-  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+  "python.defaultInterpreterPath": "${workspaceFolder}/v2/.venv/Scripts/python.exe",
   "python.analysis.typeCheckingMode": "basic",
   "python.analysis.autoImportCompletions": true,
 
@@ -71,7 +71,7 @@
   },
 
   // ESLint
-  "eslint.workingDirectories": ["frontend"],
+  "eslint.workingDirectories": ["v1/frontend"],
 
   // Terminal
   "terminal.integrated.cwd": "${workspaceFolder}"

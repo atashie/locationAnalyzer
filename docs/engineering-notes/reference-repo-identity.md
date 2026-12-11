@@ -19,7 +19,7 @@ Four names overlap, and only the first is this repo:
 |---|---|
 | `atashie/locationAnalyzer` | **This repo.** V1 app, V2 rethink, `docs/engineering-notes/`, `skills/`. |
 | `atashie/distanceFinder` | A *separate* GitHub repo: a small Streamlit location PoC. Six files. No skills, no trips. |
-| `distanceFinder/` in this tree | That same PoC, kept for history. Also not the skill. |
+| `v1/poc/` in this tree (`distanceFinder/` at the root until 2026-12-11) | That same PoC, kept for history. Also not the skill. |
 | `atashie/cc-skills` | A real Claude Code plugin repo — but it holds `html-review-comments` only, and none of this project's skills. |
 
 The local checkout is customarily `~/documents/github/distancefinder`, and the app calls itself

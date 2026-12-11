@@ -20,7 +20,7 @@ account is, however much it looks like it:
 | Looks like the right place | What it actually is |
 |---|---|
 | `atashie/distanceFinder` | A separate repo holding a small Streamlit location PoC. No skills, no trips. |
-| `distanceFinder/` inside *this* repo | The same PoC, kept for history. Six files, also not the skill. |
+| `v1/poc/` inside *this* repo (`distanceFinder/` at the root until 2026-12-11) | The same PoC, kept for history. Six files, also not the skill. |
 | `atashie/cc-skills` | A genuine Claude Code plugin repo — but it carries `html-review-comments` and nothing else. |
 
 A local checkout of this repo is usually named `distancefinder`, and the app calls itself

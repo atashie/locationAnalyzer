@@ -2,40 +2,48 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Backend: FastAPI",
+      "name": "V2: Current File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}/v2",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "V1 Backend: FastAPI",
       "type": "debugpy",
       "request": "launch",
       "module": "uvicorn",
       "args": ["app.main:app", "--reload", "--port", "8000"],
-      "cwd": "${workspaceFolder}/backend",
+      "cwd": "${workspaceFolder}/v1/backend",
       "env": {
-        "PYTHONPATH": "${workspaceFolder}/backend"
+        "PYTHONPATH": "${workspaceFolder}/v1/backend"
       },
       "console": "integratedTerminal"
     },
     {
-      "name": "Backend: Current File",
+      "name": "V1 Backend: Current File",
       "type": "debugpy",
       "request": "launch",
       "program": "${file}",
-      "cwd": "${workspaceFolder}/backend",
+      "cwd": "${workspaceFolder}/v1/backend",
       "env": {
-        "PYTHONPATH": "${workspaceFolder}/backend"
+        "PYTHONPATH": "${workspaceFolder}/v1/backend"
       },
       "console": "integratedTerminal"
     },
     {
-      "name": "Frontend: Chrome",
+      "name": "V1 Frontend: Chrome",
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:5173",
-      "webRoot": "${workspaceFolder}/frontend/src"
+      "webRoot": "${workspaceFolder}/v1/frontend/src"
     }
   ],
   "compounds": [
     {
-      "name": "Full Stack",
-      "configurations": ["Backend: FastAPI", "Frontend: Chrome"]
+      "name": "V1 Full Stack",
+      "configurations": ["V1 Backend: FastAPI", "V1 Frontend: Chrome"]
     }
   ]
 }

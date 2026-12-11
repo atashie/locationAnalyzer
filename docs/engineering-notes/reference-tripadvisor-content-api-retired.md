@@ -1,5 +1,8 @@
 # The TripAdvisor key cannot be revived: the API it belongs to is retired
 
+> *2026-12-11: V1 moved under `v1/`, so `backend/` and `frontend/` below are now `v1/backend/`
+> and `v1/frontend/`. The paths are left as written.*
+
 > ## ACTED ON 2026-11-17. The client is removed, the module is kept, the silent failure is fixed.
 >
 > Owner, on the three questions this note ended with: *"1) remove it, but keep that search option

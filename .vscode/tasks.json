@@ -2,11 +2,47 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Backend: Start Server",
+      "label": "V2: Test Suite",
+      "type": "shell",
+      "command": ".venv/Scripts/python.exe scripts/suite_counts.py",
+      "options": {
+        "cwd": "${workspaceFolder}/v2"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "V2: Card Self-Test",
+      "type": "shell",
+      "command": "node spikes/g3-render/card_selftest.mjs",
+      "options": {
+        "cwd": "${workspaceFolder}/v2"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "V2: Serve the Page on Loopback",
+      "type": "shell",
+      "command": "../../.venv/Scripts/python.exe -m http.server 8099 --bind 127.0.0.1",
+      "options": {
+        "cwd": "${workspaceFolder}/v2/spikes/g3-render"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "V1 Backend: Start Server",
       "type": "shell",
       "command": ".venv/Scripts/python.exe -m uvicorn app.main:app --reload",
       "options": {
-        "cwd": "${workspaceFolder}/backend"
+        "cwd": "${workspaceFolder}/v1/backend"
       },
       "group": "build",
       "presentation": {
@@ -16,21 +52,21 @@
       "problemMatcher": []
     },
     {
-      "label": "Backend: Install Dependencies",
+      "label": "V1 Backend: Install Dependencies",
       "type": "shell",
       "command": ".venv/Scripts/pip.exe install -r requirements.txt",
       "options": {
-        "cwd": "${workspaceFolder}/backend"
+        "cwd": "${workspaceFolder}/v1/backend"
       },
       "group": "build",
       "problemMatcher": []
     },
     {
-      "label": "Frontend: Dev Server",
+      "label": "V1 Frontend: Dev Server",
       "type": "shell",
       "command": "npm run dev",
       "options": {
-        "cwd": "${workspaceFolder}/frontend"
+        "cwd": "${workspaceFolder}/v1/frontend"
       },
       "group": "build",
       "presentation": {
@@ -40,33 +76,30 @@
       "problemMatcher": []
     },
     {
-      "label": "Frontend: Build",
+      "label": "V1 Frontend: Build",
       "type": "shell",
       "command": "npm run build",
       "options": {
-        "cwd": "${workspaceFolder}/frontend"
+        "cwd": "${workspaceFolder}/v1/frontend"
       },
       "group": "build",
       "problemMatcher": []
     },
     {
-      "label": "Frontend: Install Dependencies",
+      "label": "V1 Frontend: Install Dependencies",
       "type": "shell",
       "command": "npm install",
       "options": {
-        "cwd": "${workspaceFolder}/frontend"
+        "cwd": "${workspaceFolder}/v1/frontend"
       },
       "group": "build",
       "problemMatcher": []
     },
     {
-      "label": "Start Full Stack",
-      "dependsOn": ["Backend: Start Server", "Frontend: Dev Server"],
+      "label": "V1 Start Full Stack",
+      "dependsOn": ["V1 Backend: Start Server", "V1 Frontend: Dev Server"],
       "dependsOrder": "parallel",
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
+      "group": "build",
       "problemMatcher": []
     }
   ]

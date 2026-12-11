@@ -1,5 +1,24 @@
 # Distance Finder - Deployment Guide
 
+> **Status, 2026-12-11: nothing is deployed from here, and nothing should be.** The owner's
+> standing instruction is not to deploy V1. The Railway backend is on hiatus; the Vercel frontend
+> is still live, serving a build of `master`, which predates this folder.
+>
+> **The folders moved on 2026-12-11.** Everything that was at the repository root is now under
+> `v1/`. A deployment of this code would therefore need, in the dashboards:
+>
+> * **Vercel:** Root Directory `v1/frontend` (was `frontend`).
+> * **Railway:** Root Directory `v1`, with the config file at `/v1/railway.toml`, if it used the
+>   root `Dockerfile` (whose `COPY backend/...` paths are relative to that folder); or Root
+>   Directory `v1/backend` if it used `backend/Dockerfile`.
+>
+> **Which Railway setup was live is not recorded.** Step 1.3 below says Root Directory `backend`;
+> commit `f5fd1f7` moved the Dockerfile to the repository root "for Railway deployment", and only
+> the root `Dockerfile` carries the later `$PORT` fix (`cf4bf24`). The repository records Vercel's
+> setting (Root Directory `frontend`, step 2.2; automatic deploys from `master`,
+> `frontend/README.md`), but that has not been checked against the Vercel dashboard. Until both
+> are checked, the steps below are the original setup, not a description of what is live.
+
 ## Overview
 
 - **Backend**: Railway (FastAPI + Docker)
