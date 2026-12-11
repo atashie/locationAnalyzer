@@ -1,7 +1,7 @@
 ---
 title: Repository cleanup audit
 date: 2026-12-11
-status: awaiting owner approval -- nothing in this report has been carried out. Repaired once after review (see the end).
+status: owner decisions taken 2026-12-11 (see "Owner decisions" below); approved units in progress
 ---
 
 # Repository cleanup audit, 2026-12-11
@@ -40,6 +40,23 @@ Antigravity through the review session; its findings, R1 to R15, are in
 so with its R number. Items marked **unchecked** rest on a reviewer's run, not mine.
 
 ---
+
+## Owner decisions, 2026-12-11
+
+The owner's reply, verbatim: *"31-37 yes, approve U0, U1, U7, U8; defer U5, U6"*.
+
+* **Asks 31 to 37: yes.** Ask 31 approves U9, ask 34 approves U0's order, ask 35 approves U10,
+  ask 36 approves a GitHub test job, ask 37 is recorded in the live note by U1. Ask 33's "yes" is
+  read as: Vercel still builds `master` from `frontend/` as the repository records; it bears only
+  on U11, which is not approved.
+* **Approved:** U0, U1, U7, U8, and through the asks U9 and U10.
+* **Deferred:** U5 and U6.
+* **Not approved, so not started:** U2, U3, U4 (including S-1, S-2, S-4), U7b, U11.
+* **B1 to B4 in the reply to the owner were not answered**, so U1 follows the recommendation given
+  there: the ALDI at 4241 Louisburg Rd, the third `Save-A-Lot` at 101 Reed St and the donut-holes
+  decision are recorded as open owner items; the two places that still list 30-second units as open
+  are corrected to the 2026-11-17 decision.
+* Asks 29 and 30 remain open.
 
 ## 1. Owner asks
 
