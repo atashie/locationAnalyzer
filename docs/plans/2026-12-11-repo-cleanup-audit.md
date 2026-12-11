@@ -1,7 +1,7 @@
 ---
 title: Repository cleanup audit
 date: 2026-12-11
-status: awaiting owner approval -- nothing in this report has been carried out
+status: awaiting owner approval -- nothing in this report has been carried out. Repaired once after review (see the end).
 ---
 
 # Repository cleanup audit, 2026-12-11
@@ -22,130 +22,160 @@ under [[reference-review-session-protocol]].
 * In scope beyond the branch: the loose top-level folders, the two side branches, and a plan for
   merging into `master`.
 
+**Standing instructions this plan works inside.**
+
+* **"Deployment: do not."** Resume note, 2026-11-17: *"forget about deployment - nobody is using
+  our app, and we will completely redevelop it in the future anyway."* No unit here deploys,
+  prepares a deploy, or treats a V1 defect as a release blocker.
+* **The V1 backend is paused by the owner's choice.** 2026-12-11: *"The railway subscription has
+  been put on hiatus for the time being."* So the health address returning
+  `404 {"message":"Application not found"}` is expected, not an outage. The Vercel page still loads
+  and its searches fail; ask 32 is about that page.
+
 **How it was done.** Five read-only reviewers, one per area: the V1 app and root files; the V2
 library `v2/locfinder/`; V2 scripts, spikes and tests; the documents; git hygiene and branches.
-I re-checked the main claims of each against the repository myself before writing them here.
-Where a reviewer was wrong, this report says so (one case: see G-4). Where a claim was not
-checked, it is marked **unchecked**.
-
----
-
-## 0. Found on the way, and more urgent than any cleanup
-
-**The live V1 backend is down.** Checked 2026-12-11:
-`https://locationanalyzer-production.up.railway.app/api/v1/health` returns
-`404 {"message":"Application not found"}`, which is Railway's answer when no application is
-attached to the address. The Vercel frontend still loads (HTTP 200), and its bundle still calls
-that dead backend, so the public V1 site currently cannot run a search. Why the service is gone
-(deleted, paused, plan ended) is visible only in the Railway dashboard. See ask 32.
+I re-checked their main claims before writing them here. The plan was then reviewed by Codex and
+Antigravity through the review session; its findings, R1 to R15, are in
+`docs/reviews/2026-12-11-repo-cleanup-audit-review-findings.md`, and every item they changed says
+so with its R number. Items marked **unchecked** rest on a reviewer's run, not mine.
 
 ---
 
 ## 1. Owner asks
 
 Numbered on from the resume note, whose next ask is 32. Asks 29, 30 and 31 are still open from
-2026-12-07 and are not repeated, except that unit U9 waits on 31.
+2026-12-07. Ask 31 is restated below, because its text overstates what it saves (R12).
 
-**32. Revive or retire the V1 backend?** The Railway service behind the V1 site returns
-"Application not found", so the public site loads but cannot search. If it is left alone, visitors
-get a broken page, and every later step that touches deploy settings is guessing at a service
-that may not exist. **Recommendation:** retire it, because V1 is frozen and V2 is the product. Then
-put a one-line "this version is offline" notice on the Vercel page, or take the Vercel project
-down. If you would rather revive it, say so and the merge plan in section 4 keeps a working path.
+**31, restated.** Three `osmfinder` parquet files under `v2/files/` (14 MB) are tracked, although
+`.gitignore` lists `files/`, and nothing in the repository names them. Untracking them with
+`git rm --cached` removes them from every future checkout; **it does not shrink a clone**, because
+they stay in history and a clone downloads history. If left, they stay in every checkout and the
+ignore rule stays untrue. **Recommendation:** untrack them, and in the same commit give the three
+scripts that would silently re-use them as a cache an explicit cache folder (G-4).
 
-**33. What do Railway and Vercel deploy from?** Nothing in the repository records which branch
-and which folder each platform builds, and the two documents that try contradict each other
-(`DEPLOYMENT.md:23` says Railway builds from `backend/`; the root `Dockerfile` and commit
-`f5fd1f7` say the repository root). If this stays unknown, moving V1 into `v1/` and merging to
-`master` could break the next deploy without warning. **Recommendation:** read the
-"production branch" and "root directory" settings off both dashboards and send them to me; I will
-write them into the V1 deployment notes. If ask 32 is "retire", this shrinks to confirming
-nothing deploys automatically from `master`.
+**32. Leave the V1 Vercel page as it is while the backend is paused?** The page still loads, but
+every search fails, because the backend it calls is on hiatus. Changing the page, even to add an
+"offline" line, is a deploy, which the standing instruction rules out. If left, a visitor who finds
+the old address gets a page that cannot search. **Recommendation:** leave it, since nobody uses
+the app; revisit only if you revive V1 (section 4).
 
-**34. Merge the `skills` branch into `v2-rethink`, then delete it?** The `skills` branch holds 12
-commits that are on neither `master` nor `v2-rethink` (7 of them never pushed), including five
-engineering notes and an updated route-stops skill example. The `skills/` folder on this branch
-is a stale copy of it. If left, the two copies keep drifting and those five notes stay invisible
-to anyone working on `v2-rethink`. **Recommendation:** yes. Three files changed on both sides
-(`CLAUDE.md`, the engineering-notes index, `reference-codex-runtime-quirks.md`), all documents, so
-the conflicts are small. The branch is checked out in a second working folder
-(`../distancefinder-skills`); I would remove that folder and the branch, locally and on GitHub,
-only after the merge is reviewed.
+**33. What does Vercel build from, and does it build on every push to `master`?** Nothing in the
+repository records the branch or folder, and the two documents that try contradict each other.
+This matters only for the merge in U11: if Vercel rebuilds `master` automatically, merging after
+V1 has moved into `v1/` starts a build that fails (Vercel keeps the last good page, but it is
+still a deploy). Railway's settings matter only on revival, and may not be readable while the
+plan is paused. **Recommendation:** read the Vercel project's "Production Branch" and "Root
+Directory" and send them to me before U11; nothing else waits on this.
 
-**35. Where should the trip pages live?** The Gainesville-to-Chapel Hill trip work is split three
-ways: `docs/trips/carolina-pitstop/` on this branch (the published page's data), the
-`oneoff/gnv-chapelhill-trip` branch (8 commits of its own, including the generator that
-`docs/trips/carolina-pitstop/README.md:7` wrongly says "was never committed"), and an untracked
-local `oneoff/` folder holding a 61 MB cache plus two hand-made inputs that cannot be rebuilt.
-If left, the page cannot be rebuilt from this branch, and its README states the opposite.
-**Recommendation:** one top-level `oneoff/` folder for personal, non-product work:
-`oneoff/carolina-pitstop/` takes the `docs/trips` content plus the branch's files and the two
-hand-made inputs, the README is corrected, then the branch is deleted (its other 5 commits are
-duplicates already on this branch). `docs/` then holds only product documentation.
+**34. Merge the `skills` branch into `v2-rethink` first, then delete it?** The local `skills`
+branch has 12 commits that `v2-rethink` lacks: 5 are already on GitHub's `master`, **7 exist only
+on this machine, never pushed.** They add four engineering notes and the route-stops skill's
+updated example, and change `CLAUDE.md`, the notes index and `reference-codex-runtime-quirks.md`.
+If left, those 7 commits have one copy, and every documentation unit below would be merged into
+twice. **Recommendation:** yes, and do it **before any other unit** (R11), in this order (R4):
+push `skills`; merge into `v2-rethink` and resolve the three document conflicts; push
+`v2-rethink`; check every `skills` commit is reachable from `origin/v2-rethink`; list everything in
+the second working folder `../distancefinder-skills`, including ignored files, and keep anything
+not in git; only then remove that folder and delete the branch, locally and on GitHub.
 
-**36. Add automatic test runs on GitHub?** Nothing runs the 2,299 V2 tests automatically; every
-run is by hand on this machine. Many tests need the 3 GB of local data, so a GitHub job could only
-run the data-free part. If left, a broken commit is only caught when someone remembers to run the
-suite -- which is how a fresh clone ran zero tests for eleven days. **Recommendation:** yes, a small
-job that runs the data-free tests and the browser card self-test, and reports how many tests
-skipped. It costs nothing on a public repository's free minutes. Not urgent; it can come last.
+**35. Where should the trip work live?** The Gainesville-to-Chapel Hill trip is in three places.
+`docs/trips/carolina-pitstop/` on this branch holds the published two-tab page and its data. The
+`oneoff/gnv-chapelhill-trip` branch holds an **earlier, hand-written planner** (`planner.html`),
+its research, 16 images, and six component scripts that build its map, roads, daylight and image
+data (8 commits of its own; its other 5 are duplicates already here). **None of them builds the
+published page's background tab**, so `docs/trips/carolina-pitstop/README.md:7` ("Its own
+generator was never committed") is correct and stays (R1). An ignored local folder holds the
+scripts' build cache (61 MB, rebuildable) and two inputs no script writes: `image_overrides.json`
+(hand-entered) and `states_raw.json` (read by `build_map.py:123`, written by nothing). A third,
+unrelated trip page is the route-stops skill's own example under
+`skills/planning-route-stops/examples/` and stays with its skill (R15). If left, the earlier
+planner and its two inputs live only on a side branch and one machine. **Recommendation:** one
+top-level `oneoff/carolina-pitstop/` for personal, non-product work: the `docs/trips` content,
+the branch's folder as `earlier-planner/`, and the two inputs, in that order (R4): add a narrow
+ignore rule for the build cache first; commit and push; check the branch's 8 commits' files are
+reachable; then delete the branch and the cache.
+
+**36. Run the data-free tests automatically on GitHub?** Nothing runs the 2,299 V2 tests
+automatically; every run is by hand on this machine, and many tests need 3 GB of local data. If
+left, a broken commit is caught only when someone remembers to run the suite, which is how a fresh
+clone ran zero tests for eleven days. **Recommendation:** yes: one job that runs the tests that need
+no local data, plus the card self-test, and reports the skip count. Both reviewers put it in the
+first tranche.
 
 **37. One store question that fell out of the ask list.** The resume note says (line 121) that
 whether record `a2a12800` should also leave the switchable `grocery` layer "is undecided and is in
 the owner asks". It is not in the ask list. The record was refused as a supermarket on 2026-11-30
-(ask 22) but still answers 236 cells in the `grocery` layer. If left, the question is lost, since
-no list holds it. **Recommendation:** I record it as an open ask in the resume note with the
-detail from `project-phase1-s3-ask22-a-duplicate-is-not-a-new-store.md`; no data change as part of
-this cleanup. I have not studied the record itself.
+(ask 22) but still answers 236 cells in the `grocery` layer. If left, the question is lost.
+**Recommendation:** I record it as an open ask in the resume note with the detail from
+`project-phase1-s3-ask22-a-duplicate-is-not-a-new-store.md`; no data change in this cleanup. I have
+not studied the record itself.
 
-Not asked, because a reviewer found it and it is a product decision rather than cleanup: the
-grocery name matcher fails on "Trader Joes" without an apostrophe (P-12 below). No published
-number is wrong today. I will raise it as an ask with a measurement when it matters, not here.
+Not asked, because it is a product decision rather than cleanup: the grocery name matcher misses
+"Trader Joes" without an apostrophe (P-12). No published number is wrong today.
 
 ---
 
-## 2. Proposed work, in the order I would do it
+## 2. Proposed work
 
 Each unit is one commit or a short series, sent to the review session once finished. Effort is
 S (under an hour), M (an afternoon), L (more). **Approve or strike by ID** -- for example
-"approve U1-U4, strike P-9, hold U8 for ask 33".
+"approve U0, U1, U4; strike P-9; defer U5".
 
-**Two rules that apply to every unit.** (1) No change may move a published number unless the
-item says so and the owner approved it; where code that feeds the published layers changes, the
-unit proves the layers are byte-identical before and after. (2) Committed experiment records
-quote old paths and are evidence, so they are never rewritten; moves are recorded in a lookup
-table instead (U5).
+**Rules that apply to every unit.**
 
-### U1. Correct the wrong facts in live documents (S, documents only)
+1. **No published number moves** unless the item says so and the owner approved it. A unit that
+   changes code feeding the published layers proves the layers byte-identical before and after.
+2. **Committed evidence is never rewritten.** That means everything in `docs/reviews/`, the
+   experiment records in `docs/experiments/`, and the research and review-pass records in
+   `docs/research/`. Their stale paths and links are left as they are; corrections go in a live
+   index beside them.
+3. **Preserve before removing** (R4). Commit and push what is kept; check it is reachable from the
+   kept branch; add a narrow ignore rule before removing a broad one; list a folder's ignored
+   files before deleting it; delete last.
+4. **Every gate must be able to fail.** Each gate names an input that would make it fail, or the
+   item is not ready.
+5. **The three commits nobody has reviewed** (`bc1a739`, `8e36260`, `dc714e3`) are reviewed by the
+   review of whichever unit touches them (R13): `dc714e3` by U1; `bc1a739` by U4 (S-4) and U5;
+   `8e36260` by U5.
+
+### U0. Merge `skills` (S, waits on ask 34)
+
+| ID | What |
+|---|---|
+| G-5 | Ask 34, in the order given there. First, because the documentation units edit the same files (R11). |
+
+### U1. Correct the wrong facts in live documents, and split the resume note (M, documents only)
+
+D-1 and D-11 are one unit, so no line is corrected and then moved (R11).
 
 | ID | What is wrong | Fix |
 |---|---|---|
-| D-1 | The resume note (`project-phase1-s3-progress.md`) contradicts itself in its own live block: next ask "24" (:90) and "32" (:364); `EXCLUDED_PLACE_IDS` "27" and "30" in one paragraph (:108, :112); "TWO ASKS ARE OPEN" above a list of three (:366); risk ledger (the running list of checks that could not fail the way the change could) "76 instances" (:358) while 77 exist; queue item 5 "Not started" (:2451) while item 8 says "MEASURED"; "seen by no household" (:33) while :198 records the reading test; header dated 2026-11-18. | Correct each in place, dated. |
-| D-2 | `docs/s3-decision-report.md:175` says the geocoding audit "is unstarted", and :197 that no household has seen the card. Both are out of date. | Dated correction, in the style the report already uses. |
-| D-3 | The new review protocol is linked from nowhere, and two documents still say "run Codex after every major plan and every result set" (resume note :1495, `feedback-codex-adversarial-review.md`), which the protocol replaces. | Point both at the protocol; "superseded 2026-12-11" banner on the feedback note. |
-| D-4 | Three notes exist only in the machine-local memory store, and one of them is cited from git (`feedback-fix-the-claim-not-the-defect`, from `...the-measurement-was-of-the-wrong-layer.md:204`). | Copy `feedback-fix-the-claim-not-the-defect`, `feedback-a-radius-is-not-an-address` and `feedback-reply-style` into `docs/engineering-notes/`. |
-| D-5 | The engineering-notes index lists 39 of 69 notes, and four of its descriptions are wrong (e.g. "eight times now" for a ledger at 77; "never push" where the note says "push freely"; two notes both called the place to resume). | Add the 30 missing notes, fix the four lines. U2 then keeps it true. |
-| D-6 | `v2/README.md` says "Phase 0" and `uv run pytest`; the resume note says never use `uv run` for the suite. | Rewrite: current phase, the right test command, a link to the resume note. |
-| D-7 | Test counts disagree: the resume note says 2,268 collected, a record from the same day says 2,289, and collection today gives 2,299 (later commits added tests). | State the figure once, in the resume note, with the date and command that produced it. |
+| D-1 | The resume note (`project-phase1-s3-progress.md`) contradicts itself in its live block: next ask "24" (:90) and "32" (:364); `EXCLUDED_PLACE_IDS` "27" and "30" in one paragraph (:108, :112); "TWO ASKS ARE OPEN" above a list of three (:366); risk ledger (the running list of checks that could not fail the way the change could) "76 instances" (:358) while 77 exist; queue item 5 "Not started" (:2453) while item 8 says "MEASURED"; "seen by no household" (:33) while :198 records the reading test; header dated 2026-11-18. Ask 31's text says untracking "takes 14 MB out of every future clone", which is not so (R12). | Correct each in place, dated. Record ask 37. |
+| D-11 | The note is 2,468 lines, most of it superseded. | Split as in appendix A: one live note, one verbatim archive. |
+| D-2 | `docs/s3-decision-report.md:175` says the geocoding audit "is unstarted", and :197 that no household has seen the card. | Dated correction, in the style the report already uses. |
+| D-3 | The review protocol is linked from nowhere, and two documents still say "run Codex after every major plan and every result set" (resume note :1495, `feedback-codex-adversarial-review.md`), which the protocol replaces. | Point both at the protocol; "superseded 2026-12-11" banner on the feedback note. |
+| D-4 | Three notes exist only in this machine's memory store, and one is cited from git (`feedback-fix-the-claim-not-the-defect`, from `...the-measurement-was-of-the-wrong-layer.md:204`). | Copy `feedback-fix-the-claim-not-the-defect`, `feedback-a-radius-is-not-an-address` and `feedback-reply-style` into `docs/engineering-notes/`. |
+| D-5 | The engineering-notes index lists 39 of 69 notes (73 after U0), and four descriptions are wrong (e.g. "eight times now" for a ledger at 77; "never push" where the note says "push freely"; two notes both called the place to resume). | Add the missing notes; fix the four lines. |
+| D-6 | `v2/README.md` says "Phase 0" and `uv run pytest`; the resume note says never use `uv run` for the suite. | Current phase, the right test command, a link to the resume note. |
+| D-7 | Test counts disagree: the resume note says 2,268 collected, a record from the same day 2,289, and collection today gives 2,299. | One figure, in the resume note, with its date and command. |
 
 ### U2. Make link and index rules checkable (S-M, adds tests)
 
 | ID | What | Why |
 |---|---|---|
-| D-8 | A link checker test: every relative link and every `[[note]]` link in `docs/` must resolve. Rule written into the notes README: `[[name]]` is a note in `docs/engineering-notes/`; anything else uses a relative path. Rewrite the 31 links that rely on other rules. | 32 of 339 `[[...]]` links fail the documented rule today; 1 points at nothing. A rule alone has already failed to hold. |
-| D-9 | An index test: every note must appear in the engineering-notes index. | The index drifted 30 notes behind. |
-| D-10 | Frontmatter: give every note `name`, `description`, `type`, `date`; drop `originSessionId`/`node_type`/`modified`, which mean nothing in git. Only if D-9 generates the index from it; otherwise skip. | Three frontmatter shapes today; 17 notes have none. |
+| D-8 | A link-checker test over **live** documents: every relative link and every `[[note]]` must resolve. The rule goes in the notes README: `[[name]]` is a note in `docs/engineering-notes/`; anything else is a relative path. Exempt: the committed evidence of rule 2, and `[[...]]` inside code spans (22 such tokens, e.g. `[[:space:]]`). Rewrite the failing links in live documents only (R3). | 32 of 339 `[[...]]` links fail the rule today, 9 of them inside committed reviews, which stay as they are. A rule alone has already failed to hold. |
+| D-9 | An index test: every note appears in the engineering-notes index. | The index drifted 30 notes behind. |
+| D-10 | Frontmatter normalised to `name`, `description`, `type`, `date`, dropping memory-store fields. *Both reviewers: defer.* | Only worth it if D-9 generates the index from it. |
 
 ### U3. Archive superseded documentation (M, documents only, nothing deleted)
 
 | ID | What |
 |---|---|
-| D-11 | Split the 2,468-line resume note: keep ~250 lines of live state, constraints and open items; move the superseded "CURRENT STATE" blocks, the answered decisions and the finished queue, verbatim, into `docs/engineering-notes/archive/project-phase1-s3-progress-history.md`, headed with the commit they came from. Line ranges are in the appendix. |
-| D-12 | Same for the 2,374-line ledger `feedback-verify-the-shape-of-the-risk.md`: the rule plus a one-line index of all 77 instances stays; the bodies move to the archive. Its description still describes instance 1. |
-| D-13 | `reference-codex-runtime-quirks.md`: working commands first, dated incidents below. `project-phase1-s3-design.md`: a "not the resume point" banner. `project-v2-rethink-decisions.md`: a pointer to the fuller decision log in `docs/plans/`, since its "next step" line is a month stale. |
-| D-14 | `docs/experiments/README.md` is still titled "Phase 0" and names 13 of 58 records. Add the S3 records. |
-| D-15 | `docs/research/`: 181 of its 190 files are review-pass records, not research. **Leave them in place** (moving them breaks 92 citations); fix the README's status line and add the missing index rows (passes 14-59). Banner on 00-06 and 08 pointing at the decisions they fed. |
-| D-16 | Reply and Codex rules are each written in three or four places. Keep one copy each, with pointers elsewhere. |
+| D-12 | The 2,374-line ledger `feedback-verify-the-shape-of-the-risk.md`: the rule plus a one-line index of all 77 instances stays; the bodies move to the archive. Its description still describes instance 1. *Both reviewers: defer.* |
+| D-13 | `reference-codex-runtime-quirks.md`: working commands first, dated incidents below. `project-phase1-s3-design.md`: a "not the resume point" banner. `project-v2-rethink-decisions.md`: a pointer to the fuller decision log in `docs/plans/`. |
+| D-14 | `docs/experiments/README.md` is titled "Phase 0" and names 13 of 58 records. Add the S3 records, and for six records that name their output but not their generator, say here which script made each (S-11 below). |
+| D-15 | `docs/research/`: 181 of 190 files are review-pass records. **Left in place** (moving breaks 92 citations). Fix the README's status line and add the missing index rows. |
+| D-16 | Reply and Codex rules are each written in three or four places. One copy each, pointers elsewhere. |
 
 ### U4. Small V2 code fixes that move no number (S each)
 
@@ -153,28 +183,29 @@ table instead (U5).
 |---|---|---|
 | P-1 | `traveltime/attach.py:126` | Delete `nearest_edge_within`: nothing calls it, and its docstring names a script that does not use it. |
 | P-2 | `measure/invariants.py:514`, `wire.py:296` | Delete unused `SCALING`; use or delete unused `DEST_MAX`. |
-| P-3 | `measure/invariants.py:99` | `DISCRETE_FIELDS` decides nothing. Make it a guard: a test that the answer fields are exactly the four declared groups. |
+| P-3 | `measure/invariants.py:99` | `DISCRETE_FIELDS` decides nothing. Make it a guard: a test that the answer fields are exactly the four declared groups. Fails if a new field joins no group. |
 | P-4 | `measure/admissible.py:534` | The comment "e3 imports nothing from here" is false (`e3.py:50` imports from it). Break the cycle with a small shared module; drop the comment. |
-| P-5 | `metros.py:48` | A guard written as `assert`, which Python drops under `-O`. Make it a `raise`. |
+| P-5 | `metros.py:48` | A guard written as `assert`, which Python drops under `-O`. Make it a `raise`, with a test that a non-containing box raises. |
 | P-6 | `listings/links.py:14` | A second copy of `metros.BBox`. Import the one. |
-| P-7 | `traveltime/layer.py:59` | `build_layer` is a one-line wrapper used by one test. Remove; the test calls the two real functions. |
-| P-8 | `profile.py`, spikes | Private names (`_NODE_EPS` etc.) read from other modules feed the profile digest (the fingerprint recorded with each build); make them public. The digest keys are literal strings, so no digest changes. |
-| P-9 | `places/footprint.py:163` | `licenses_supermarket` means "the building supports promotion", in a package where "licence" means a data licence. Rename `corroborates_supermarket`. |
+| P-8 | `profile.py`, spikes | Private names (`_NODE_EPS` etc.) read from other modules feed the profile digest (the fingerprint recorded with each build); make them public. *Both reviewers: cosmetic, strike.* |
+| P-9 | `places/footprint.py:163` | Rename `licenses_supermarket` to `corroborates_supermarket`. *Both reviewers: cosmetic, strike.* |
 | S-1 | `tests/test_every_python_file_parses.py:35`, `tests/test_arrays_are_read_once.py:44` | Both guards skip `spikes/`, which holds two live build steps and the shared config. Add it. |
-| S-2 | `pyproject.toml` | `pydantic` is declared and never imported: remove. `networkx` and `pandas` are imported by the library but only arrive through other packages: declare them. Description still says "Phase 0 experiments". |
-| S-3 | `pyproject.toml`, 18 test files | 18 test files patch `sys.path` by hand, in three styles; one test file imports the same script twice under two names, giving two module copies. Set `pythonpath` once in the pytest config and use one import style. |
-| S-4 | `tests/test_browser_conformance.py:52,88,246` | Node runs allow 300 s, but the suite-wide timeout is 120 s, so the longer limit never applies. Give those tests their own timeout. |
-| S-5 | `spikes/_common.py:213` | The default Valhalla port is 8002; the setup notes say the server runs on 8003. Check which the running container uses and make them agree. |
-| S-6 | `v2/.uv-review27-cache/`, `.uv-review28-cache/` | Leftover review caches that ignore themselves. Delete. |
+| S-2 | `pyproject.toml`, `uv.lock` | Remove `pydantic` (never imported); declare `networkx` and `pandas` (imported by the library, arriving only through other packages); regenerate `uv.lock` in the same commit (R15). Description still says "Phase 0 experiments". |
+| S-3 | `pyproject.toml`, 18 test files | 18 test files patch `sys.path` by hand, in three styles; one imports the same script under two names, giving two module copies. Set `pythonpath` once in the pytest config; one import style. |
+| S-4 | `tests/test_browser_conformance.py:52,88,246` | Node runs allow 300 s, but the suite timeout is 120 s, so the longer limit never applies. Give those tests their own timeout. Touches `bc1a739`'s file. |
+| S-6 | `v2/` | Delete three leftover review folders: `.uv-review27-cache/`, `.uv-review28-cache/`, `.pytest-review27-tmp/` (R9). A committed report calls the last one "inaccessible", so this may need its permissions reset first. |
 
-### U5. Give V2 a layout that says what each file is (M-L, moves files)
+Withdrawn after review: **P-7** (`build_layer` is quoted in `docs/plans/2026-11-03-phase0-experiments.md:1161`, so deleting it breaks a committed plan's code, R9); **S-5** (ports 8002 and 8003 are two different Valhalla containers, `VALHALLA` and `VALHALLA_NC`, not a disagreement, R10).
 
-Today the shipped browser page lives in `v2/spikes/g3-render/`, two steps of the publish pipeline
-live in `v2/spikes/`, the shared paths and graph-cache guard live in `v2/spikes/_common.py`
-(imported by 60 scripts), and two spikes live in `v2/scripts/`. A reader cannot tell product from
-experiment by folder.
+### U5. Give V2 a layout that says what each file is (L, moves files)
 
-Proposed:
+> **Both reviewers recommend striking or deferring all of U5.** It costs the most review time,
+> carries the most risk of breakage, and changes nothing a household sees. The owner decides.
+
+Today the shipped browser page lives in `v2/spikes/g3-render/`, two publish steps live in
+`v2/spikes/`, the shared paths and graph-cache guard live in `v2/spikes/_common.py` (imported by
+61 scripts), and two spikes live in `v2/scripts/`. A reader cannot tell product from experiment by
+folder. Proposed:
 
 ```
 v2/locfinder/        the library (gains paths.py and graph_cache.py from _common)
@@ -188,115 +219,169 @@ v2/MOVED.tsv         old path -> new path, for every file moved
 
 | ID | What |
 |---|---|
-| S-7 | First, a test that fails when a `v2/...` path cited in any document neither exists nor appears in `MOVED.tsv`. Committed records keep their old paths; this test is what keeps them followable. |
-| S-8 | Move `_common.py`'s paths and graph-cache guard into `locfinder`; leave `_common.py` as a thin re-export so archived spikes still run. Retarget `mutate_graph_cache_guard.py`. |
-| S-9 | Move the page to `v2/web/card/` and the pipeline steps to `v2/pipeline/` (91 code lines name `g3-render`; the republish runbook must be updated and re-run end to end). |
-| S-10 | Then move the rest by the classification table: `tools/`, `experiments/`, `archive/`. The reviewer found **no orphans**: all 113 scripts and spikes are live or cited evidence. |
-| S-11 | Six evidence records name their output but not the script that made them. Add the generator line to each. |
+| S-7 | First, a test over every document: each cited path to a V2 file, written `v2/scripts/...` or bare `scripts/...`/`spikes/...` (157 bare citations), must exist, or appear in `MOVED.tsv` **with a destination that exists** (R6). |
+| S-10 | Then, a committed classification of all 115 tracked scripts and spikes (path, class, where cited), produced by a script so it can be re-run. The audit's classification found every file live or cited; one reviewer found 5 cited nowhere, so the table is derived again, not assumed (R6, R14). |
+| S-8 | Move `_common.py`'s paths and graph-cache guard into `locfinder`; `_common.py` becomes a re-export so archived spikes still run. Retarget `mutate_graph_cache_guard.py`. |
+| S-9 | Move the page to `v2/web/card/` and the publish steps to `v2/pipeline/`; then the rest by S-10's table. |
+| S-11 | Six evidence records name their output, not their generator: `docs/experiments/audit/classification-errors-to-check.csv` (`measure_classification_errors.py`), `docs/experiments/s3-14/the-attribution-covers-the-map*.png` (`picture_the_covered_map.py`), `docs/experiments/s3-8-flag-format-cost.json` (`price_flag_encodings.py`), `docs/experiments/s3-8-shipped-disclosure.json` (`measure_shipped_disclosure.py`), `docs/experiments/g1-routing.md` (appended by `s1_drive_gap_mechanism.py`), `docs/experiments/g6-poi-coverage.md` (appended by `g6_school_recall.py`). The records are not edited; the generator is named in the live index (D-14) (R3). |
 | S-12 | `tests/test_browser_placement.py` declares itself history. Move to `tests/history/`. |
 
-**Proof the move changed nothing:** after each move the full suite, the card self-test, and one
-republish dry run must give the same results and the same layer digests (the fingerprints recorded for each published file) as before.
+**What must still work after each move** (R6): the full suite; the card self-test; one republish
+run end to end by the runbook; every `control_*` and `mutate_*` script; the headless render, probe,
+pointer and keyboard scripts; `v2/.gitignore:21`, which ignores the published bundle at its present
+path and must follow it; and a check that `test_export_published.py:443-460` still reads the
+page's own files rather than passing on an empty folder. Seven lines in committed evidence
+scripts under `docs/` build the old paths; by rule 2 they are not edited, and S-7's table is what
+keeps them followable. **unchecked**: the seven lines and the 157 count are a reviewer's.
 
-### U6. Remove duplication in V2 code (M, some items can move numbers -- gated)
+### U6. Remove duplication in V2 code (M, some items can move numbers)
 
-| ID | What | Gate |
+> **Both reviewers recommend striking or deferring all of U6**, for the same reasons as U5. The
+> owner decides.
+
+| ID | What | Gate (must be able to fail) |
 |---|---|---|
-| P-10 | Store-record reading (name, brand, category, address) is written 10+ times across the library and scripts, in two styles that disagree on missing values (one turns a missing category into the text `"nan"`). One accessor module in `locfinder/places/`, used by the library and the live scripts. Evidence-only scripts keep their copies, since changing them changes what reproduced a record. | `classify_grocery` must give identical results on every accepted place before and after. If any record changes, stop and bring it to the owner as an ask. |
-| P-11 | The grocery classifier catches `Exception` in three places (`places/grocery.py:446,461,471`), against the project's own rule. Narrow to the real error types. | Count first how many records reach those branches today; same gate as P-10. |
-| P-12 | Three name normalisers treat apostrophes differently ("Trader Joes" misses the chain). **Not merged in this cleanup**; raised as an ask with a measurement later. | -- |
-| S-13 | Three copies of the Web Mercator conversion in live scripts give **different answers** (one unclipped, one clipped at +-85.05 deg, one scaled to 0-1). One documented function in the library. | Drawn-pixel measurement unchanged. |
-| S-14 | The mutation harness (`digest`, `read`, `localise`, `run_tests`) is copied into four `mutate_*` scripts. One shared helper. | Each mutation script still catches every deliberately broken copy it plants. |
-| P-13 | Test-support code (about 2,760 lines: `toy`, `conformance`, `conformance_cases`, `invariants`, `mutants`) sits among production modules. Group it as `locfinder/measure/oracle/` -- not `tests/`, because four scripts import it. | Suite unchanged. |
-| P-14 | `wire.py` is the wire format (the binary layout the page reads) plus a Python mirror of the page's behaviour (lines 502-629). Split the mirror into its own module. Build the grid-parameter dictionary in one place, not three (`frames.py:231,241`, `profile.py:63`). | Recorded digests unchanged. |
-| P-15 | `expansion_to_edge_index` is 217 lines in one function. Split at its own "pass 1 / pass 2" comments. | Its 30 tests unchanged. |
+| P-10 | Store-record reading (name, brand, category, address) is written 10+ times, in two styles that disagree on missing values (one turns a missing category into the text `"nan"`). One accessor module in `locfinder/places/`, used by the library and the live scripts. Evidence-only scripts keep their copies. | For **every reader replaced**, old and new output compared field by field over all 107,484 accepted places; any difference stops the unit and becomes an owner ask (R7). |
+| P-11 | The grocery classifier catches `Exception` in three places (`places/grocery.py:446,461,471`) and returns a blank. CLAUDE.md forbids only bare `except:`, so this is a preference ("prefer explicit error handling over silent failures"), not a rule breach (R7). No accepted place reaches those branches today, so a before/after comparison cannot fail. | A test that feeds a wrongly typed field and requires an error, not a blank. |
+| P-12 | Name normalisers treat apostrophes differently. **Not in this cleanup**; raised as an ask with a measurement later. | -- |
+| S-14 | The mutation helpers are copied into four `mutate_*` scripts. One shared helper. | Each mutation script still catches every deliberately broken copy it plants, and still fails when one is not caught. |
+| P-13 | Test-support code (about 2,760 lines) sits among production modules. Group it as `locfinder/measure/oracle/`, leaving re-exports at the old module paths, because committed counterexample scripts under `docs/research/` import `locfinder.measure.toy` and `conformance_cases` (R7). | Those committed scripts are imported before and after; any import failure fails the unit. |
+| P-14 | The grid-parameter dictionary is built in three places (`frames.py:231,241`, `profile.py:63`). Build it once; the two digests keep their own hashers and JSON separators, which differ (R7). | Every grid digest recorded in a committed manifest is recomputed and must match. |
+| P-15 | `expansion_to_edge_index` is 253 lines in one function. Split at its own "pass 1 / pass 2" comments. | Its 30 tests, plus a run on the published graph comparing the arrays byte for byte. |
 
-### U7. Ignore rules and attributes (S)
+Withdrawn after review: **S-13** (the three Web Mercator copies compute the same rows, 0 of 200,001
+latitudes differ, and `measure_drawn_pixel.py:193-200` already cross-checks one against another;
+merging them would remove that independent check, R7). The `wire.py` split formerly in P-14 is
+dropped: seven callers and a test (`test_placement_rerun.py:492`) name `wire.opening_layer`.
 
-| ID | What |
-|---|---|
-| G-1 | Root `.gitignore`: remove duplicate and dead rules; replace the global `build/` and `lib/` rules, which have silently ignored folders nobody chose to ignore; add `.streamlit/secrets.toml`, a secrets path the V1 proof of concept tried to ignore through a file misnamed `.gitignore.txt`. |
-| G-2 | Add a root `.gitattributes` (`* text=auto eol=lf`, binary for parquet, images, `.bin`). Line endings are clean today only because of this machine's git settings. |
-| G-3 | Delete the empty `review32-i3g8fk_m/` folder at the root, after confirming the review session does not use it. |
-
-### U8. Move V1 into `v1/` (M, waits on asks 32 and 33)
+### U7. Ignore rules and stray files (S)
 
 | ID | What |
 |---|---|
-| V-1 | `git mv` into `v1/`: `backend/`, `frontend/`, `Dockerfile`, `railway.toml`, `.env.example`, `DEPLOYMENT.md`, `project_spec.md`, `architecture.md`, `changelog.md`, `project_status.md`, `brainstorm.md`, and the five V1-only commands in `.claude/commands/` (they load into every session today). Fix `DEPLOYMENT.md` to the new paths and to what ask 33 reports. |
-| V-2 | Delete the dead duplicates `backend/Dockerfile` and `backend/railway.toml` (the backend copy predates the `$PORT` fix), and the two scripts that call the retired premium-search endpoint. |
-| V-3 | The 2025 proof of concept `distanceFinder/`: referenced only by the changelog and a research note that rates it "Drop". Move to `v1/poc/` with its two misnamed files renamed. |
-| V-4 | V1 dead code, kept small since V1 is frozen: an unused duplicate POI query, an unused cache-clear function, two unused frontend hooks. |
-| V-5 | Write a new root `README.md` and `CLAUDE.md` for V2. Today both describe only V1, and the only route from a new session to the V2 resume note is this machine's private memory. V1's versions go to `v1/README.md` and `v1/CLAUDE.md`, with their known errors corrected (wrong API response fields, a `PLACES_PROVIDER` setting that does not exist, `npm test` with no tests) and a status line: frozen, backend offline. |
+| G-1 | Root `.gitignore`: remove duplicate and dead rules; add `.streamlit/secrets.toml`, a secrets path the V1 proof of concept tried to ignore through a file misnamed `.gitignore.txt`; add `.~lock.*#`. The global `build/` rule stays until U10 has added a narrow rule for the trip cache (rule 3). |
+| G-3 | Delete the empty, untracked `review32-i3g8fk_m/` at the root. The review session confirms it is not theirs; a committed report calls it "inaccessible", so it may need its permissions reset. |
+| G-7 | A LibreOffice lock file is tracked: `docs/experiments/audit/.~lock.triangle-grocery-walk-chapelhill-with-destinations.csv#`. Untrack and delete it (R15). |
+
+### U7b. Line endings (M, its own unit; recommended: defer)
+
+| ID | What |
+|---|---|
+| G-2 | A root `.gitattributes` (`* text=auto eol=lf`). Line endings in the repository are clean today only because of this machine's git settings. But it changes the bytes on disk for most of the tree, several scripts write CRLF on purpose (`mutate_card.mjs`'s replacement text, `control_opening_rules.py:341`), and committed review evidence holds digests taken over CRLF bytes. The reviewers disagree on whether anything breaks. If approved: every `mutate_*` and `control_*` script run on an LF checkout first (R8). |
+
+### U8. Move V1 into `v1/` (M)
+
+Moving files on `v2-rethink` deploys nothing: production is paused and nothing here merges. Only
+U11 needs ask 33.
+
+| ID | What |
+|---|---|
+| V-1 | `git mv` into `v1/`: `backend/`, `frontend/`, `Dockerfile`, `railway.toml`, `.env.example`, `DEPLOYMENT.md`, `project_spec.md`, `architecture.md`, `changelog.md`, `project_status.md`, `brainstorm.md`, and the five V1-only commands in `.claude/commands/` (they load into every session today). |
+| V-2 | `backend/Dockerfile` and `backend/railway.toml` duplicate the root pair, and which pair Railway uses is unknown (R9). Both move with V1, marked "which is live is settled on revival". The two scripts that call the paused premium-search endpoint move too. Nothing is deleted. |
+| V-3 | The 2025 proof of concept `distanceFinder/`: move to `v1/poc/`, renaming its two misnamed files. |
+| V-5 | A new root `README.md` and `CLAUDE.md` for V2. Today both describe only V1, and the only route from a new session to the V2 resume note is this machine's private memory. V1's versions go to `v1/README.md` and `v1/CLAUDE.md`, with their known errors corrected (wrong API response fields, a `PLACES_PROVIDER` setting that does not exist, `npm test` with no tests) and a status line: frozen, backend paused. |
 | V-6 | `.vscode/` points at V1 paths. Repoint at V2. |
 | V-7 | Update the live notes that name V1 paths (`reference-places-provider-needed.md`, `reference-tripadvisor-content-api-retired.md`). Dated records are left as they are. |
 | V-8 | Recreate the V1 virtual environment after the move (Windows launchers embed the old path), and confirm the 20 backend tests still collect and the frontend still type-checks. |
 
-Moving files on `v2-rethink` cannot affect production on its own: production builds from
-`master` (to be confirmed by ask 33), and nothing here merges.
+Withdrawn after review: **V-4** (deleting V1 dead code). V1 is frozen, the value is small, and
+`docs/research/00-existing-assets-audit.md` cites the functions (R9, R15).
 
 ### U9. Tracked files that should not be (S, waits on ask 31)
 
 | ID | What |
 |---|---|
-| G-4 | Ask 31: untrack the three `osmfinder` parquet files under `v2/files/` (14 MB). Confirmed again: nothing names them. One reviewer adds that they look like QuackOSM cache files, which a few spikes would silently re-use if run from `v2/` (**unchecked**); if so, those spikes should be given an explicit cache folder. |
+| G-4 | Ask 31: untrack the three parquet files under `v2/files/`, and in the same commit pass an explicit cache folder to QuackOSM in `fetch_places.py:109`, `geocode_bench.py:42` and `s2_anchor_routability.py:60`, which today write to `./files/` and would re-use these files as a cache (R12). This removes them from checkouts, not from clones. |
 
-### U10. Branches (S, waits on asks 34 and 35)
+### U10. Trip work (S, waits on ask 35)
 
 | ID | What |
 |---|---|
-| G-5 | Merge `skills` into `v2-rethink`, resolve the three document conflicts, then remove the second working folder and the branch (ask 34). |
-| G-6 | Bring the trip work together under `oneoff/` and delete the trip branch (ask 35). |
+| G-6 | Ask 35, in the order given there, then the global `build/` rule can go (G-1). |
 
 ### U11. Merge `v2-rethink` into `master` (plan only; nothing done without the owner)
 
-Facts: `master` has nothing that `v2-rethink` lacks, but GitHub's `master` is 5 commits ahead of
-the local one (the 5 pushed `skills` commits), so after G-5 `v2-rethink` contains everything on
-GitHub's `master`. Merging carries real V1 changes, not just new folders: the TripAdvisor client
-removed, premium search returning 503. (The V1 reviewer said local `master` was ahead of GitHub's;
-it is behind. Corrected here.)
+Facts: `master` has nothing `v2-rethink` lacks once U0 is done. Merging carries real V1 code
+changes (the TripAdvisor client removed, premium search answering 503), but with production paused
+and the standing instruction against deploying, the only question is whether the merge **starts**
+a deploy.
 
 | step | who | what |
 |---|---|---|
-| 1 | owner | Answer asks 32 and 33. |
-| 2 | me | Record the deploy settings in `v1/DEPLOYMENT.md`. |
-| 3 | owner (or me, if approved) | If V1 is to be revived: create a frozen `v1-production` branch at GitHub's current `master` and point Railway and Vercel at it, so the merge cannot move production. If retired: skip. |
-| 4 | me | Units U1-U10 as approved, each reviewed. |
-| 5 | me | Push `v2-rethink`; open a pull request into `master`. |
-| 6 | owner | Review and merge. |
-| 7 | owner, if revived | Point the platforms at `v1/` (Railway root `v1`, Vercel root `v1/frontend`) and back at `master`; redeploy. Remove the unused `TRIPADVISOR_API_KEY` from Railway. |
-| 8 | me | Check the health endpoint and page; record the date and settings in the deployment notes. |
+| 1 | owner | Answer ask 33. If Vercel rebuilds `master` on every push, either pause its git integration or set its root to `v1/frontend` first, so the merge starts no failing build. |
+| 2 | me | Units as approved, each reviewed. |
+| 3 | me | Push `v2-rethink`; open a pull request into `master`. |
+| 4 | owner | Review and merge. |
+
+**Reviving V1 is a separate release decision, not part of this cleanup** (R5). If it is ever
+taken, note that it changes behaviour twice: GitHub's `master` today still ships the removed
+TripAdvisor client, and the merged branch answers premium search with 503. And the check that a
+revival worked must run one real search; a health check and a page load both pass while search is
+broken.
 
 ---
 
-## 3. Recommended order and what is mine versus yours
+## 3. Order, and what is mine versus yours
 
-**Mine, once approved:** U1, U2, U4, U7 can start at once and touch no published number. Then U3,
-then U5, then U6 (gated). U8-U10 wait on your answers.
+**The first tranche both reviewers agree on:** U0 (merge `skills`), U1 with its repaired split,
+ask 37, S-1, S-2 and S-4 from U4, the stray-file fixes in U7, and the test job of ask 36.
 
-**Yours:** asks 32-37, plus the still-open 29-31. Then approve or strike the IDs above.
+**Mine, once approved:** U0, then U1, U2, the rest of U4, U7; then U3; then U8. U5 and U6 only if
+you keep them against the reviewers' advice. U9 and U10 wait on asks 31 and 35.
 
-Repairs found by the review session on each unit get one follow-up check, not a new full pass.
+**Yours:** asks 31-37 (29 and 30 are still open too), then approve or strike the IDs above.
 
 ---
 
-## Appendix: how the resume note splits (D-11)
+## Appendix A: how the resume note splits (D-11)
 
-Line numbers are of `docs/engineering-notes/project-phase1-s3-progress.md` at `021fd89`. U1 edits
-the note first, so the ranges will be re-derived at the time; these show the shape.
+Line numbers are of `docs/engineering-notes/project-phase1-s3-progress.md` at `021fd89`. The
+ranges are disjoint and cover every line from 1 to 2,468 (R2). U1 re-derives them at the time,
+because U0 may move them; a test in U1 checks that the two files together hold every original
+line exactly once.
 
-**Stays (target about 250 lines):** header :1-16, re-dated; the "three things a household is owed"
-table :17-40, refreshed; from the 2026-12-07 block, suite and runner :46-64, live numbers and
-likely misreads :92-132, item 8 :309-324, carried items :345-351, reviews, communication and open
-asks :353-382; standing constraints :1489-1527; runtime constraints :1528-1559; the still-open
-queue items :1637-1650 (the repeat walk), :2447-2449 (phone latency), :2456-2462 (step 4),
-:2464-2468 (blocked); one-line pointers for finished items.
+**Stays in the live note:**
 
-**Moves to the archive, verbatim:** the 2026-11-30 decisions :66-90 and code changes :134-155;
-finished items :159-308 and :325-344; the 2026-11-24 state :386-515; the 2026-11-19 state
-:516-733; the owner judgement :734-812; the 2026-11-16 verified state :813-866; decisions taken
-2026-11-17 :867-1080; decisions owed, all since answered, :1081-1488; the stale ledger summary
-:1560-1630; the finished queue :1631-2446 and the superseded item 5 :2451-2455.
+| lines | what |
+|---|---|
+| 1-45 | header (re-dated), the "three things a household is owed" table, section heading |
+| 46-65 | the 2026-12-07 current state: suite, runner |
+| 91-133 | live numbers and the four likely misreads |
+| 156-308 | the 2026-12-07 numbered items 1-7, **kept**: they hold the headless render command, the warning against one-shot `--headless --screenshot`, and the context for open asks 28-31 (R2). Done items shrink to a line each only where nothing live is inside them. |
+| 309-385 | item 8 (geocoding, measured), items 9-10, reviews, communication, open asks |
+| 1081-1488 | **"Decisions the owner owes"**, kept until each entry is checked: it holds a standing owner restriction (1098-1104) and open encoding and publication questions (1458-1487) (R2). Answered entries then move, one by one, with a line saying where. |
+| 1489-1559 | standing and runtime constraints |
+| 1631-1650 | queue heading and the still-open repeat walk |
+| 2447-2468 | open queue items 4-6 and "still blocked", with item 5 corrected |
 
-Only one document cites the note by line number (`docs/reviews/2026-11-19-...-antigravity-raw.md`),
-and those numbers already refer to an older commit; it is left alone.
+**Moves to the archive, verbatim**, into
+`docs/engineering-notes/archive/project-phase1-s3-progress-history.md`, headed with the commit it
+came from:
+
+| lines | what |
+|---|---|
+| 66-90 | the 2026-11-30 owner decisions (all applied) |
+| 134-155 | the 2026-11-30 code changes |
+| 386-515 | current state, 2026-11-24 (superseded) |
+| 516-733 | current state, 2026-11-19 (superseded) |
+| 734-812 | an owner judgement, since taken |
+| 813-866 | verified state, 2026-11-16 |
+| 867-1080 | decisions the owner took, 2026-11-17 |
+| 1560-1630 | the stale ledger summary ("63 instances") |
+| 1651-2446 | the finished queue items 0-3m |
+
+Before the move, a list of every open decision, standing restriction and operating rule in the
+"moves" ranges is written into the live note; if any range holds one, that range stays (R2).
+
+---
+
+## Revision, 2026-12-11
+
+Repaired after the review recorded in
+`docs/reviews/2026-12-11-repo-cleanup-audit-review-findings.md` (`5c3853f`). Corrected: ask 35's
+claim that the trip branch holds the page's generator (R1); the resume-note split (R2); three items
+that would have rewritten committed evidence (R3); the order of preservation and removal (R4); the
+framing of the paused backend, asks 32 and 33, and U11 (R5); U5's proof and S-7 (R6); the U6
+gates, with S-13 withdrawn (R7); G-2 moved to its own unit (R8); S-6, P-7, V-2, V-4 (R9); S-5
+withdrawn (R10); the order (R11); ask 31 and G-4 (R12); the unreviewed commits named (R13); counts
+(R14); and the lock file, `uv.lock` and the second trip page (R15). The reviewers' advice to strike
+U5 and U6 is marked beside them and left for the owner.
