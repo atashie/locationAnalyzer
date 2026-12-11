@@ -173,6 +173,11 @@ alternatives drawn beside it.
 **E1c has no interval method chosen**, so the conditional estimand is specified and not computed.
 
 **The geocoding audit is unstarted** — whether a household's address resolves to the right cell.
+*(Corrected 2026-12-11: it was measured on 2026-12-07, from both ends. With the US Census
+geocoder, about one household in twenty gets the wrong yes or no at the 20-minute threshold the
+page opens on, and Census failed to resolve 7 of 40 addresses.
+[s3-19](experiments/s3-19-what-one-cell-of-error-costs.json),
+[s3-20](experiments/s3-20-what-a-geocoder-costs.json).)*
 
 ## Release prerequisites, which are longer than "publish the flag"
 
@@ -194,7 +199,10 @@ is why it now carries dates:
    carries "Times are estimates: measured from the centre of this cell, and rounded up to the
    whole minute" — the minute is `ceil`, so the number shown overstates by up to 60 s.
 
-**What is not done is being seen by a household.** A browser drew this page on 2026-11-15 and
+**What is not done is being seen by a household.** *(Corrected 2026-12-11: on 2026-12-02 a person
+who had not built the page read it, the reading test of
+[s3-13](experiments/s3-13-reading-test.md); it was reported passed with no observations recorded.
+Still no household.)* A browser drew this page on 2026-11-15 and
 all three disclosures appeared in one card, so they have now reached one reader: the model that
 wrote them. The placement they are drawn at was confirmed in the same session, and again on
 2026-12-01 against the current bundle — twelve predeclared probes, zero disagreements — so the

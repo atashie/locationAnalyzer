@@ -1,11 +1,11 @@
 ---
 name: project-phase1-s3-progress
-description: "S3 resume point as of 2026-11-18: what is done, the ordered queue of what comes next, what decisions the owner owes, and the constraints that live nowhere else"
+description: "S3 resume point as of 2026-12-11: what is done, the ordered queue of what comes next, what decisions the owner owes, and the constraints that live nowhere else"
 metadata:
   type: project
 ---
 
-# S3: where the work stands, 2026-11-18
+# S3: where the work stands, 2026-12-11
 
 **This note exists to be the single place a session resumes from.** Everything here is either not
 recorded elsewhere, or recorded in several places and worth stating once. The detail lives in the
@@ -32,6 +32,8 @@ Inc, Weaver Street Market Administration" — the three owed disclosures, in the
 would get. The screenshot is committed at `docs/experiments/s3-11/`. So this row is no longer
 *implemented and unobserved*; it is **implemented, observed once, and seen by no household**. One
 session by the model that built the page is not a user test.
+*(Corrected 2026-12-11: a person who had not built the page read it on 2026-12-02 -- the reading
+test, reported passed with no observations recorded; ask 29 asks for them. Still no household.)*
 *(Until 2026-11-15 this said "no browser has ever rendered the page".)*
 
 Codex pass 54 put it as "the mitigation exists in code; its effectiveness remains unobserved", and
@@ -41,7 +43,30 @@ it was built, at the top of the document a resuming session reads first.
 
 ## In flight right now, and what comes next
 
-### CURRENT STATE, 2026-12-07. Read this block first; everything below it is older.
+### CURRENT STATE, 2026-12-11. Read this block first; the 2026-12-07 block below it is corrected in place.
+
+**A repository cleanup is under way**, from the owner's request of 2026-12-11 to clean up, simplify,
+and make the documentation consistent. The plan, its two reviews and the owner's decisions are in
+`docs/plans/2026-12-11-repo-cleanup-audit.md`. Approved: U0 (merge `skills`, done in `d182f3e`),
+U1 (this note's corrections and split), U7, U8, and through asks 31 and 35, U9 and U10. Deferred:
+U5 and U6. Not approved: U2, U3, U4, U7b, U11.
+
+**Reviews now follow [[reference-review-session-protocol]].** A separate review session runs Codex
+and Antigravity once per finished unit of work; repairs get one follow-up check, not a new pass.
+This replaces the older cadence of a pass "after every major plan and every analysed result set".
+
+**This note was split on 2026-12-11.** 1,527 superseded lines moved verbatim to
+[the archive](archive/project-phase1-s3-progress-history.md); a pointer line marks each place.
+Everything in those lines that was still in force has one line under "Standing decisions, rules
+and open questions" below, with its source line number.
+
+**Suite, 2026-12-11: 2,275 passed / 0 failed / 0 errors / 24 skipped, of 2,299 collected**, from `.venv/Scripts/python.exe scripts/suite_counts.py` run in `v2/`. The 24 skips were identified on 2026-12-07 as cases of one parametrised test (below); they were not re-identified today. The 2026-12-07 figure below is that day's.
+
+**Owner asks 31 to 37 were answered on 2026-12-11: yes to all.** Asks 29 and 30 are still open.
+The next ask number is **38**. The risk ledger [[feedback-verify-the-shape-of-the-risk]] stands at
+**77 instances**.
+
+### STATE, 2026-12-07, corrected 2026-12-11. Read the block above first; everything below this one is older.
 
 **Nothing is running.** `v2-rethink` pushed, working tree clean. V2 suite **2,244 passed, 0
 failed, 0 errors, 24 skipped, of 2,268 collected**, plus **55 card checks** in
@@ -87,7 +112,8 @@ destinations. Both parts were applied:
   is a shop you can buy groceries in. The `organic_grocery_store` taxonomy value was KEPT, because
   `Earth Fare` is in that same bucket and is a real grocer.
 
-**No owner ask is outstanding.** The next ask number is **24**.
+**No owner ask is outstanding.** The next ask number is **24**. *(True on 2026-11-30; the next is
+now 38, and asks 29 and 30 are open.)*
 
 **LIVE NUMBERS, AND WHAT THEY ARE NUMBERS OF.** Never write a bare count, and **never a cell count
 without naming the grid** -- source-grid and exported-grid counts differ and both are correct.
@@ -105,11 +131,12 @@ without naming the grid** -- source-grid and exported-grid counts differ and bot
 | cells within 20 min of a specialty grocer | **7,368** | exported grid |
 | **layers in the published bundle** | **TEN** | `Specialty grocer, walk` is the tenth |
 
-Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRMED_CLOSURES` **12**,
+Table sizes, measured from the modules on 2026-12-11: `EXCLUDED_PLACE_IDS` **30**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRMED_CLOSURES` **12**,
 `INCLUDED_PLACE_IDS["grocery"]` **23**, `CURATED_CHAIN_SUPERMARKETS` **3**,
 `CURATED_INDEPENDENT_SUPERMARKETS` **2**, `NAME_CONFIRMED_SUPERMARKETS` **7**,
 **`NAME_RECOVERY_REFUSED` 1 (new)**, `OSM_CONFIRMED_SUPERMARKETS` **28**, `SUPERMARKET_BRANDS`
-**18** (Save-A-Lot, ask 23). `EXCLUDED_PLACE_IDS` is **30**, up from 27.
+**18** (Save-A-Lot, ask 23). `EXCLUDED_PLACE_IDS` rose from 27 to 30 with ask 23's three removals;
+this line said 27 above and 30 here until 2026-12-11.
 
 **THE FOUR THINGS MOST LIKELY TO BE MISREAD AFTER COMPACTION.**
 
@@ -325,6 +352,8 @@ Table sizes: `EXCLUDED_PLACE_IDS` **27**, `PENDING_CLOSURES` **6**, `FSQ_CONFIRM
     identity pass, one repeat walk of `band15min_pass-03`, the Apache §4(b) publication question,
     the band choice for §12 item 6, E1c's interval method and the exact-distance cap, the
     30-second-unit encoding decision, 28 candidate destinations and 4 masked identities.
+    *(Corrected 2026-12-11: the 30-second-unit decision is not open. The owner took it on
+    2026-11-17 -- whole minutes, rounded up and documented; see "Standing decisions" below.)*
     **Two items came off this list on 2026-12-02:** the reading test was run and reported passed
     (no observations recorded -- ask 29), and Auto-bench was pressed by a real pointer, which
     filled the samples window from 6 of 20 to 20 of 20.
@@ -334,15 +363,18 @@ binding-*` -- prompt committed before the run, raw reply, and findings recorded 
 Its P1 was in the repair I had just made. The 2026-12-02 pass is in
 `docs/reviews/2026-12-02-controls-on-the-controls-*`: twelve findings, eleven real, two of them
 hit tests the runner had filled in for itself. The risk ledger
-[[feedback-verify-the-shape-of-the-risk]] is at **76 instances**; 74 is the skips inside the
-number I called "passed", 75 is a line no input can reach, and 76 is two steps with nothing
-passed between them.
+[[feedback-verify-the-shape-of-the-risk]] is at **77 instances**; 74 is the skips inside the
+number I called "passed", 75 is a line no input can reach, 76 is two steps with nothing
+passed between them, and 77 is evidence for a rule's scope that included the defect being
+repaired. *(This said 76 until 2026-12-11, after item 7 above had added 77.)*
 
 **Communication.** Plain English, bullets, next steps split into mine versus theirs. Every ask
 carries what is asked, what goes wrong if it is left alone, and the recommendation, and must be
-answerable without scrolling. Number every ask; the next is **32**.
+answerable without scrolling. Number every ask; the next is **38** (corrected 2026-12-11; asks
+32 to 37 are in the cleanup plan).
 
-**TWO ASKS ARE OPEN.** **29:** any of the reading-test reader's words that can still be recalled
+**ASKS 29 AND 30 ARE OPEN. 31 WAS ANSWERED "YES" ON 2026-12-11.** *(This said "two asks are
+open" above a list of three until 2026-12-11.)* **29:** any of the reading-test reader's words that can still be recalled
 -- what they said the map was for, what they made of the grey, any place they said we had wrong.
 **30, new on 2026-12-07:** a `Save-A-Lot` record, `e88cf882-7a31-42ee-b672-e7460dc20846`, now
 reaches the name-recovery derivation because ask 23 put the chain in `SUPERMARKET_BRANDS`, and it
@@ -355,7 +387,8 @@ nothing is owed on that one.
 14 MB, although `.gitignore` lists `files/` -- an ignore rule does not untrack what is already
 tracked. Nothing in this repository references them: no code, no document, no experiment record,
 not even their slice ids. Untracking them with `git rm --cached` leaves them on this disk and in
-history, and takes 14 MB out of every future clone; keeping them costs that 14 MB and is the safe
+history, and takes 14 MB out of every future checkout -- **not out of a clone**, which downloads
+history (corrected 2026-12-11, review finding R12); keeping them costs that 14 MB and is the safe
 choice if they are the only copy of an input to a committed experiment. **Recommendation:**
 untrack, since nothing names them. Worth a glance from you because it changes what a clone gets.
 [[feedback-write-for-a-reader-who-was-not-here]].
@@ -367,7 +400,85 @@ untrack, since nothing names them. Worth a glance from you because it changes wh
 *(Moved to [the archive](archive/project-phase1-s3-progress-history.md): source lines 734-812, an owner judgement on the review chain, since taken.)*
 *(Moved to [the archive](archive/project-phase1-s3-progress-history.md): source lines 813-866, verified state, 2026-11-16.)*
 *(Moved to [the archive](archive/project-phase1-s3-progress-history.md): source lines 867-1080, decisions the owner took, 2026-11-17 and 2026-11-18.)*
+## Standing decisions, rules and open questions
+
+Added 2026-12-11 when the note was split. Each line names where its full text is: "archive N" is
+source line N of [the archive](archive/project-phase1-s3-progress-history.md); "note N" is source
+line N of this note at `021fd89`. Decisions and rules here are in force until the owner changes
+them.
+
+**Owner decisions in force:**
+
+* Four farms stay **held**, not removed (ask 20, 2026-11-30). A farm is not removed without checking
+  the individual place. Archive 476-482.
+* All business and establishment data is **preliminary**: do not present these layers to a
+  household as authoritative (2026-11-19, archive 572-577). Nothing the household sees says so;
+  that is a decision, not an oversight (note 1098-1104).
+* The restricted-road penalty is **kept as it is**. Snapping to the wrong nearest road is the real
+  problem, a known issue deliberately deferred ([[project-phase1-s3-access-leg-admissibility]];
+  archive 869-874).
+* Parks: include a site only if it is **designated** a public park, not open space (archive 877-879).
+* The default grocery is "a supermarket you could do a weekly shop at"; specialty grocers are
+  selectable (archive 880-882).
+* Apache §4(b): proceed for now; **revisit before the bundle leaves this machine** for a public
+  audience (archive 883-886).
+* Whole minutes, **rounded up**, not 30-second units (2026-11-17, archive 887-889).
+* The places provider: the need is documented and integration deferred; the 154 grocery and 180
+  pharmacy unreached records are documented backlog (archive 890-895).
+* **Do not open a Yelp account for the V2 job.** Foursquare is cleared for our ODbL layers, not for
+  uploading into OSM; Decision 17 is untouched (archive 2335-2337).
+* Ask 22 was **refused**: `NAME_RECOVERY_REFUSED` keeps `a2a12800` out of `supermarket` (note 73).
+
+**Working rules:**
+
+* Reviewer invocation: Antigravity read-only with `--sandbox` and no `--mode`; run the one-line smoke
+  test rather than trusting a note ([[reference-codex-runtime-quirks]]; archive 561-570).
+* An owner holding a filled audit sheet runs `scripts/migrate_audit_sheet.py <their copy>`; never
+  regenerate it, which blanks every owner column (archive 728-732).
+
+**Open, and the owner's:**
+
+* Ask 37, answered "record it" on 2026-12-11: whether `a2a12800` should also leave the switchable
+  `grocery` layer, where it answers 236 cells
+  ([[project-phase1-s3-ask22-a-duplicate-is-not-a-new-store]]; note 121-123). No travel time has
+  been recomputed without it (note 124-128).
+* Whether the third `Save-A-Lot`, at 101 Reed St, filed `drugstore`, should be admitted through
+  `INCLUDED_PLACE_IDS` (note 82-84).
+* Whether the `ALDI` at 4241 Louisburg Rd relocated in 2019. The table entry carries a DOUBT note
+  (archive 1076-1079).
+* Three deletions owed since pass 54: `byteswap_control.mjs`, `bench_explain.mjs` once its
+  measurement is recorded, and `test_the_migrated_header_is_the_generators_order` with its
+  `mutate_migrate.py` mutation (archive 1749-1752).
+* Pass 57's decision 1, the donut holes: decisions 2 to 4 were taken on 2026-11-17 (archive
+  869-876); no record of decision 1 has been found ([[project-phase1-s3-donut-holes]]; archive
+  2247-2269).
+* Whether an `FSQ_CONFIRMED_PHARMACY` table should exist; carried in item 10 as "the pharmacy
+  shortlist" (archive 2360-2363).
+
+**Known issues, with their status as last recorded:**
+
+* `Variety Pick-Up` is the weakest entry in the exclusions table; its entry says to revisit it first
+  (archive 597-600).
+* 78 selected `grocery` records had no corroboration from any source on 2026-11-19, "nothing
+  applied" ([[project-phase1-s3-published-layer-uncorroborated]]; archive 666-674). Later screens
+  and ask 21 ("leave the 258 unchecked records") may have settled them; not confirmed here.
+* The Food House was still in the published fixtures on 2026-11-19 (archive 1053-1059), and the
+  grocery rasters were stale then (archive 1061-1074). The republishes of 2026-11-22, 11-23 and
+  11-30 rebuilt the bundle; whether each removal reached it is not confirmed here.
+* Two `Wal Mart` records share one 3,943 m2 building: probably one store, a de-duplication problem no
+  table solves (archive 2411-2413).
+* `TRIPADVISOR_API_KEY` still sits in `backend/.env` and in the Railway environment; nothing reads
+  it, and the owner said not to raise it (archive 2295-2296).
+
+Judged **not** live, so not listed: the communication rule at archive 509-512 (repeated in the
+2026-12-07 block), the deployment instruction at archive 896-898 (repeated under standing
+constraints), and archive 694-697's "do not start a pass 55 unasked" (replaced by the review
+protocol).
+
 ## Decisions the owner owes
+
+*(2026-12-11: several entries below are answered and say so in their own text. They move to the
+archive one at a time, each with a line saying where, once checked; plan D-11.)*
 
 Nothing below should be decided by a session on its own.
 
@@ -742,12 +853,17 @@ and no table was edited.
     recovery feeds `supermarket`, and the published layer is built from `grocery`, which does not
     consult it. Measured: `supermarket` 235 -> 242, `grocery` **543 -> 543**.
 
-* **The grocery definition -- the DEFAULT is decided, the CLASSIFICATION is not.** 2026-11-17: a grocery means "a supermarket you could do a weekly shop at" by default, with specialty grocers selectable. 218 of the 541 open records carry an Overture `brand` (Food Lion 90, Harris Teeter 45, Lowes Foods 19, Publix 12, ALDI 9, Lidl 9), which is strong signal; **323 carry none**, and `grocery_store` covers a supermarket and a corner shop alike. Splitting those 323 needs a rule the owner has not been shown yet.
+* *(2026-12-11: the classification has since been built. Ask 13(a), 2026-11-23, made `supermarket`
+  the layer the page opens on, with the broader set switchable; archive, source lines 393-403.)*
+  **The grocery definition -- the DEFAULT is decided, the CLASSIFICATION is not.** 2026-11-17: a grocery means "a supermarket you could do a weekly shop at" by default, with specialty grocers selectable. 218 of the 541 open records carry an Overture `brand` (Food Lion 90, Harris Teeter 45, Lowes Foods 19, Publix 12, ALDI 9, Lidl 9), which is strong signal; **323 carry none**, and `grocery_store` covers a supermarket and a corner shop alike. Splitting those 323 needs a rule the owner has not been shown yet.
 * **Whether to filter the nine `permanently_closed` records.** **The earlier "no" was based on too little.** 2026-11-17, provenance traced: **eight of the nine come from BrightQuery**, a business-registry provider, all at confidence 0.55-0.65 and all stamped with one identical update time -- a registry signal about a legal entity, not an observation of a storefront. **One, the Kroger, comes from `Overture-signals` at confidence 1.0**, and OSM shows a Harris Teeter operating at that spot, so that closure is almost certainly true. Of the other eight, two have a different shop nearby in OSM and six have no OSM shop within 100 m at all. One of the eight is **"Roofing Inc."**, which is not a grocery under any definition. See the note below.
 * **The band choice for §12 item 6** (the suffix-aware band). Item 6 was restated from an
   impossibility to a requirement after pass 42.
 * **E1c's interval method**, and **the exact-distance cap**.
-* **Whether the published minute should become 30-second units.** New with the card's wording
+* **DECIDED 2026-11-17, kept here for its reasoning: whole minutes, not 30-second units.** The
+  owner's words: "30-second units: not taken. Document the rounding instead"
+  ([[project-phase1-s3-encoding-threshold-crossing]]; archive, source lines 887-889).
+  **Whether the published minute should become 30-second units.** New with the card's wording
   change, 2026-11-16. `encode_minutes` is `ceil` because the byte is a decision input the worker
   thresholds directly, which makes the displayed number an upper bound overstating by up to 60 s.
   `grid.encode_minutes` named the fix for the day a per-cell number is shown — 30-second units,
@@ -781,8 +897,10 @@ Pointers where the reasoning is recorded; the rule itself is here so it cannot b
 
 * **Git:** commit and push to `origin` freely on `v2-rethink`; merges to `master` are the owner's.
   The 2026-11-03 "never push" policy was overridden. See [[feedback-autonomous-work-style]].
-* **Codex:** run a pass **very regularly** — after every major plan and every analysed result set.
-  Commit the prompt first. Trust order: **experimental results > research > priors.**
+* **Reviews:** since 2026-12-11, once per finished unit of work, run by the review session with
+  Codex and Antigravity; repairs get one follow-up check ([[reference-review-session-protocol]]).
+  Until then this said "run a pass very regularly -- after every major plan and every analysed
+  result set". Commit the prompt first. Trust order: **experimental results > research > priors.**
 * **Antigravity/Gemini: usable again, READ-ONLY, with no blanket flag.** The owner's condition
   stands — *"if it requires multiple dangerously-skip-permissions calls then I do not think it is
   worth the effort"* — and a read-only pass requires none:
@@ -835,7 +953,10 @@ the browser:
   puts it back together. Encode twice — a slice of a percent-encoded string can cut a `%XX` in
   half. Reading it back through the browser tool instead spends the whole document on context.
 
-* **Codex cannot start a process on this machine.** Every `exec_command` fails with
+* *(Superseded in part, 2026-11-16 and since: Codex has executed processes in several passes,
+  including pass 57's 38 commands. Run the one-line smoke test in [[reference-codex-runtime-quirks]]
+  rather than trusting either statement.)*
+  **Codex cannot start a process on this machine.** Every `exec_command` fails with
   `windows unelevated restricted-token sandbox cannot enforce split writable root sets`, under
   `workspace-write`, with and without `--add-dir`, and with `--ephemeral`. Only
   `--dangerously-bypass-approvals-and-sandbox` executes, and Claude Code's auto mode refuses to
@@ -847,7 +968,8 @@ the browser:
   day. Run them with `python -I`.
 
 *(Moved to [the archive](archive/project-phase1-s3-progress-history.md): source lines 1560-1605, the stale ledger summary.)*
-in the repository for avoiding repeats. The ones currently live:
+The ledger, [[feedback-verify-the-shape-of-the-risk]], is the most useful document in the
+repository for avoiding repeats. The instances currently live:
 
 * **29** — a fixture is a model of the artifact, and passing on the model does not establish that
   the **particular shipped artifact** loads. For every artifact a consumer loads, one check must
@@ -874,7 +996,8 @@ denominator is named.
 
 ## The queue after the card, ordered by product risk retired
 
-**Laid out 2026-11-14. Nothing below is started.** The order is §0's rule applied to what is left,
+**Laid out 2026-11-14.** *(It said "Nothing below is started" until 2026-12-11; items 0 to 3m are
+done and in the archive, and 3j and 4 to 6 follow.)* The order is §0's rule applied to what is left,
 not the order these became known. Each item says what risk it retires, because that is what
 justifies its position.
 
@@ -908,6 +1031,9 @@ byte-identical to what is live. `styles.css` already gave `#map` a definite heig
 the skeleton; only the `@media (min-width: 880px)` rule broke it. The whole fix was to put the base
 rule back. Ledger 59.
 
+*(Retracted 2026-12-01: the overlay is complete 0.5 s after navigating, with nothing touched;
+[[project-phase1-s3-the-bundle-rendered-at-last]], ledger 68. The paragraph below is kept as
+written.)*
 **The one quirk, named on the page itself:** the overlay does not paint until the map container is
 resized. Tested and ruled out in fresh tabs -- panning or zooming the map, scrolling the page, the
 mouse wheel over the panel, waiting 50 seconds, and dispatching `resize` on `window` (MapLibre 5
@@ -931,8 +1057,9 @@ Needs a device, so the owner's. Still listed as open on step 6.
 
 ### 5. Step 7's geocoding half
 
-Whether a household's address resolves to the right cell. Not started. The destination-screening
-half ran on 2026-11-13.
+Whether a household's address resolves to the right cell. **Measured 2026-12-07**, from both ends:
+see item 8 of the 2026-12-07 block. *(This said "Not started" until 2026-12-11.)* The
+destination-screening half ran on 2026-11-13.
 
 ### 6. Step 4's remaining phases — the long one
 
@@ -945,5 +1072,6 @@ since step 3.
 ### Still blocked on an owner decision, not on work
 
 The grocery definition changes every published number, so items that depend on destination
-eligibility cannot be closed before it. The Apache question blocks publication off this machine and
+eligibility cannot be closed before it. *(2026-12-11: the default is built and published as the
+`supermarket` layer; what remains open is the eligibility of individual records.)* The Apache question blocks publication off this machine and
 nothing internal.
